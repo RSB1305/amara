@@ -240,10 +240,15 @@ function checkout(request) {
     departure: input.departure,
     adults: input.adults,
   });
+  // An external anchor lets the Google tag decorate the actual provider URL.
+  if (request.headers.get('Accept') === 'application/json') {
+    return jsonResponse({ checkoutUrl: location }, 200, { Vary: 'Accept' });
+  }
   return new Response(null, {
     status: 302,
     headers: {
       Location: location,
+      Vary: 'Accept',
       'Cache-Control': 'no-store',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
       'X-Content-Type-Options': 'nosniff',

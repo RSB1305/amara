@@ -46,6 +46,28 @@ const DESKTOP_MONTHS = '(min-width: 64rem)';
 const element = <T extends Element>(root: ParentNode, selector: string) =>
   root.querySelector<T>(selector);
 
+async function resolveCheckoutHref(handoffUrl: string): Promise<string> {
+  try {
+    const response = await fetch(handoffUrl, {
+      headers: { Accept: 'application/json' },
+      redirect: 'error',
+      signal: AbortSignal.timeout(2000)
+    });
+    if (response.ok) {
+      const { checkoutUrl } = (await response.json()) as { checkoutUrl?: unknown };
+      if (typeof checkoutUrl === 'string') {
+        const destination = new URL(checkoutUrl);
+        if (destination.protocol === 'https:' && !destination.username && !destination.password) {
+          return destination.href;
+        }
+      }
+    }
+  } catch {
+    // The same-origin redirect remains available if link resolution fails.
+  }
+  return handoffUrl;
+}
+
 export function enhanceStayBookingCalendars() {
   document.querySelectorAll<HTMLElement>('[data-am-stay-booking-calendar]').forEach((container) => {
     if (container.dataset.amBookingEnhanced === 'true') return;
@@ -814,7 +836,7 @@ export function enhanceStayBookingCalendars() {
           currency: quote.currency,
         }).format(Number(quote.grossTotal));
         const nights = nightsBetween(arrival, departure);
-        const checkoutHref = buildCheckoutHandoffUrl({
+        const handoffUrl = buildCheckoutHandoffUrl({
           stay,
           lang: language as AmaraLanguage,
           arrival,
@@ -822,6 +844,11 @@ export function enhanceStayBookingCalendars() {
           adults: guests,
           currency: String(quote.currency)
         });
+        const checkoutHref = await resolveCheckoutHref(handoffUrl);
+        if (
+          generation !== quoteGeneration ||
+          [arrivalInput.value, departureInput.value, Number(guestsInput.value)].join('|') !== signature
+        ) return;
         showState({
           state: 'available',
           title: copy.available,
