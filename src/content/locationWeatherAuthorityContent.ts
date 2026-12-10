@@ -1,3 +1,4 @@
+import { resolveLocale, type LocalizedText, type LocalizedTextList } from '../types/content';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 import type { LinkToken } from '../lib/linkResolver';
 import type { LocationGuideIconName } from '../components/location/locationGuideIconContract';
@@ -203,226 +204,715 @@ interface DestinationLocale {
   sourceText: string;
 }
 
-type Profiles = Record<WeatherDestination, Record<AmaraLanguage, DestinationLocale>>;
 
-const profiles: Profiles = {
+
+const l = (en: string, de: string, es: string, nl: string, sv: string): LocalizedText =>
+  ({ en, de, es, nl, sv });
+
+const lp = (en: string[], de: string[], es: string[], nl: string[], sv: string[]): LocalizedTextList =>
+  ({ en, de, es, nl, sv });
+
+const profiles = {
   frigiliana: {
-    en: {
-      description: 'Frigiliana weather by month: climate, seasons and the best travel time for walking, village days and a flexible stay in the hills above Nerja.',
-      lead: 'It is 150 metres from the street to our front door — and 30 vertical metres over about 30 steps. In July you notice that differently at two in the afternoon than at seven. Which is why the hour of the day often says more here than the month.',
-      summary: 'Summers are dry and hot, winters mild with cool evenings, and most of the rain falls in autumn. What matters more than the month here is the hour: Frigiliana sits on a slope, and the same lane lies in shade in the morning and in full sun in the afternoon. On top of that comes the Spanish rhythm — between three and seven the village takes its siesta, and dinner starts from about eight.\n\nFor long walks in the mountains, spring and autumn are best; in summer you set off early and are back by midday. The hours in between belong to the shade — in Lounis, Zaid and Maha, to your own terrace. For your actual days it is the AEMET forecast that counts, not the monthly average.',
-      summaryItems: [{ label: 'Local lens', value: 'Hillside · sun · shade' }, { label: 'Best for', value: 'Choose by activity' }, { label: 'Daily check', value: 'AEMET forecast' }],
-      factorsTitle: 'Why the hour matters here', factors: ['Frigiliana sits above the coast on sloping terrain. Elevation, exposure and shade provide useful planning context, but they do not prove an exact temperature difference from Nerja.', 'Then there is the terral, a dry wind off the interior. It drives the temperature up within hours — and turns the sea cold while it does: it pushes the warm surface layer out towards open water, and colder water rises from below. In August 2026 the sea off Málaga fell by almost 13 degrees in a week, down to 15.9, while inland it was heading for 40. So if you walk into the water on a scorching day and it is freezing, you are not imagining it.'],
-      factorItems: [{ title: 'Slope and exposure', text: 'An open uphill route can feel very different from a shaded lane at the same hour.' }, { title: 'Day and evening', text: 'Strong sun can dominate the day; after sunset, a light layer may still be useful depending on season and wind.' }, { title: 'Village and coast', text: 'It is six kilometres downhill to the beach in Nerja. Busier down there, quieter up here — and on a day when the sea is not inviting, your own terrace is waiting.' }],
-      seasonNotes: ['Greener surroundings, changing weather and increasingly useful daylight for longer routes.', 'Dry, bright and potentially hot; early and late hours matter most on steep or exposed paths.', 'Early autumn can retain summer warmth before rain becomes more likely later in the season.', 'Quieter village days, more variable conditions and cooler evenings that reward flexible plans.'],
-      intentNotes: ['Summer gives you plenty of beach days, with Torrecilla in Nerja a short drive away. Back in the village, the outdoor shower and your own terrace are waiting. The beach guide helps you choose the right cove for the day, and every apartment has beach towels ready for you.', 'Spring and autumn are ideal for a long day together in the mountains. Cruz de Pinto and the four-hour climb to El Fuerte have little shade, so in summer we leave early and return by midday. The Higuerón follows the riverbed and changes after heavy rain; check the weather first or simply ask us.', 'July makes the difference easy to read: Frigiliana averages 27 degrees, Málaga 31, Granada 34, Sevilla 36 and Córdoba 37. Málaga works well as a day trip. For the Golden Triangle of Granada, Córdoba and Sevilla, spring and autumn give you comfortable hours for the streets, sights and drives between them. In high summer, start sightseeing early and keep the hottest hours for a long lunch.', 'In January the average daytime high is around 12 degrees here and 8 in London. The quieter village, its cafés and viewpoints are then easy to enjoy at your own pace. A cool evening brings you back home, where the winter comforts are ready.'],
-      practical: ['Between about three and seven in the afternoon the village takes its siesta. Small shops close, many kitchens too — dinner starts again around half past seven. It is a heat rule: these are the hours when the sun burns hardest and the temperature peaks. That is why everything in Spain shifts back — work and dinner move into the cooler evening.', 'On arrival day that hits you first: come up in the afternoon and you land in the middle of the siesta, with the village shops shut. Either you stop for food in Nerja on the way up, or you leave it and head out in the evening when everything is open again. In Lounis, Zaid and Maha the four hours in between belong to your own terrace anyway.'],
-      closingTitle: 'Where you sleep in the village makes a difference',
-      closingBody: '**At 30 °C and more, every step counts double.** Frigiliana is built into the slope: two addresses in the village can sit thirty vertical metres apart, and in July you feel every one of them. Which is why where you stay is not a detail here.',
-      sourceText: 'The figures come from Climate-Data.org. The provider returns the same values for Nerja and Frigiliana, so this is a regional picture rather than a village climate. And if you come across the sign in neighbouring Torrox: that “best climate in Europe” comes from a 2008 comparison between Torrox and 21 other Mediterranean coastal towns, commissioned by a company based there. It says little about Europe and nothing about Frigiliana. So you will find no superlatives here, only monthly figures.'
-    },
-    de: {
-      description: 'Wetter in Frigiliana nach Monaten: Klima, Jahreszeiten und beste Reisezeit für Dorfwege, Ausflüge und einen flexiblen Aufenthalt oberhalb von Nerja.',
-      lead: 'Von der Straße bis zu unserer Haustür sind es 150 Meter. Der Weg steigt insgesamt 30 Höhenmeter an und hat rund 30 Stufen. Im Juli fühlt sich das um zwei Uhr nachmittags anders an als um sieben. Deshalb sagt hier die Uhrzeit oft mehr als der Monat.',
-      summary: 'Der Sommer ist trocken und heiß, der Winter mild mit kühlen Abenden, und der meiste Regen fällt im Herbst. Im Dorf prägt die Uhrzeit euren Tag ebenso stark wie der Monat: Dieselbe Gasse liegt morgens im Schatten und nachmittags in voller Sonne. Zwischen etwa drei und sieben schließen kleine Läden und viele Küchen; gegessen wird später.\n\nFür lange Wege in die Berge sind Frühling und Herbst am angenehmsten. Im Sommer geht ihr früh los und seid mittags zurück. Die heißen Stunden gehören dem Schatten — in Lounis, Zaid und Maha auch der eigenen Terrasse. Für eure konkreten Tage gibt euch die AEMET-Vorhersage die beste Orientierung.',
-      summaryItems: [{ label: 'Lokaler Fokus', value: 'Hang · Sonne · Schatten' }, { label: 'Reisezeit', value: 'Nach Aktivität wählen' }, { label: 'Tagescheck', value: 'AEMET-Vorhersage' }],
-      factorsTitle: 'Warum die Uhrzeit hier zählt', factors: ['Frigiliana liegt am Hang, rund sechs Kilometer von Nerja entfernt. Für euren Tag sind Sonne, Schatten und Steigung die hilfreicheren Anhaltspunkte als ein fester Temperaturvergleich mit der Küste.', 'An sehr heißen Terral-Tagen kann das Meer plötzlich erstaunlich kalt sein. Der trockene Wind aus dem Landesinneren drückt warmes Oberflächenwasser hinaus, kühleres Wasser steigt nach. Im August 2026 sank die Wassertemperatur vor Málaga so innerhalb einer Woche um fast 13 Grad, während es landeinwärts auf 40 Grad zuging. Auch bei großer Hitze an Land kann das Badewasser also überraschend kühl sein.'],
-      factorItems: [{ title: 'Schatten macht den Unterschied', text: 'Dieselbe Gasse liegt vormittags im Schatten und nachmittags in voller Sonne.' }, { title: 'Nach Sonnenuntergang', text: 'Auch nach einem heißen Tag kann es am Abend spürbar abkühlen.' }, { title: 'Dorf und Küste', text: 'Zum Strand nach Nerja sind es sechs Kilometer bergab. Unten ist es voller, oben ruhiger — und an sehr heißen Tagen wartet zurück im Dorf die eigene Terrasse.' }],
-      seasonNotes: ['Die Umgebung ist grüner, das Wetter wechselt noch und die länger werdenden Tage passen gut zu ausgedehnten Wegen.', 'Trocken, hell und heiß: Auf steilen oder offenen Wegen gehören die frühen und späten Stunden euch.', 'Der frühe Herbst kann sich noch wie Sommer anfühlen; später wird Regen wahrscheinlicher.', 'Das Dorf wird ruhiger, die Abende kühler und bei wechselhaftem Wetter lohnt sich ein flexibler Plan.'],
-      intentNotes: ['Im Sommer habt ihr viele Strandtage, und Torrecilla in Nerja liegt eine kurze Fahrt entfernt. Zurück im Dorf warten die Außendusche und die eigene Terrasse. Welche Bucht sich für euren Tag anbietet, steht im Strand-Guide. Strandtücher liegen in jedem Apartment für euch bereit.', 'Frühling und Herbst sind ideal für einen langen Tag zu zweit in den Bergen. Auf der Cruz de Pinto und beim gut vierstündigen Aufstieg zum El Fuerte gibt es kaum Schatten. Im Sommer gehen wir deshalb früh los und sind mittags zurück. Der Higuerón führt durchs Flussbett und verändert sich nach starkem Regen; schaut vorher aufs Wetter oder fragt uns kurz.', 'Im Juli wird der Unterschied deutlich: Frigiliana erreicht im Mittel 27 Grad, Málaga 31, Granada 34, Sevilla 36 und Córdoba 37. Málaga passt gut als Tagesausflug. Für das goldene Dreieck aus Granada, Córdoba und Sevilla schenken euch Frühjahr und Herbst angenehme Stunden für Altstadtwege, Besichtigungen und die Fahrten dazwischen. Im Hochsommer legt ihr Besichtigungen früh und die heißesten Stunden in eine lange Mittagspause.', 'Im Januar liegt das durchschnittliche Tageshoch hier bei rund 12 Grad, in Berlin bei rund 3 Grad. Dann wird das Dorf ruhiger und ihr habt Altstadt, Cafés und Aussichtspunkte fast für euch. Nach einem milden Tag draußen kommt ihr am kühlen Abend gern wieder nach Hause.'],
-      practical: ['Zwischen etwa drei und sieben Uhr nachmittags schließen im Dorf kleine Läden und viele Küchen. Ab etwa halb acht wird wieder gekocht. Genau in diese Pause fallen meist die heißesten Stunden des Tages — ein guter Moment für Schatten, eine Pause oder die eigene Terrasse.', 'Am Anreisetag ist das ganz praktisch: Kommt ihr am Nachmittag herauf, sind die Läden im Dorf wahrscheinlich geschlossen. Kauft entweder auf dem Weg in Nerja ein oder geht später am Abend los, wenn wieder geöffnet ist. In Lounis, Zaid und Maha könnt ihr die Zeit dazwischen auf der eigenen Terrasse verbringen.'],
-      closingTitle: 'Wo im Dorf ihr wohnt, macht den Unterschied',
-      closingBody: '**Bei 30 °C und mehr zählt jede Stufe doppelt.** Frigiliana ist an den Hang gebaut: Zwischen zwei Adressen im Dorf liegen schnell dreißig Höhenmeter, und im Juli merkt ihr die. Wo ihr wohnt, entscheidet deshalb spürbar über euren Alltag im Dorf.',
-      sourceText: 'Die Werte kommen von Climate-Data.org und geben euch eine regionale Orientierung für Nerja und Frigiliana. Für eure konkreten Reisetage ergänzt die aktuelle AEMET-Vorhersage dieses langfristige Monatsbild.'
-    },
-    es: {
-      description: 'Tiempo en Frigiliana mes a mes: clima, estaciones y mejor época para caminar, vivir el pueblo y alojarse con flexibilidad sobre Nerja.',
-      lead: 'De la calle a nuestra puerta hay 150 metros, y en ellos 30 metros de desnivel por unos 30 escalones. En julio eso se nota distinto a las dos de la tarde que a las siete. Por eso aquí la hora dice más que el mes.',
-      summary: 'El verano es seco y caluroso, el invierno suave con tardes frescas, y la lluvia cae sobre todo en otoño. Pero aquí importa más la hora que el mes: Frigiliana está en la ladera, y la misma calle queda a la sombra por la mañana y a pleno sol por la tarde. A eso se suma el ritmo español: entre las tres y las siete el pueblo hace la siesta, y se cena a partir de las ocho.\n\nPara las caminatas largas por la sierra, primavera y otoño son lo mejor; en verano se sale temprano y se vuelve al mediodía. Las horas de en medio son para la sombra y, en Lounis, Zaid y Maha, para vuestra propia terraza. Para vuestros días concretos cuenta la previsión de AEMET, no la media mensual.',
-      summaryItems: [{ label: 'Clave local', value: 'Ladera · sol · sombra' }, { label: 'Mejor época', value: 'Según la actividad' }, { label: 'Consulta diaria', value: 'Previsión AEMET' }],
-      factorsTitle: 'Por qué aquí cuenta la hora', factors: ['Frigiliana está sobre la costa y en terreno inclinado. Altitud, exposición y sombra orientan la planificación, pero no demuestran una diferencia térmica exacta con Nerja.', 'Y luego está el terral, ese clásico malagueño: viento seco de tierra adentro que dispara la temperatura en pocas horas — y de paso deja el mar helado, porque empuja el agua caliente de la superficie mar adentro y desde el fondo sube agua fría. En agosto de 2026 el mar frente a Málaga bajó casi 13 grados en una semana, hasta 15,9, mientras tierra adentro se rozaban los 40. Así que si os metéis en el agua un día de calor y está congelada, no es cosa vuestra.'],
-      factorItems: [{ title: 'Pendiente y exposición', text: 'Una subida al sol puede sentirse muy distinta de una calle con sombra a la misma hora.' }, { title: 'Día y tarde', text: 'El sol puede dominar el día; tras la puesta, una capa ligera depende de la estación y del viento.' }, { title: 'Pueblo y costa', text: 'Hasta la playa de Nerja hay seis kilómetros cuesta abajo. Abajo hay más gente, arriba más calma — y el día que el mar no apetezca, arriba os espera vuestra propia terraza.' }],
-      seasonNotes: ['Entorno más verde, tiempo cambiante y más luz útil para recorridos largos.', 'Seco, luminoso y potencialmente caluroso; importan las primeras y últimas horas.', 'El inicio puede conservar el verano antes de que la lluvia gane probabilidad.', 'Pueblo más tranquilo, condiciones variables y tardes frescas que exigen flexibilidad.'],
-      intentNotes: ['El verano trae muchos días de playa, y Torrecilla, en Nerja, queda a un trayecto corto. Al volver al pueblo os esperan la ducha exterior y vuestra propia terraza. La guía de playas os ayuda a elegir cala para ese día, y todos los apartamentos tienen toallas de playa preparadas.', 'Primavera y otoño son ideales para un día largo juntos en la sierra. La Cruz de Pinto y la subida de algo más de cuatro horas a El Fuerte tienen poca sombra; en verano salimos temprano y volvemos al mediodía. El Higuerón recorre el cauce y cambia tras lluvias fuertes: mirad antes el tiempo o preguntadnos.', 'En julio la diferencia se ve enseguida: Frigiliana ronda los 27 grados, Málaga 31, Granada 34, Sevilla 36 y Córdoba 37. Málaga encaja bien como excursión de un día. Para el triángulo de oro de Granada, Córdoba y Sevilla, primavera y otoño regalan horas agradables para pasear, visitar monumentos y conducir entre las tres ciudades. En pleno verano, empezad temprano las visitas y reservad las horas más calurosas para un almuerzo largo.', 'En enero, la máxima media ronda los 12 grados aquí y los 10 en Madrid. El pueblo está más tranquilo y podéis disfrutar del casco antiguo, los cafés y los miradores con calma. Después de las horas suaves fuera, apetece volver a casa cuando refresca la tarde.'],
-      practical: ['Entre las tres y las siete de la tarde, más o menos, el pueblo hace la siesta. Las tiendas pequeñas cierran y muchas cocinas también; por la noche se vuelve a cocinar hacia las ocho menos cuarto. Es una regla del calor: son las horas en que el sol aprieta más y la temperatura llega a su máximo. Por eso en España todo se desplaza hacia atrás: se trabaja y se cena en las horas más frescas.', 'El día de llegada es lo primero que notáis: si subís por la tarde, llegáis en plena siesta y las tiendas del pueblo están cerradas. O hacéis la compra en Nerja de camino, o lo dejáis y salís por la noche, cuando todo vuelve a abrir. En Lounis, Zaid y Maha las cuatro horas de en medio son para vuestra propia terraza.'],
-      closingTitle: 'En qué parte del pueblo dormís sí importa',
-      closingBody: '**A 30 °C y más, cada escalón cuenta doble.** Frigiliana está construida en la ladera: entre dos direcciones del pueblo puede haber treinta metros de desnivel, y en julio se notan todos. Por eso aquí dónde os alojáis no es un detalle menor.',
-      sourceText: 'Los datos son de Climate-Data.org. El proveedor da los mismos valores para Nerja y Frigiliana, así que es una imagen regional y no un clima de pueblo. Y si os topáis con el cartel de Torrox: ese “mejor clima de Europa” viene de una comparación de 2008 entre Torrox y otras 21 localidades costeras del Mediterráneo, encargada por una empresa de allí. Dice poco de Europa y nada de Frigiliana. Por eso aquí no hay superlativos, solo valores mensuales.'
-    },
-    nl: {
-      description: 'Weer in Frigiliana per maand: klimaat, seizoenen en beste reistijd voor dorpsroutes, uitstapjes en een flexibel verblijf boven Nerja.',
-      lead: 'Van de straat tot onze voordeur is het 150 meter — en daarbij 30 hoogtemeters over zo’n 30 treden. In juli merk je dat om twee uur ’s middags anders dan om zeven. Daarom zegt hier het tijdstip vaak meer dan de maand.',
-      summary: 'De zomer is droog en heet, de winter mild met koele avonden, en de regen valt vooral in de herfst. Belangrijker dan de maand is hier het uur: Frigiliana ligt tegen de helling, en dezelfde steeg ligt ’s ochtends in de schaduw en ’s middags in de volle zon. Daar komt het Spaanse ritme bij — tussen drie en zeven houdt het dorp siësta, en er wordt vanaf een uur of acht gegeten.\n\nVoor lange tochten de bergen in zijn lente en herfst het mooist; in de zomer vertrek je vroeg en ben je rond het middaguur terug. De uren daartussen zijn voor de schaduw, in Lounis, Zaid en Maha voor je eigen terras. Voor jullie eigen dagen telt de AEMET-verwachting, niet het maandgemiddelde.',
-      summaryItems: [{ label: 'Lokale lens', value: 'Helling · zon · schaduw' }, { label: 'Reistijd', value: 'Kies per activiteit' }, { label: 'Dagcheck', value: 'AEMET-verwachting' }],
-      factorsTitle: 'Waarom hier het tijdstip telt', factors: ['Frigiliana ligt boven de kust op hellend terrein. Hoogte, blootstelling en schaduw helpen bij de planning, maar bewijzen geen exact temperatuurverschil met Nerja.', 'En dan is er de terral, een droge wind uit het binnenland. Die jaagt de temperatuur in een paar uur omhoog — en maakt tegelijk de zee koud: hij duwt de warme bovenlaag naar open zee, en van onderen komt kouder water omhoog. In augustus 2026 zakte de zee voor Málaga in een week bijna 13 graden, naar 15,9, terwijl het landinwaarts richting de 40 ging. Loop je op een snikhete dag het water in en is het ijskoud, dan verbeeld je je dat niet.'],
-      factorItems: [{ title: 'Stijging en blootstelling', text: 'Een open klim kan op hetzelfde uur heel anders voelen dan een steeg in de schaduw.' }, { title: 'Dag en avond', text: 'Sterke zon kan de dag bepalen; na zonsondergang hangt een extra laag af van seizoen en wind.' }, { title: 'Dorp en kust', text: 'Naar het strand in Nerja is het zes kilometer bergaf. Beneden drukker, boven rustiger — en als de zee op zo’n dag niet lokt, wacht boven je eigen terras.' }],
-      seasonNotes: ['Groenere omgeving, wisselend weer en meer bruikbaar daglicht voor langere routes.', 'Droog, helder en mogelijk heet; vroege en late uren tellen op steile of open paden.', 'Vroege herfst kan zomers blijven voordat regen later waarschijnlijker wordt.', 'Rustiger dorpsleven, wisselende omstandigheden en koelere avonden vragen flexibiliteit.'],
-      intentNotes: ['De zomer geeft jullie volop stranddagen, en Torrecilla in Nerja ligt op een korte rit. Terug in het dorp wachten de buitendouche en je eigen terras. De strandgids helpt bij het kiezen van een baai voor die dag, en in elk appartement liggen strandlakens voor jullie klaar.', 'Lente en herfst zijn ideaal voor een lange dag samen in de bergen. Op de Cruz de Pinto en tijdens de ruim vier uur durende klim naar El Fuerte is weinig schaduw. In de zomer vertrekken we daarom vroeg en zijn we rond het middaguur terug. De Higuerón volgt de rivierbedding en verandert na stevige regen; bekijk vooraf het weer of vraag het ons.', 'In juli is het verschil helder: Frigiliana haalt gemiddeld 27 graden, Málaga 31, Granada 34, Sevilla 36 en Córdoba 37. Málaga past goed als dagtocht. Voor de Gouden Driehoek van Granada, Córdoba en Sevilla geven lente en herfst jullie aangename uren voor oude straten, bezienswaardigheden en de ritten tussen de steden. Plan in hoogzomer de bezoeken vroeg en gebruik de heetste uren voor een lange lunch.', 'In januari ligt de gemiddelde maximumtemperatuur hier rond 12 graden en in Amsterdam rond 6 graden. Het dorp is dan rustiger en de oude kern, cafés en uitzichtpunten voelen bijna van jullie. Na de zachte uren buiten kom je aan het einde van de middag graag weer thuis.'],
-      practical: ['Tussen ongeveer drie en zeven uur ’s middags houdt het dorp siësta. Kleine winkels sluiten, veel keukens ook — ’s avonds wordt er vanaf een uur of half acht weer gekookt. Het is een hitteregel: dit zijn de uren waarop de zon het felst brandt en de temperatuur piekt. Daarom schuift in Spanje alles op — er wordt gewerkt en gegeten in de koelere avonduren.', 'Op de dag van aankomst merk je dat als eerste: kom je ’s middags boven, dan land je midden in de siësta en zijn de winkels in het dorp dicht. Of je doet onderweg in Nerja boodschappen, of je laat het en gaat ’s avonds op pad, als alles weer open is. In Lounis, Zaid en Maha zijn de vier uur daartussen toch voor je eigen terras.'],
-      closingTitle: 'Waar je in het dorp slaapt, maakt verschil',
-      closingBody: '**Bij 30 °C en meer telt elke trede dubbel.** Frigiliana is tegen de helling gebouwd: tussen twee adressen in het dorp zit al snel dertig meter hoogteverschil, en in juli voel je die allemaal. Daarom is de vraag waar je slaapt hier geen bijzaak.',
-      sourceText: 'De cijfers komen van Climate-Data.org. De aanbieder geeft Nerja en Frigiliana dezelfde waarden, dus dit is een regionaal beeld en geen dorpsklimaat. En mocht je het bord in buurgemeente Torrox tegenkomen: dat “beste klimaat van Europa” komt uit een vergelijking uit 2008 tussen Torrox en 21 andere mediterrane kustplaatsen, in opdracht van een bedrijf daar. Over Europa zegt het weinig en over Frigiliana niets. Daarom vind je hier geen superlatieven, alleen maandwaarden.'
-    },
-    sv: {
-      description: 'Väder i Frigiliana månad för månad: klimat, årstider och bästa restid för bypromenader, utflykter och en flexibel vistelse ovanför Nerja.',
-      lead: 'Från gatan till vår port är det 150 meter — och på dem 30 höjdmeter över ett trettiotal trappsteg. I juli märker ni det annorlunda klockan två på eftermiddagen än klockan sju. Därför säger tiden på dygnet ofta mer här än månaden.',
-      summary: 'Sommaren är torr och het, vintern mild med svala kvällar, och regnet faller framför allt på hösten. Viktigare än månaden är här timmen: Frigiliana ligger i sluttningen, och samma gränd ligger i skugga på morgonen och i full sol på eftermiddagen. Till det kommer den spanska rytmen — mellan tre och sju håller byn siesta, och man äter från åttatiden.\n\nFör långa turer upp i bergen är vår och höst bäst; på sommaren ger ni er iväg tidigt och är tillbaka vid lunch. Timmarna däremellan tillhör skuggan, i Lounis, Zaid och Maha er egen terrass. För era faktiska dagar är det AEMET-prognosen som gäller, inte månadsmedelvärdet.',
-      summaryItems: [{ label: 'Lokalt fokus', value: 'Sluttning · sol · skugga' }, { label: 'Restid', value: 'Välj efter aktivitet' }, { label: 'Dagskontroll', value: 'AEMET-prognos' }],
-      factorsTitle: 'Varför timmen räknas här', factors: ['Frigiliana ligger ovanför kusten i lutande terräng. Höjd, exponering och skugga hjälper planeringen men bevisar ingen exakt temperaturskillnad mot Nerja.', 'Och så finns terralen, en torr vind från inlandet. Den driver upp temperaturen på några timmar — och gör samtidigt havet kallt: den pressar ut det varma ytvattnet, och kallare vatten stiger upp underifrån. I augusti 2026 föll havet utanför Málaga nästan 13 grader på en vecka, till 15,9, medan det inåt land gick mot 40. Så om ni går i vattnet en glödhet dag och det är iskallt — ni inbillar er inget.'],
-      factorItems: [{ title: 'Lutning och exponering', text: 'En öppen uppförsväg kan kännas helt annorlunda än en skuggig gränd samma timme.' }, { title: 'Dag och kväll', text: 'Stark sol kan dominera dagen; efter solnedgång beror ett extra lager på säsong och vind.' }, { title: 'By och kust', text: 'Till stranden i Nerja är det sex kilometer nedför. Nere är det fullare, uppe lugnare — och den dag havet inte lockar väntar er egen terrass här uppe.' }],
-      seasonNotes: ['Grönare omgivning, växlande väder och mer användbart dagsljus för längre stråk.', 'Torrt, ljust och potentiellt hett; tidiga och sena timmar är viktigast på öppna vägar.', 'Tidig höst kan behålla sommarkänslan innan regn blir mer sannolikt.', 'Lugnare bydagar, skiftande förhållanden och svalare kvällar kräver flexibilitet.'],
-      intentNotes: ['Sommaren ger er gott om stranddagar, och Torrecilla i Nerja ligger en kort bilfärd bort. Tillbaka i byn väntar utduschen och er egen terrass. Strandguiden hjälper er att välja vik för dagen, och badhanddukar finns framlagda i varje lägenhet.', 'Vår och höst är idealiska för en lång dag tillsammans i bergen. På Cruz de Pinto och den drygt fyra timmar långa stigningen till El Fuerte finns lite skugga. På sommaren ger vi oss därför iväg tidigt och är tillbaka vid lunch. Higuerón följer flodbädden och förändras efter kraftigt regn; kontrollera vädret först eller fråga oss.', 'I juli syns skillnaden tydligt: Frigiliana når i genomsnitt 27 grader, Málaga 31, Granada 34, Sevilla 36 och Córdoba 37. Málaga passar bra som dagsutflykt. För Gyllene triangeln Granada, Córdoba och Sevilla ger vår och höst behagliga timmar för gamla kvarter, sevärdheter och bilresorna mellan städerna. Under högsommaren börjar ni besöken tidigt och sparar de hetaste timmarna till en lång lunch.', 'I januari ligger det genomsnittliga dagshögsta på cirka 12 grader här och 1 grad i Stockholm. Byn är då lugnare, och gamla stan, kaféerna och utsiktsplatserna känns nästan som era egna. Efter de milda timmarna ute är det skönt att komma hem när kvällen svalnar.'],
-      practical: ['Mellan ungefär tre och sju på eftermiddagen håller byn siesta. Små butiker stänger, många kök också — på kvällen lagas det mat igen från runt halv åtta. Det är en värmeregel: det är timmarna då solen bränner som hårdast och temperaturen når sin topp. Därför skjuts allt bakåt i Spanien — man arbetar och äter under de svalare kvällstimmarna.', 'På ankomstdagen märks det först: kommer ni upp på eftermiddagen landar ni mitt i siestan, och byns butiker är stängda. Antingen handlar ni i Nerja på vägen upp, eller så låter ni det vara och går ut på kvällen när allt öppnat igen. I Lounis, Zaid och Maha tillhör de fyra timmarna däremellan ändå er egen terrass.'],
-      closingTitle: 'Var i byn ni bor gör skillnad',
-      closingBody: '**Vid 30 °C och mer räknas varje trappsteg dubbelt.** Frigiliana är byggt in i sluttningen: mellan två adresser i byn kan det skilja trettio höjdmeter, och i juli känner ni varenda en. Därför är frågan om var ni bor ingen bisak här.',
-      sourceText: 'Siffrorna kommer från Climate-Data.org. Leverantören ger samma värden för Nerja och Frigiliana, så det här är en regional bild och inte ett byklimat. Och om ni stöter på skylten i grannorten Torrox: det “bästa klimatet i Europa” kommer från en jämförelse från 2008 mellan Torrox och 21 andra kustorter vid Medelhavet, beställd av ett företag på orten. Om Europa säger det lite och om Frigiliana ingenting. Därför hittar ni inga superlativ här, bara månadsvärden.'
-    }
+    description: l(
+      'Frigiliana weather by month: climate, seasons and the best travel time for walking, village days and a flexible stay in the hills above Nerja.',
+      'Wetter in Frigiliana nach Monaten: Klima, Jahreszeiten und beste Reisezeit für Dorfwege, Ausflüge und einen flexiblen Aufenthalt oberhalb von Nerja.',
+      'Tiempo en Frigiliana mes a mes: clima, estaciones y mejor época para caminar, vivir el pueblo y alojarse con flexibilidad sobre Nerja.',
+      'Weer in Frigiliana per maand: klimaat, seizoenen en beste reistijd voor dorpsroutes, uitstapjes en een flexibel verblijf boven Nerja.',
+      'Väder i Frigiliana månad för månad: klimat, årstider och bästa restid för bypromenader, utflykter och en flexibel vistelse ovanför Nerja.'
+    ),
+    lead: l(
+      'From Avenida Carlos Cano the last stretch to our door climbs over cobbles and around 30 steps. On a hot day that walk feels different in the shade and in the full sun. Spring and autumn often give you milder hours for longer walks, and winter can bring cool evenings. For the day you want to go into the hills, look at the AEMET forecast for Frigiliana before you set off.',
+      'Von der Avenida Carlos Cano geht es über Kopfsteinpflaster und rund 30 Stufen bergauf bis zu unserer Haustür. An einem heißen Tag merkt ihr auf diesem Stück, ob ihr im Schatten oder in der Sonne unterwegs seid. Im Frühling und Herbst sind die Stunden für längere Wege oft milder. Im Winter kann es nach Sonnenuntergang kühl werden. Wenn ihr in die Berge wollt, schaut vor dem Aufbruch in die AEMET-Vorhersage für Frigiliana.',
+      'Desde la avenida Carlos Cano, el último tramo hasta nuestra puerta sube por calles empedradas y unos 30 escalones. Con calor, se nota si los subís a la sombra o a pleno sol. En primavera y otoño suele haber horas más suaves para caminar más lejos. En invierno refresca al caer la tarde. Si vais a salir a la sierra, mirad la previsión de AEMET para Frigiliana antes de arrancar.',
+      'Vanaf Avenida Carlos Cano gaan jullie over kasseien en zo’n dertig treden omhoog naar onze voordeur. Op een warme dag merken jullie op dat stuk of het in de schaduw ligt of in de volle zon. In het voorjaar en najaar zijn er vaak mildere uren voor een langere wandeling. In de winter kan het na zonsondergang fris worden. Gaan jullie de bergen in, kijk dan voor vertrek naar de AEMET-verwachting voor Frigiliana.',
+      'Från Avenida Carlos Cano går sista biten uppför över kullersten och ett trettiotal trappsteg till vår port. En varm dag märker ni skillnad mellan skugga och full sol på den sträckan. På våren och hösten finns det ofta mildare timmar för längre promenader. På vintern kan det bli svalt efter solnedgången. Ska ni upp i bergen, titta på AEMET:s prognos för Frigiliana innan ni går.'
+    ),
+    summary: l(
+      'Summer is generally hot and dry. Rain is more common once autumn sets in, and even a mild winter afternoon can give way to a cool evening. In the village, the steep lanes feel different as the sun moves. A walk along the lower part of Calle Real can be the shorter option if the hills are hot.',
+      'Der Sommer ist meist heiß und trocken. Im Herbst wird Regen wahrscheinlicher, und im Winter kann auf einen milden Nachmittag ein kühler Abend folgen. Im Dorf wandert der Schatten über die steilen Gassen. Wenn der Hang in der Sonne liegt, ist eine Runde über die untere Calle Real der kürzere Weg.',
+      'El verano suele ser caluroso y seco. En otoño aumenta la probabilidad de lluvia y, en invierno, una tarde suave puede acabar en una noche fresca. La sombra va cambiando de calle a medida que se mueve el sol. Si la ladera está al sol, un paseo por la parte baja de la calle Real es la opción más corta.',
+      'De zomer is meestal heet en droog. In het najaar valt er vaker regen en in de winter kan het na een zachte middag ’s avonds afkoelen. De schaduw verplaatst zich door de steile straatjes. Ligt de helling in de zon, dan kunnen jullie een korter rondje over het lage deel van Calle Real maken.',
+      'Sommaren är oftast varm och torr. På hösten ökar chansen för regn, och en mild vintereftermiddag kan följas av en sval kväll. Skuggan flyttar sig genom de branta gränderna. När sluttningen ligger i solen kan ni ta den kortare rundan längs nedre Calle Real.'
+    ),
+    summaryItems: [
+      {
+        label: l('Local lens', 'Lokaler Fokus', 'Clave local', 'Lokale lens', 'Lokalt fokus'),
+        value: l(
+          'Hillside · sun · shade',
+          'Hang · Sonne · Schatten',
+          'Ladera · sol · sombra',
+          'Helling · zon · schaduw',
+          'Sluttning · sol · skugga'
+        )
+      },
+      {
+        label: l('Best for', 'Reisezeit', 'Mejor época', 'Reistijd', 'Restid'),
+        value: l(
+          'Choose by activity',
+          'Nach Aktivität wählen',
+          'Según la actividad',
+          'Kies per activiteit',
+          'Välj efter aktivitet'
+        )
+      },
+      {
+        label: l('Daily check', 'Tagescheck', 'Consulta diaria', 'Dagcheck', 'Dagskontroll'),
+        value: l(
+          'AEMET forecast',
+          'AEMET-Vorhersage',
+          'Previsión AEMET',
+          'AEMET-verwachting',
+          'AEMET-prognos'
+        )
+      }
+    ],
+    factorsTitle: l(
+      'Why the hour matters here',
+      'Warum die Uhrzeit hier zählt',
+      'Por qué aquí cuenta la hora',
+      'Waarom hier het tijdstip telt',
+      'Varför timmen räknas här'
+    ),
+    factors: lp(
+      [
+        'Frigiliana sits above the coast on sloping terrain. Elevation, exposure and shade provide useful planning context, but they do not prove an exact temperature difference from Nerja.',
+        'A dry wind from inland, known here as the terral, can bring a sudden spell of heat. When warm surface water moves offshore, colder water can rise near the coast.'
+      ],
+      [
+        'Frigiliana liegt am Hang, rund sechs Kilometer von Nerja entfernt. Für euren Tag sind Sonne, Schatten und Steigung die hilfreicheren Anhaltspunkte als ein fester Temperaturvergleich mit der Küste.',
+        'Der Terral bringt trockene Luft aus dem Landesinneren und kann es plötzlich sehr heiß machen. Wenn warmes Oberflächenwasser von der Küste abgetrieben wird, kann dort kälteres Wasser aufsteigen.'
+      ],
+      [
+        'Frigiliana está sobre la costa y en terreno inclinado. Altitud, exposición y sombra orientan la planificación, pero no demuestran una diferencia térmica exacta con Nerja.',
+        'El terral trae aire seco del interior y puede hacer que suba mucho el calor en poco tiempo. Cuando el agua cálida de la superficie se aleja de la costa, puede aflorar agua más fría.'
+      ],
+      [
+        'Frigiliana ligt boven de kust op hellend terrein. Hoogte, blootstelling en schaduw helpen bij de planning, maar bewijzen geen exact temperatuurverschil met Nerja.',
+        'De terral brengt droge lucht uit het binnenland en kan de hitte snel doen oplopen. Als warm oppervlaktewater van de kust wordt weggedreven, kan er kouder water naar boven komen.'
+      ],
+      [
+        'Frigiliana ligger ovanför kusten i lutande terräng. Höjd, exponering och skugga hjälper planeringen men bevisar ingen exakt temperaturskillnad mot Nerja.',
+        'Terralvinden för med sig torr luft från inlandet och kan snabbt göra det hett. När varmt ytvatten förs ut från kusten kan kallare vatten stiga upp.'
+      ]
+    ),
+    factorItems: [
+      {
+        title: l(
+          'Slope and exposure',
+          'Schatten macht den Unterschied',
+          'Pendiente y exposición',
+          'Stijging en blootstelling',
+          'Lutning och exponering'
+        ),
+        text: l(
+          'An open uphill route can feel very different from a shaded lane at the same hour.',
+          'Dieselbe Gasse liegt vormittags im Schatten und nachmittags in voller Sonne.',
+          'Una subida al sol puede sentirse muy distinta de una calle con sombra a la misma hora.',
+          'Een open klim kan op hetzelfde uur heel anders voelen dan een steeg in de schaduw.',
+          'En öppen uppförsväg kan kännas helt annorlunda än en skuggig gränd samma timme.'
+        )
+      },
+      {
+        title: l('Day and evening', 'Nach Sonnenuntergang', 'Día y tarde', 'Dag en avond', 'Dag och kväll'),
+        text: l(
+          'Strong sun can dominate the day; after sunset, a light layer may still be useful depending on season and wind.',
+          'Auch nach einem heißen Tag kann es am Abend spürbar abkühlen.',
+          'El sol puede dominar el día; tras la puesta, una capa ligera depende de la estación y del viento.',
+          'Sterke zon kan de dag bepalen; na zonsondergang hangt een extra laag af van seizoen en wind.',
+          'Stark sol kan dominera dagen; efter solnedgång beror ett extra lager på säsong och vind.'
+        )
+      },
+      {
+        title: l('Village and coast', 'Dorf und Küste', 'Pueblo y costa', 'Dorp en kust', 'By och kust'),
+        text: l(
+          'Down in Nerja the shoreline is on foot from AMARA Playa. Back at Casa AMARA, the route from the lower road climbs into the old town.',
+          'In Nerja kommt ihr von AMARA Playa zu Fuß ans Meer. Zurück bei Casa AMARA geht der Heimweg von der unteren Straße bergauf in die Altstadt.',
+          'Desde AMARA Playa, en Nerja, podéis ir al mar a pie. Al volver a Casa AMARA, el último tramo desde la parte baja sube hacia el casco antiguo.',
+          'Vanaf AMARA Playa in Nerja lopen jullie naar zee. Terug in Frigiliana gaat de weg vanaf de lage straat bergop naar Casa AMARA.',
+          'Från AMARA Playa i Nerja går ni till havet. När ni kommer tillbaka till Casa AMARA går sista biten uppför från den nedre gatan in i gamla stan.'
+        )
+      }
+    ],
+    seasonNotes: [
+      l(
+        'Greener surroundings, changing weather and increasingly useful daylight for longer routes.',
+        'Die Umgebung ist grüner, das Wetter wechselt noch und die länger werdenden Tage passen gut zu ausgedehnten Wegen.',
+        'Entorno más verde, tiempo cambiante y más luz útil para recorridos largos.',
+        'Groenere omgeving, wisselend weer en meer bruikbaar daglicht voor langere routes.',
+        'Grönare omgivning, växlande väder och mer användbart dagsljus för längre stråk.'
+      ),
+      l(
+        'Dry, bright and potentially hot; early and late hours matter most on steep or exposed paths.',
+        'Trocken, hell und heiß: Auf steilen oder offenen Wegen gehören die frühen und späten Stunden euch.',
+        'Seco, luminoso y potencialmente caluroso; importan las primeras y últimas horas.',
+        'Droog, helder en mogelijk heet; vroege en late uren tellen op steile of open paden.',
+        'Torrt, ljust och potentiellt hett; tidiga och sena timmar är viktigast på öppna vägar.'
+      ),
+      l(
+        'Early autumn can retain summer warmth before rain becomes more likely later in the season.',
+        'Der frühe Herbst kann sich noch wie Sommer anfühlen; später wird Regen wahrscheinlicher.',
+        'El inicio puede conservar el verano antes de que la lluvia gane probabilidad.',
+        'Vroege herfst kan zomers blijven voordat regen later waarschijnlijker wordt.',
+        'Tidig höst kan behålla sommarkänslan innan regn blir mer sannolikt.'
+      ),
+      l(
+        'Quieter village days, more variable conditions and cooler evenings that reward flexible plans.',
+        'Das Dorf wird ruhiger, die Abende kühler und bei wechselhaftem Wetter lohnt sich ein flexibler Plan.',
+        'Pueblo más tranquilo, condiciones variables y tardes frescas que exigen flexibilidad.',
+        'Rustiger dorpsleven, wisselende omstandigheden en koelere avonden vragen flexibiliteit.',
+        'Lugnare bydagar, skiftande förhållanden och svalare kvällar kräver flexibilitet.'
+      )
+    ],
+    intentNotes: [
+      l(
+        'On summer days you can go down to Torrecilla in Nerja. Beach towels are ready in all four Casa AMARA stays. At Lounis, Zaid and Maha there’s a private outdoor shower for when you get home.',
+        'An einem Sommertag könnt ihr hinunter zur Torrecilla in Nerja fahren. Strandtücher liegen in allen vier Unterkünften von Casa AMARA bereit. Bei Lounis, Zaid und Maha habt ihr bei der Rückkehr eine eigene Außendusche.',
+        'En verano podéis bajar a Torrecilla, en Nerja. En los cuatro alojamientos de Casa AMARA os dejamos toallas de playa. Al volver, Lounis, Zaid y Maha tienen ducha exterior privada.',
+        'Op een zomerdag kunnen jullie naar Torrecilla in Nerja. In alle vier de verblijven van Casa AMARA liggen strandhanddoeken klaar. Bij Lounis, Zaid en Maha kunnen jullie bij thuiskomst onder de eigen buitendouche.',
+        'En sommardag kan ni åka ner till Torrecilla i Nerja. Strandhanddukar finns i alla fyra boenden på Casa AMARA. På Lounis, Zaid och Maha har ni en egen utedusch när ni kommer hem.'
+      ),
+      l(
+        'Spring and autumn often suit longer walks. Cruz de Pinto and El Fuerte have exposed stretches, so go in the cooler hours if you are walking in summer. The Higuerón route follows the riverbed. After heavy rain, choose a walk that stays out of the river channels and follow any local closures.',
+        'Im Frühling und Herbst sind längere Wanderungen oft angenehm. Auf der Cruz de Pinto und am El Fuerte gibt es offene Abschnitte, die im Sommer in den kühleren Stunden besser zu gehen sind. Der Higuerón führt durchs Flussbett. Nach starkem Regen wählt ihr einen Weg abseits der Bachbetten und beachtet die Sperrhinweise.',
+        'En primavera y otoño suele apetecer caminar más rato. Cruz de Pinto y El Fuerte tienen tramos expuestos, más llevaderos en las horas frescas si salís en verano. La ruta del Higuerón sigue el cauce. Tras lluvias fuertes, elegid un paseo fuera del cauce y respetad los cierres señalizados.',
+        'In het voor- en najaar is het vaak aangenaam voor langere wandelingen. Op Cruz de Pinto en El Fuerte zijn open stukken, waar jullie ’s zomers het best in de koelere uren lopen. De route langs de Higuerón volgt de rivierbedding. Kies na zware regen een wandeling buiten de beddingen en houd jullie aan de plaatselijke afsluitingen.',
+        'Vår och höst är ofta bra för längre vandringar. Cruz de Pinto och El Fuerte har öppna sträckor där ni sommartid kan gå under de svalare timmarna. Higuerónleden följer flodfåran. Efter kraftigt regn väljer ni en promenad utanför fårorna och följer de avspärrningar som finns.'
+      ),
+      l(
+        'July makes the difference easy to read: Frigiliana averages 27 degrees, Málaga 31, Granada 34, Sevilla 36 and Córdoba 37. Málaga works well as a day trip. For the Golden Triangle of Granada, Córdoba and Sevilla, spring and autumn give you comfortable hours for the streets, sights and drives between them. In high summer, start sightseeing early and keep the hottest hours for a long lunch.',
+        'Im Juli wird der Unterschied deutlich: Frigiliana erreicht im Mittel 27 Grad, Málaga 31, Granada 34, Sevilla 36 und Córdoba 37. Málaga passt gut als Tagesausflug. Für das goldene Dreieck aus Granada, Córdoba und Sevilla schenken euch Frühjahr und Herbst angenehme Stunden für Altstadtwege, Besichtigungen und die Fahrten dazwischen. Im Hochsommer legt ihr Besichtigungen früh und die heißesten Stunden in eine lange Mittagspause.',
+        'En julio la diferencia se ve enseguida: Frigiliana ronda los 27 grados, Málaga 31, Granada 34, Sevilla 36 y Córdoba 37. Málaga encaja bien como excursión de un día. Para el triángulo de oro de Granada, Córdoba y Sevilla, primavera y otoño regalan horas agradables para pasear, visitar monumentos y conducir entre las tres ciudades. En pleno verano, empezad temprano las visitas y reservad las horas más calurosas para un almuerzo largo.',
+        'In juli is het verschil helder: Frigiliana haalt gemiddeld 27 graden, Málaga 31, Granada 34, Sevilla 36 en Córdoba 37. Málaga past goed als dagtocht. Voor de Gouden Driehoek van Granada, Córdoba en Sevilla geven lente en herfst jullie aangename uren voor oude straten, bezienswaardigheden en de ritten tussen de steden. Plan in hoogzomer de bezoeken vroeg en gebruik de heetste uren voor een lange lunch.',
+        'I juli syns skillnaden tydligt: Frigiliana når i genomsnitt 27 grader, Málaga 31, Granada 34, Sevilla 36 och Córdoba 37. Málaga passar bra som dagsutflykt. För Gyllene triangeln Granada, Córdoba och Sevilla ger vår och höst behagliga timmar för gamla kvarter, sevärdheter och bilresorna mellan städerna. Under högsommaren börjar ni besöken tidigt och sparar de hetaste timmarna till en lång lunch.'
+      ),
+      l(
+        'In January the average daytime high is around 12 degrees here and 8 in London. The quieter village, its cafés and viewpoints are then easy to enjoy at your own pace. A cool evening brings you back home, where the winter comforts are ready.',
+        'Im Januar liegt das durchschnittliche Tageshoch hier bei rund 12 Grad, in Berlin bei rund 3 Grad. Dann wird das Dorf ruhiger und ihr habt Altstadt, Cafés und Aussichtspunkte fast für euch. Nach einem milden Tag draußen kommt ihr am kühlen Abend gern wieder nach Hause.',
+        'En enero, la máxima media ronda los 12 grados aquí y los 10 en Madrid. El pueblo está más tranquilo y podéis disfrutar del casco antiguo, los cafés y los miradores con calma. Después de las horas suaves fuera, apetece volver a casa cuando refresca la tarde.',
+        'In januari ligt de gemiddelde maximumtemperatuur hier rond 12 graden en in Amsterdam rond 6 graden. Het dorp is dan rustiger en de oude kern, cafés en uitzichtpunten voelen bijna van jullie. Na de zachte uren buiten kom je aan het einde van de middag graag weer thuis.',
+        'I januari ligger det genomsnittliga dagshögsta på cirka 12 grader här och 1 grad i Stockholm. Byn är då lugnare, och gamla stan, kaféerna och utsiktsplatserna känns nästan som era egna. Efter de milda timmarna ute är det skönt att komma hem när kvällen svalnar.'
+      )
+    ],
+    practical: lp(
+      [
+        'In summer, leave the exposed uphill streets for a cooler part of the day. Around the middle of the day it’s easier to stay on the lower streets or take a break in the shade.',
+        'If you want to cook on arrival day, you can get your groceries before coming up from Nerja. For supplies in Frigiliana, check the shop you are heading to if you arrive in the afternoon or on a holiday.'
+      ],
+      [
+        'Im Sommer kommt ihr in den kühleren Stunden angenehmer durch die offenen Gassen am Hang. Um die Mittagszeit könnt ihr unten im Dorf bleiben oder eine Pause im Schatten machen.',
+        'Wenn ihr am Anreisetag selbst kochen möchtet, könnt ihr unten in Nerja einkaufen, bevor ihr ins Dorf hochfahrt. Bei Ankunft am Nachmittag oder an einem Feiertag lohnt sich ein Blick auf die Öffnungszeiten eures Ladens in Frigiliana.'
+      ],
+      [
+        'En verano, las calles de la ladera que quedan al sol se caminan mejor en las horas frescas. A mediodía podéis quedaros en la parte baja del pueblo o descansar a la sombra.',
+        'Si queréis cocinar el día de llegada, podéis comprar en Nerja antes de subir al pueblo. Si vais a comprar en Frigiliana y llegáis por la tarde o en festivo, mirad el horario del comercio concreto.'
+      ],
+      [
+        'In de zomer lopen jullie de open straatjes bergop prettiger in de koelere uren. Rond het midden van de dag kunnen jullie beneden in het dorp blijven of even in de schaduw zitten.',
+        'Willen jullie op de dag van aankomst koken, dan kunnen jullie in Nerja boodschappen doen voor jullie naar boven rijden. Bij aankomst in de middag of op een feestdag is het handig om de openingstijden van jullie winkel in Frigiliana te bekijken.'
+      ],
+      [
+        'På sommaren är de öppna gränderna uppför lättare att gå under de svalare timmarna. Mitt på dagen kan ni stanna i den nedre delen av byn eller ta en paus i skuggan.',
+        'Vill ni laga mat på ankomstdagen kan ni handla i Nerja innan ni kör upp. Kommer ni på eftermiddagen eller en helgdag, titta på öppettiderna för butiken ni tänker gå till i Frigiliana.'
+      ]
+    ),
+    closingTitle: l(
+      'Where you sleep in the village makes a difference',
+      'Wo im Dorf ihr wohnt, macht den Unterschied',
+      'En qué parte del pueblo dormís sí importa',
+      'Waar je in het dorp slaapt, maakt verschil',
+      'Var i byn ni bor gör skillnad'
+    ),
+    closingBody: l(
+      'From Casa AMARA, the cafés and restaurants along Calle Real are a walk from our door. At Lounis, Zaid and Maha you can come back to your own terrace when you want a break.',
+      'Von unserer Tür in Casa AMARA kommt ihr zu Fuß zu den Cafés und Restaurants an der Calle Real. Bei Lounis, Zaid und Maha könnt ihr danach auf eure eigene Terrasse zurück.',
+      'Desde nuestra puerta en Casa AMARA tenéis los cafés y restaurantes de la calle Real a pie. En Lounis, Zaid y Maha podéis volver después a vuestra propia terraza.',
+      'Vanaf onze deur in Casa AMARA lopen jullie naar de cafés en restaurants aan Calle Real. Bij Lounis, Zaid en Maha kunnen jullie daarna op jullie eigen terras zitten.',
+      'Från vår port på Casa AMARA går ni till kaféerna och restaurangerna längs Calle Real. På Lounis, Zaid och Maha kan ni komma tillbaka till er egen terrass.'
+    ),
+    sourceText: l(
+      'Climate-Data.org gives the same monthly figures for Frigiliana and Nerja. Use them to get a sense of the season in this part of Málaga province.',
+      'Climate-Data.org gibt für Frigiliana und Nerja dieselben Monatswerte an. Sie geben euch eine Orientierung für die Jahreszeiten in diesem Teil der Provinz Málaga.',
+      'Climate-Data.org ofrece los mismos valores mensuales para Frigiliana y Nerja. Sirven para hacerse una idea de las estaciones en esta parte de la provincia de Málaga.',
+      'Climate-Data.org geeft voor Frigiliana en Nerja dezelfde maandcijfers. Ze geven jullie een beeld van de seizoenen in dit deel van de provincie Málaga.',
+      'Climate-Data.org visar samma månadsvärden för Frigiliana och Nerja. De ger er en bild av årstiderna i den här delen av Málagaprovinsen.'
+    )
   },
   nerja: {
-    en: {
-      description: 'Nerja weather by month: coastal climate, seasons, sea influence and the best travel time for beaches, walking and a flexible stay.',
-      lead: 'On the coast, air, sea and beach conditions do not change on the same timetable. That difference is what shapes a day in Nerja.',
-      summary: 'On the coast summers are dry and bright, and rain becomes more likely in the cooler half of the year. The sea changes more slowly than the air — a warm afternoon and comfortable swimming water are two different questions here. On the hottest days the sea can even turn surprisingly cold; that is the terral, and it passes.\n\nThe Spanish afternoon rhythm does not apply everywhere on the coast: on the beach the kitchen runs straight through, while in town the restaurants open around seven. AMARA Playa sits on the flat part of town, a few minutes from Torrecilla — beach and dinner are both walkable. For your own days it is the AEMET forecast and the state of the sea that count, not the monthly average.',
-      summaryItems: [{ label: 'Local lens', value: 'Coast · sea influence' }, { label: 'Best for', value: 'Beach or town rhythm' }, { label: 'Daily check', value: 'Weather + sea state' }],
-      factorsTitle: 'The coast connects air, sea and season — but does not merge them', factors: ['Nerja’s shoreline gives the page a clear maritime focus. Air temperature, sea temperature and sea state are different variables and should be checked separately.', 'The long-term pattern is dry in summer and more changeable in the cooler half. Individual rain events remain impossible to schedule from monthly averages.'],
-      factorItems: [{ title: 'Sea influence', text: 'Water changes temperature more slowly than air, so spring warmth does not automatically mean warm swimming water.' }, { title: 'Coastal exposure', text: 'Sun, breeze and shelter can change comfort between a beach, terrace and inland street.' }, { title: 'No Frigiliana shortcut', text: 'The point model returns the same values for coast and hillside, so treat any difference between them as local knowledge rather than data.' }],
-      seasonNotes: ['Comfortable walking days can arrive before the sea feels summery.', 'Dry, bright beach weather is common; heat, sun exposure and warm nights still shape the plan.', 'Early autumn may retain useful sea warmth while the town gradually becomes quieter.', 'Milder coastal days alternate with a greater chance of rain and cooler evenings.'],
-      intentNotes: ['Long, bright summer days make it easy to pair a morning swim with a slow lunch and an evening by the sea. Choose the beach after checking heat, UV and current sea conditions.', 'Spring and autumn often bring gentler midday heat for the Balcón, old-town streets and coastal paths, leaving space to explore together without rushing.', 'Outside peak summer, calmer streets and beaches make room for unhurried coffee, a seafront walk and spontaneous plans when the forecast shifts.', 'A longer winter stay lets you settle into Nerja’s everyday rhythm. Home comfort and flexibility matter most, with mild coastal days enjoyed as they arrive.'],
-      practical: ['On the hottest days the sea here can be surprisingly cold. That is the terral: it pushes the warm surface water out and colder water rises to take its place. It passes, and it is not a sign that anything is wrong. Otherwise Nerja is easy going — unlike the climb up in Frigiliana, AMARA Playa sits on the flat part of town, a few minutes from Torrecilla.', 'On the coast the siesta does not apply everywhere. On the beach the kitchen runs straight through — at Chiringuito Ayo on Burriana from twelve to six, for instance — while in town the restaurants open in the evening, most of them around seven. Come off the beach hungry at half past six and you still have a wait; the 450 metres into town are worth walking after that.'],
-      closingTitle: 'Flat does not always mean close',
-      closingBody: 'Nerja is easy going on foot, which helps — but not every walk is the same length. From the apartment it is about 450 metres into town, and a few minutes to Torrecilla. Whether you sleep nearer the centre or nearer the water shapes how your day out and back actually feels.',
-      sourceText: 'The figures come from Climate-Data.org. The provider returns the same values for Nerja and Frigiliana, so this is a regional picture rather than a village climate. And if you come across the sign in neighbouring Torrox: that “best climate in Europe” comes from a 2008 comparison between Torrox and 21 other Mediterranean coastal towns, commissioned by a company based there. It says little about Europe and nothing about Nerja. So you will find no superlatives here, only monthly figures.'
-    },
-    de: {
-      description: 'Wetter in Nerja nach Monaten: Küstenklima, Jahreszeiten, Meereseinfluss und beste Reisezeit für Strand, Wege und einen flexiblen Aufenthalt.',
-      lead: 'An der Küste ändern sich Luft, Meer und Strandbedingungen nicht im selben Takt. Dieser Unterschied macht einen Tag in Nerja aus.',
-      summary: 'An der Küste sind die Sommer trocken und hell, im kühleren Halbjahr steigt die Regenwahrscheinlichkeit. Das Meer reagiert langsamer als die Luft — ein warmer Nachmittag und angenehmes Badewasser sind hier zwei verschiedene Fragen. An den heißesten Tagen kann das Meer sogar überraschend kalt werden; das ist der Terral, und er geht vorbei.\n\nDer spanische Nachmittagstakt gilt an der Küste nicht überall: Am Strand läuft die Küche durch, im Ort öffnen die Restaurants erst gegen sieben. AMARA Playa liegt im flachen Teil des Ortes, ein paar Minuten von Torrecilla — Strand und Abendessen sind zu Fuß erreichbar. Für eure eigenen Tage zählen die AEMET-Vorhersage und die Meereslage, nicht der Monatsschnitt.',
-      summaryItems: [{ label: 'Lokaler Fokus', value: 'Küste · Meereseinfluss' }, { label: 'Reisezeit', value: 'Strand- oder Ortsrhythmus' }, { label: 'Tagescheck', value: 'Wetter + Meereslage' }],
-      factorsTitle: 'Die Küste verbindet Luft, Meer und Saison – aber setzt sie nicht gleich', factors: ['Nerjas Küste gibt der Seite ihren maritimen Schwerpunkt. Lufttemperatur, Wassertemperatur und Meereszustand sind verschiedene Variablen und werden getrennt betrachtet.', 'Langfristig ist der Sommer trocken, die kühlere Jahreshälfte wechselhafter. Einzelne Regenereignisse lassen sich aus Monatsmitteln nicht terminieren.'],
-      factorItems: [{ title: 'Meereseinfluss', text: 'Wasser ändert seine Temperatur langsamer als Luft; Frühlingswärme bedeutet deshalb nicht automatisch warmes Badewasser.' }, { title: 'Exposition an der Küste', text: 'Sonne, Brise und Schutz können den Komfort zwischen Strand, Terrasse und Straße verändern.' }, { title: 'Keine Frigiliana-Abkürzung', text: 'Das Punktmodell liefert für Küste und Hang dieselben Werte – Unterschiede dazwischen sind Ortskenntnis, keine Messgröße.' }],
-      seasonNotes: ['Angenehme Tage für Wege können beginnen, bevor sich das Meer sommerlich anfühlt.', 'Trockenes, helles Strandwetter ist häufig; Hitze, Sonne und warme Nächte prägen dennoch den Plan.', 'Der frühe Herbst kann nutzbare Meereswärme bewahren, während der Ort langsam ruhiger wird.', 'Milde Küstentage wechseln mit höherer Regenchance und kühleren Abenden.'],
-      intentNotes: ['Lange, helle Sommertage verbinden ein morgendliches Bad ganz leicht mit einem ruhigen Lunch und einem Abend am Meer. Wählt den Strand nach Hitze, UV-Wert und aktueller Meereslage.', 'Frühling und Herbst bringen oft mildere Mittagsstunden für Balcón, Altstadtgassen und Küstenwege – so bleibt Zeit, Nerja gemeinsam und ohne Eile zu entdecken.', 'Außerhalb des Hochsommers schaffen ruhigere Straßen und Strände Raum für einen Kaffee, einen Spaziergang am Meer und spontane Pläne, wenn die Vorhersage wechselt.', 'Bei einem längeren Winteraufenthalt findet ihr in Nerjas Alltagsrhythmus. Wohnkomfort und Flexibilität zählen, während ihr die milden Küstentage nutzt, sobald sie sich zeigen.'],
-      practical: ['An den heißesten Tagen kann das Meer hier überraschend kalt sein. Das ist der Terral: Er schiebt das warme Oberflächenwasser hinaus, von unten kommt kühleres nach. Das geht vorbei und ist kein schlechtes Zeichen. Sonst nimmt Nerja es euch leicht — anders als der Anstieg oben in Frigiliana liegt AMARA Playa im flachen Teil des Ortes, ein paar Minuten von Torrecilla.', 'An der Küste gilt die Siesta nicht überall. Am Strand läuft die Küche durch — im Chiringuito Ayo an der Burriana etwa von zwölf bis sechs —, im Ort öffnen die Restaurants erst abends, die meisten gegen sieben. Wer um halb sieben hungrig vom Strand kommt, wartet also noch; die rund 450 Meter in den Ort lohnen sich erst danach.'],
-      closingTitle: 'Flach heißt nicht automatisch nah',
-      closingBody: 'Nerja lässt sich gut zu Fuß gehen, das macht vieles leichter — aber nicht jeder Weg ist gleich kurz. Vom Apartment sind es rund 450 Meter in den Ort und ein paar Minuten bis Torrecilla. Ob ihr näher am Zentrum oder näher am Wasser wohnt, entscheidet, wie sich euer Tag hin und zurück anfühlt.',
-      sourceText: 'Die Werte kommen von Climate-Data.org. Für Nerja und Frigiliana liefert der Anbieter dieselben Zahlen — es ist also ein regionales Bild, kein Ortsklima. Und falls euch das Schild im Nachbarort Torrox begegnet: Das „beste Klima Europas“ stammt aus einem Vergleich von 2008 zwischen Torrox und 21 weiteren Mittelmeerorten, in Auftrag gegeben von einem dort ansässigen Unternehmen. Über Europa sagt das wenig und über Nerja nichts. Deshalb findet ihr hier keine Superlative, sondern Monatswerte.'
-    },
-    es: {
-      description: 'Tiempo en Nerja mes a mes: clima costero, estaciones, influencia del mar y mejor época para playa, paseos y una estancia flexible.',
-      lead: 'En la costa, el aire, el mar y las condiciones de playa no cambian al mismo ritmo. Esa diferencia marca un día en Nerja.',
-      summary: 'En la costa los veranos son secos y luminosos, y en la mitad fresca del año aumenta la probabilidad de lluvia. El mar reacciona más despacio que el aire: una tarde cálida y un agua agradable son aquí dos preguntas distintas. En los días más calurosos el mar puede quedarse sorprendentemente frío; es el terral, y pasa.\n\nEl ritmo español de la tarde no vale igual en toda la costa: en la playa la cocina no para, mientras que en el pueblo los restaurantes abren hacia las siete. AMARA Playa está en la parte llana del pueblo, a unos minutos de Torrecilla: playa y cena quedan a pie. Para vuestros días cuentan la previsión de AEMET y el estado del mar, no la media mensual.',
-      summaryItems: [{ label: 'Clave local', value: 'Costa · influencia marina' }, { label: 'Mejor época', value: 'Playa o ritmo urbano' }, { label: 'Consulta diaria', value: 'Tiempo + estado del mar' }],
-      factorsTitle: 'La costa conecta aire, mar y estación, sin confundirlos', factors: ['La costa de Nerja aporta el enfoque marítimo. Temperatura del aire, temperatura del agua y estado del mar son variables diferentes.', 'El verano es seco a largo plazo y la mitad fresca más variable. Las medias mensuales no permiten fechar un episodio de lluvia.'],
-      factorItems: [{ title: 'Influencia marina', text: 'El agua cambia más despacio que el aire; el calor primaveral no implica agua cálida.' }, { title: 'Exposición costera', text: 'Sol, brisa y abrigo modifican el confort entre playa, terraza y calle.' }, { title: 'Sin atajos con Frigiliana', text: 'El modelo puntual da los mismos valores para la costa y la ladera: las diferencias entre ambas son conocimiento local, no dato medido.' }],
-      seasonNotes: ['Los días cómodos para caminar pueden llegar antes de que el mar parezca veraniego.', 'Tiempo de playa seco y luminoso, con calor, sol y noches templadas en la planificación.', 'El inicio puede conservar calor en el mar mientras el pueblo recupera calma.', 'Días costeros suaves alternan con mayor probabilidad de lluvia y tardes frescas.'],
-      intentNotes: ['Los días largos y luminosos del verano permiten unir un baño por la mañana, un almuerzo tranquilo y una tarde junto al mar. Elegid la playa tras consultar calor, UV y estado actual del mar.', 'Primavera y otoño suelen suavizar el mediodía para recorrer el Balcón, las calles del casco antiguo y los caminos costeros juntos y sin prisas.', 'Fuera del verano punta, las calles y playas más tranquilas dejan espacio para un café, un paseo marítimo y planes espontáneos cuando cambia la previsión.', 'Una estancia larga en invierno permite entrar en el ritmo cotidiano de Nerja. El confort de la vivienda y la flexibilidad ayudan a disfrutar los días suaves de costa cuando llegan.'],
-      practical: ['En los días más calurosos el mar puede estar sorprendentemente frío. Es el terral: empuja el agua caliente de la superficie mar adentro y desde el fondo sube agua más fría. Pasa, y no es mala señal. Por lo demás Nerja os lo pone fácil: a diferencia de la subida de Frigiliana, AMARA Playa está en la parte llana del pueblo, a pocos minutos de Torrecilla.', 'En la costa la siesta no vale para todo. En la playa la cocina no para — en el Chiringuito Ayo, en Burriana, de doce a seis —, mientras que en el pueblo los restaurantes abren por la noche, la mayoría hacia las siete. Si salís de la playa con hambre a las seis y media, todavía toca esperar; los 450 metros hasta el pueblo compensan después.'],
-      closingTitle: 'Llano no siempre quiere decir cerca',
-      closingBody: 'Nerja se camina bien, y eso ayuda, pero no todos los trayectos miden lo mismo. Desde el apartamento hay unos 450 metros hasta el pueblo y unos minutos hasta Torrecilla. Dormir más cerca del centro o más cerca del agua cambia cómo se siente el día de ida y vuelta.',
-      sourceText: 'Los datos son de Climate-Data.org. El proveedor da los mismos valores para Nerja y Frigiliana, así que es una imagen regional y no un clima de pueblo. Y si os topáis con el cartel de Torrox: ese “mejor clima de Europa” viene de una comparación de 2008 entre Torrox y otras 21 localidades costeras del Mediterráneo, encargada por una empresa de allí. Dice poco de Europa y nada de Nerja. Por eso aquí no hay superlativos, solo valores mensuales.'
-    },
-    nl: {
-      description: 'Weer in Nerja per maand: kustklimaat, seizoenen, invloed van de zee en beste reistijd voor strand, wandelen en een flexibel verblijf.',
-      lead: 'Aan de kust veranderen lucht, zee en strandcondities niet in hetzelfde tempo. Dat verschil bepaalt een dag in Nerja.',
-      summary: 'Aan de kust zijn de zomers droog en helder, en in de koelere helft van het jaar neemt de kans op regen toe. De zee reageert trager dan de lucht — een warme middag en aangenaam zwemwater zijn hier twee verschillende vragen. Op de heetste dagen kan de zee zelfs verrassend koud worden; dat is de terral, en het gaat voorbij.\n\nHet Spaanse middagritme geldt aan de kust niet overal: op het strand loopt de keuken door, terwijl de restaurants in het stadje pas rond zeven uur opengaan. AMARA Playa ligt in het vlakke deel van de plaats, een paar minuten van Torrecilla — strand en diner zijn allebei te belopen. Voor jullie eigen dagen tellen de AEMET-verwachting en de zeecondities, niet het maandgemiddelde.',
-      summaryItems: [{ label: 'Lokale lens', value: 'Kust · invloed van zee' }, { label: 'Reistijd', value: 'Strand- of dorpsritme' }, { label: 'Dagcheck', value: 'Weer + toestand zee' }],
-      factorsTitle: 'De kust verbindt lucht, zee en seizoen zonder ze gelijk te stellen', factors: ['Nerja’s kust geeft de pagina haar maritieme focus. Luchttemperatuur, watertemperatuur en toestand van de zee zijn verschillende variabelen.', 'De zomer is op lange termijn droog en het koelere deel wisselvalliger. Maandgemiddelden plannen geen losse regenbui.'],
-      factorItems: [{ title: 'Invloed van de zee', text: 'Water verandert langzamer dan lucht; lentewarmte betekent niet automatisch warm zwemwater.' }, { title: 'Blootstelling aan de kust', text: 'Zon, bries en beschutting veranderen het comfort tussen strand, terras en straat.' }, { title: 'Geen Frigiliana-snelkoppeling', text: 'Identieke puntwaarden bewijzen geen gelijk lokaal klimaat aan kust en helling.' }],
-      seasonNotes: ['Comfortabele wandeldagen kunnen beginnen voordat de zee zomers aanvoelt.', 'Droog en helder strandweer is gebruikelijk; hitte, zon en warme nachten blijven relevant.', 'Vroege herfst kan zeewarmte vasthouden terwijl het rustiger wordt.', 'Zachte kustdagen wisselen af met meer kans op regen en koelere avonden.'],
-      intentNotes: ['Lange, lichte zomerdagen verbinden een ochtendduik vanzelf met een rustige lunch en een avond aan zee. Kies het strand nadat jullie hitte, UV en actuele zeecondities hebben bekeken.', 'Lente en herfst brengen vaak zachtere middagwarmte voor het Balcón, de oude straten en kustroutes, zodat jullie samen zonder haast op pad kunnen.', 'Buiten hoogzomer geven rustigere straten en stranden ruimte voor koffie, een wandeling langs zee en spontane plannen wanneer de verwachting verandert.', 'Tijdens een langer winterverblijf komen jullie in het dagelijkse ritme van Nerja. Wooncomfort en flexibiliteit tellen, terwijl zachte kustdagen worden benut zodra ze zich aandienen.'],
-      practical: ['Op de heetste dagen kan de zee hier verrassend koud zijn. Dat is de terral: die duwt het warme oppervlaktewater naar buiten en van onderen komt koeler water omhoog. Het gaat voorbij en het is geen slecht teken. Verder maakt Nerja het je makkelijk — anders dan de klim in Frigiliana ligt AMARA Playa in het vlakke deel van het dorp, een paar minuten van Torrecilla.', 'Aan de kust geldt de siësta niet overal. Op het strand loopt de keuken door — bij Chiringuito Ayo op Burriana bijvoorbeeld van twaalf tot zes —, terwijl de restaurants in het stadje pas ’s avonds opengaan, de meeste rond zeven uur. Kom je om half zeven hongerig van het strand, dan is het nog even wachten; de 450 meter naar het centrum lonen daarna.'],
-      closingTitle: 'Vlak betekent niet vanzelf dichtbij',
-      closingBody: 'Nerja loopt prettig, dat scheelt — maar niet elke wandeling is even lang. Vanaf het appartement is het zo’n 450 meter naar het centrum en een paar minuten naar Torrecilla. Of je dichter bij het centrum of dichter bij het water slaapt, bepaalt hoe je dag heen en terug aanvoelt.',
-      sourceText: 'De cijfers komen van Climate-Data.org. De aanbieder geeft Nerja en Frigiliana dezelfde waarden, dus dit is een regionaal beeld en geen dorpsklimaat. En mocht je het bord in buurgemeente Torrox tegenkomen: dat “beste klimaat van Europa” komt uit een vergelijking uit 2008 tussen Torrox en 21 andere mediterrane kustplaatsen, in opdracht van een bedrijf daar. Over Europa zegt het weinig en over Nerja niets. Daarom vind je hier geen superlatieven, alleen maandwaarden.'
-    },
-    sv: {
-      description: 'Väder i Nerja månad för månad: kustklimat, årstider, havspåverkan och bästa restid för strand, promenader och flexibel vistelse.',
-      lead: 'Vid kusten ändras luft, hav och strandförhållanden inte i samma takt. Den skillnaden formar en dag i Nerja.',
-      summary: 'Vid kusten är somrarna torra och ljusa, och under den svalare halvan av året ökar risken för regn. Havet reagerar långsammare än luften — en varm eftermiddag och behagligt badvatten är två olika frågor här. De hetaste dagarna kan havet till och med bli förvånansvärt kallt; det är terralen, och den går över.\n\nDen spanska eftermiddagsrytmen gäller inte överallt vid kusten: på stranden går köket utan uppehåll, medan restaurangerna inne i stan öppnar vid sjutiden. AMARA Playa ligger på den flacka delen av orten, några minuter från Torrecilla — både strand och middag når ni till fots. För era egna dagar är det AEMET-prognosen och havsläget som gäller, inte månadsmedelvärdet.',
-      summaryItems: [{ label: 'Lokalt fokus', value: 'Kust · havspåverkan' }, { label: 'Restid', value: 'Strand- eller ortsrytm' }, { label: 'Dagskontroll', value: 'Väder + havsläge' }],
-      factorsTitle: 'Kusten förbinder luft, hav och säsong utan att blanda ihop dem', factors: ['Nerjas kust ger sidan dess maritima fokus. Lufttemperatur, vattentemperatur och havstillstånd är olika variabler.', 'Sommaren är långsiktigt torr och den svalare delen mer omväxlande. Månadsmedel kan inte schemalägga en regnskur.'],
-      factorItems: [{ title: 'Havspåverkan', text: 'Vatten ändrar temperatur långsammare än luft; vårvärme betyder inte automatiskt varmt badvatten.' }, { title: 'Kustexponering', text: 'Sol, bris och skydd ändrar komforten mellan strand, terrass och gata.' }, { title: 'Ingen genväg via Frigiliana', text: 'Identiska punktvärden bevisar inte samma lokala klimat vid kust och sluttning.' }],
-      seasonNotes: ['Behagliga promenaddagar kan komma innan havet känns somrigt.', 'Torrt och ljust strandväder är vanligt; hetta, sol och varma nätter påverkar planen.', 'Tidig höst kan behålla havsvärme samtidigt som orten blir lugnare.', 'Milda kustdagar växlar med större chans för regn och svalare kvällar.'],
-      intentNotes: ['Långa, ljusa sommardagar gör det enkelt att förena ett morgondopp med en lugn lunch och en kväll vid havet. Välj strand efter aktuell hetta, UV-nivå och havsläge.', 'Vår och höst ger ofta mildare middagsvärme för Balcón, gamla stans gränder och kuststråk, så att ni kan upptäcka Nerja tillsammans utan brådska.', 'Utanför högsommaren ger lugnare gator och stränder utrymme för kaffe, en promenad längs havet och spontana planer när prognosen skiftar.', 'En längre vintervistelse låter er komma in i Nerjas vardagsrytm. Boendekomfort och flexibilitet är viktigast, medan milda kustdagar tas till vara när de kommer.'],
-      practical: ['De hetaste dagarna kan havet här vara förvånansvärt kallt. Det är terralen: den pressar ut det varma ytvattnet och kallare vatten stiger upp underifrån. Det går över och är inget dåligt tecken. I övrigt gör Nerja det lätt för er — till skillnad från backen uppe i Frigiliana ligger AMARA Playa på den flacka delen av orten, några minuter från Torrecilla.', 'Vid kusten gäller siestan inte överallt. På stranden går köket utan uppehåll — på Chiringuito Ayo vid Burriana till exempel från tolv till sex — medan restaurangerna inne i stan öppnar på kvällen, de flesta vid sjutiden. Kommer ni hungriga från stranden vid halv sju får ni vänta en stund till; de dryga 450 meterna in till stan lönar sig efter det.'],
-      closingTitle: 'Platt betyder inte automatiskt nära',
-      closingBody: 'Nerja är lätt att gå i, vilket hjälper — men alla sträckor är inte lika långa. Från lägenheten är det cirka 450 meter in till stan och några minuter till Torrecilla. Om ni bor närmare centrum eller närmare vattnet avgör hur dagen fram och tillbaka känns.',
-      sourceText: 'Siffrorna kommer från Climate-Data.org. Leverantören ger samma värden för Nerja och Frigiliana, så det här är en regional bild och inte ett byklimat. Och om ni stöter på skylten i grannorten Torrox: det “bästa klimatet i Europa” kommer från en jämförelse från 2008 mellan Torrox och 21 andra kustorter vid Medelhavet, beställd av ett företag på orten. Om Europa säger det lite och om Nerja ingenting. Därför hittar ni inga superlativ här, bara månadsvärden.'
-    }
+    description: l(
+      'Nerja weather by month: coastal climate, seasons, sea influence and the best travel time for beaches, walking and a flexible stay.',
+      'Wetter in Nerja nach Monaten: Küstenklima, Jahreszeiten, Meereseinfluss und beste Reisezeit für Strand, Wege und einen flexiblen Aufenthalt.',
+      'Tiempo en Nerja mes a mes: clima costero, estaciones, influencia del mar y mejor época para playa, paseos y una estancia flexible.',
+      'Weer in Nerja per maand: kustklimaat, seizoenen, invloed van de zee en beste reistijd voor strand, wandelen en een flexibel verblijf.',
+      'Väder i Nerja månad för månad: kustklimat, årstider, havspåverkan och bästa restid för strand, promenader och flexibel vistelse.'
+    ),
+    lead: l(
+      'From our AMARA Playa apartment you can be at Torrecilla in about 200 metres, with a walk along the sea if the morning is bright. In spring, the sun can feel warm while the water stays cool. The summer is usually dry, and there is a higher chance of rain in the cooler months. For a day at the beach, take a look at the coastal forecast and the flags at the beach.',
+      'Von unserer AMARA Playa lauft ihr rund 200 Meter zur Torrecilla. Scheint morgens die Sonne, könnt ihr am Meer weitergehen. Im Frühjahr kann sich die Luft schon warm anfühlen, während das Wasser noch kühl ist. Der Sommer ist meist trocken, im kühleren Halbjahr regnet es häufiger. Für einen Tag am Strand zählen neben der Vorhersage auch die Meereslage und die Flaggen am Strand.',
+      'Desde nuestro apartamento AMARA Playa hay unos 200 metros a Torrecilla. Si sale el sol por la mañana, podéis seguir paseando junto al mar. En primavera puede hacer calor al sol mientras el agua sigue fresca. El verano suele ser seco y en los meses frescos llueve más. Para pasar el día en la playa, mirad la previsión costera y las banderas del arenal.',
+      'Vanaf ons appartement AMARA Playa lopen jullie zo’n 200 meter naar Torrecilla. Schijnt de zon, dan kunnen jullie ’s ochtends verder langs zee. In het voorjaar kan de lucht al warm aanvoelen terwijl het water nog koel is. De zomer is meestal droog, in de koelere maanden valt vaker regen. Kijk voor een stranddag naar het kustweerbericht en de vlaggen op het strand.',
+      'Från vår lägenhet AMARA Playa går ni cirka 200 meter till Torrecilla. En solig morgon kan ni fortsätta längs havet. På våren kan luften kännas varm medan vattnet fortfarande är svalt. Sommaren brukar vara torr och under det svalare halvåret regnar det oftare. För en stranddag kan ni titta på kustprognosen och flaggorna på stranden.'
+    ),
+    summary: l(
+      'The sea warms and cools more slowly than the air. In summer, a spell of dry terral wind can make the air hotter while cooler water moves in close to shore. Outside the hottest months, a walk between the old town and the water is often the easiest way to spend a mild afternoon.',
+      'Das Meer wärmt sich langsamer auf als die Luft und kühlt auch langsamer ab. Bei trockenem Terralwind kann es im Sommer an Land sehr heiß werden, während am Ufer kühleres Wasser aufsteigt. Außerhalb der heißesten Monate könnt ihr einen milden Nachmittag gut mit einem Spaziergang von der Altstadt ans Wasser verbringen.',
+      'El mar se calienta y se enfría más despacio que el aire. En verano, un episodio de terral seco puede dar mucho calor en tierra mientras llega agua más fría a la orilla. Fuera de los meses más calurosos, una tarde templada da para pasear del casco antiguo al mar.',
+      'De zee warmt langzamer op en koelt langzamer af dan de lucht. Bij een droge terral kan het ’s zomers op het land heet worden terwijl er vlak bij de kust koeler water opkomt. Buiten de heetste maanden is een wandeling van het oude centrum naar zee een fijne manier om een zachte middag door te brengen.',
+      'Havet värms upp och kyls av långsammare än luften. På sommaren kan den torra terralvinden göra det hett på land samtidigt som kallare vatten stiger upp nära stranden. Utanför de varmaste månaderna passar en mild eftermiddag för en promenad från gamla stan ner till vattnet.'
+    ),
+    summaryItems: [
+      {
+        label: l('Local lens', 'Lokaler Fokus', 'Clave local', 'Lokale lens', 'Lokalt fokus'),
+        value: l(
+          'Coast · sea influence',
+          'Küste · Meereseinfluss',
+          'Costa · influencia marina',
+          'Kust · invloed van zee',
+          'Kust · havspåverkan'
+        )
+      },
+      {
+        label: l('Best for', 'Reisezeit', 'Mejor época', 'Reistijd', 'Restid'),
+        value: l(
+          'Beach or town rhythm',
+          'Strand- oder Ortsrhythmus',
+          'Playa o ritmo urbano',
+          'Strand- of dorpsritme',
+          'Strand- eller ortsrytm'
+        )
+      },
+      {
+        label: l('Daily check', 'Tagescheck', 'Consulta diaria', 'Dagcheck', 'Dagskontroll'),
+        value: l(
+          'Weather + sea state',
+          'Wetter + Meereslage',
+          'Tiempo + estado del mar',
+          'Weer + toestand zee',
+          'Väder + havsläge'
+        )
+      }
+    ],
+    factorsTitle: l(
+      'The coast connects air, sea and season — but does not merge them',
+      'Die Küste verbindet Luft, Meer und Saison – aber setzt sie nicht gleich',
+      'La costa conecta aire, mar y estación, sin confundirlos',
+      'De kust verbindt lucht, zee en seizoen zonder ze gelijk te stellen',
+      'Kusten förbinder luft, hav och säsong utan att blanda ihop dem'
+    ),
+    factors: lp(
+      [
+        'Nerja’s shoreline gives the page a clear maritime focus. Air temperature, sea temperature and sea state are different variables and should be checked separately.',
+        'The long-term pattern is dry in summer and more changeable in the cooler half. Individual rain events remain impossible to schedule from monthly averages.'
+      ],
+      [
+        'Nerjas Küste gibt der Seite ihren maritimen Schwerpunkt. Lufttemperatur, Wassertemperatur und Meereszustand sind verschiedene Variablen und werden getrennt betrachtet.',
+        'Langfristig ist der Sommer trocken, die kühlere Jahreshälfte wechselhafter. Einzelne Regenereignisse lassen sich aus Monatsmitteln nicht terminieren.'
+      ],
+      [
+        'La costa de Nerja aporta el enfoque marítimo. Temperatura del aire, temperatura del agua y estado del mar son variables diferentes.',
+        'El verano es seco a largo plazo y la mitad fresca más variable. Las medias mensuales no permiten fechar un episodio de lluvia.'
+      ],
+      [
+        'Nerja’s kust geeft de pagina haar maritieme focus. Luchttemperatuur, watertemperatuur en toestand van de zee zijn verschillende variabelen.',
+        'De zomer is op lange termijn droog en het koelere deel wisselvalliger. Maandgemiddelden plannen geen losse regenbui.'
+      ],
+      [
+        'Nerjas kust ger sidan dess maritima fokus. Lufttemperatur, vattentemperatur och havstillstånd är olika variabler.',
+        'Sommaren är långsiktigt torr och den svalare delen mer omväxlande. Månadsmedel kan inte schemalägga en regnskur.'
+      ]
+    ),
+    factorItems: [
+      {
+        title: l(
+          'Sea influence',
+          'Meereseinfluss',
+          'Influencia marina',
+          'Invloed van de zee',
+          'Havspåverkan'
+        ),
+        text: l(
+          'Water changes temperature more slowly than air, so spring warmth does not automatically mean warm swimming water.',
+          'Wasser ändert seine Temperatur langsamer als Luft; Frühlingswärme bedeutet deshalb nicht automatisch warmes Badewasser.',
+          'El agua cambia más despacio que el aire; el calor primaveral no implica agua cálida.',
+          'Water verandert langzamer dan lucht; lentewarmte betekent niet automatisch warm zwemwater.',
+          'Vatten ändrar temperatur långsammare än luft; vårvärme betyder inte automatiskt varmt badvatten.'
+        )
+      },
+      {
+        title: l(
+          'Coastal exposure',
+          'Exposition an der Küste',
+          'Exposición costera',
+          'Blootstelling aan de kust',
+          'Kustexponering'
+        ),
+        text: l(
+          'Sun, breeze and shelter can change comfort between a beach, terrace and inland street.',
+          'Sonne, Brise und Schutz können den Komfort zwischen Strand, Terrasse und Straße verändern.',
+          'Sol, brisa y abrigo modifican el confort entre playa, terraza y calle.',
+          'Zon, bries en beschutting veranderen het comfort tussen strand, terras en straat.',
+          'Sol, bris och skydd ändrar komforten mellan strand, terrass och gata.'
+        )
+      },
+      {
+        title: l(
+          'No Frigiliana shortcut',
+          'Keine Frigiliana-Abkürzung',
+          'Sin atajos con Frigiliana',
+          'Geen Frigiliana-snelkoppeling',
+          'Ingen genväg via Frigiliana'
+        ),
+        text: l(
+          'The point model returns the same values for coast and hillside, so treat any difference between them as local knowledge rather than data.',
+          'Das Punktmodell liefert für Küste und Hang dieselben Werte – Unterschiede dazwischen sind Ortskenntnis, keine Messgröße.',
+          'El modelo puntual da los mismos valores para la costa y la ladera: las diferencias entre ambas son conocimiento local, no dato medido.',
+          'Identieke puntwaarden bewijzen geen gelijk lokaal klimaat aan kust en helling.',
+          'Identiska punktvärden bevisar inte samma lokala klimat vid kust och sluttning.'
+        )
+      }
+    ],
+    seasonNotes: [
+      l(
+        'Comfortable walking days can arrive before the sea feels summery.',
+        'Angenehme Tage für Wege können beginnen, bevor sich das Meer sommerlich anfühlt.',
+        'Los días cómodos para caminar pueden llegar antes de que el mar parezca veraniego.',
+        'Comfortabele wandeldagen kunnen beginnen voordat de zee zomers aanvoelt.',
+        'Behagliga promenaddagar kan komma innan havet känns somrigt.'
+      ),
+      l(
+        'Dry, bright beach weather is common; heat, sun exposure and warm nights still shape the plan.',
+        'Trockenes, helles Strandwetter ist häufig; Hitze, Sonne und warme Nächte prägen dennoch den Plan.',
+        'Tiempo de playa seco y luminoso, con calor, sol y noches templadas en la planificación.',
+        'Droog en helder strandweer is gebruikelijk; hitte, zon en warme nachten blijven relevant.',
+        'Torrt och ljust strandväder är vanligt; hetta, sol och varma nätter påverkar planen.'
+      ),
+      l(
+        'Early autumn may retain useful sea warmth while the town gradually becomes quieter.',
+        'Der frühe Herbst kann nutzbare Meereswärme bewahren, während der Ort langsam ruhiger wird.',
+        'El inicio puede conservar calor en el mar mientras el pueblo recupera calma.',
+        'Vroege herfst kan zeewarmte vasthouden terwijl het rustiger wordt.',
+        'Tidig höst kan behålla havsvärme samtidigt som orten blir lugnare.'
+      ),
+      l(
+        'Milder coastal days alternate with a greater chance of rain and cooler evenings.',
+        'Milde Küstentage wechseln mit höherer Regenchance und kühleren Abenden.',
+        'Días costeros suaves alternan con mayor probabilidad de lluvia y tardes frescas.',
+        'Zachte kustdagen wisselen af met meer kans op regen en koelere avonden.',
+        'Milda kustdagar växlar med större chans för regn och svalare kvällar.'
+      )
+    ],
+    intentNotes: [
+      l(
+        'Long, bright summer days make it easy to pair a morning swim with a slow lunch and an evening by the sea. Choose the beach after checking heat, UV and current sea conditions.',
+        'Lange, helle Sommertage verbinden ein morgendliches Bad ganz leicht mit einem ruhigen Lunch und einem Abend am Meer. Wählt den Strand nach Hitze, UV-Wert und aktueller Meereslage.',
+        'Los días largos y luminosos del verano permiten unir un baño por la mañana, un almuerzo tranquilo y una tarde junto al mar. Elegid la playa tras consultar calor, UV y estado actual del mar.',
+        'Lange, lichte zomerdagen verbinden een ochtendduik vanzelf met een rustige lunch en een avond aan zee. Kies het strand nadat jullie hitte, UV en actuele zeecondities hebben bekeken.',
+        'Långa, ljusa sommardagar gör det enkelt att förena ett morgondopp med en lugn lunch och en kväll vid havet. Välj strand efter aktuell hetta, UV-nivå och havsläge.'
+      ),
+      l(
+        'Spring and autumn often bring gentler midday heat for the Balcón, old-town streets and coastal paths, leaving space to explore together without rushing.',
+        'Frühling und Herbst bringen oft mildere Mittagsstunden für Balcón, Altstadtgassen und Küstenwege – so bleibt Zeit, Nerja gemeinsam und ohne Eile zu entdecken.',
+        'Primavera y otoño suelen suavizar el mediodía para recorrer el Balcón, las calles del casco antiguo y los caminos costeros juntos y sin prisas.',
+        'Lente en herfst brengen vaak zachtere middagwarmte voor het Balcón, de oude straten en kustroutes, zodat jullie samen zonder haast op pad kunnen.',
+        'Vår och höst ger ofta mildare middagsvärme för Balcón, gamla stans gränder och kuststråk, så att ni kan upptäcka Nerja tillsammans utan brådska.'
+      ),
+      l(
+        'Outside peak summer, calmer streets and beaches make room for unhurried coffee, a seafront walk and spontaneous plans when the forecast shifts.',
+        'Außerhalb des Hochsommers schaffen ruhigere Straßen und Strände Raum für einen Kaffee, einen Spaziergang am Meer und spontane Pläne, wenn die Vorhersage wechselt.',
+        'Fuera del verano punta, las calles y playas más tranquilas dejan espacio para un café, un paseo marítimo y planes espontáneos cuando cambia la previsión.',
+        'Buiten hoogzomer geven rustigere straten en stranden ruimte voor koffie, een wandeling langs zee en spontane plannen wanneer de verwachting verandert.',
+        'Utanför högsommaren ger lugnare gator och stränder utrymme för kaffe, en promenad längs havet och spontana planer när prognosen skiftar.'
+      ),
+      l(
+        'A longer winter stay lets you settle into Nerja’s everyday rhythm. Home comfort and flexibility matter most, with mild coastal days enjoyed as they arrive.',
+        'Bei einem längeren Winteraufenthalt findet ihr in Nerjas Alltagsrhythmus. Wohnkomfort und Flexibilität zählen, während ihr die milden Küstentage nutzt, sobald sie sich zeigen.',
+        'Una estancia larga en invierno permite entrar en el ritmo cotidiano de Nerja. El confort de la vivienda y la flexibilidad ayudan a disfrutar los días suaves de costa cuando llegan.',
+        'Tijdens een langer winterverblijf komen jullie in het dagelijkse ritme van Nerja. Wooncomfort en flexibiliteit tellen, terwijl zachte kustdagen worden benut zodra ze zich aandienen.',
+        'En längre vintervistelse låter er komma in i Nerjas vardagsrytm. Boendekomfort och flexibilitet är viktigast, medan milda kustdagar tas till vara när de kommer.'
+      )
+    ],
+    practical: lp(
+      [
+        'If the water feels colder than you expected, a walk along the coast is close at hand. In wind or waves, use the flags and any instructions from the lifeguards before going in.',
+        'If you are spending the afternoon at Burriana and lunch matters, look at the kitchen hours at the restaurant you want to try. Back at AMARA Playa there is a kitchen if you want to eat after the beach.'
+      ],
+      [
+        'Wenn euch das Wasser zu kalt ist, könnt ihr direkt an der Küste weiterlaufen. Bei Wind oder Wellen achtet ihr vor dem Baden auf die Flaggen und die Anweisungen der Strandaufsicht.',
+        'Wenn ihr den Nachmittag an der Burriana verbringt und dort essen möchtet, schaut auf die Küchenzeiten des Lokals vor Ort. In AMARA Playa habt ihr eine eigene Küche, wenn ihr nach dem Strand lieber daheim esst.'
+      ],
+      [
+        'Si el agua está más fría de lo que esperabais, podéis seguir el paseo por la costa. Con viento u oleaje, fijaos en las banderas y en las indicaciones de los socorristas antes de bañaros.',
+        'Si pasáis la tarde en Burriana y queréis comer allí, mirad el horario de cocina del local que os apetezca. En AMARA Playa tenéis vuestra propia cocina si, al volver de la playa, preferís comer en casa.'
+      ],
+      [
+        'Is het water kouder dan jullie verwacht hadden, dan kunnen jullie verder langs de kust wandelen. Let bij wind of golven voor het zwemmen op de vlaggen en op aanwijzingen van de strandwacht.',
+        'Willen jullie ’s middags bij Burriana eten, kijk dan op het bord bij het restaurant wanneer de keuken open is. Bij AMARA Playa hebben jullie een eigen keuken voor als jullie na het strand liever thuis eten.'
+      ],
+      [
+        'Om vattnet känns kallare än ni väntat er kan ni fortsätta till fots längs kusten. Vid vind eller vågor, titta på flaggorna och följ badvakternas anvisningar innan ni badar.',
+        'Vill ni äta vid Burriana på eftermiddagen, titta på när köket är öppet på restaurangen ni tänker gå till. På AMARA Playa har ni eget kök om ni vill äta hemma efter stranden.'
+      ]
+    ),
+    closingTitle: l(
+      'Flat does not always mean close',
+      'Flach heißt nicht automatisch nah',
+      'Llano no siempre quiere decir cerca',
+      'Vlak betekent niet vanzelf dichtbij',
+      'Platt betyder inte automatiskt nära'
+    ),
+    closingBody: l(
+      'From our apartment, you can walk along level streets to Balcón de Europa. When you get back, there is a side view of the sea from the balcony and the apartment faces the courtyard.',
+      'Von unserer Wohnung geht ihr auf ebenen Straßen bis zum Balcón de Europa. Zurück bei uns wohnt ihr zum Innenhof und schaut vom Balkon seitlich aufs Meer.',
+      'Desde nuestro apartamento se llega al Balcón de Europa por calles llanas. Al volver, el piso da al patio interior y desde el balcón tenéis vistas laterales al mar.',
+      'Vanuit ons appartement lopen jullie over vlakke straten naar het Balcón de Europa. Terug bij ons ligt het appartement aan de binnenplaats en kijken jullie vanaf het balkon zijdelings uit op zee.',
+      'Från vår lägenhet går ni på plana gator till Balcón de Europa. Tillbaka hos oss vetter lägenheten mot innergården och från balkongen ser ni havet åt sidan.'
+    ),
+    sourceText: l(
+      'Climate-Data.org gives the same monthly figures for Nerja and Frigiliana. These are seasonal averages for the area. AEMET gives you a forecast for the days you are actually here.',
+      'Climate-Data.org gibt für Nerja und Frigiliana dieselben Monatswerte an. Das sind Durchschnittswerte für die Region. Bei AEMET findet ihr die Vorhersage für eure konkreten Reisetage.',
+      'Climate-Data.org ofrece las mismas medias mensuales para Nerja y Frigiliana. Son valores de referencia de la zona. En AEMET tenéis la previsión para los días concretos de vuestro viaje.',
+      'Climate-Data.org toont voor Nerja en Frigiliana dezelfde maandcijfers. Het zijn gemiddelden voor de streek. Bij AEMET vinden jullie het weerbericht voor de dagen dat jullie er zijn.',
+      'Climate-Data.org ger samma månadsvärden för Nerja och Frigiliana. Det är genomsnitt för området. Hos AEMET hittar ni prognosen för de dagar ni faktiskt är här.'
+    )
   },
   tarifa: {
-    en: {
-      description: 'Tarifa weather by month: climate, seasons, Levante, Poniente and the best travel time for beaches, exploring and a flexible Strait stay.',
-      lead: 'In Tarifa the wind decides the day, not the season. Levante and Poniente shape everything at the Strait.',
-      summary: 'In Tarifa it is the wind that decides, not the temperature. Summers are dry and bright and winter brings more rain and passing fronts — but an open beach changes completely with Levante or Poniente, whatever the thermometer says. Which stretch of coast works on a given day therefore depends on the direction: what is too much on the open Atlantic can be exactly right in a sheltered cove.\n\nThe Spanish clock helps here — the late afternoon goes quiet and dinner happens late, so a long afternoon at the beach costs you no evening. For your day it is the AEMET forecast and the current wind that count. Ask us in the morning and we will tell you where the shelter is.',
-      summaryItems: [{ label: 'Local lens', value: 'Strait · Atlantic · wind' }, { label: 'Wind names', value: 'Levante · Poniente' }, { label: 'Daily check', value: 'Forecast + wind' }],
-      factorsTitle: 'The Strait makes wind part of ordinary travel planning', factors: ['Tarifa sits where Atlantic and Mediterranean contexts meet. The Strait helps explain a strongly maritime, exposed setting, but conditions still vary by day and place.', 'Levante is the easterly wind and Poniente the westerly name travellers hear most often. Neither name guarantees a fixed force, temperature or beach experience.'],
-      factorItems: [{ title: 'Strait and Atlantic', text: 'Passing systems, marine air and exposure create a more changeable feel than a temperature table alone suggests.' }, { title: 'Levante and Poniente', text: 'Direction matters to comfort, but strength and local shelter must be checked for the day.' }, { title: 'General guide, not spot advice', text: 'Technical watersports and beach-safety decisions belong with current specialist information.' }],
-      seasonNotes: ['Longer days and mixed conditions suit flexible combinations of town, coast and landscape.', 'Dry and bright, with sun and wind both central to beach comfort.', 'September may still feel summery before rain and Atlantic variability become more prominent.', 'Mild in coastal terms, but more exposed to rain, fronts and changing wind.'],
-      intentNotes: ['Summer’s dry, bright rhythm gives you long hours between beach and town. Check the current wind first, then choose the shore whose shelter suits the day.', 'Spring and autumn invite days that move between old town, coast and landscape. Keeping those options interchangeable turns changing wind into a choice rather than a disruption.', 'Outside peak summer, Tarifa’s quieter streets leave room for a slow lunch, a walk by the walls and an evening together; let the forecast decide which comes first.', 'A longer winter stay brings everyday Tarifa into view. The dedicated guide helps you choose home comfort and routines while flexible days follow fronts and clearer intervals.'],
-      practical: ['In Tarifa the wind decides, not the temperature — it is why the kitesurfers come. Which beach works on a given day hangs on the direction: what is too much on the open Atlantic can be exactly right in a sheltered cove. And on the day you would rather not go out at all, the supermarket is directly opposite.', 'The siesta holds here too: the late afternoon goes quiet, dinner happens late. Mostly that means a long afternoon at the beach costs you no evening — the kitchens only get going once you are back anyway.'],
-      closingTitle: 'Shelter is a question of address',
-      closingBody: 'In Tarifa it is not distance that decides but orientation: the same street can be uncomfortable in a Levante and calm in a Poniente. Where you stay therefore sets how much wind belongs to your everyday — and how short the way back is when it picks up.',
-      sourceText: 'The figures come from Climate-Data.org and describe the yearly pattern at the Strait. What the table does not show is the wind — and in Tarifa the wind decides a day more than any temperature figure does. So you will find monthly values here rather than superlatives; for the wind on your own days there is the forecast.'
-    },
-    de: {
-      description: 'Wetter in Tarifa nach Monaten: Klima, Jahreszeiten, Levante, Poniente und beste Reisezeit für Strand, Ausflüge und flexible Tage an der Meerenge.',
-      lead: 'In Tarifa entscheidet der Wind den Tag, nicht die Jahreszeit. Levante und Poniente prägen alles an der Meerenge.',
-      summary: 'In Tarifa entscheidet der Wind, nicht die Temperatur. Der Sommer ist trocken und hell, im Winter nehmen Regen und durchziehende Fronten zu — aber ein offener Strand verändert sich mit Levante oder Poniente völlig, egal was das Thermometer sagt. Welcher Küstenabschnitt an einem Tag funktioniert, hängt deshalb an der Windrichtung: Was am offenen Atlantik zu viel ist, kann in einer geschützten Bucht genau richtig sein.\n\nDie spanische Uhr hilft dabei — am späten Nachmittag wird es ruhig und gegessen wird spät, ein langer Strandnachmittag kostet also keinen Abend. Für euren Tag zählen die AEMET-Vorhersage und der aktuelle Wind. Fragt uns morgens kurz, dann sagen wir euch, wo an dem Tag Schutz ist.',
-      summaryItems: [{ label: 'Lokaler Fokus', value: 'Meerenge · Atlantik · Wind' }, { label: 'Windnamen', value: 'Levante · Poniente' }, { label: 'Tagescheck', value: 'Vorhersage + Wind' }],
-      factorsTitle: 'An der Meerenge gehört Wind zur normalen Reiseplanung', factors: ['Tarifa liegt im Übergang von atlantischem und mediterranem Kontext. Die Meerenge erklärt die maritime, exponierte Lage; die Bedingungen unterscheiden sich dennoch nach Tag und Ort.', 'Levante bezeichnet den Ostwind, Poniente den Westwind. Keiner der Namen garantiert feste Stärke, Temperatur oder Strandkomfort.'],
-      factorItems: [{ title: 'Meerenge und Atlantik', text: 'Durchziehende Systeme, Meeresluft und Exposition erzeugen mehr Wechsel, als eine Temperaturtabelle zeigt.' }, { title: 'Levante und Poniente', text: 'Die Richtung prägt den Komfort; Stärke und örtlicher Schutz müssen tagesaktuell geprüft werden.' }, { title: 'Allgemeiner Guide, keine Spot-Beratung', text: 'Technische Wassersport- und Sicherheitsentscheidungen gehören zu aktuellen Spezialinformationen.' }],
-      seasonNotes: ['Längere Tage und gemischte Bedingungen eignen sich für flexible Kombinationen aus Ort, Küste und Landschaft.', 'Trocken und hell; für den Strandkomfort zählen Sonne und Wind gemeinsam.', 'September kann sommerlich bleiben, bevor Regen und atlantische Wechselhaftigkeit zunehmen.', 'Für Küstenverhältnisse mild, aber stärker von Regen, Fronten und Windwechseln geprägt.'],
-      intentNotes: ['Der trockene, helle Sommerrhythmus schenkt euch lange Stunden zwischen Strand und Ort. Prüft zuerst den aktuellen Wind und wählt dann den Küstenabschnitt, dessen Schutz zum Tag passt.', 'Frühling und Herbst laden zu Tagen zwischen Altstadt, Küste und Landschaft ein. Wenn diese Optionen austauschbar bleiben, wird wechselnder Wind zur Wahl statt zur Störung.', 'Außerhalb des Hochsommers lassen Tarifas ruhigere Gassen Raum für einen langen Lunch, einen Weg an der Mauer und einen gemeinsamen Abend; die Vorhersage bestimmt nur die Reihenfolge.', 'Ein längerer Winteraufenthalt zeigt euch Tarifas Alltag. Der eigene Guide hilft bei Wohnkomfort und Routinen, während flexible Tage den Fronten und helleren Phasen folgen.'],
-      practical: ['In Tarifa entscheidet der Wind, nicht die Temperatur — deshalb kommen die Kitesurfer. Welcher Strand an einem Tag funktioniert, hängt an der Richtung: Was am offenen Atlantik zu viel ist, kann in einer geschützten Bucht genau richtig sein. Und an dem Tag, an dem ihr gar nicht raus wollt, liegt der Supermarkt direkt gegenüber.', 'Auch hier gilt die Siesta: Am späten Nachmittag wird es ruhig, gegessen wird spät. Für euch heißt das vor allem, dass ein langer Strandnachmittag keinen Abend kostet — die Küchen fangen ohnehin erst an, wenn ihr zurück seid.'],
-      closingTitle: 'Windschatten ist eine Frage der Adresse',
-      closingBody: 'In Tarifa entscheidet nicht die Entfernung, sondern die Ausrichtung: Dieselbe Straße kann bei Levante ungemütlich und bei Poniente ruhig sein. Wo ihr wohnt, bestimmt deshalb, wie viel Wind zu eurem Alltag gehört — und wie kurz der Weg zurück ist, wenn er auffrischt.',
-      sourceText: 'Die Werte kommen von Climate-Data.org und beschreiben das Jahresmuster an der Meerenge. Was die Tabelle nicht abbildet, ist der Wind — und der entscheidet in Tarifa mehr über einen Tag als jede Temperaturzahl. Deshalb findet ihr hier Monatswerte statt Superlative; für den Wind an euren Tagen gibt es die Vorhersage.'
-    },
-    es: {
-      description: 'Tiempo en Tarifa mes a mes: clima, estaciones, Levante, Poniente y mejor época para playa, excursiones y días flexibles junto al Estrecho.',
-      lead: 'En Tarifa el viento decide el día, no la estación. Levante y Poniente lo marcan todo en el Estrecho.',
-      summary: 'En Tarifa manda el viento, no la temperatura. El verano es seco y luminoso y en invierno aumentan la lluvia y los frentes, pero una playa abierta cambia por completo con Levante o Poniente, diga lo que diga el termómetro. Qué tramo de costa funciona cada día depende de la dirección: lo que en el Atlántico abierto es demasiado puede ser perfecto en una cala resguardada.\n\nEl reloj español ayuda: la tarde se queda tranquila y se cena tarde, así que una tarde larga de playa no os quita la noche. Para vuestro día cuentan la previsión de AEMET y el viento del momento. Preguntadnos por la mañana y os decimos dónde hay abrigo.',
-      summaryItems: [{ label: 'Clave local', value: 'Estrecho · Atlántico · viento' }, { label: 'Vientos', value: 'Levante · Poniente' }, { label: 'Consulta diaria', value: 'Previsión + viento' }],
-      factorsTitle: 'En el Estrecho, el viento forma parte de la planificación normal', factors: ['Tarifa se sitúa entre contextos atlántico y mediterráneo. El Estrecho explica su exposición marítima, pero las condiciones varían según día y lugar.', 'Levante es el viento del este y Poniente el del oeste. Ningún nombre garantiza fuerza, temperatura o confort fijo.'],
-      factorItems: [{ title: 'Estrecho y Atlántico', text: 'Sistemas, aire marino y exposición crean más variación de la que muestra una tabla térmica.' }, { title: 'Levante y Poniente', text: 'La dirección importa, pero fuerza y abrigo local deben comprobarse cada día.' }, { title: 'Guía general, no consejo de spot', text: 'Deporte acuático y seguridad requieren información técnica y actual.' }],
-      seasonNotes: ['Días largos y condiciones mixtas para combinar con flexibilidad pueblo, costa y paisaje.', 'Seco y luminoso, con sol y viento juntos en el confort de playa.', 'Septiembre puede seguir veraniego antes de aumentar lluvia y variabilidad atlántica.', 'Suave para la costa, pero más expuesto a lluvia, frentes y cambios de viento.'],
-      intentNotes: ['El ritmo seco y luminoso del verano ofrece muchas horas entre playa y pueblo. Consultad primero el viento actual y elegid después la costa cuyo abrigo encaje con el día.', 'Primavera y otoño invitan a pasar del casco antiguo a la costa y al paisaje. Mantener esas opciones intercambiables convierte el cambio de viento en una elección, no en una interrupción.', 'Fuera del verano punta, las calles tranquilas de Tarifa dejan espacio para un almuerzo largo, un paseo junto a la muralla y una tarde juntos; la previsión solo decide el orden.', 'Una estancia larga en invierno descubre la Tarifa cotidiana. La guía específica ayuda con el confort de la vivienda y las rutinas mientras los días flexibles siguen los frentes y los claros.'],
-      practical: ['En Tarifa manda el viento, no la temperatura: por eso vienen los kitesurfistas. Qué playa funciona cada día depende de la dirección; lo que en el Atlántico abierto es demasiado puede ser perfecto en una cala resguardada. Y el día que no os apetezca salir, el supermercado está justo enfrente.', 'Aquí también rige la siesta: la tarde se queda tranquila y se cena tarde. Para vosotros eso significa sobre todo que una tarde larga de playa no os quita la noche: las cocinas arrancan cuando ya habéis vuelto.'],
-      closingTitle: 'El abrigo es cuestión de dirección',
-      closingBody: 'En Tarifa no decide la distancia sino la orientación: la misma calle puede ser incómoda con Levante y tranquila con Poniente. Dónde os alojáis marca por tanto cuánto viento forma parte de vuestro día a día, y lo corto que es el camino de vuelta cuando arrecia.',
-      sourceText: 'Los datos son de Climate-Data.org y describen el patrón anual en el Estrecho. Lo que la tabla no muestra es el viento, y en Tarifa el viento decide un día más que cualquier cifra de temperatura. Por eso aquí hay valores mensuales y no superlativos; para el viento de vuestros días está la previsión.'
-    },
-    nl: {
-      description: 'Weer in Tarifa per maand: klimaat, seizoenen, Levante, Poniente en beste reistijd voor strand, uitstapjes en flexibele dagen aan de Straat.',
-      lead: 'In Tarifa bepaalt de wind de dag, niet het seizoen. Levante en Poniente vormen alles aan de Straat.',
-      summary: 'In Tarifa beslist de wind, niet de temperatuur. De zomer is droog en helder en in de winter nemen regen en passerende fronten toe — maar een open strand verandert volledig met Levante of Poniente, wat de thermometer ook zegt. Welk stuk kust op een dag werkt, hangt dus van de richting af: wat op de open Atlantische Oceaan te veel is, kan in een beschutte baai precies goed zijn.\n\nDe Spaanse klok helpt daarbij — laat in de middag wordt het rustig en er wordt laat gegeten, dus een lange strandmiddag kost je geen avond. Voor jullie dag tellen de AEMET-verwachting en de actuele wind. Vraag het ons ’s ochtends, dan zeggen we waar de beschutting zit.',
-      summaryItems: [{ label: 'Lokale lens', value: 'Straat · Atlantisch · wind' }, { label: 'Windnamen', value: 'Levante · Poniente' }, { label: 'Dagcheck', value: 'Verwachting + wind' }],
-      factorsTitle: 'Aan de Straat hoort wind bij gewone reisplanning', factors: ['Tarifa ligt waar Atlantische en mediterrane context samenkomen. De Straat verklaart de maritieme blootstelling, maar omstandigheden verschillen per dag en plek.', 'Levante is de oostenwind en Poniente de westenwind. Geen van beide namen garandeert vaste kracht, temperatuur of strandcomfort.'],
-      factorItems: [{ title: 'Straat en Atlantische Oceaan', text: 'Fronten, zeelucht en blootstelling geven meer variatie dan een temperatuurtabel toont.' }, { title: 'Levante en Poniente', text: 'Richting beïnvloedt comfort; kracht en lokale beschutting moeten actueel worden bekeken.' }, { title: 'Algemene gids, geen spotadvies', text: 'Technische watersport- en veiligheidskeuzes horen bij actuele specialistische informatie.' }],
-      seasonNotes: ['Langere dagen en gemengde omstandigheden voor flexibele combinaties van stad, kust en landschap.', 'Droog en helder, met zon en wind samen bepalend voor strandcomfort.', 'September kan zomers blijven voordat regen en Atlantische wisselvalligheid toenemen.', 'Mild voor de kust, maar meer blootgesteld aan regen, fronten en veranderende wind.'],
-      intentNotes: ['Het droge, lichte zomerritme geeft jullie lange uren tussen strand en stad. Bekijk eerst de actuele wind en kies daarna de kust waarvan de beschutting bij de dag past.', 'Lente en herfst nodigen uit tot dagen tussen oude stad, kust en landschap. Als die opties uitwisselbaar blijven, wordt veranderende wind een keuze in plaats van een onderbreking.', 'Buiten hoogzomer laten Tarifas rustigere straten ruimte voor een lange lunch, een wandeling langs de muren en een avond samen; de verwachting bepaalt alleen de volgorde.', 'Een langer winterverblijf brengt het dagelijkse Tarifa in beeld. De aparte gids helpt met wooncomfort en routines, terwijl flexibele dagen fronten en heldere perioden volgen.'],
-      practical: ['In Tarifa beslist de wind, niet de temperatuur — daarom komen de kitesurfers. Welk strand op een dag werkt, hangt van de richting af: wat op de open Atlantische Oceaan te veel is, kan in een beschutte baai precies goed zijn. En op de dag dat je helemaal niet naar buiten wilt, ligt de supermarkt recht tegenover.', 'Ook hier geldt de siësta: laat in de middag wordt het rustig, er wordt laat gegeten. Voor jullie betekent dat vooral dat een lange strandmiddag geen avond kost — de keukens beginnen toch pas als jullie terug zijn.'],
-      closingTitle: 'Beschutting is een kwestie van adres',
-      closingBody: 'In Tarifa beslist niet de afstand maar de ligging: dezelfde straat kan bij Levante ongemakkelijk zijn en bij Poniente rustig. Waar je verblijft bepaalt dus hoeveel wind bij je dagelijks leven hoort — en hoe kort de weg terug is als hij aantrekt.',
-      sourceText: 'De cijfers komen van Climate-Data.org en beschrijven het jaarpatroon bij de Straat. Wat de tabel niet laat zien is de wind — en in Tarifa bepaalt de wind een dag meer dan welk temperatuurcijfer ook. Daarom vind je hier maandwaarden en geen superlatieven; voor de wind op jullie eigen dagen is er de verwachting.'
-    },
-    sv: {
-      description: 'Väder i Tarifa månad för månad: klimat, årstider, Levante, Poniente och bästa restid för strand, utflykter och flexibla dagar vid sundet.',
-      lead: 'I Tarifa avgör vinden dagen, inte årstiden. Levante och Poniente präglar allt vid sundet.',
-      summary: 'I Tarifa är det vinden som avgör, inte temperaturen. Sommaren är torr och ljus och på vintern ökar regn och passerande fronter — men en öppen strand förändras helt med levante eller poniente, vad än termometern säger. Vilken kuststräcka som fungerar en viss dag hänger därför på riktningen: det som är för mycket vid öppna Atlanten kan vara precis rätt i en skyddad vik.\n\nDen spanska klockan hjälper till — sena eftermiddagen blir lugn och man äter sent, så en lång eftermiddag på stranden kostar er ingen kväll. För er dag gäller AEMET-prognosen och den aktuella vinden. Fråga oss på morgonen så säger vi var det finns skydd.',
-      summaryItems: [{ label: 'Lokalt fokus', value: 'Sund · Atlanten · vind' }, { label: 'Vindnamn', value: 'Levante · Poniente' }, { label: 'Dagskontroll', value: 'Prognos + vind' }],
-      factorsTitle: 'Vid sundet ingår vinden i vanlig reseplanering', factors: ['Tarifa ligger där atlantisk och mediterran kontext möts. Sundet förklarar det maritima, exponerade läget men förhållanden varierar mellan dagar och platser.', 'Levante är östvinden och Poniente västvinden. Inget namn garanterar fast styrka, temperatur eller strandkomfort.'],
-      factorItems: [{ title: 'Sund och Atlanten', text: 'Fronter, havsluft och exponering ger mer variation än en temperaturtabell visar.' }, { title: 'Levante och Poniente', text: 'Riktningen påverkar komforten; styrka och lokalt skydd måste kontrolleras för dagen.' }, { title: 'Allmän guide, inget spotråd', text: 'Tekniska vattensport- och säkerhetsbeslut hör till aktuell specialistinformation.' }],
-      seasonNotes: ['Längre dagar och blandade förhållanden för flexibla kombinationer av stad, kust och landskap.', 'Torrt och ljust, med både sol och vind centrala för strandkomfort.', 'September kan kännas somrig innan regn och atlantisk variation ökar.', 'Milt för kusten, men mer utsatt för regn, fronter och växlande vind.'],
-      intentNotes: ['Sommarens torra, ljusa rytm ger er långa timmar mellan strand och stad. Kontrollera dagens vind först och välj sedan den kuststräcka vars skydd passar dagen.', 'Vår och höst bjuder in till dagar mellan gamla stan, kusten och landskapet. När alternativen kan byta plats blir växlande vind ett val i stället för ett avbrott.', 'Utanför högsommaren ger Tarifas lugnare gator utrymme för en lång lunch, en promenad längs murarna och en kväll tillsammans; prognosen avgör bara ordningen.', 'En längre vintervistelse visar vardagens Tarifa. Den särskilda guiden hjälper er med boendekomfort och rutiner medan flexibla dagar följer fronter och klarare perioder.'],
-      practical: ['I Tarifa är det vinden som avgör, inte temperaturen — det är därför kitesurfarna kommer. Vilken strand som fungerar en viss dag hänger på riktningen: det som är för mycket vid öppna Atlanten kan vara precis rätt i en skyddad vik. Och den dag ni inte vill ut alls ligger mataffären mitt emot.', 'Siestan gäller även här: sena eftermiddagen blir lugn och man äter sent. För er betyder det framför allt att en lång eftermiddag på stranden inte kostar er kvällen — köken kommer i gång först när ni ändå är tillbaka.'],
-      closingTitle: 'Lä är en fråga om adress',
-      closingBody: 'I Tarifa avgör inte avståndet utan lägets riktning: samma gata kan vara obekväm i levante och lugn i poniente. Var ni bor avgör därför hur mycket vind som hör till er vardag — och hur kort vägen tillbaka är när den friskar i.',
-      sourceText: 'Siffrorna kommer från Climate-Data.org och beskriver årsmönstret vid sundet. Det tabellen inte visar är vinden — och i Tarifa avgör vinden en dag mer än någon temperatursiffra. Därför hittar ni månadsvärden här och inga superlativ; för vinden under era egna dagar finns prognosen.'
-    }
+    description: l(
+      'Tarifa weather by month: climate, seasons, Levante, Poniente and the best travel time for beaches, exploring and a flexible Strait stay.',
+      'Wetter in Tarifa nach Monaten: Klima, Jahreszeiten, Levante, Poniente und beste Reisezeit für Strand, Ausflüge und flexible Tage an der Meerenge.',
+      'Tiempo en Tarifa mes a mes: clima, estaciones, Levante, Poniente y mejor época para playa, excursiones y días flexibles junto al Estrecho.',
+      'Weer in Tarifa per maand: klimaat, seizoenen, Levante, Poniente en beste reistijd voor strand, uitstapjes en flexibele dagen aan de Straat.',
+      'Väder i Tarifa månad för månad: klimat, årstider, Levante, Poniente och bästa restid för strand, utflykter och flexibla dagar vid sundet.'
+    ),
+    lead: l(
+      'At Los Lances you feel the wind as soon as you reach the open beach. On a gusty day the lanes behind Tarifa’s old walls can feel quite different. Before you set off from Family & Surf, look at the wind direction and gusts in the AEMET forecast. If you are heading onto the water, use the coastal warnings and follow the instructions at the beach.',
+      'An Los Lances spürt ihr den Wind, sobald ihr den offenen Strand erreicht. An einem böigen Tag fühlt es sich in den Gassen hinter den Altstadtmauern ganz anders an. Bevor ihr bei Family & Surf losgeht, schaut bei AEMET auf Windrichtung und Böen. Wenn ihr aufs Wasser möchtet, achtet zusätzlich auf die Küstenwarnungen und die Hinweise am Strand.',
+      'En Los Lances se nota el viento nada más salir a la playa abierta. Un día de rachas, las calles detrás de las murallas se sienten de otra manera. Antes de salir de Family & Surf, mirad la dirección del viento y las rachas en AEMET. Si vais a entrar en el agua, tened en cuenta también los avisos costeros y las indicaciones de la playa.',
+      'Bij Los Lances voelen jullie de wind zodra jullie het open strand opgaan. Op een dag met windstoten voelt het in de straatjes achter de stadsmuren heel anders. Kijk bij AEMET naar de windrichting en windstoten voordat jullie bij Family & Surf vertrekken. Gaan jullie het water op, let dan ook op de kustwaarschuwingen en de aanwijzingen op het strand.',
+      'Vid Los Lances känner ni vinden så snart ni kommer ut på den öppna stranden. En dag med byar kan det kännas helt annorlunda i gränderna innanför stadsmuren. Titta på vindriktning och byvindar hos AEMET innan ni går från Family & Surf. Ska ni ut på vattnet, följ också kustvarningarna och anvisningarna vid stranden.'
+    ),
+    summary: l(
+      'Summer is usually dry and bright. In winter, rain and passing fronts are more common. The Levante comes from the east and the Poniente from the west. Even at the same air temperature, an afternoon on the open shore feels different from one in the sheltered streets of town.',
+      'Der Sommer ist meist trocken und hell. Im Winter kommen öfter Regen und durchziehende Fronten. Der Levante weht aus Osten, der Poniente aus Westen. Bei derselben Lufttemperatur kann sich ein Nachmittag am offenen Strand deutlich anders anfühlen als zwischen den Häusern der Altstadt.',
+      'El verano suele ser seco y luminoso. En invierno pasan más frentes y llueve con más frecuencia. El levante llega del este y el poniente, del oeste. Con la misma temperatura, una tarde en la playa abierta se siente de otra forma que entre las casas del casco antiguo.',
+      'De zomer is meestal droog en licht. In de winter komen er vaker regen en fronten langs. De Levante komt uit het oosten, de Poniente uit het westen. Bij dezelfde luchttemperatuur voelt een middag op het open strand anders dan tussen de huizen in de oude stad.',
+      'Sommaren är oftast torr och ljus. På vintern passerar fler fronter och det regnar oftare. Levante blåser från öster och Poniente från väster. Vid samma lufttemperatur kan en eftermiddag på den öppna stranden kännas annorlunda än mellan husen i gamla stan.'
+    ),
+    summaryItems: [
+      {
+        label: l('Local lens', 'Lokaler Fokus', 'Clave local', 'Lokale lens', 'Lokalt fokus'),
+        value: l(
+          'Strait · Atlantic · wind',
+          'Meerenge · Atlantik · Wind',
+          'Estrecho · Atlántico · viento',
+          'Straat · Atlantisch · wind',
+          'Sund · Atlanten · vind'
+        )
+      },
+      {
+        label: l('Wind names', 'Windnamen', 'Vientos', 'Windnamen', 'Vindnamn'),
+        value: l(
+          'Levante · Poniente',
+          'Levante · Poniente',
+          'Levante · Poniente',
+          'Levante · Poniente',
+          'Levante · Poniente'
+        )
+      },
+      {
+        label: l('Daily check', 'Tagescheck', 'Consulta diaria', 'Dagcheck', 'Dagskontroll'),
+        value: l(
+          'Forecast + wind',
+          'Vorhersage + Wind',
+          'Previsión + viento',
+          'Verwachting + wind',
+          'Prognos + vind'
+        )
+      }
+    ],
+    factorsTitle: l(
+      'The Strait makes wind part of ordinary travel planning',
+      'An der Meerenge gehört Wind zur normalen Reiseplanung',
+      'En el Estrecho, el viento forma parte de la planificación normal',
+      'Aan de Straat hoort wind bij gewone reisplanning',
+      'Vid sundet ingår vinden i vanlig reseplanering'
+    ),
+    factors: lp(
+      [
+        'Tarifa sits where Atlantic and Mediterranean contexts meet. The Strait helps explain a strongly maritime, exposed setting, but conditions still vary by day and place.',
+        'Levante is the easterly wind and Poniente the westerly name travellers hear most often. Neither name guarantees a fixed force, temperature or beach experience.'
+      ],
+      [
+        'Tarifa liegt im Übergang von atlantischem und mediterranem Kontext. Die Meerenge erklärt die maritime, exponierte Lage; die Bedingungen unterscheiden sich dennoch nach Tag und Ort.',
+        'Levante bezeichnet den Ostwind, Poniente den Westwind. Keiner der Namen garantiert feste Stärke, Temperatur oder Strandkomfort.'
+      ],
+      [
+        'Tarifa se sitúa entre contextos atlántico y mediterráneo. El Estrecho explica su exposición marítima, pero las condiciones varían según día y lugar.',
+        'Levante es el viento del este y Poniente el del oeste. Ningún nombre garantiza fuerza, temperatura o confort fijo.'
+      ],
+      [
+        'Tarifa ligt waar Atlantische en mediterrane context samenkomen. De Straat verklaart de maritieme blootstelling, maar omstandigheden verschillen per dag en plek.',
+        'Levante is de oostenwind en Poniente de westenwind. Geen van beide namen garandeert vaste kracht, temperatuur of strandcomfort.'
+      ],
+      [
+        'Tarifa ligger där atlantisk och mediterran kontext möts. Sundet förklarar det maritima, exponerade läget men förhållanden varierar mellan dagar och platser.',
+        'Levante är östvinden och Poniente västvinden. Inget namn garanterar fast styrka, temperatur eller strandkomfort.'
+      ]
+    ),
+    factorItems: [
+      {
+        title: l(
+          'Strait and Atlantic',
+          'Meerenge und Atlantik',
+          'Estrecho y Atlántico',
+          'Straat en Atlantische Oceaan',
+          'Sund och Atlanten'
+        ),
+        text: l(
+          'Passing systems, marine air and exposure create a more changeable feel than a temperature table alone suggests.',
+          'Durchziehende Systeme, Meeresluft und Exposition erzeugen mehr Wechsel, als eine Temperaturtabelle zeigt.',
+          'Sistemas, aire marino y exposición crean más variación de la que muestra una tabla térmica.',
+          'Fronten, zeelucht en blootstelling geven meer variatie dan een temperatuurtabel toont.',
+          'Fronter, havsluft och exponering ger mer variation än en temperaturtabell visar.'
+        )
+      },
+      {
+        title: l(
+          'Levante and Poniente',
+          'Levante und Poniente',
+          'Levante y Poniente',
+          'Levante en Poniente',
+          'Levante och Poniente'
+        ),
+        text: l(
+          'Direction matters to comfort, but strength and local shelter must be checked for the day.',
+          'Die Richtung prägt den Komfort; Stärke und örtlicher Schutz müssen tagesaktuell geprüft werden.',
+          'La dirección importa, pero fuerza y abrigo local deben comprobarse cada día.',
+          'Richting beïnvloedt comfort; kracht en lokale beschutting moeten actueel worden bekeken.',
+          'Riktningen påverkar komforten; styrka och lokalt skydd måste kontrolleras för dagen.'
+        )
+      },
+      {
+        title: l(
+          'General guide, not spot advice',
+          'Allgemeiner Guide, keine Spot-Beratung',
+          'Guía general, no consejo de spot',
+          'Algemene gids, geen spotadvies',
+          'Allmän guide, inget spotråd'
+        ),
+        text: l(
+          'Technical watersports and beach-safety decisions belong with current specialist information.',
+          'Technische Wassersport- und Sicherheitsentscheidungen gehören zu aktuellen Spezialinformationen.',
+          'Deporte acuático y seguridad requieren información técnica y actual.',
+          'Technische watersport- en veiligheidskeuzes horen bij actuele specialistische informatie.',
+          'Tekniska vattensport- och säkerhetsbeslut hör till aktuell specialistinformation.'
+        )
+      }
+    ],
+    seasonNotes: [
+      l(
+        'Longer days and mixed conditions suit flexible combinations of town, coast and landscape.',
+        'Längere Tage und gemischte Bedingungen eignen sich für flexible Kombinationen aus Ort, Küste und Landschaft.',
+        'Días largos y condiciones mixtas para combinar con flexibilidad pueblo, costa y paisaje.',
+        'Langere dagen en gemengde omstandigheden voor flexibele combinaties van stad, kust en landschap.',
+        'Längre dagar och blandade förhållanden för flexibla kombinationer av stad, kust och landskap.'
+      ),
+      l(
+        'Dry and bright, with sun and wind both central to beach comfort.',
+        'Trocken und hell; für den Strandkomfort zählen Sonne und Wind gemeinsam.',
+        'Seco y luminoso, con sol y viento juntos en el confort de playa.',
+        'Droog en helder, met zon en wind samen bepalend voor strandcomfort.',
+        'Torrt och ljust, med både sol och vind centrala för strandkomfort.'
+      ),
+      l(
+        'September may still feel summery before rain and Atlantic variability become more prominent.',
+        'September kann sommerlich bleiben, bevor Regen und atlantische Wechselhaftigkeit zunehmen.',
+        'Septiembre puede seguir veraniego antes de aumentar lluvia y variabilidad atlántica.',
+        'September kan zomers blijven voordat regen en Atlantische wisselvalligheid toenemen.',
+        'September kan kännas somrig innan regn och atlantisk variation ökar.'
+      ),
+      l(
+        'Mild in coastal terms, but more exposed to rain, fronts and changing wind.',
+        'Für Küstenverhältnisse mild, aber stärker von Regen, Fronten und Windwechseln geprägt.',
+        'Suave para la costa, pero más expuesto a lluvia, frentes y cambios de viento.',
+        'Mild voor de kust, maar meer blootgesteld aan regen, fronten en veranderende wind.',
+        'Milt för kusten, men mer utsatt för regn, fronter och växlande vind.'
+      )
+    ],
+    intentNotes: [
+      l(
+        'Summer’s dry, bright rhythm gives you long hours between beach and town. Check the current wind first, then choose the shore whose shelter suits the day.',
+        'Der trockene, helle Sommerrhythmus schenkt euch lange Stunden zwischen Strand und Ort. Prüft zuerst den aktuellen Wind und wählt dann den Küstenabschnitt, dessen Schutz zum Tag passt.',
+        'El ritmo seco y luminoso del verano ofrece muchas horas entre playa y pueblo. Consultad primero el viento actual y elegid después la costa cuyo abrigo encaje con el día.',
+        'Het droge, lichte zomerritme geeft jullie lange uren tussen strand en stad. Bekijk eerst de actuele wind en kies daarna de kust waarvan de beschutting bij de dag past.',
+        'Sommarens torra, ljusa rytm ger er långa timmar mellan strand och stad. Kontrollera dagens vind först och välj sedan den kuststräcka vars skydd passar dagen.'
+      ),
+      l(
+        'Spring and autumn invite days that move between old town, coast and landscape. Keeping those options interchangeable turns changing wind into a choice rather than a disruption.',
+        'Frühling und Herbst laden zu Tagen zwischen Altstadt, Küste und Landschaft ein. Wenn diese Optionen austauschbar bleiben, wird wechselnder Wind zur Wahl statt zur Störung.',
+        'Primavera y otoño invitan a pasar del casco antiguo a la costa y al paisaje. Mantener esas opciones intercambiables convierte el cambio de viento en una elección, no en una interrupción.',
+        'Lente en herfst nodigen uit tot dagen tussen oude stad, kust en landschap. Als die opties uitwisselbaar blijven, wordt veranderende wind een keuze in plaats van een onderbreking.',
+        'Vår och höst bjuder in till dagar mellan gamla stan, kusten och landskapet. När alternativen kan byta plats blir växlande vind ett val i stället för ett avbrott.'
+      ),
+      l(
+        'Outside peak summer, Tarifa’s quieter streets leave room for a slow lunch, a walk by the walls and an evening together; let the forecast decide which comes first.',
+        'Außerhalb des Hochsommers lassen Tarifas ruhigere Gassen Raum für einen langen Lunch, einen Weg an der Mauer und einen gemeinsamen Abend; die Vorhersage bestimmt nur die Reihenfolge.',
+        'Fuera del verano punta, las calles tranquilas de Tarifa dejan espacio para un almuerzo largo, un paseo junto a la muralla y una tarde juntos; la previsión solo decide el orden.',
+        'Buiten hoogzomer laten Tarifas rustigere straten ruimte voor een lange lunch, een wandeling langs de muren en een avond samen; de verwachting bepaalt alleen de volgorde.',
+        'Utanför högsommaren ger Tarifas lugnare gator utrymme för en lång lunch, en promenad längs murarna och en kväll tillsammans; prognosen avgör bara ordningen.'
+      ),
+      l(
+        'A longer winter stay brings everyday Tarifa into view. The dedicated guide helps you choose home comfort and routines while flexible days follow fronts and clearer intervals.',
+        'Ein längerer Winteraufenthalt zeigt euch Tarifas Alltag. Der eigene Guide hilft bei Wohnkomfort und Routinen, während flexible Tage den Fronten und helleren Phasen folgen.',
+        'Una estancia larga en invierno descubre la Tarifa cotidiana. La guía específica ayuda con el confort de la vivienda y las rutinas mientras los días flexibles siguen los frentes y los claros.',
+        'Een langer winterverblijf brengt het dagelijkse Tarifa in beeld. De aparte gids helpt met wooncomfort en routines, terwijl flexibele dagen fronten en heldere perioden volgen.',
+        'En längre vintervistelse visar vardagens Tarifa. Den särskilda guiden hjälper er med boendekomfort och rutiner medan flexibla dagar följer fronter och klarare perioder.'
+      )
+    ],
+    practical: lp(
+      [
+        'In gusty weather there is an easy walk back from the southern end of Los Lances through La Marina. Once you are home, you can make lunch and see if the wind eases later.',
+        'If you want to stay in town, you can go through the Puerta de Jerez and spend some time in the lanes. For a particular meal, look at the restaurant’s kitchen hours before you set out.'
+      ],
+      [
+        'Bei Böen kommt ihr vom südlichen Ende von Los Lances über La Marina schnell zurück. Daheim könnt ihr etwas kochen und später schauen, ob der Wind nachlässt.',
+        'Wenn ihr lieber im Ort bleibt, geht ihr durch die Puerta de Jerez und könnt euch in den Gassen Zeit lassen. Wenn ihr in einem bestimmten Lokal essen möchtet, schaut vor dem Losgehen auf dessen Küchenzeiten.'
+      ],
+      [
+        'Si hay rachas, desde el extremo sur de Los Lances podéis volver a pie por La Marina. Ya en casa podéis preparar algo y ver si el viento baja más tarde.',
+        'Si os quedáis en el pueblo, podéis entrar por la Puerta de Jerez y pasear por las calles sin prisa. Si os apetece comer en un local concreto, mirad su horario de cocina antes de salir.'
+      ],
+      [
+        'Bij windstoten lopen jullie vanaf de zuidkant van Los Lances via La Marina terug. Thuis kunnen jullie iets koken en later kijken of de wind afneemt.',
+        'Blijven jullie liever in de stad, ga dan door de Puerta de Jerez en wandel rustig door de straatjes. Willen jullie ergens specifiek eten, kijk dan voor vertrek wanneer de keuken open is.'
+      ],
+      [
+        'Vid byvindar går ni lätt tillbaka från södra delen av Los Lances genom La Marina. Väl hemma kan ni laga något och se om vinden mojnar senare.',
+        'Stannar ni hellre i stan kan ni gå genom Puerta de Jerez och ta det lugnt i gränderna. Vill ni äta på ett visst ställe, titta på kökets öppettider innan ni går.'
+      ]
+    ),
+    closingTitle: l(
+      'Shelter is a question of address',
+      'Windschatten ist eine Frage der Adresse',
+      'El abrigo es cuestión de dirección',
+      'Beschutting is een kwestie van adres',
+      'Lä är en fråga om adress'
+    ),
+    closingBody: l(
+      'At our Family & Surf apartment you have a covered balcony overlooking the Atlantic. On a windy day you are close enough to Los Lances to go back when the weather eases.',
+      'Bei Family & Surf habt ihr einen überdachten Balkon mit Blick auf den Atlantik. Wenn es windig ist, seid ihr nah genug an Los Lances, um später zurückzugehen, sobald es ruhiger wird.',
+      'En Family & Surf tenéis un balcón cubierto con vistas al Atlántico. Si sopla el viento, Los Lances queda lo bastante cerca como para volver andando cuando amaine.',
+      'Bij Family & Surf hebben jullie een overdekt balkon met uitzicht over de Atlantische Oceaan. Op een winderige dag is Los Lances dichtbij genoeg om later terug te lopen als het rustiger wordt.',
+      'På Family & Surf har ni en balkong under tak med utsikt över Atlanten. På en blåsig dag är Los Lances nära nog för att gå tillbaka när vädret lugnar sig.'
+    ),
+    sourceText: l(
+      'The monthly figures are long-term averages from Climate-Data.org. For the wind on your dates, AEMET gives the direction, gusts and coastal warnings separately.',
+      'Die Monatswerte sind langjährige Mittelwerte von Climate-Data.org. Für eure Reisetage zeigt AEMET Windrichtung, Böen und Küstenwarnungen gesondert an.',
+      'Los datos mensuales son medias de varios años de Climate-Data.org. Para las fechas de vuestro viaje, AEMET indica por separado la dirección, las rachas y los avisos costeros.',
+      'De maandcijfers zijn langjarige gemiddelden van Climate-Data.org. Voor jullie reisdata toont AEMET de windrichting, windstoten en kustwaarschuwingen afzonderlijk.',
+      'Månadsvärdena är långtidsmedel från Climate-Data.org. För era resedatum visar AEMET separat vindriktning, byvindar och kustvarningar.'
+    )
   }
-};
+} as const;
 
 const dailyLifeTokens: Record<WeatherDestination, LinkToken> = {
   frigiliana: 'frigiliana_daily_life',
@@ -578,7 +1068,7 @@ function getDestinationLiveForecast(
 
 export function getWeatherAuthorityContent(destination: WeatherDestination, lang: AmaraLanguage): WeatherAuthorityContent {
   const common = shared[lang];
-  const profile = profiles[destination][lang];
+  const profile: DestinationLocale = resolveLocale(profiles[destination], lang);
   const place = weatherDestinationNames[destination];
   const links: WeatherAuthorityContent['sources']['links'] = [
     { label: `Climate-Data.org · ${place}`, text: common.modelSourceText, href: climateDataSourceUrls[destination] },
@@ -851,7 +1341,7 @@ export function getWeatherSeo(destination: WeatherDestination): AmaraAuthoringSe
     article,
     languages: Object.fromEntries((['en', 'de', 'es', 'nl', 'sv'] as AmaraLanguage[]).map((lang) => [lang, {
       title: shared[lang].seoTitle(place),
-      description: profiles[destination][lang].description,
+      description: profiles[destination].description[lang],
       robots: 'index, follow',
       canonical: 'auto'
     }])) as AmaraAuthoringSeo['languages']
