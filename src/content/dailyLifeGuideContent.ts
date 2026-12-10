@@ -1,3 +1,4 @@
+import { resolveLocale, type LocalizedText, type LocalizedTextList } from '../types/content';
 import type { LinkToken } from '../lib/linkResolver';
 import { getLocationGuideTopicLabels } from '../lib/location/locationGuideTopics';
 import type { LocationGuideIconName } from '../components/location/locationGuideIconContract';
@@ -76,7 +77,7 @@ const urls = {
   frigilianaHealth: 'https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/el-sas/servicios-y-centros/informacion-por-centros/23954',
   nerjaShopping: 'https://www.aldi.es/encuentra-tu-supermercado/nerja/avenida-alcalde-antonio-villasclaras-5/4374698.html',
   nerjaHealth: 'https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/el-sas/servicios-y-centros/informacion-por-centros/24887',
-  tarifaShopping: 'https://tutienda.dia.es/buscador-tiendas/cadiz/tarifa',
+  tarifaShopping: 'https://www.dia.es/tiendas/buscador-tiendas/cadiz/tarifa',
   tarifaHealth: 'https://www.sspa.juntadeandalucia.es/servicioandaluzdesalud/el-sas/servicios-y-centros/informacion-por-centros/24526'
 };
 const relatedTokens: Record<DailyLifeDestination, [LinkToken, LinkToken, LinkToken]> = {
@@ -85,13 +86,199 @@ const relatedTokens: Record<DailyLifeDestination, [LinkToken, LinkToken, LinkTok
   tarifa: ['tarifa_food_evening_life', 'tarifa_experience_hub', 'tarifa_beaches_authority']
 };
 
+const l = (en: string, de: string, es: string, nl: string, sv: string): LocalizedText =>
+  ({ en, de, es, nl, sv });
+
+const lp = (en: string[], de: string[], es: string[], nl: string[], sv: string[]): LocalizedTextList =>
+  ({ en, de, es, nl, sv });
+
 const labels = {
-  en: { healthClosingTitle: 'If something comes up, message us', healthClosingBody: 'Pharmacy, doctor or hospital: we know the way locally and will help you on, by WhatsApp.', nav: 'Daily life & essentials', host: 'What this means at AMARA', shop: 'Groceries & self-catering', health: 'Pharmacy & medical help', good: 'Good to know', guide: 'Detailed and current information on this is available to our booked guests in the guest guide.', medicalGuide: 'Direct phone and map links and the emergency information for your stay are available to our booked guests in the guest guide.', note: 'If an opening time decides your day, ask us beforehand.', updated: 'As of October 2026', related: 'Keep reading', relatedTitle: 'Eating out, markets and what else there is', food: 'Food, breakfast & evenings', foodText: 'Discover where we like to eat, linger and start the day.', discover: 'Markets & experiences', discoverText: 'Weekly markets are an experience, not a supermarket substitute.', more: 'More holiday ideas', moreText: 'Continue with beaches and local experiences.', source: 'Explore further', sourceTitle: 'Links to look into it yourself', sourceIntro: 'Routes and tips come from us, addresses and numbers from operators and authorities.', checked: 'As of October 2026', closing: 'Your holiday, your rhythm', closingTitle: 'Cook one evening, eat out the next', closingBody: 'Breakfast on the terrace or balcony, lunch at a chiringuito or dinner in town: **you choose what feels right that day**.', availability: 'Check availability', location: 'Explore the location', onThisPage: 'On this page' },
-  de: { healthClosingTitle: 'Wenn etwas ist, schreibt uns', healthClosingBody: 'Apotheke, Arzt oder Krankenhaus: Wir kennen die Wege vor Ort und helfen euch weiter, per WhatsApp.', nav: 'Alltag & Versorgung', host: 'Was bedeutet das bei AMARA?', shop: 'Einkaufen & Selbstversorgung', health: 'Apotheke & medizinische Hilfe', good: 'Gut zu wissen', guide: 'Ausführliche und aktuelle Informationen hierzu stellen wir unseren gebuchten Gästen im Gästeguide zur Verfügung.', medicalGuide: 'Direkte Telefon- und Kartenlinks sowie die für eure Unterkunft relevanten Notfallinformationen stellen wir unseren gebuchten Gästen im Gästeguide zur Verfügung.', note: 'Wenn eine Öffnungszeit euren Tag entscheidet, fragt uns vorher.', updated: 'Stand Oktober 2026', related: 'Weiterlesen', relatedTitle: 'Essen gehen, Märkte und was es sonst gibt', food: 'Essen, Frühstück & Abende', foodText: 'Entdeckt die Orte, an denen wir selbst gerne essen und in den Tag starten.', discover: 'Märkte & Erlebnisse', discoverText: 'Wochenmärkte sind ein Erlebnis und kein Ersatz für den Supermarkt.', more: 'Mehr Urlaubsideen', moreText: 'Weiter zu Stränden und lokalen Erlebnissen.', source: 'Mehr erfahren', sourceTitle: 'Weiterführende Links', sourceIntro: 'Wege und Tipps kommen von uns, Adressen und Nummern von Betreibern und Behörden.', checked: 'Stand Oktober 2026', closing: 'Euer Urlaub, euer Rhythmus', closingTitle: 'Einen Abend kochen, den nächsten essen gehen', closingBody: 'Frühstück auf Terrasse oder Balkon, Mittagessen im Chiringuito oder ein Abend im Ort: **Ihr entscheidet, was an diesem Tag zu euch passt**.', availability: 'Verfügbarkeit prüfen', location: 'Den Standort entdecken', onThisPage: 'Auf dieser Seite' },
-  es: { healthClosingTitle: 'Si pasa algo, escribidnos', healthClosingBody: 'Farmacia, médico u hospital: conocemos los caminos aquí y os ayudamos, por WhatsApp.', nav: 'Vida diaria y servicios', host: '¿Qué significa esto en AMARA?', shop: 'Compras y cocina propia', health: 'Farmacia y asistencia médica', good: 'Conviene saberlo', guide: 'La información detallada y actual sobre esto la ponemos a disposición de nuestros huéspedes con reserva en la guía del huésped.', medicalGuide: 'Los enlaces directos de teléfono y mapa y la información de emergencia de vuestro alojamiento los ponemos a disposición de nuestros huéspedes con reserva en la guía del huésped.', note: 'Si un horario decide vuestro día, preguntadnos antes.', updated: 'Actualizado en octubre de 2026', related: 'Seguir leyendo', relatedTitle: 'Comer fuera, mercados y qué más hay', food: 'Comer, desayunar y salir', foodText: 'Descubrid dónde nos gusta comer y empezar el día.', discover: 'Mercados y experiencias', discoverText: 'Los mercadillos son una experiencia, no sustituyen al supermercado.', more: 'Más ideas de vacaciones', moreText: 'Continuad con playas y experiencias locales.', source: 'Explorar más', sourceTitle: 'Enlaces para saber más', sourceIntro: 'Los caminos y consejos son nuestros, las direcciones y números de operadores y administraciones.', checked: 'Actualizado en octubre de 2026', closing: 'Vuestras vacaciones, vuestro ritmo', closingTitle: 'Una noche cocináis, la siguiente salís', closingBody: 'Desayunar en la terraza o el balcón, comer en un chiringuito o salir a cenar: **vosotros decidís qué os apetece ese día**.', availability: 'Comprobar disponibilidad', location: 'Descubrir el destino', onThisPage: 'En esta página' },
-  nl: { healthClosingTitle: 'Als er iets is, stuur ons een bericht', healthClosingBody: 'Apotheek, arts of ziekenhuis: wij kennen de wegen ter plaatse en helpen je verder, via WhatsApp.', nav: 'Dagelijks leven & voorzieningen', host: 'Wat betekent dit bij AMARA?', shop: 'Boodschappen & zelf koken', health: 'Apotheek & medische hulp', good: 'Goed om te weten', guide: 'Uitgebreide en actuele informatie hierover stellen we onze geboekte gasten in de gastengids ter beschikking.', medicalGuide: 'Directe telefoon- en kaartlinks en de nood-informatie voor jullie verblijf stellen we onze geboekte gasten in de gastengids ter beschikking.', note: 'Als een openingstijd je dag bepaalt, vraag het ons van tevoren.', updated: 'Stand oktober 2026', related: 'Verder lezen', relatedTitle: 'Uit eten, markten en wat er verder is', food: 'Eten, ontbijten & uitgaan', foodText: 'Ontdek waar wij graag eten en de dag beginnen.', discover: 'Markten & belevenissen', discoverText: 'Weekmarkten zijn een belevenis, geen vervanging voor de supermarkt.', more: 'Meer vakantie-ideeën', moreText: 'Ga verder naar stranden en lokale belevenissen.', source: 'Meer ontdekken', sourceTitle: 'Links om zelf verder te kijken', sourceIntro: 'Wegen en tips komen van ons, adressen en nummers van exploitanten en overheden.', checked: 'Stand oktober 2026', closing: 'Jullie vakantie, jullie ritme', closingTitle: 'De ene avond koken, de volgende uit eten', closingBody: 'Ontbijten op het terras of balkon, lunchen bij een chiringuito of uit eten: **jullie kiezen waar die dag behoefte aan is**.', availability: 'Beschikbaarheid bekijken', location: 'Ontdek de locatie', onThisPage: 'Op deze pagina' },
-  sv: { healthClosingTitle: 'Om något händer, skriv till oss', healthClosingBody: 'Apotek, läkare eller sjukhus: vi känner vägarna på plats och hjälper er vidare, via WhatsApp.', nav: 'Vardag & service', host: 'Vad betyder det på AMARA?', shop: 'Matinköp & självhushåll', health: 'Apotek & medicinsk hjälp', good: 'Bra att veta', guide: 'Utförlig och aktuell information om detta finns för våra bokade gäster i gästguiden.', medicalGuide: 'Direkta telefon- och kartlänkar och nödinformationen för ert boende finns för våra bokade gäster i gästguiden.', note: 'Om en öppettid avgör er dag, fråga oss i förväg.', updated: 'Uppdaterad oktober 2026', related: 'Läs vidare', relatedTitle: 'Äta ute, marknader och vad mer som finns', food: 'Mat, frukost & kvällar', foodText: 'Upptäck var vi gärna äter och börjar dagen.', discover: 'Marknader & upplevelser', discoverText: 'Veckomarknader är en upplevelse, inte en ersättning för mataffären.', more: 'Fler semesteridéer', moreText: 'Fortsätt till stränder och lokala upplevelser.', source: 'Utforska mer', sourceTitle: 'Länkar för att läsa vidare', sourceIntro: 'Vägar och tips kommer från oss, adresser och nummer från operatörer och myndigheter.', checked: 'Uppdaterad oktober 2026', closing: 'Er semester, er rytm', closingTitle: 'Laga mat en kväll, ät ute nästa', closingBody: 'Frukost på terrassen eller balkongen, lunch på en chiringuito eller middag på stan: **ni väljer vad som känns rätt just den dagen**.', availability: 'Kontrollera tillgänglighet', location: 'Upptäck platsen', onThisPage: 'På den här sidan' }
-} satisfies Record<AmaraLanguage, Record<string, string>>;
+  healthClosingTitle: l(
+    'Directions from your accommodation',
+    'Wege ab eurer Unterkunft',
+    'Cómo llegar desde vuestro alojamiento',
+    'De route vanaf jullie verblijf',
+    'Hitta från ert boende'
+  ),
+  healthClosingBody: l(
+    'If you want directions to a pharmacy or to the health centre for an appointment, message us and we can send you the address or a map link.',
+    'Wenn ihr für einen Termin den Weg zum Gesundheitszentrum sucht oder eine Apotheke finden möchtet, schreibt uns. Wir können euch die Adresse oder den Kartenlink schicken.',
+    'Si necesitáis llegar a una cita o encontrar una farmacia, escribidnos. Podemos enviaros la dirección o el enlace al mapa.',
+    'Zoeken jullie de weg naar een afspraak of een apotheek, stuur ons dan een bericht. We kunnen jullie het adres of een link naar de kaart sturen.',
+    'Om ni vill hitta till ett bokat besök eller till ett apotek, skriv till oss. Vi kan skicka adressen eller en kartlänk.'
+  ),
+  nav: l(
+    'Daily life & essentials',
+    'Alltag & Versorgung',
+    'Vida diaria y servicios',
+    'Dagelijks leven & voorzieningen',
+    'Vardag & service'
+  ),
+  host: l(
+    'From our door',
+    'Von unserer Haustür',
+    'Desde nuestra puerta',
+    'Vanaf onze voordeur',
+    'Från vår port'
+  ),
+  shop: l(
+    'Groceries & self-catering',
+    'Einkaufen & Selbstversorgung',
+    'Compras y cocina propia',
+    'Boodschappen & zelf koken',
+    'Matinköp & självhushåll'
+  ),
+  health: l(
+    'Pharmacy & medical help',
+    'Apotheke & medizinische Hilfe',
+    'Farmacia y asistencia médica',
+    'Apotheek & medische hulp',
+    'Apotek & medicinsk hjälp'
+  ),
+  good: l('Good to know', 'Gut zu wissen', 'Conviene saberlo', 'Goed om te weten', 'Bra att veta'),
+  guide: l(
+    'Detailed and current information on this is available to our booked guests in the guest guide.',
+    'Ausführliche und aktuelle Informationen hierzu stellen wir unseren gebuchten Gästen im Gästeguide zur Verfügung.',
+    'La información detallada y actual sobre esto la ponemos a disposición de nuestros huéspedes con reserva en la guía del huésped.',
+    'Uitgebreide en actuele informatie hierover stellen we onze geboekte gasten in de gastengids ter beschikking.',
+    'Utförlig och aktuell information om detta finns för våra bokade gäster i gästguiden.'
+  ),
+  medicalGuide: l(
+    'The guest guide contains the address of your accommodation and phone and map links for your stay.',
+    'Im Gästeguide findet ihr die Adresse eurer Unterkunft sowie Telefon- und Kartenlinks für euren Aufenthalt.',
+    'En la guía del huésped tenéis la dirección de vuestro alojamiento y los enlaces de teléfono y mapa para vuestra estancia.',
+    'In de gastengids staan het adres van jullie verblijf en de telefoon- en kaartlinks voor jullie verblijf.',
+    'I gästguiden finns adressen till ert boende och telefon- och kartlänkar för vistelsen.'
+  ),
+  note: l(
+    'For Sundays and holidays, look up the hours for the shop you are going to.',
+    'Für Sonntage und Feiertage gelten die Öffnungszeiten der jeweiligen Filiale.',
+    'Para domingos y festivos, mirad el horario del comercio concreto.',
+    'Bekijk voor zon- en feestdagen de tijden van de winkel waar jullie heen willen.',
+    'På söndagar och helgdagar, titta på tiderna för just er butik.'
+  ),
+  updated: l(
+    'As of October 2026',
+    'Stand Oktober 2026',
+    'Actualizado en octubre de 2026',
+    'Stand oktober 2026',
+    'Uppdaterad oktober 2026'
+  ),
+  related: l('Keep reading', 'Weiterlesen', 'Seguir leyendo', 'Verder lezen', 'Läs vidare'),
+  relatedTitle: l(
+    'Eating out, markets and what else there is',
+    'Essen gehen, Märkte und was es sonst gibt',
+    'Comer fuera, mercados y qué más hay',
+    'Uit eten, markten en wat er verder is',
+    'Äta ute, marknader och vad mer som finns'
+  ),
+  food: l(
+    'Food, breakfast & evenings',
+    'Essen, Frühstück & Abende',
+    'Comer, desayunar y salir',
+    'Eten, ontbijten & uitgaan',
+    'Mat, frukost & kvällar'
+  ),
+  foodText: l(
+    'Discover where we like to eat, linger and start the day.',
+    'Entdeckt die Orte, an denen wir selbst gerne essen und in den Tag starten.',
+    'Descubrid dónde nos gusta comer y empezar el día.',
+    'Ontdek waar wij graag eten en de dag beginnen.',
+    'Upptäck var vi gärna äter och börjar dagen.'
+  ),
+  discover: l(
+    'Markets & experiences',
+    'Märkte & Erlebnisse',
+    'Mercados y experiencias',
+    'Markten & belevenissen',
+    'Marknader & upplevelser'
+  ),
+  discoverText: l(
+    'Weekly markets are an experience, not a supermarket substitute.',
+    'Wochenmärkte sind ein Erlebnis und kein Ersatz für den Supermarkt.',
+    'Los mercadillos son una experiencia, no sustituyen al supermercado.',
+    'Weekmarkten zijn een belevenis, geen vervanging voor de supermarkt.',
+    'Veckomarknader är en upplevelse, inte en ersättning för mataffären.'
+  ),
+  more: l(
+    'More holiday ideas',
+    'Mehr Urlaubsideen',
+    'Más ideas de vacaciones',
+    'Meer vakantie-ideeën',
+    'Fler semesteridéer'
+  ),
+  moreText: l(
+    'Continue with beaches and local experiences.',
+    'Weiter zu Stränden und lokalen Erlebnissen.',
+    'Continuad con playas y experiencias locales.',
+    'Ga verder naar stranden en lokale belevenissen.',
+    'Fortsätt till stränder och lokala upplevelser.'
+  ),
+  source: l('Explore further', 'Mehr erfahren', 'Explorar más', 'Meer ontdekken', 'Utforska mer'),
+  sourceTitle: l(
+    'Where the details come from',
+    'Woher die Angaben kommen',
+    'De dónde salen los datos',
+    'Waar de gegevens vandaan komen',
+    'Var uppgifterna kommer ifrån'
+  ),
+  sourceIntro: l(
+    'Routes and tips come from us, addresses and numbers from operators and authorities.',
+    'Wege und Tipps kommen von uns, Adressen und Nummern von Betreibern und Behörden.',
+    'Los caminos y consejos son nuestros, las direcciones y números de operadores y administraciones.',
+    'Wegen en tips komen van ons, adressen en nummers van exploitanten en overheden.',
+    'Vägar och tips kommer från oss, adresser och nummer från operatörer och myndigheter.'
+  ),
+  checked: l(
+    'As of October 2026',
+    'Stand Oktober 2026',
+    'Actualizado en octubre de 2026',
+    'Stand oktober 2026',
+    'Uppdaterad oktober 2026'
+  ),
+  closing: l(
+    'Your holiday, your rhythm',
+    'Euer Urlaub, euer Rhythmus',
+    'Vuestras vacaciones, vuestro ritmo',
+    'Jullie vakantie, jullie ritme',
+    'Er semester, er rytm'
+  ),
+  closingTitle: l(
+    'Cook one evening, eat out the next',
+    'Einen Abend kochen, den nächsten essen gehen',
+    'Una noche cocináis, la siguiente salís',
+    'De ene avond koken, de volgende uit eten',
+    'Laga mat en kväll, ät ute nästa'
+  ),
+  closingBody: l(
+    'Breakfast on the terrace or balcony, lunch at a chiringuito or dinner in town: **you choose what feels right that day**.',
+    'Frühstück auf Terrasse oder Balkon, Mittagessen im Chiringuito oder ein Abend im Ort: **Ihr entscheidet, was an diesem Tag zu euch passt**.',
+    'Desayunar en la terraza o el balcón, comer en un chiringuito o salir a cenar: **vosotros decidís qué os apetece ese día**.',
+    'Ontbijten op het terras of balkon, lunchen bij een chiringuito of uit eten: **jullie kiezen waar die dag behoefte aan is**.',
+    'Frukost på terrassen eller balkongen, lunch på en chiringuito eller middag på stan: **ni väljer vad som känns rätt just den dagen**.'
+  ),
+  availability: l(
+    'Check availability',
+    'Verfügbarkeit prüfen',
+    'Comprobar disponibilidad',
+    'Beschikbaarheid bekijken',
+    'Kontrollera tillgänglighet'
+  ),
+  location: l(
+    'Explore the location',
+    'Den Standort entdecken',
+    'Descubrir el destino',
+    'Ontdek de locatie',
+    'Upptäck platsen'
+  ),
+  onThisPage: l(
+    'On this page',
+    'Auf dieser Seite',
+    'En esta página',
+    'Op deze pagina',
+    'På den här sidan'
+  )
+} as const;
 
 interface RawSection { title: string; intro: string[]; localTitle: string; local: string[]; amaraTitle: string; amara: string[] }
 interface RawLocale {
@@ -99,76 +286,974 @@ interface RawLocale {
   shop: RawSection; health: RawSection; good: RawSection; mobility: string;
 }
 
-const raw: Record<DailyLifeDestination, Record<AmaraLanguage, RawLocale>> = {
+const raw = {
   frigiliana: {
-    en: {
-      title: 'The freedom to enjoy Frigiliana your way', standfirst: 'Frigiliana is made for long lunches and evenings in the village. And some days, the nicest plan is **fresh bread, coffee and breakfast at your own AMARA home**.',
-      factLabels: ['Closest shop', 'Our bakery', 'Large arrival shop', 'Medical route'], facts: ['Silvia, a few steps away', 'Panadería Manolo', 'Lidl in upper Nerja', 'Nerja, then Vélez-Málaga'],
-      shop: { title: 'Eating out is part of the holiday. So is choosing not to.', intro: ['Our food guides share where we like to eat. At AMARA you can also breakfast on the terrace, pack for the beach or make an easy dinner.'], localTitle: 'Small shops cover normal holiday needs', local: ['Frigiliana has several food shops and EROSKI/city in the **newer part of the village**, with **García Berroa** another option. For regional products — miel de caña and Moscatel wine from the terreno — **Tienda Bodega El Lagar** on Calle Real is worth the stop. Nerja adds Lidl, Aldi and Mercadona for a larger shop.', 'In summer the supermarkets are open on Sundays too; outside the season and on public holidays the hours are shorter.'], amaraTitle: 'For small things we walk; for the big shop we stop in Nerja', amara: ['We start with **Supermarket Silvia**: step outside, turn right and it is a few steps away. For bread we like **Panadería Manolo**, about four minutes along Calle Real with no stairs.', 'If you arrive late, shop at Lidl high in Nerja near the motorway before driving up. It is almost on your route and saves a second trip.'] },
-      health: { title: 'A simple route when you need help', intro: ['Most small holiday problems start with a pharmacy.'], localTitle: 'One village pharmacy, healthcare in Nerja', local: ['Frigiliana has **one village pharmacy** and its own primary-care **Consultorio Frigiliana** (Calle Príncipe de Asturias s/n, **+34 951 03 64 15**, appointments via Salud Responde **+34 955 54 50 60**), though the consultorio’s hours are limited. For fuller non-emergency public care you use the **Centro de Salud Nerja**, Calle Carlos Millón s/n — consultation hours via Salud Responde or directly at the centre (**+34 951 28 96 62**).', 'For urgent medical help without immediate danger to life, call **+34 951 03 14 37**. In a life-threatening medical emergency call **061**; **112** is the general emergency number. The nearest hospital is Hospital de La Axarquía in Vélez-Málaga.'], amaraTitle: 'The pharmacy is walkable; Nerja is a short drive', amara: ['The village pharmacy is reached along Calle Real toward the newer area. Centro de Salud Nerja is normally 10–15 minutes away by car.'] },
-      good: { title: 'Village convenience with Nerja as an easy extension', intro: ['Many everyday errands happen on foot while Nerja adds choice when needed.'], localTitle: 'You do not need a large supermarket every day', local: ['A bread walk, small village shops and one larger purchase on a Nerja or beach day make a relaxed combination.'], amaraTitle: 'Do the first big shop before driving up', amara: ['We shop in upper Nerja on arrival, then use Frigiliana’s local businesses during the stay.'] },
-      mobility: 'Daily essentials are walkable in Frigiliana; Nerja adds larger shops and medical care.'
+    title: l(
+      'The freedom to enjoy Frigiliana your way',
+      'Die Freiheit, Frigiliana auf eure Art zu genießen',
+      'La libertad de disfrutar Frigiliana a vuestra manera',
+      'De vrijheid om Frigiliana op jullie manier te beleven',
+      'Friheten att njuta av Frigiliana på ert sätt'
+    ),
+    standfirst: l(
+      'From our green door at Casa AMARA, turn right and it’s only a few steps to Silvia for milk or something for dinner. For bread, follow Calle Real to Panadería Manolo. The walk from our door takes about four minutes on streets without steps. For a larger shop there’s EROSKI/city in the newer part of Frigiliana, or you can stock up in Nerja on your way up from the coast.',
+      'Von unserer grünen Haustür in Casa AMARA geht ihr nach rechts und seid wenige Schritte später bei Silvia. Dort bekommt ihr Milch oder etwas fürs Abendessen. Für Brot geht ihr über die Calle Real zur Panadería Manolo, etwa vier Minuten zu Fuß ab unserer Haustür und ohne weitere Stufen. Für einen größeren Einkauf gibt es EROSKI/city im neueren Teil von Frigiliana. Kommt ihr von der Küste, könnt ihr auch in Nerja einkaufen, bevor ihr ins Dorf hochfahrt.',
+      'Desde nuestra puerta verde en Casa AMARA, girad a la derecha y a pocos pasos tenéis la tienda de Silvia para comprar leche o algo para cenar. Para el pan, seguid la calle Real hasta la Panadería Manolo. Desde nuestra puerta son unos cuatro minutos a pie, sin más escalones. Para una compra más grande está EROSKI/city en la parte nueva, o podéis comprar en Nerja antes de subir al pueblo.',
+      'Ga vanaf onze groene voordeur bij Casa AMARA naar rechts. Een paar stappen verder halen jullie bij Silvia melk of iets voor het avondeten. Voor brood lopen jullie via Calle Real naar Panadería Manolo, ongeveer vier minuten vanaf onze deur en zonder verdere treden. Voor grotere boodschappen is er EROSKI/city in het nieuwere deel van Frigiliana. Komen jullie van de kust, dan kunnen jullie in Nerja inslaan voordat jullie naar het dorp rijden.',
+      'Sväng höger utanför vår gröna port på Casa AMARA. Några steg bort kan ni köpa mjölk eller något till middagen hos Silvia. För bröd går ni längs Calle Real till Panadería Manolo, cirka fyra minuter från vår port utan fler trappsteg. För större inköp finns EROSKI/city i den nyare delen av Frigiliana. Kommer ni från kusten kan ni också handla i Nerja innan ni kör upp till byn.'
+    ),
+    factLabels: [
+      l(
+        'Closest shop',
+        'Nächster Laden',
+        'Tienda más cercana',
+        'Dichtstbijzijnde winkel',
+        'Närmaste butik'
+      ),
+      l('Our bakery', 'Unsere Bäckerei', 'Nuestra panadería', 'Onze bakker', 'Vårt bageri'),
+      l(
+        'Large arrival shop',
+        'Großeinkauf bei Anreise',
+        'Compra grande al llegar',
+        'Grote boodschap bij aankomst',
+        'Storhandling vid ankomst'
+      ),
+      l(
+        'Public health centre',
+        'Öffentliches Gesundheitszentrum',
+        'Centro público de salud',
+        'Openbaar gezondheidscentrum',
+        'Offentlig vårdmottagning'
+      )
+    ],
+    facts: [
+      l(
+        'Silvia, a few steps away',
+        'Silvia, wenige Schritte entfernt',
+        'Silvia, a pocos pasos',
+        'Silvia, op een paar stappen',
+        'Silvia, några steg bort'
+      ),
+      l(
+        'Panadería Manolo',
+        'Panadería Manolo',
+        'Panadería Manolo',
+        'Panadería Manolo',
+        'Panadería Manolo'
+      ),
+      l(
+        'Lidl in upper Nerja',
+        'Lidl oben in Nerja',
+        'Lidl en la parte alta de Nerja',
+        'Lidl boven in Nerja',
+        'Lidl högt upp i Nerja'
+      ),
+      l(
+        'Consultorio Frigiliana, Calle Príncipe de Asturias',
+        'Consultorio Frigiliana, Calle Príncipe de Asturias',
+        'Consultorio Frigiliana, calle Príncipe de Asturias',
+        'Consultorio Frigiliana, Calle Príncipe de Asturias',
+        'Consultorio Frigiliana, Calle Príncipe de Asturias'
+      )
+    ],
+    shop: {
+      title: l(
+        'Eating out is part of the holiday. So is choosing not to.',
+        'Essen gehen gehört zum Urlaub. Die Freiheit, es nicht zu müssen, auch.',
+        'Salir a comer forma parte de las vacaciones. Poder elegir no hacerlo, también.',
+        'Uit eten hoort bij vakantie. De vrijheid om dat niet te doen ook.',
+        'Att äta ute hör till semestern. Friheten att låta bli också.'
+      ),
+      intro: lp(
+        [
+          'At Lounis, Zaid and Maha you have a full kitchen. Farah has a kitchenette for coffee and a small breakfast. A few things from the village are enough for a morning at home before you head out.'
+        ],
+        [
+          'In Lounis, Zaid und Maha habt ihr eine voll ausgestattete Küche. In Farah gibt es eine Teeküche für Kaffee und ein kleines Frühstück. Mit ein paar Sachen aus dem Dorf könnt ihr euch daheim stärken, bevor ihr losgeht.'
+        ],
+        [
+          'En Lounis, Zaid y Maha tenéis una cocina completa. Farah cuenta con una pequeña cocina para preparar café y un desayuno sencillo. Con unas compras del pueblo podéis desayunar en casa antes de salir.'
+        ],
+        [
+          'Lounis, Zaid en Maha hebben een volledig uitgeruste keuken. In Farah is er een kitchenette voor koffie en een eenvoudig ontbijt. Met een paar boodschappen uit het dorp kunnen jullie thuis ontbijten voordat jullie op pad gaan.'
+        ],
+        [
+          'I Lounis, Zaid och Maha har ni fullt utrustat kök. Farah har ett pentry för kaffe och en enkel frukost. Med några saker från byn kan ni äta hemma innan ni går ut.'
+        ]
+      ),
+      localTitle: l(
+        'Small shops cover normal holiday needs',
+        'Kleine Geschäfte decken den normalen Urlaubsbedarf',
+        'Las tiendas pequeñas cubren la compra normal',
+        'Kleine winkels dekken normale vakantieboodschappen',
+        'Små butiker täcker semesterbehovet'
+      ),
+      local: lp(
+        [
+          'Frigiliana has several food shops and EROSKI/city in the **newer part of the village**, with **García Berroa** another option. For regional products — miel de caña and Moscatel wine from the terreno — **Tienda Bodega El Lagar** on Calle Real is worth the stop. Nerja adds Lidl, Aldi and Mercadona for a larger shop.',
+          'The hours differ from shop to shop on Sundays and holidays. If you arrive then, use the hours shown for the shop you are going to.'
+        ],
+        [
+          'Frigiliana hat mehrere Lebensmittelgeschäfte und EROSKI/city im **neuen Ortsteil**, dazu **García Berroa** als weitere Adresse. Für regionale Produkte – Miel de caña und Moscatel-Wein vom terreno – lohnt die **Tienda Bodega El Lagar** an der Calle Real. Für einen größeren Einkauf ergänzt Nerja die Auswahl mit Lidl, Aldi und Mercadona.',
+          'Sonntags und an Feiertagen gelten je nach Laden unterschiedliche Öffnungszeiten. Wenn ihr an einem solchen Tag ankommt, schaut vorher auf die Angaben der Filiale, zu der ihr fahren möchtet.'
+        ],
+        [
+          'Frigiliana tiene varias tiendas y EROSKI/city en la **parte nueva del pueblo**, y **García Berroa** como otra opción. Para productos de la tierra —miel de caña y vino moscatel del terreno— merece la parada la **Tienda Bodega El Lagar**, en la calle Real. Nerja amplía la oferta con Lidl, Aldi y Mercadona.',
+          'Los horarios cambian de una tienda a otra los domingos y festivos. Si llegáis uno de esos días, mirad antes el horario del comercio concreto.'
+        ],
+        [
+          'Frigiliana heeft verschillende winkels en EROSKI/city in het **nieuwe deel van het dorp**, met **García Berroa** als extra optie. Voor streekproducten — miel de caña en moscatelwijn van de terreno — is **Tienda Bodega El Lagar** aan de Calle Real de moeite waard. Nerja geeft meer keuze met Lidl, Aldi en Mercadona.',
+          'De openingstijden verschillen per winkel op zon- en feestdagen. Komen jullie op zo’n dag aan, kijk dan vooraf naar de tijden van de winkel waar jullie heen willen.'
+        ],
+        [
+          'Frigiliana har flera butiker och EROSKI/city i den **nya delen av byn**, med **García Berroa** som ytterligare ett alternativ. För lokala produkter – miel de caña och moscatelvin från terreno – är **Tienda Bodega El Lagar** på Calle Real värt ett stopp. Nerja kompletterar med Lidl, Aldi och Mercadona.',
+          'Öppettiderna skiljer sig mellan butikerna på söndagar och helgdagar. Kommer ni då, titta i förväg på tiderna för just den butik ni vill handla i.'
+        ]
+      ),
+      amaraTitle: l(
+        'For small things we walk; for the big shop we stop in Nerja',
+        'Für Kleinigkeiten gehen wir zu Fuß, für den Großeinkauf nach Nerja',
+        'Para lo pequeño vamos andando; para la compra grande, a Nerja',
+        'Voor kleine boodschappen lopen we; voor de grote gaan we naar Nerja',
+        'För småinköp går vi; för storhandling åker vi till Nerja'
+      ),
+      amara: lp(
+        [
+          'After buying bread or something for the fridge, you can get back along the lower lanes of the village. From Lounis, Zaid or Maha you can take breakfast straight out to your own terrace.',
+          'If you want groceries for the first evening, Lidl is one option in Nerja before you drive up to Frigiliana.'
+        ],
+        [
+          'Nach dem Einkauf kommt ihr über die unteren Gassen wieder nach Hause. In Lounis, Zaid und Maha könnt ihr das Frühstück gleich auf eure eigene Terrasse mitnehmen.',
+          'Für den ersten Abend könnt ihr zum Beispiel noch bei Lidl in Nerja einkaufen, bevor ihr nach Frigiliana hochfahrt.'
+        ],
+        [
+          'Al volver con el pan o la compra, podéis pasar por las calles bajas del pueblo. En Lounis, Zaid y Maha podéis llevar el desayuno directamente a vuestra terraza.',
+          'Para la primera noche, una opción es pasar por Lidl en Nerja antes de subir a Frigiliana.'
+        ],
+        [
+          'Met het brood en de boodschappen lopen jullie via de lagere straatjes terug naar huis. In Lounis, Zaid en Maha kunnen jullie het ontbijt meteen mee naar jullie eigen terras nemen.',
+          'Voor de eerste avond kunnen jullie bijvoorbeeld bij Lidl in Nerja boodschappen doen voordat jullie naar Frigiliana rijden.'
+        ],
+        [
+          'Med brödet och det ni har handlat går ni hem genom de nedre gränderna. På Lounis, Zaid och Maha kan ni bära ut frukosten direkt på er egen terrass.',
+          'För första kvällen kan ni till exempel handla på Lidl i Nerja innan ni kör upp till Frigiliana.'
+        ]
+      )
     },
-    de: {
-      title: 'Die Freiheit, Frigiliana auf eure Art zu genießen', standfirst: 'Frigiliana ist wie gemacht für lange Mittagessen und Abende im Dorf. Und manchmal ist der schönste Plan **frisches Brot, Kaffee und Frühstück im eigenen AMARA-Zuhause**.',
-      factLabels: ['Nächster Laden', 'Unsere Bäckerei', 'Großeinkauf bei Anreise', 'Medizinischer Weg'], facts: ['Silvia, wenige Schritte entfernt', 'Panadería Manolo', 'Lidl oben in Nerja', 'Nerja, dann Vélez-Málaga'],
-      shop: { title: 'Essen gehen gehört zum Urlaub. Die Freiheit, es nicht zu müssen, auch.', intro: ['Unsere Food-Guides zeigen, wo wir gerne essen. Bei AMARA könnt ihr genauso gut auf der Terrasse frühstücken, etwas für den Strand einpacken oder einfach selbst kochen.'], localTitle: 'Kleine Geschäfte decken den normalen Urlaubsbedarf', local: ['Frigiliana hat mehrere Lebensmittelgeschäfte und EROSKI/city im **neuen Ortsteil**, dazu **García Berroa** als weitere Adresse. Für regionale Produkte – Miel de caña und Moscatel-Wein vom terreno – lohnt die **Tienda Bodega El Lagar** an der Calle Real. Für einen größeren Einkauf ergänzt Nerja die Auswahl mit Lidl, Aldi und Mercadona.', 'Im Sommer haben die Supermärkte auch sonntags auf; außerhalb der Saison und an Feiertagen sind die Zeiten kürzer.'], amaraTitle: 'Für Kleinigkeiten gehen wir zu Fuß, für den Großeinkauf nach Nerja', amara: ['Wir beginnen beim **Supermarkt Silvia**: aus dem Haus, rechts und wenige Schritte später seid ihr da. Brot holen wir bei **Panadería Manolo**, etwa vier Minuten über die Calle Real und ohne Treppen.', 'Bei später Anreise kauft ihr am besten bei Lidl oben in Nerja nahe der Autobahn ein. Er liegt fast auf eurem Weg und erspart eine zweite Fahrt.'] },
-      health: { title: 'Ein klarer Weg, wenn ihr Hilfe braucht', intro: ['Bei den meisten kleinen Urlaubsproblemen hilft zuerst eine Apotheke.'], localTitle: 'Eine Apotheke im Dorf, medizinische Versorgung in Nerja', local: ['Frigiliana hat **eine Apotheke im Dorf** und ein eigenes **Consultorio Frigiliana** für die Grundversorgung (Calle Príncipe de Asturias s/n, **+34 951 03 64 15**, Termine über Salud Responde **+34 955 54 50 60**) – die Öffnungszeiten des Consultorio sind allerdings begrenzt. Für die umfassendere öffentliche Versorgung ohne Notfall nutzt ihr das **Centro de Salud Nerja**, Calle Carlos Millón s/n – Sprechzeiten über Salud Responde oder direkt im Zentrum (**+34 951 28 96 62**).', 'Für dringende medizinische Hilfe ohne unmittelbare Lebensgefahr wählt ihr **+34 951 03 14 37**. Bei einem lebensbedrohlichen medizinischen Notfall ruft ihr **061** an; **112** ist die allgemeine Notrufnummer. Das nächste Krankenhaus ist das Hospital de La Axarquía in Vélez-Málaga.'], amaraTitle: 'Die Apotheke erreicht ihr zu Fuß, Nerja in kurzer Fahrt', amara: ['Zur Dorfapotheke geht ihr über die Calle Real in Richtung des neuen Ortsteils. Das Centro de Salud Nerja erreicht ihr mit dem Auto normalerweise in 10–15 Minuten.'] },
-      good: { title: 'Dorfkomfort – mit Nerja als unkomplizierter Ergänzung', intro: ['Vieles erledigt ihr zu Fuß, während Nerja Auswahl ergänzt, wenn ihr sie braucht.'], localTitle: 'Ihr braucht nicht jeden Tag einen großen Supermarkt', local: ['Bäcker am Morgen, kleine Einkäufe im Dorf und ein größerer Einkauf an einem Nerja- oder Strandtag sind die entspannteste Kombination.'], amaraTitle: 'Den ersten Großeinkauf vor der Auffahrt erledigen', amara: ['Wir kaufen bei der Anreise oben in Nerja ein und nutzen danach die kleinen Geschäfte in Frigiliana.'] },
-      mobility: 'Den täglichen Bedarf erreicht ihr in Frigiliana zu Fuß; Nerja ergänzt Großeinkauf und medizinische Versorgung.'
+    health: {
+      title: l(
+        'A simple route when you need help',
+        'Ein klarer Weg, wenn ihr Hilfe braucht',
+        'Una ruta clara cuando necesitáis ayuda',
+        'Een duidelijke route als jullie hulp nodig hebben',
+        'En tydlig väg när ni behöver hjälp'
+      ),
+      intro: lp(
+        [
+          'For an emergency, call **112**. For urgent medical help without immediate danger to life, call the Málaga provincial service on **+34 951 03 14 37**. The Consultorio Frigiliana is the public primary-care centre in the village. There are also local pharmacies, and Hospital La Axarquía in Torre del Mar serves the area for hospital care.'
+        ],
+        [
+          'Bei einem Notfall ruft ihr **112** an. Für dringende medizinische Hilfe ohne unmittelbare Lebensgefahr erreicht ihr den Dienst der Provinz Málaga unter **+34 951 03 14 37**. Das Consultorio Frigiliana ist die öffentliche Praxis im Dorf. Apotheken findet ihr im Ort. Das zuständige Krankenhaus ist das Hospital La Axarquía in Torre del Mar.'
+        ],
+        [
+          'En una emergencia, llamad al **112**. Para una urgencia sanitaria sin peligro inmediato para la vida, llamad al servicio provincial de Málaga, **+34 951 03 14 37**. El Consultorio Frigiliana es el centro público de atención primaria del pueblo. También hay farmacias en el pueblo. El hospital de referencia es el Hospital La Axarquía, en Torre del Mar.'
+        ],
+        [
+          'Bel bij een noodsituatie **112**. Voor dringende medische hulp zonder direct levensgevaar bellen jullie de provinciale dienst van Málaga op **+34 951 03 14 37**. Het Consultorio Frigiliana is de openbare gezondheidscentrum in het dorp. Er zijn ook apotheken in het dorp. Het ziekenhuis voor de regio is Hospital La Axarquía in Torre del Mar.'
+        ],
+        [
+          'Ring **112** vid en nödsituation. För brådskande vård utan omedelbar livsfara ringer ni Málagaprovinsens jour på **+34 951 03 14 37**. Consultorio Frigiliana är byns offentliga vårdmottagning. Det finns också apotek i byn. Sjukhuset som betjänar området är Hospital La Axarquía i Torre del Mar.'
+        ]
+      ),
+      localTitle: l(
+        'One village pharmacy, healthcare in Nerja',
+        'Eine Apotheke im Dorf, medizinische Versorgung in Nerja',
+        'Una farmacia en el pueblo y atención en Nerja',
+        'Eén apotheek in het dorp, zorg in Nerja',
+        'Ett apotek i byn, vård i Nerja'
+      ),
+      local: lp(
+        [
+          'The Consultorio Frigiliana is on Calle Príncipe de Asturias, s/n. Its information number is **+34 951 03 64 15**. For appointments through the public health service, Salud Responde is **+34 955 54 50 60**.',
+          'The Andalusian medical emergency service can also be reached directly on **061**. For an out-of-hours pharmacy, look for the current *farmacia de guardia* rota in Málaga province.'
+        ],
+        [
+          'Das Consultorio Frigiliana liegt in der Calle Príncipe de Asturias, s/n. Für Auskünfte erreicht ihr es unter **+34 951 03 64 15**. Die Terminvermittlung des öffentlichen Gesundheitsdienstes erreicht ihr über Salud Responde unter **+34 955 54 50 60**.',
+          'Den medizinischen Notdienst Andalusiens erreicht ihr auch direkt unter **061**. Wenn ihr außerhalb der üblichen Öffnungszeiten eine Apotheke braucht, schaut nach der aktuellen *farmacia de guardia* in der Provinz Málaga.'
+        ],
+        [
+          'El Consultorio Frigiliana está en la calle Príncipe de Asturias, s/n. Su teléfono de información es el **+34 951 03 64 15**. Para citas del servicio público podéis llamar a Salud Responde, **+34 955 54 50 60**.',
+          'También podéis contactar directamente con Emergencias Sanitarias de Andalucía en el **061**. Fuera del horario habitual, buscad la *farmacia de guardia* que figure en el turno actual de la provincia de Málaga.'
+        ],
+        [
+          'Het Consultorio Frigiliana ligt aan Calle Príncipe de Asturias, s/n. Voor informatie kunnen jullie bellen naar **+34 951 03 64 15**. Afspraken via de openbare zorg lopen ook via Salud Responde op **+34 955 54 50 60**.',
+          'De Andalusische medische spoeddienst bereiken jullie ook rechtstreeks via **061**. Hebben jullie buiten de gebruikelijke uren een apotheek nodig, zoek dan de actuele *farmacia de guardia* in de provincie Málaga op.'
+        ],
+        [
+          'Consultorio Frigiliana ligger på Calle Príncipe de Asturias, s/n. För information ringer ni **+34 951 03 64 15**. För tidsbokning via den offentliga vården finns Salud Responde på **+34 955 54 50 60**.',
+          'Andalusiens medicinska akuttjänst når ni också direkt på **061**. Behöver ni apotek utanför vanliga öppettider, sök efter aktuell *farmacia de guardia* i Málagaprovinsen.'
+        ]
+      ),
+      amaraTitle: l(
+        'The pharmacy is walkable; Nerja is a short drive',
+        'Die Apotheke erreicht ihr zu Fuß, Nerja in kurzer Fahrt',
+        'La farmacia queda a pie; Nerja, a un trayecto corto',
+        'De apotheek is te voet bereikbaar; Nerja is een korte rit',
+        'Apoteket nås till fots; Nerja med en kort bilresa'
+      ),
+      amara: lp(
+        [
+          'From Casa AMARA you can walk down Calle Real towards Plaza del Ingenio, where there is a pharmacy. If you need to give your address, it’s Casa AMARA, Calle Chorruelo 5, Frigiliana.'
+        ],
+        [
+          'Von Casa AMARA lauft ihr über die Calle Real zur Plaza del Ingenio. Dort gibt es eine Apotheke. Unsere Adresse ist Casa AMARA, Calle Chorruelo 5, Frigiliana.'
+        ],
+        [
+          'Desde Casa AMARA podéis bajar por la calle Real hacia la plaza del Ingenio, donde hay una farmacia. Nuestra dirección es Casa AMARA, calle Chorruelo 5, Frigiliana.'
+        ],
+        [
+          'Vanaf Casa AMARA lopen jullie via Calle Real naar Plaza del Ingenio, waar een apotheek zit. Ons adres is Casa AMARA, Calle Chorruelo 5, Frigiliana.'
+        ],
+        [
+          'Från Casa AMARA går ni längs Calle Real till Plaza del Ingenio, där det finns ett apotek. Vår adress är Casa AMARA, Calle Chorruelo 5, Frigiliana.'
+        ]
+      )
     },
-    es: {
-      title: 'La libertad de disfrutar Frigiliana a vuestra manera', standfirst: 'Frigiliana invita a alargar las comidas y las noches del pueblo. Y otros días, el mejor plan es **pan fresco, café y desayuno en vuestro alojamiento AMARA**.',
-      factLabels: ['Tienda más cercana', 'Nuestra panadería', 'Compra grande al llegar', 'Ruta sanitaria'], facts: ['Silvia, a pocos pasos', 'Panadería Manolo', 'Lidl en la parte alta de Nerja', 'Nerja y Vélez-Málaga'],
-      shop: { title: 'Salir a comer forma parte de las vacaciones. Poder elegir no hacerlo, también.', intro: ['En las guías gastronómicas compartimos dónde comemos. En AMARA también podéis desayunar en la terraza, preparar algo para la playa o cocinar en casa.'], localTitle: 'Las tiendas pequeñas cubren la compra normal', local: ['Frigiliana tiene varias tiendas y EROSKI/city en la **parte nueva del pueblo**, y **García Berroa** como otra opción. Para productos de la tierra —miel de caña y vino moscatel del terreno— merece la parada la **Tienda Bodega El Lagar**, en la calle Real. Nerja amplía la oferta con Lidl, Aldi y Mercadona.', 'En verano los supermercados abren también los domingos; fuera de temporada y en festivos los horarios son más cortos.'], amaraTitle: 'Para lo pequeño vamos andando; para la compra grande, a Nerja', amara: ['Empezamos por **Supermercado Silvia**: salís, giráis a la derecha y está a pocos pasos. Para el pan elegimos **Panadería Manolo**, a unos cuatro minutos y sin escaleras.', 'Si llegáis tarde, comprad antes en Lidl, en la parte alta de Nerja junto a la autovía. Está casi de camino y evita volver a bajar.'] },
-      health: { title: 'Una ruta clara cuando necesitáis ayuda', intro: ['Los pequeños problemas suelen empezar en una farmacia.'], localTitle: 'Una farmacia en el pueblo y atención en Nerja', local: ['Frigiliana tiene **una farmacia en el pueblo** y su propio **Consultorio de Frigiliana** de atención primaria (calle Príncipe de Asturias s/n, **+34 951 03 64 15**, cita por Salud Responde **+34 955 54 50 60**), aunque su horario es limitado. Para una atención pública más completa sin urgencia usáis el **Centro de Salud Nerja**, calle Carlos Millón s/n; los horarios, en Salud Responde o directamente en el centro (**+34 951 28 96 62**).', 'Para asistencia médica urgente sin riesgo vital inmediato, llamad al **+34 951 03 14 37**. Ante una emergencia médica con riesgo vital llamad al **061**; el **112** es el número general de emergencias. El hospital más cercano es Hospital de La Axarquía, en Vélez-Málaga.'], amaraTitle: 'La farmacia queda a pie; Nerja, a un trayecto corto', amara: ['Llegáis a la farmacia por Calle Real hacia la parte nueva. El Centro de Salud Nerja suele quedar a 10–15 minutos en coche.'] },
-      good: { title: 'La comodidad del pueblo, con Nerja como complemento', intro: ['Muchas cosas se hacen a pie y Nerja añade variedad cuando la necesitáis.'], localTitle: 'No necesitáis un gran supermercado cada día', local: ['Pan por la mañana, compras pequeñas en el pueblo y una compra grande coincidiendo con Nerja o la playa es la combinación más relajada.'], amaraTitle: 'Haced la primera compra antes de subir', amara: ['Nosotros compramos arriba en Nerja al llegar y usamos después las tiendas de Frigiliana.'] },
-      mobility: 'La compra diaria se hace a pie en Frigiliana; Nerja complementa con supermercados grandes y atención médica.'
+    good: {
+      title: l(
+        'Village convenience with Nerja as an easy extension',
+        'Dorfkomfort – mit Nerja als unkomplizierter Ergänzung',
+        'La comodidad del pueblo, con Nerja como complemento',
+        'Dorpsgemak met Nerja als aanvulling',
+        'Bykänsla med Nerja som enkel komplettering'
+      ),
+      intro: lp(
+        [
+          'Many everyday errands happen on foot while Nerja adds choice when needed.'
+        ],
+        [
+          'Vieles erledigt ihr zu Fuß, während Nerja Auswahl ergänzt, wenn ihr sie braucht.'
+        ],
+        [
+          'Muchas cosas se hacen a pie y Nerja añade variedad cuando la necesitáis.'
+        ],
+        [
+          'Veel gebeurt te voet; Nerja vult aan wanneer meer keuze nodig is.'
+        ],
+        [
+          'Mycket görs till fots och Nerja ger mer urval vid behov.'
+        ]
+      ),
+      localTitle: l(
+        'You do not need a large supermarket every day',
+        'Ihr braucht nicht jeden Tag einen großen Supermarkt',
+        'No necesitáis un gran supermercado cada día',
+        'Een grote supermarkt is niet elke dag nodig',
+        'En stor mataffär behövs inte varje dag'
+      ),
+      local: lp(
+        [
+          'A bread walk, small village shops and one larger purchase on a Nerja or beach day make a relaxed combination.'
+        ],
+        [
+          'Bäcker am Morgen, kleine Einkäufe im Dorf und ein größerer Einkauf an einem Nerja- oder Strandtag sind die entspannteste Kombination.'
+        ],
+        [
+          'Pan por la mañana, compras pequeñas en el pueblo y una compra grande coincidiendo con Nerja o la playa es la combinación más relajada.'
+        ],
+        [
+          'Brood halen, kleine dorpsboodschappen en één grote winkelronde op een Nerja- of stranddag is het meest ontspannen.'
+        ],
+        [
+          'En brödpromenad, småinköp i byn och en storhandling under en Nerja- eller stranddag är lugnast.'
+        ]
+      ),
+      amaraTitle: l(
+        'Do the first big shop before driving up',
+        'Den ersten Großeinkauf vor der Auffahrt erledigen',
+        'Haced la primera compra antes de subir',
+        'Doe de eerste grote boodschap vóór de rit omhoog',
+        'Storhandla innan ni kör upp'
+      ),
+      amara: lp(
+        [
+          'We shop in upper Nerja on arrival, then use Frigiliana’s local businesses during the stay.'
+        ],
+        [
+          'Wir kaufen bei der Anreise oben in Nerja ein und nutzen danach die kleinen Geschäfte in Frigiliana.'
+        ],
+        [
+          'Nosotros compramos arriba en Nerja al llegar y usamos después las tiendas de Frigiliana.'
+        ],
+        [
+          'Wij winkelen boven in Nerja bij aankomst en gebruiken daarna de kleine winkels van Frigiliana.'
+        ],
+        [
+          'Vi handlar högt upp i Nerja vid ankomsten och använder sedan Frigilianas små butiker.'
+        ]
+      )
     },
-    nl: {
-      title: 'De vrijheid om Frigiliana op jullie manier te beleven', standfirst: 'Frigiliana nodigt uit tot lange lunches en avonden in het dorp. En soms is het fijnste plan **vers brood, koffie en ontbijt in jullie AMARA-verblijf**.',
-      factLabels: ['Dichtstbijzijnde winkel', 'Onze bakker', 'Grote boodschap bij aankomst', 'Medische route'], facts: ['Silvia, op een paar stappen', 'Panadería Manolo', 'Lidl boven in Nerja', 'Nerja, daarna Vélez-Málaga'],
-      shop: { title: 'Uit eten hoort bij vakantie. De vrijheid om dat niet te doen ook.', intro: ['Onze foodgidsen tonen waar wij graag eten. Bij AMARA kunnen jullie ook op het terras ontbijten, iets voor het strand meenemen of thuis koken.'], localTitle: 'Kleine winkels dekken normale vakantieboodschappen', local: ['Frigiliana heeft verschillende winkels en EROSKI/city in het **nieuwe deel van het dorp**, met **García Berroa** als extra optie. Voor streekproducten — miel de caña en moscatelwijn van de terreno — is **Tienda Bodega El Lagar** aan de Calle Real de moeite waard. Nerja geeft meer keuze met Lidl, Aldi en Mercadona.', 'In de zomer zijn de supermarkten ook op zondag open; buiten het seizoen en op feestdagen zijn de tijden korter.'], amaraTitle: 'Voor kleine boodschappen lopen we; voor de grote gaan we naar Nerja', amara: ['We beginnen bij **Supermarkt Silvia**: naar buiten, rechts en een paar stappen. Brood halen we bij **Panadería Manolo**, circa vier minuten zonder trappen.', 'Bij late aankomst winkelen jullie het best eerst bij Lidl boven in Nerja, vlak bij de snelweg en bijna op de route.'] },
-      health: { title: 'Een duidelijke route als jullie hulp nodig hebben', intro: ['Kleine vakantieproblemen beginnen meestal bij de apotheek.'], localTitle: 'Eén apotheek in het dorp, zorg in Nerja', local: ['Frigiliana heeft **één apotheek in het dorp** en een eigen **Consultorio Frigiliana** voor basiszorg (Calle Príncipe de Asturias s/n, **+34 951 03 64 15**, afspraken via Salud Responde **+34 955 54 50 60**), al zijn de openingstijden beperkt. Voor uitgebreidere openbare zorg zonder spoed gebruik je het **Centro de Salud Nerja**, Calle Carlos Millón s/n; de spreekuren hoor je via Salud Responde of direct bij het centrum (**+34 951 28 96 62**).', 'Voor dringende medische hulp zonder direct levensgevaar bellen jullie **+34 951 03 14 37**. Bij een levensbedreigende medische noodsituatie bellen jullie **061**; **112** is het algemene alarmnummer. Het dichtstbijzijnde ziekenhuis is Hospital de La Axarquía in Vélez-Málaga.'], amaraTitle: 'De apotheek is te voet bereikbaar; Nerja is een korte rit', amara: ['De apotheek ligt via Calle Real richting het nieuwe deel. Centro de Salud Nerja ligt doorgaans 10–15 minuten rijden.'] },
-      good: { title: 'Dorpsgemak met Nerja als aanvulling', intro: ['Veel gebeurt te voet; Nerja vult aan wanneer meer keuze nodig is.'], localTitle: 'Een grote supermarkt is niet elke dag nodig', local: ['Brood halen, kleine dorpsboodschappen en één grote winkelronde op een Nerja- of stranddag is het meest ontspannen.'], amaraTitle: 'Doe de eerste grote boodschap vóór de rit omhoog', amara: ['Wij winkelen boven in Nerja bij aankomst en gebruiken daarna de kleine winkels van Frigiliana.'] },
-      mobility: 'Dagelijkse boodschappen zijn te voet bereikbaar; Nerja vult aan met grote winkels en medische zorg.'
-    },
-    sv: {
-      title: 'Friheten att njuta av Frigiliana på ert sätt', standfirst: 'Frigiliana bjuder in till långa luncher och kvällar i byn. Och ibland är den bästa planen **färskt bröd, kaffe och frukost i ert AMARA-boende**.',
-      factLabels: ['Närmaste butik', 'Vårt bageri', 'Storhandling vid ankomst', 'Vårdvägen'], facts: ['Silvia, några steg bort', 'Panadería Manolo', 'Lidl högt upp i Nerja', 'Nerja, sedan Vélez-Málaga'],
-      shop: { title: 'Att äta ute hör till semestern. Friheten att låta bli också.', intro: ['Våra matguider visar var vi äter. På AMARA kan ni också äta frukost på terrassen, packa till stranden eller laga mat hemma.'], localTitle: 'Små butiker täcker semesterbehovet', local: ['Frigiliana har flera butiker och EROSKI/city i den **nya delen av byn**, med **García Berroa** som ytterligare ett alternativ. För lokala produkter – miel de caña och moscatelvin från terreno – är **Tienda Bodega El Lagar** på Calle Real värt ett stopp. Nerja kompletterar med Lidl, Aldi och Mercadona.', 'På sommaren har mataffärerna öppet även på söndagar; utanför säsongen och på helgdagar är tiderna kortare.'], amaraTitle: 'För småinköp går vi; för storhandling åker vi till Nerja', amara: ['Vi börjar på **Supermarket Silvia**: ut, höger och några steg. Bröd hämtar vi på **Panadería Manolo**, cirka fyra minuter utan trappor.', 'Vid sen ankomst handlar ni bäst på Lidl högt upp i Nerja nära motorvägen, nästan på vägen till Frigiliana.'] },
-      health: { title: 'En tydlig väg när ni behöver hjälp', intro: ['Små semesterproblem börjar oftast på apoteket.'], localTitle: 'Ett apotek i byn, vård i Nerja', local: ['Frigiliana har **ett apotek i byn** och ett eget **Consultorio Frigiliana** för primärvård (Calle Príncipe de Asturias s/n, **+34 951 03 64 15**, tidsbokning via Salud Responde **+34 955 54 50 60**), men dess öppettider är begränsade. För mer omfattande offentlig vård utan akutbehov använder ni **Centro de Salud Nerja**, Calle Carlos Millón s/n; mottagningstiderna får ni via Salud Responde eller direkt hos centret (**+34 951 28 96 62**).', 'För brådskande medicinsk hjälp utan omedelbar livsfara ringer ni **+34 951 03 14 37**. Vid en livshotande medicinsk nödsituation ringer ni **061**; **112** är det allmänna larmnumret. Närmaste sjukhus är Hospital de La Axarquía i Vélez-Málaga.'], amaraTitle: 'Apoteket nås till fots; Nerja med en kort bilresa', amara: ['Apoteket nås längs Calle Real mot den nya delen. Centro de Salud Nerja ligger vanligtvis 10–15 minuter bort med bil.'] },
-      good: { title: 'Bykänsla med Nerja som enkel komplettering', intro: ['Mycket görs till fots och Nerja ger mer urval vid behov.'], localTitle: 'En stor mataffär behövs inte varje dag', local: ['En brödpromenad, småinköp i byn och en storhandling under en Nerja- eller stranddag är lugnast.'], amaraTitle: 'Storhandla innan ni kör upp', amara: ['Vi handlar högt upp i Nerja vid ankomsten och använder sedan Frigilianas små butiker.'] },
-      mobility: 'Vardagsinköp nås till fots; Nerja kompletterar med stora butiker och vård.'
-    }
+    mobility: l(
+      'Daily essentials are walkable in Frigiliana; Nerja adds larger shops and medical care.',
+      'Den täglichen Bedarf erreicht ihr in Frigiliana zu Fuß; Nerja ergänzt Großeinkauf und medizinische Versorgung.',
+      'La compra diaria se hace a pie en Frigiliana; Nerja complementa con supermercados grandes y atención médica.',
+      'Dagelijkse boodschappen zijn te voet bereikbaar; Nerja vult aan met grote winkels en medische zorg.',
+      'Vardagsinköp nås till fots; Nerja kompletterar med stora butiker och vård.'
+    )
   },
-  nerja: {} as Record<AmaraLanguage, RawLocale>,
-  tarifa: {} as Record<AmaraLanguage, RawLocale>
-};
+  nerja: {
+    title: l(
+      'Everyday things are on your doorstep in Nerja',
+      'Der Alltag liegt in Nerja vor der Tür',
+      'Lo cotidiano está a la puerta en Nerja',
+      'Het dagelijkse ligt in Nerja voor de deur',
+      'Vardagen ligger utanför dörren i Nerja'
+    ),
+    standfirst: l(
+      'At AMARA Playa, Carrefour Express is on the same street as our front door. You can pick up something for breakfast and be back in the apartment in a few minutes. Good Stuff Cafe & Bakery is a short walk away. For a bigger shop you can stop at ALDI on Avenida Alcalde Antonio Villasclaras before going back into town. At the apartment you have a full kitchen and a fridge.',
+      'Bei AMARA Playa liegt Carrefour Express in derselben Straße wie unsere Haustür. Ihr könnt etwas fürs Frühstück holen und seid schnell wieder in der Wohnung. Good Stuff Cafe & Bakery ist ebenfalls zu Fuß erreichbar. Für den größeren Einkauf gibt es ALDI an der Avenida Alcalde Antonio Villasclaras, bevor ihr weiter ins Zentrum fahrt. In unserer Wohnung habt ihr eine voll ausgestattete Küche und einen Kühlschrank.',
+      'En AMARA Playa, Carrefour Express queda en la misma calle que nuestro portal. Podéis comprar algo para desayunar y volver enseguida al piso. Good Stuff Cafe & Bakery también queda a un paseo. Para una compra más grande, podéis parar en ALDI en la avenida Alcalde Antonio Villasclaras antes de seguir al centro. En el apartamento tenéis cocina completa y frigorífico.',
+      'Bij AMARA Playa ligt Carrefour Express in dezelfde straat als onze voordeur. Jullie kunnen er iets voor het ontbijt halen en zijn snel terug in het appartement. Good Stuff Cafe & Bakery ligt ook op loopafstand. Voor grotere boodschappen kunnen jullie bij ALDI aan Avenida Alcalde Antonio Villasclaras langs voordat jullie het centrum inrijden. In het appartement hebben jullie een volledige keuken en een koelkast.',
+      'Vid AMARA Playa ligger Carrefour Express på samma gata som vår port. Ni kan hämta något till frukost och är snabbt tillbaka i lägenheten. Det är också gångavstånd till Good Stuff Cafe & Bakery. För större inköp kan ni stanna vid ALDI på Avenida Alcalde Antonio Villasclaras innan ni kör in till centrum. I lägenheten finns fullt utrustat kök och kylskåp.'
+    ),
+    factLabels: [
+      l(
+        'Closest supermarket',
+        'Nächster Supermarkt',
+        'Supermercado más cercano',
+        'Dichtstbijzijnde supermarkt',
+        'Närmaste mataffär'
+      ),
+      l(
+        'Our breakfast choice',
+        'Unser Frühstückstipp',
+        'Nuestro desayuno',
+        'Onze ontbijtkeuze',
+        'Vårt frukostval'
+      ),
+      l('Larger shop', 'Größerer Einkauf', 'Compra grande', 'Grote boodschap', 'Storhandling'),
+      l(
+        'Medical care',
+        'Medizinische Hilfe',
+        'Atención médica',
+        'Medische zorg',
+        'Medicinsk hjälp'
+      )
+    ],
+    facts: [
+      l(
+        'Carrefour Express, same street',
+        'Carrefour Express, gleiche Straße',
+        'Carrefour Express, misma calle',
+        'Carrefour Express, dezelfde straat',
+        'Carrefour Express, samma gata'
+      ),
+      l(
+        'Good Stuff, about 2 minutes',
+        'Good Stuff, etwa 2 Minuten',
+        'Good Stuff, unos 2 minutos',
+        'Good Stuff, circa 2 minuten',
+        'Good Stuff, cirka 2 minuter'
+      ),
+      l(
+        'ALDI, Avenida Alcalde Antonio Villasclaras',
+        'ALDI, Avenida Alcalde Antonio Villasclaras',
+        'ALDI, avenida Alcalde Antonio Villasclaras',
+        'ALDI, Avenida Alcalde Antonio Villasclaras',
+        'ALDI, Avenida Alcalde Antonio Villasclaras'
+      ),
+      l(
+        'Centro de Salud Nerja, Calle Carlos Millón',
+        'Centro de Salud Nerja, Calle Carlos Millón',
+        'Centro de Salud Nerja, calle Carlos Millón',
+        'Centro de Salud Nerja, Calle Carlos Millón',
+        'Centro de Salud Nerja, Calle Carlos Millón'
+      )
+    ],
+    shop: {
+      title: l(
+        'The supermarket is on the same street',
+        'Der Supermarkt liegt in derselben Straße',
+        'El supermercado está en la misma calle',
+        'De supermarkt ligt in dezelfde straat',
+        'Mataffären ligger på samma gata'
+      ),
+      intro: lp(
+        [
+          'If you are heading down to Torrecilla, you can buy a few things in town and take lunch with you. If you prefer to eat at home, you are just a short walk from the apartment.'
+        ],
+        [
+          'Wenn ihr zur Torrecilla wollt, könnt ihr euch im Ort etwas zu essen holen und mit zum Strand nehmen. Zum Mittagessen in eurer Wohnung ist der Weg ebenfalls kurz.'
+        ],
+        [
+          'Si vais a Torrecilla, podéis comprar algo para comer en el pueblo y llevarlo a la playa. Si preferís comer en casa, el apartamento queda a un paseo corto.'
+        ],
+        [
+          'Gaan jullie naar Torrecilla, dan kunnen jullie in het centrum iets voor de lunch halen en meenemen naar het strand. Eten jullie liever thuis, dan is het maar een klein stukje terug naar het appartement.'
+        ],
+        [
+          'Ska ni till Torrecilla kan ni köpa något till lunch i stan och ta med till stranden. Vill ni hellre äta hemma är det bara en kort promenad tillbaka till lägenheten.'
+        ]
+      ),
+      localTitle: l(
+        'Large chains and small shops across Nerja',
+        'Große Ketten und kleine Läden in ganz Nerja',
+        'Grandes cadenas y pequeñas tiendas',
+        'Grote ketens en kleine winkels',
+        'Stora kedjor och små butiker'
+      ),
+      local: lp(
+        [
+          'In the centre you have Mercadona and smaller supermarkets for everyday shopping. ALDI is at Avenida Alcalde Antonio Villasclaras 5 and has parking for a larger shop by car.',
+          'For Sunday or holiday shopping, use the opening times of the specific branch. Some stores list special hours separately.'
+        ],
+        [
+          'Im Zentrum findet ihr Mercadona und kleinere Lebensmittelgeschäfte für den Alltag. Der ALDI an der Avenida Alcalde Antonio Villasclaras 5 hat einen Parkplatz, wenn ihr für einen größeren Einkauf mit dem Auto unterwegs seid.',
+          'Für Sonntag und Feiertage zählt der Aushang der jeweiligen Filiale. Manche Läden führen Sonderöffnungszeiten separat auf.'
+        ],
+        [
+          'En el centro tenéis Mercadona y tiendas pequeñas para la compra del día a día. El ALDI de la avenida Alcalde Antonio Villasclaras 5 tiene aparcamiento si vais en coche a hacer una compra grande.',
+          'Para domingos y festivos, mirad el horario de esa tienda. Algunos supermercados publican los horarios especiales por separado.'
+        ],
+        [
+          'In het centrum zijn Mercadona en kleinere winkels voor de dagelijkse boodschappen. ALDI aan Avenida Alcalde Antonio Villasclaras 5 heeft een parkeerplaats voor als jullie met de auto groter willen inslaan.',
+          'Op zon- en feestdagen gelden de tijden van de betreffende winkel. Sommige supermarkten tonen de afwijkende uren apart.'
+        ],
+        [
+          'I centrum finns Mercadona och mindre butiker för vardagsinköp. ALDI på Avenida Alcalde Antonio Villasclaras 5 har parkering när ni vill storhandla med bil.',
+          'På söndagar och helgdagar gäller tiderna för just den butik ni tänker gå till. Vissa butiker visar de avvikande tiderna separat.'
+        ]
+      ),
+      amaraTitle: l(
+        'Everyday shopping starts on our street',
+        'Der tägliche Einkauf beginnt in unserer Straße',
+        'La compra diaria empieza en nuestra calle',
+        'De dagelijkse boodschap begint in onze straat',
+        'Vardagsinköpen börjar på vår gata'
+      ),
+      amara: lp(
+        [
+          'From our door, you can do the small shop on foot. If you have driven in with several bags, there are ten steps to the lift when you carry them back upstairs.',
+          'At Good Stuff Cafe & Bakery you can pick up bread for breakfast before going back to the apartment.'
+        ],
+        [
+          'Den kleinen Einkauf erledigt ihr von unserer Haustür aus zu Fuß. Wenn ihr mit mehreren Taschen aus dem Auto kommt, rechnet auf dem Weg zur Wohnung mit zehn Stufen vor dem Aufzug.',
+          'Bei Good Stuff Cafe & Bakery könnt ihr Brot fürs Frühstück holen und es mit zurück in die Wohnung nehmen.'
+        ],
+        [
+          'Desde nuestro portal podéis hacer la compra pequeña a pie. Si volvéis en coche con varias bolsas, tenéis diez escalones antes del ascensor para subirlas al piso.',
+          'En Good Stuff Cafe & Bakery podéis comprar pan para desayunar y llevároslo al apartamento.'
+        ],
+        [
+          'De kleine boodschappen doen jullie vanaf onze voordeur te voet. Komen jullie met meerdere tassen uit de auto, reken dan op tien treden tot de lift.',
+          'Bij Good Stuff Cafe & Bakery kunnen jullie brood halen voor het ontbijt in jullie appartement.'
+        ],
+        [
+          'Från vår port kan ni göra småinköp till fots. Kommer ni tillbaka med flera kassar från bilen har ni tio trappsteg fram till hissen.',
+          'På Good Stuff Cafe & Bakery kan ni köpa frukostbröd med er tillbaka till lägenheten.'
+        ]
+      )
+    },
+    health: {
+      title: l(
+        'Useful care is close to the apartment',
+        'Die praktische Versorgung liegt nah am Apartment',
+        'La atención práctica queda cerca',
+        'Praktische zorg ligt dichtbij',
+        'Praktisk vård finns nära'
+      ),
+      intro: lp(
+        [
+          'For an emergency, call **112**. For urgent medical help without immediate danger to life, call the Málaga provincial service on **+34 951 03 14 37**. The public health centre in town is Centro de Salud Nerja on Calle Carlos Millón. Hospital La Axarquía in Torre del Mar serves the area for hospital care.'
+        ],
+        [
+          'Bei einem Notfall ruft ihr **112** an. Für dringende medizinische Hilfe ohne unmittelbare Lebensgefahr wählt ihr die Nummer der Provinz Málaga **+34 951 03 14 37**. Die öffentliche Anlaufstelle im Ort ist das Centro de Salud Nerja in der Calle Carlos Millón. Die Krankenhausversorgung liegt beim Hospital La Axarquía in Torre del Mar.'
+        ],
+        [
+          'En una emergencia, llamad al **112**. Para una urgencia sanitaria sin peligro inmediato para la vida, llamad al servicio provincial de Málaga, **+34 951 03 14 37**. El Centro de Salud Nerja, en la calle Carlos Millón, es el centro público del pueblo. Su hospital de referencia es el Hospital La Axarquía, en Torre del Mar.'
+        ],
+        [
+          'Bel bij een noodsituatie **112**. Voor dringende medische hulp zonder direct levensgevaar bellen jullie de provinciale dienst van Málaga op **+34 951 03 14 37**. In de stad is het openbare gezondheidscentrum Centro de Salud Nerja aan Calle Carlos Millón. Voor ziekenhuiszorg hoort Nerja bij Hospital La Axarquía in Torre del Mar.'
+        ],
+        [
+          'Ring **112** vid en nödsituation. För brådskande vård utan omedelbar livsfara ringer ni Málagaprovinsens jour på **+34 951 03 14 37**. Den offentliga vårdcentralen heter Centro de Salud Nerja och ligger på Calle Carlos Millón. För sjukhusvård hör Nerja till Hospital La Axarquía i Torre del Mar.'
+        ]
+      ),
+      localTitle: l(
+        'Several pharmacies and a public health centre',
+        'Mehrere Apotheken und ein öffentliches Gesundheitszentrum',
+        'Varias farmacias y un centro de salud',
+        'Meerdere apotheken en een gezondheidscentrum',
+        'Flera apotek och en vårdcentral'
+      ),
+      local: lp(
+        [
+          'The health centre is at Calle Carlos Millón, s/n. For information, call the centre on **+34 951 28 96 62** or Salud Responde on **+34 955 54 50 60**.',
+          '**061** also reaches the Andalusian medical emergency service directly. For pharmacy supplies outside normal hours, find the current *farmacia de guardia* for the area.'
+        ],
+        [
+          'Das Gesundheitszentrum liegt in der Calle Carlos Millón, s/n. Für Auskünfte ruft ihr das Zentrum unter **+34 951 28 96 62** oder Salud Responde unter **+34 955 54 50 60** an.',
+          'Unter **061** erreicht ihr den medizinischen Notdienst Andalusiens direkt. Wenn ihr außerhalb der üblichen Öffnungszeiten eine Apotheke braucht, schaut in den aktuellen Dienstplan für die *farmacia de guardia*.'
+        ],
+        [
+          'El centro está en la calle Carlos Millón, s/n. Para información podéis llamar al **+34 951 28 96 62** del centro o al **+34 955 54 50 60** de Salud Responde.',
+          'El **061** comunica directamente con Emergencias Sanitarias de Andalucía. Si necesitáis una farmacia fuera del horario habitual, consultad el turno actual de la *farmacia de guardia*.'
+        ],
+        [
+          'Het gezondheidscentrum ligt aan Calle Carlos Millón, s/n. Voor informatie bellen jullie het centrum op **+34 951 28 96 62** of Salud Responde op **+34 955 54 50 60**.',
+          'Via **061** bereiken jullie rechtstreeks de Andalusische medische spoeddienst. Hebben jullie buiten de gebruikelijke uren een apotheek nodig, zoek dan de actuele *farmacia de guardia* op.'
+        ],
+        [
+          'Vårdcentralen ligger på Calle Carlos Millón, s/n. För information ringer ni vårdcentralen på **+34 951 28 96 62** eller Salud Responde på **+34 955 54 50 60**.',
+          'På **061** når ni Andalusiens medicinska akuttjänst direkt. Behöver ni ett apotek utanför vanliga öppettider, se vilken *farmacia de guardia* som har jour.'
+        ]
+      ),
+      amaraTitle: l(
+        'Start on Calle Castilla Pérez',
+        'Unsere erste Empfehlung liegt in der Calle Castilla Pérez',
+        'Empezad en Calle Castilla Pérez',
+        'Begin op Calle Castilla Pérez',
+        'Börja på Calle Castilla Pérez'
+      ),
+      amara: lp(
+        [
+          'There is a pharmacy on Calle Castilla Pérez, the same street as our apartment. To give your address, use AMARA Playa, Calle Castilla Pérez 60, Nerja.'
+        ],
+        [
+          'In der Calle Castilla Pérez liegt eine Apotheke, in derselben Straße wie unsere Wohnung. Unsere Adresse ist AMARA Playa, Calle Castilla Pérez 60, Nerja.'
+        ],
+        [
+          'En la calle Castilla Pérez hay una farmacia, en la misma calle que nuestro apartamento. Nuestra dirección es AMARA Playa, calle Castilla Pérez 60, Nerja.'
+        ],
+        [
+          'Aan Calle Castilla Pérez zit een apotheek, in dezelfde straat als ons appartement. Ons adres is AMARA Playa, Calle Castilla Pérez 60, Nerja.'
+        ],
+        [
+          'På Calle Castilla Pérez finns ett apotek, på samma gata som vår lägenhet. Vår adress är AMARA Playa, Calle Castilla Pérez 60, Nerja.'
+        ]
+      )
+    },
+    good: {
+      title: l(
+        'Most daily errands fit into a walk',
+        'Die meisten Erledigungen passen in einen Spaziergang',
+        'La mayoría de los recados encajan en un paseo',
+        'De meeste dingen passen in een wandeling',
+        'De flesta ärenden passar i en promenad'
+      ),
+      intro: lp(
+        [
+          'Supermarket, bakery, pharmacy and centre are all within an easy radius.'
+        ],
+        [
+          'Supermarkt, Bäckerei, Apotheke und Zentrum liegen in angenehmer Entfernung.'
+        ],
+        [
+          'Supermercado, panadería, farmacia y centro están a una distancia cómoda.'
+        ],
+        [
+          'Supermarkt, bakker, apotheek en centrum liggen prettig dichtbij.'
+        ],
+        [
+          'Mataffär, bageri, apotek och centrum ligger bekvämt nära.'
+        ]
+      ),
+      localTitle: l(
+        'The town for daily life, outer roads for stocking up',
+        'Im Ort täglich einkaufen, an der N-340 Vorräte auffüllen',
+        'El centro para el día a día; la N-340 para la despensa',
+        'Het centrum dagelijks; de N-340 voor voorraad',
+        'Centrum till vardags; N-340 för förråden'
+      ),
+      local: lp(
+        [
+          'Separate the large arrival shop from normal top-ups and the car disappears from small decisions.'
+        ],
+        [
+          'Trennt den Großeinkauf bei Anreise von kleinen Besorgungen, dann braucht ihr das Auto nicht für jede Entscheidung.'
+        ],
+        [
+          'Separad la compra grande de las pequeñas y el coche deja de formar parte de cada decisión.'
+        ],
+        [
+          'Scheid de grote aankomstboodschap van kleine inkopen en de auto is niet steeds nodig.'
+        ],
+        [
+          'Skilj storhandlingen vid ankomst från småinköp så behövs bilen inte varje gång.'
+        ]
+      ),
+      amaraTitle: l(
+        'Shop big on arrival, then live locally',
+        'Bei Anreise groß einkaufen, danach lokal leben',
+        'Compra grande al llegar y vida local después',
+        'Groot inkopen bij aankomst, daarna lokaal leven',
+        'Storhandla vid ankomst och lev lokalt sedan'
+      ),
+      amara: lp(
+        [
+          'We use Lidl or Aldi on arrival, then walk to Carrefour Express, Good Stuff and the centre.'
+        ],
+        [
+          'Wir nutzen bei Anreise Lidl oder Aldi und laufen danach zu Carrefour Express, Good Stuff und ins Zentrum.'
+        ],
+        [
+          'Usamos Lidl o Aldi al llegar y luego caminamos a Carrefour Express, Good Stuff y el centro.'
+        ],
+        [
+          'Wij gebruiken Lidl of Aldi bij aankomst en lopen daarna naar Carrefour Express, Good Stuff en het centrum.'
+        ],
+        [
+          'Vi använder Lidl eller Aldi vid ankomsten och går sedan till Carrefour Express, Good Stuff och centrum.'
+        ]
+      )
+    },
+    mobility: l(
+      'Supermarket, bakery, pharmacy and public healthcare are part of a walkable daily routine.',
+      'Supermarkt, Bäckerei, Apotheke und öffentliche Gesundheitsversorgung gehören zum fußläufigen Alltag.',
+      'Supermercado, panadería, farmacia y atención pública forman parte de un día a día a pie.',
+      'Supermarkt, bakker, apotheek en openbare zorg horen bij een wandelbare dagelijkse routine.',
+      'Mataffär, bageri, apotek och offentlig vård ingår i en promenadvänlig vardag.'
+    )
+  },
+  tarifa: {
+    title: l(
+      'Tarifa outside the door, freedom at home',
+      'Tarifa vor der Tür, Freiheit im eigenen Apartment',
+      'Tarifa al salir, libertad dentro del apartamento',
+      'Tarifa voor de deur, vrijheid in het appartement',
+      'Tarifa utanför dörren, frihet i lägenheten'
+    ),
+    standfirst: l(
+      'From Family & Surf, cross the street for Mercadona and bring breakfast straight back to the balcony. For bread, we like Pastelito or Bernal. If you are buying for several days by car, there are larger stores in La Vega, including DIA. From our apartment you can also walk into the old town and call in at the Mercado Público.',
+      'Von Family & Surf geht ihr über die Straße zu Mercadona und nehmt das Frühstück direkt mit zurück auf den Balkon. Brot holen wir gern bei Pastelito oder Bernal. Wenn ihr mit dem Auto für mehrere Tage einkauft, findet ihr in La Vega größere Märkte, darunter DIA. In die Altstadt könnt ihr von unserer Wohnung laufen und unterwegs den Mercado Público besuchen.',
+      'Desde Family & Surf cruzáis la calle para ir a Mercadona y podéis llevaros el desayuno directamente al balcón. A nosotros nos gusta comprar el pan en Pastelito o Bernal. Si vais en coche a comprar para varios días, en La Vega hay supermercados más grandes, entre ellos DIA. El casco antiguo y el Mercado Público también quedan a pie desde nuestro apartamento.',
+      'Vanaf Family & Surf steken jullie over naar Mercadona en nemen jullie het ontbijt meteen mee terug naar het balkon. Wij halen graag brood bij Pastelito of Bernal. Doen jullie met de auto boodschappen voor meerdere dagen, dan zijn er in La Vega grotere winkels, waaronder DIA. Vanaf ons appartement kunnen jullie ook naar de oude stad en de Mercado Público lopen.',
+      'Från Family & Surf går ni över gatan till Mercadona och kan bära med frukosten direkt tillbaka till balkongen. Vi köper gärna bröd hos Pastelito eller Bernal. Handlar ni med bil för flera dagar finns större butiker i La Vega, bland annat DIA. Från vår lägenhet kan ni också gå till gamla stan och Mercado Público.'
+    ),
+    factLabels: [
+      l(
+        'Closest supermarket',
+        'Nächster Supermarkt',
+        'Supermercado más cercano',
+        'Dichtstbijzijnde supermarkt',
+        'Närmaste mataffär'
+      ),
+      l(
+        'Our bread choices',
+        'Unsere Bäckereien',
+        'Nuestras panaderías',
+        'Onze bakkers',
+        'Våra bagerier'
+      ),
+      l(
+        'Closest pharmacy',
+        'Nächste Apotheke',
+        'Farmacia más cercana',
+        'Dichtstbijzijnde apotheek',
+        'Närmaste apotek'
+      ),
+      l(
+        'Hospital care',
+        'Krankenhausversorgung',
+        'Atención hospitalaria',
+        'Ziekenhuiszorg',
+        'Sjukhusvård'
+      )
+    ],
+    facts: [
+      l(
+        'Mercadona, opposite AMARA',
+        'Mercadona, gegenüber von AMARA',
+        'Mercadona, frente a AMARA',
+        'Mercadona, tegenover AMARA',
+        'Mercadona, mittemot AMARA'
+      ),
+      l(
+        'Pastelito or Bernal',
+        'Pastelito oder Bernal',
+        'Pastelito o Bernal',
+        'Pastelito of Bernal',
+        'Pastelito eller Bernal'
+      ),
+      l(
+        'Same street, about 2 minutes',
+        'Gleiche Straße, etwa 2 Minuten',
+        'Misma calle, unos 2 minutos',
+        'Dezelfde straat, circa 2 minuten',
+        'Samma gata, cirka 2 minuter'
+      ),
+      l(
+        'Hospital Punta de Europa, Algeciras',
+        'Hospital Punta de Europa, Algeciras',
+        'Hospital Punta de Europa, Algeciras',
+        'Hospital Punta de Europa, Algeciras',
+        'Hospital Punta de Europa, Algeciras'
+      )
+    ],
+    shop: {
+      title: l(
+        'The supermarket is directly opposite',
+        'Der Supermarkt liegt direkt gegenüber',
+        'El supermercado está justo enfrente',
+        'De supermarkt ligt recht tegenover',
+        'Mataffären ligger mitt emot'
+      ),
+      intro: lp(
+        [
+          'On the way back from Los Lances, you can take something to cook for dinner. Afterwards, there is room to eat on your covered balcony.'
+        ],
+        [
+          'Auf dem Rückweg von Los Lances könnt ihr Zutaten fürs Abendessen mitnehmen. Danach ist auf eurem überdachten Balkon Platz zum Essen.'
+        ],
+        [
+          'Al volver de Los Lances podéis llevaros algo para preparar la cena. Después tenéis sitio para comer en vuestro balcón cubierto.'
+        ],
+        [
+          'Op de terugweg van Los Lances kunnen jullie iets meenemen om te koken. Daarna is er plek om te eten op jullie overdekte balkon.'
+        ],
+        [
+          'På vägen hem från Los Lances kan ni köpa något till middagen. Sedan finns plats att äta på er balkong under tak.'
+        ]
+      ),
+      localTitle: l(
+        'Supermarkets, small shops and bakeries',
+        'Supermärkte, kleine Läden und Bäckereien',
+        'Supermercados, tiendas y panaderías',
+        'Supermarkten, kleine winkels en bakkers',
+        'Mataffärer, småbutiker och bagerier'
+      ),
+      local: lp(
+        [
+          'DIA has a shop on Calle San Sebastián and another at La Vega on Avenida Los Lances. For a walk through the centre, the covered Mercado Público is a separate stop. Look up the hours of your shop for Sundays and holidays.'
+        ],
+        [
+          'DIA hat eine Filiale in der Calle San Sebastián und eine weitere in La Vega an der Avenida Los Lances. Bei einer Runde durch die Altstadt könnt ihr an der Markthalle, dem Mercado Público, vorbeigehen. Für Sonntage und Feiertage schaut auf die Öffnungszeiten eurer Filiale.'
+        ],
+        [
+          'DIA tiene una tienda en la calle San Sebastián y otra en La Vega, en la avenida Los Lances. En un paseo por el centro podéis pasar por el Mercado Público. Para domingos y festivos, mirad el horario de la tienda a la que vais.'
+        ],
+        [
+          'DIA heeft een winkel aan Calle San Sebastián en een andere in La Vega aan Avenida Los Lances. Tijdens een rondje door het oude centrum kunnen jullie langs de overdekte Mercado Público lopen. Voor zon- en feestdagen kijken jullie naar de tijden van jullie winkel.'
+        ],
+        [
+          'DIA har en butik på Calle San Sebastián och en till i La Vega på Avenida Los Lances. På en runda genom gamla stan kan ni gå förbi saluhallen Mercado Público. På söndagar och helgdagar, titta på öppettiderna för er butik.'
+        ]
+      ),
+      amaraTitle: l(
+        'The daily shop is literally across the road',
+        'Der tägliche Einkauf liegt buchstäblich gegenüber',
+        'La compra diaria está literalmente enfrente',
+        'De dagelijkse boodschappen liggen letterlijk tegenover',
+        'Vardagsinköpen ligger bokstavligen mittemot'
+      ),
+      amara: lp(
+        [
+          'At Bernal you can ask for pan macho, a local loaf we like to bring back for breakfast. At Family & Surf there’s a full kitchen, so you can also eat in after a long afternoon by the sea.'
+        ],
+        [
+          'Bei Bernal könnt ihr nach Pan Macho fragen. Das Brot nehmen wir gern fürs Frühstück mit. In Family & Surf könnt ihr nach einem langen Nachmittag am Meer auch selbst kochen und zu Hause essen.'
+        ],
+        [
+          'En Bernal podéis preguntar por el pan macho, un pan de la zona que nos gusta llevarnos para el desayuno. En Family & Surf tenéis cocina completa para cenar en casa tras una tarde larga junto al mar.'
+        ],
+        [
+          'Bij Bernal kunnen jullie vragen naar pan macho. Dat brood nemen we graag mee voor het ontbijt. Bij Family & Surf hebben jullie een eigen keuken om na een lange middag aan zee thuis te eten.'
+        ],
+        [
+          'Hos Bernal kan ni fråga efter pan macho, ett lokalt bröd vi gärna tar med hem till frukosten. På Family & Surf finns fullt utrustat kök så att ni kan äta hemma efter en lång eftermiddag vid havet.'
+        ]
+      )
+    },
+    health: {
+      title: l(
+        'Pharmacy nearby, clear routes for anything more',
+        'Apotheke in der Nähe, klare Wege für alles Weitere',
+        'Farmacia cerca y rutas claras para lo demás',
+        'Apotheek dichtbij, duidelijke routes voor de rest',
+        'Apotek nära, tydliga vägar för resten'
+      ),
+      intro: lp(
+        [
+          'For an emergency, call **112**. For urgent medical help without immediate danger to life, call the Cádiz provincial service on **+34 956 01 20 07**. The public health centre in town is Centro de Salud Tarifa on Calle Amador de los Ríos. The reference hospital is Hospital Punta de Europa in Algeciras.'
+        ],
+        [
+          'Bei einem Notfall ruft ihr **112** an. Für dringende medizinische Hilfe ohne unmittelbare Lebensgefahr erreicht ihr den Dienst der Provinz Cádiz unter **+34 956 01 20 07**. Das öffentliche Gesundheitszentrum im Ort ist das Centro de Salud Tarifa in der Calle Amador de los Ríos. Das zuständige Krankenhaus ist das Hospital Punta de Europa in Algeciras.'
+        ],
+        [
+          'En una emergencia, llamad al **112**. Para una urgencia sanitaria sin peligro inmediato para la vida, llamad al servicio provincial de Cádiz, **+34 956 01 20 07**. El Centro de Salud Tarifa, en la calle Amador de los Ríos, es el centro público de la localidad. Su hospital de referencia es el Hospital Punta de Europa, en Algeciras.'
+        ],
+        [
+          'Bel bij een noodsituatie **112**. Voor dringende medische hulp zonder direct levensgevaar bellen jullie de provinciale dienst van Cádiz op **+34 956 01 20 07**. Het openbare gezondheidscentrum in de stad heet Centro de Salud Tarifa en ligt aan Calle Amador de los Ríos. Het ziekenhuis voor Tarifa is Hospital Punta de Europa in Algeciras.'
+        ],
+        [
+          'Ring **112** vid en nödsituation. För brådskande vård utan omedelbar livsfara ringer ni Cádizprovinsens jour på **+34 956 01 20 07**. Den offentliga vårdcentralen i stan är Centro de Salud Tarifa på Calle Amador de los Ríos. Sjukhuset för Tarifa är Hospital Punta de Europa i Algeciras.'
+        ]
+      ),
+      localTitle: l(
+        'Local care, regional hospital',
+        'Versorgung vor Ort, Krankenhaus in der Region',
+        'Atención local y hospital comarcal',
+        'Lokale zorg, regionaal ziekenhuis',
+        'Lokal vård, regionalt sjukhus'
+      ),
+      local: lp(
+        [
+          'The health centre is at Calle Amador de los Ríos, s/n, on **+34 956 02 77 00**. For public appointments and service information, Salud Responde is on **+34 955 54 50 60**. You can also reach the Andalusian medical emergency service directly on **061**.'
+        ],
+        [
+          'Das Gesundheitszentrum liegt in der Calle Amador de los Ríos, s/n. Für Auskünfte erreicht ihr es unter **+34 956 02 77 00**. Salud Responde vermittelt Termine und gibt unter **+34 955 54 50 60** Auskunft zum öffentlichen Gesundheitsdienst. Den medizinischen Notdienst Andalusiens erreicht ihr auch direkt unter **061**.'
+        ],
+        [
+          'El centro de salud está en la calle Amador de los Ríos, s/n. Su teléfono de información es el **+34 956 02 77 00**. Para citas e información del servicio público está Salud Responde, **+34 955 54 50 60**. También podéis contactar directamente con Emergencias Sanitarias de Andalucía en el **061**.'
+        ],
+        [
+          'Het gezondheidscentrum ligt aan Calle Amador de los Ríos, s/n, en is te bereiken via **+34 956 02 77 00**. Voor afspraken en informatie over openbare zorg bellen jullie Salud Responde op **+34 955 54 50 60**. Via **061** bereiken jullie ook rechtstreeks de Andalusische medische spoeddienst.'
+        ],
+        [
+          'Vårdcentralen ligger på Calle Amador de los Ríos, s/n, och nås på **+34 956 02 77 00**. För tidsbokning och information om offentlig vård finns Salud Responde på **+34 955 54 50 60**. Andalusiens medicinska akuttjänst når ni även direkt på **061**.'
+        ]
+      ),
+      amaraTitle: l(
+        'The pharmacy is on our street',
+        'Die Apotheke liegt in unserer Straße',
+        'La farmacia está en nuestra calle',
+        'De apotheek ligt in onze straat',
+        'Apoteket ligger på vår gata'
+      ),
+      amara: lp(
+        [
+          'Farmacia del Viento is on our street, Mar Adriático. For a duty pharmacy outside the usual opening times, look up the current *farmacia de guardia* rota for Cádiz province. Our address is Family & Surf, Mar Adriático 29, Tarifa.'
+        ],
+        [
+          'Die Farmacia del Viento liegt bei uns in der Mar Adriático. Außerhalb der üblichen Öffnungszeiten findet ihr die diensthabende Apotheke im aktuellen Plan der *farmacias de guardia* der Provinz Cádiz. Unsere Adresse ist Family & Surf, Mar Adriático 29, Tarifa.'
+        ],
+        [
+          'La Farmacia del Viento está en nuestra misma calle, Mar Adriático. Fuera del horario habitual, consultad el turno vigente de *farmacias de guardia* de la provincia de Cádiz. Nuestra dirección es Family & Surf, Mar Adriático 29, Tarifa.'
+        ],
+        [
+          'Farmacia del Viento zit in onze straat, Mar Adriático. Buiten de gebruikelijke openingstijden zoeken jullie de actuele *farmacia de guardia* in de provincie Cádiz op. Ons adres is Family & Surf, Mar Adriático 29, Tarifa.'
+        ],
+        [
+          'Farmacia del Viento ligger på vår gata, Mar Adriático. Utanför vanliga öppettider söker ni efter aktuell *farmacia de guardia* i Cádizprovinsen. Vår adress är Family & Surf, Mar Adriático 29, Tarifa.'
+        ]
+      )
+    },
+    good: {
+      title: l(
+        'Short distances matter even more on windy days',
+        'Kurze Wege sind an windigen Tagen besonders wertvoll',
+        'Las distancias cortas valen más con viento',
+        'Korte afstanden tellen extra op winderige dagen',
+        'Korta avstånd betyder mer på blåsiga dagar'
+      ),
+      intro: lp(
+        [
+          'On a strong Levante day, nearby essentials feel especially valuable.'
+        ],
+        [
+          'An einem kräftigen Levante-Tag merkt ihr besonders, wie angenehm alles in der Nähe liegt.'
+        ],
+        [
+          'Con Levante fuerte se agradece tener lo esencial cerca.'
+        ],
+        [
+          'Bij sterke Levante is alles dichtbij extra prettig.'
+        ],
+        [
+          'Under stark Levante är allt nära extra värdefullt.'
+        ]
+      ),
+      localTitle: l(
+        'Let the wind shape the day',
+        'Den Wind in den Tagesplan einbauen',
+        'Adaptad el día al viento',
+        'Laat de wind het plan vormen',
+        'Låt vinden forma dagen'
+      ),
+      local: lp(
+        [
+          'Tarifa rewards flexible plans rather than fighting the conditions.'
+        ],
+        [
+          'Tarifa belohnt flexible Pläne, statt gegen die Bedingungen anzukämpfen.'
+        ],
+        [
+          'Tarifa premia los planes flexibles.'
+        ],
+        [
+          'Tarifa beloont flexibele plannen.'
+        ],
+        [
+          'Tarifa belönar flexibla planer.'
+        ]
+      ),
+      amaraTitle: l(
+        'Keep daily errands local',
+        'Die täglichen Wege klein halten',
+        'Mantened cerca los recados',
+        'Houd dagelijkse boodschappen lokaal',
+        'Håll vardagsärendena lokala'
+      ),
+      amara: lp(
+        [
+          'We use Mercadona and the nearby pharmacy daily, Pastelito for quick bread and Bernal when heading into the old town.'
+        ],
+        [
+          'Wir nutzen Mercadona und die nahe Apotheke im Alltag, Pastelito für schnelles Brot und Bernal auf dem Weg in die Altstadt.'
+        ],
+        [
+          'Usamos Mercadona y la farmacia cercana a diario, Pastelito para pan rápido y Bernal al ir al casco antiguo.'
+        ],
+        [
+          'Wij gebruiken Mercadona en de apotheek dagelijks, Pastelito voor snel brood en Bernal onderweg naar de oude stad.'
+        ],
+        [
+          'Vi använder Mercadona och apoteket dagligen, Pastelito för snabbt bröd och Bernal på väg till gamla stan.'
+        ]
+      )
+    },
+    mobility: l(
+      'Supermarket and pharmacy are on the same street; bakeries and centre combine easily on foot.',
+      'Supermarkt und Apotheke liegen in derselben Straße; Bäckereien und Zentrum lassen sich zu Fuß verbinden.',
+      'Supermercado y farmacia están en la misma calle; panaderías y centro se combinan a pie.',
+      'Supermarkt en apotheek liggen in dezelfde straat; bakkers en centrum zijn te voet te combineren.',
+      'Mataffär och apotek ligger på samma gata; bagerier och centrum kombineras till fots.'
+    )
+  }
+} as const;
 
-const nerjaBase: Record<AmaraLanguage, RawLocale> = {
-  en: { title: 'Everyday things are on your doorstep in Nerja', standfirst: 'Nerja makes it easy to go out for breakfast or dinner. At AMARA you also have the freedom to **start slowly at home or cook when that feels better**.', factLabels: ['Closest supermarket', 'Our breakfast choice', 'Larger shop', 'Medical care'], facts: ['Carrefour Express, same street', 'Good Stuff, about 2 minutes', 'Lidl or Aldi by the N-340', 'Centro de Salud, about 10 minutes'], shop: { title: 'The supermarket is on the same street', intro: ['Our Experience guides share where we like to eat; your own kitchen gives you another choice.'], localTitle: 'Large chains and small shops across Nerja', local: ['Nerja has Carrefour, Mercadona, Mas, Lidl, Aldi and many smaller shops. Central stores suit daily needs; larger formats by the N-340 suit a full basket.', 'In summer the supermarkets are open on Sundays too.'], amaraTitle: 'Everyday shopping starts on our street', amara: ['**Carrefour Express** is on the same street. Mas and Mercadona add choice in the centre; for a large shop we choose Lidl or Aldi by the N-340.', 'For bread or breakfast we recommend **Good Stuff Cafe & Bakery**, about two minutes away.'] }, health: { title: 'Useful care is close to the apartment', intro: ['Pharmacy and public medical care are both accessible in town.'], localTitle: 'Several pharmacies and a public health centre', local: ['The **Centro de Salud Nerja**, Calle Carlos Millón s/n, is the local public health centre. Consultation hours via Salud Responde (**+34 955 54 50 60**) or directly at the centre (**+34 951 28 96 62**).', 'For urgent medical help without immediate danger to life, call **+34 951 03 14 37**. In a life-threatening medical emergency call **061**; **112** is the general emergency number. The nearest hospital is Hospital de La Axarquía in Vélez-Málaga.'], amaraTitle: 'Start on Calle Castilla Pérez', amara: ['We recommend the pharmacy on Calle Castilla Pérez first. Centro de Salud Nerja is roughly ten minutes away on foot.'] }, good: { title: 'Most daily errands fit into a walk', intro: ['Supermarket, bakery, pharmacy and centre are all within an easy radius.'], localTitle: 'The town for daily life, outer roads for stocking up', local: ['Separate the large arrival shop from normal top-ups and the car disappears from small decisions.'], amaraTitle: 'Shop big on arrival, then live locally', amara: ['We use Lidl or Aldi on arrival, then walk to Carrefour Express, Good Stuff and the centre.'] }, mobility: 'Supermarket, bakery, pharmacy and public healthcare are part of a walkable daily routine.' },
-  de: { title: 'Der Alltag liegt in Nerja vor der Tür', standfirst: 'In Nerja könnt ihr wunderbar frühstücken oder essen gehen. Bei AMARA habt ihr zusätzlich die Freiheit, **langsam zu Hause zu starten oder selbst zu kochen**.', factLabels: ['Nächster Supermarkt', 'Unser Frühstückstipp', 'Größerer Einkauf', 'Medizinische Hilfe'], facts: ['Carrefour Express, gleiche Straße', 'Good Stuff, etwa 2 Minuten', 'Lidl oder Aldi an der N-340', 'Centro de Salud, etwa 10 Minuten'], shop: { title: 'Der Supermarkt liegt in derselben Straße', intro: ['Unsere Experience-Guides zeigen, wo wir gerne essen; die eigene Küche gibt euch eine weitere Freiheit.'], localTitle: 'Große Ketten und kleine Läden in ganz Nerja', local: ['Nerja hat Carrefour, Mercadona, Mas, Lidl, Aldi und viele kleine Geschäfte. Das Zentrum eignet sich für den Alltag, die N-340 für den Großeinkauf.', 'Im Sommer haben die Supermärkte auch sonntags auf.'], amaraTitle: 'Der tägliche Einkauf beginnt in unserer Straße', amara: ['**Carrefour Express** liegt in derselben Straße. Mas und Mercadona ergänzen das Zentrum; für den Großeinkauf nutzen wir Lidl oder Aldi an der N-340.', 'Für Brot oder Frühstück empfehlen wir **Good Stuff Cafe & Bakery**, ungefähr zwei Minuten entfernt.'] }, health: { title: 'Die praktische Versorgung liegt nah am Apartment', intro: ['Apotheken und öffentliche medizinische Hilfe erreicht ihr im Ort.'], localTitle: 'Mehrere Apotheken und ein öffentliches Gesundheitszentrum', local: ['Das **Centro de Salud Nerja**, Calle Carlos Millón s/n, ist die örtliche öffentliche Anlaufstelle. Die Sprechzeiten erfahrt ihr über Salud Responde (**+34 955 54 50 60**) oder direkt im Zentrum (**+34 951 28 96 62**).', 'Für dringende medizinische Hilfe ohne unmittelbare Lebensgefahr wählt ihr **+34 951 03 14 37**. Bei einem lebensbedrohlichen medizinischen Notfall ruft ihr **061** an; **112** ist die allgemeine Notrufnummer. Das nächste Krankenhaus ist das Hospital de La Axarquía in Vélez-Málaga.'], amaraTitle: 'Unsere erste Empfehlung liegt in der Calle Castilla Pérez', amara: ['Wir empfehlen zuerst die Apotheke in der Calle Castilla Pérez. Das Centro de Salud Nerja erreicht ihr in ungefähr zehn Minuten zu Fuß.'] }, good: { title: 'Die meisten Erledigungen passen in einen Spaziergang', intro: ['Supermarkt, Bäckerei, Apotheke und Zentrum liegen in angenehmer Entfernung.'], localTitle: 'Im Ort täglich einkaufen, an der N-340 Vorräte auffüllen', local: ['Trennt den Großeinkauf bei Anreise von kleinen Besorgungen, dann braucht ihr das Auto nicht für jede Entscheidung.'], amaraTitle: 'Bei Anreise groß einkaufen, danach lokal leben', amara: ['Wir nutzen bei Anreise Lidl oder Aldi und laufen danach zu Carrefour Express, Good Stuff und ins Zentrum.'] }, mobility: 'Supermarkt, Bäckerei, Apotheke und öffentliche Gesundheitsversorgung gehören zum fußläufigen Alltag.' },
-  es: { title: 'Lo cotidiano está a la puerta en Nerja', standfirst: 'Nerja invita a desayunar y cenar fuera. En AMARA también tenéis la libertad de **empezar despacio en casa o cocinar cuando os apetezca**.', factLabels: ['Supermercado más cercano', 'Nuestro desayuno', 'Compra grande', 'Atención médica'], facts: ['Carrefour Express, misma calle', 'Good Stuff, unos 2 minutos', 'Lidl o Aldi junto a la N-340', 'Centro de Salud, unos 10 minutos'], shop: { title: 'El supermercado está en la misma calle', intro: ['En las guías de experiencias compartimos dónde comemos; la cocina propia os da otra opción.'], localTitle: 'Grandes cadenas y pequeñas tiendas', local: ['Nerja tiene Carrefour, Mercadona, Mas, Lidl, Aldi y tiendas pequeñas. El centro sirve para el día a día; la N-340 para llenar la cesta.', 'En verano los supermercados abren también los domingos.'], amaraTitle: 'La compra diaria empieza en nuestra calle', amara: ['**Carrefour Express** está en la misma calle. Mas y Mercadona amplían el centro; para una compra grande usamos Lidl o Aldi junto a la N-340.', 'Para pan o desayuno recomendamos **Good Stuff Cafe & Bakery**, a unos dos minutos.'] }, health: { title: 'La atención práctica queda cerca', intro: ['Farmacias y atención pública están dentro de Nerja.'], localTitle: 'Varias farmacias y un centro de salud', local: ['El **Centro de Salud Nerja**, calle Carlos Millón s/n, es el centro público de referencia. Los horarios de consulta, en Salud Responde (**+34 955 54 50 60**) o directamente en el centro (**+34 951 28 96 62**).', 'Para asistencia médica urgente sin riesgo vital inmediato, llamad al **+34 951 03 14 37**. Ante una emergencia médica con riesgo vital llamad al **061**; el **112** es el número general de emergencias. El hospital más cercano es Hospital de La Axarquía en Vélez-Málaga.'], amaraTitle: 'Empezad en Calle Castilla Pérez', amara: ['Recomendamos primero la farmacia de Calle Castilla Pérez. El Centro de Salud queda a unos diez minutos a pie.'] }, good: { title: 'La mayoría de los recados encajan en un paseo', intro: ['Supermercado, panadería, farmacia y centro están a una distancia cómoda.'], localTitle: 'El centro para el día a día; la N-340 para la despensa', local: ['Separad la compra grande de las pequeñas y el coche deja de formar parte de cada decisión.'], amaraTitle: 'Compra grande al llegar y vida local después', amara: ['Usamos Lidl o Aldi al llegar y luego caminamos a Carrefour Express, Good Stuff y el centro.'] }, mobility: 'Supermercado, panadería, farmacia y atención pública forman parte de un día a día a pie.' },
-  nl: { title: 'Het dagelijkse ligt in Nerja voor de deur', standfirst: 'Nerja maakt buiten ontbijten en eten makkelijk. Bij AMARA kunnen jullie ook **rustig thuis beginnen of koken wanneer dat beter voelt**.', factLabels: ['Dichtstbijzijnde supermarkt', 'Onze ontbijtkeuze', 'Grote boodschap', 'Medische zorg'], facts: ['Carrefour Express, dezelfde straat', 'Good Stuff, circa 2 minuten', 'Lidl of Aldi aan de N-340', 'Centro de Salud, circa 10 minuten'], shop: { title: 'De supermarkt ligt in dezelfde straat', intro: ['Onze experiencegidsen delen waar wij eten; de eigen keuken geeft een extra keuze.'], localTitle: 'Grote ketens en kleine winkels', local: ['Nerja heeft Carrefour, Mercadona, Mas, Lidl, Aldi en kleine winkels. Het centrum is voor dagelijks gebruik; de N-340 voor een volle kar.', 'In de zomer zijn de supermarkten ook op zondag open.'], amaraTitle: 'De dagelijkse boodschap begint in onze straat', amara: ['**Carrefour Express** ligt in dezelfde straat. Mas en Mercadona vullen het centrum aan; voor groot inkopen gebruiken we Lidl of Aldi aan de N-340.', 'Voor brood of ontbijt raden we **Good Stuff Cafe & Bakery** aan, circa twee minuten weg.'] }, health: { title: 'Praktische zorg ligt dichtbij', intro: ['Apotheken en openbare zorg zijn in Nerja bereikbaar.'], localTitle: 'Meerdere apotheken en een gezondheidscentrum', local: ['Het **Centro de Salud Nerja**, Calle Carlos Millón s/n, is het plaatselijke openbare gezondheidscentrum. De spreekuren hoor je via Salud Responde (**+34 955 54 50 60**) of direct bij het centrum (**+34 951 28 96 62**).', 'Voor dringende medische hulp zonder direct levensgevaar bellen jullie **+34 951 03 14 37**. Bij een levensbedreigende medische noodsituatie bellen jullie **061**; **112** is het algemene alarmnummer. Het dichtstbijzijnde ziekenhuis is Hospital de La Axarquía in Vélez-Málaga.'], amaraTitle: 'Begin op Calle Castilla Pérez', amara: ['We raden eerst de apotheek op Calle Castilla Pérez aan. Centro de Salud ligt op ongeveer tien minuten lopen.'] }, good: { title: 'De meeste dingen passen in een wandeling', intro: ['Supermarkt, bakker, apotheek en centrum liggen prettig dichtbij.'], localTitle: 'Het centrum dagelijks; de N-340 voor voorraad', local: ['Scheid de grote aankomstboodschap van kleine inkopen en de auto is niet steeds nodig.'], amaraTitle: 'Groot inkopen bij aankomst, daarna lokaal leven', amara: ['Wij gebruiken Lidl of Aldi bij aankomst en lopen daarna naar Carrefour Express, Good Stuff en het centrum.'] }, mobility: 'Supermarkt, bakker, apotheek en openbare zorg horen bij een wandelbare dagelijkse routine.' },
-  sv: { title: 'Vardagen ligger utanför dörren i Nerja', standfirst: 'Nerja gör det lätt att äta frukost och middag ute. På AMARA kan ni också **börja långsamt hemma eller laga mat när det känns bäst**.', factLabels: ['Närmaste mataffär', 'Vårt frukostval', 'Storhandling', 'Medicinsk hjälp'], facts: ['Carrefour Express, samma gata', 'Good Stuff, cirka 2 minuter', 'Lidl eller Aldi vid N-340', 'Centro de Salud, cirka 10 minuter'], shop: { title: 'Mataffären ligger på samma gata', intro: ['Våra upplevelseguider visar var vi äter; eget kök ger ytterligare ett val.'], localTitle: 'Stora kedjor och små butiker', local: ['Nerja har Carrefour, Mercadona, Mas, Lidl, Aldi och småbutiker. Centrum passar vardagen; N-340 passar storhandling.', 'På sommaren har mataffärerna öppet även på söndagar.'], amaraTitle: 'Vardagsinköpen börjar på vår gata', amara: ['**Carrefour Express** ligger på samma gata. Mas och Mercadona kompletterar centrum; för storhandling använder vi Lidl eller Aldi vid N-340.', 'För bröd eller frukost rekommenderar vi **Good Stuff Cafe & Bakery**, cirka två minuter bort.'] }, health: { title: 'Praktisk vård finns nära', intro: ['Apotek och offentlig vård finns i Nerja.'], localTitle: 'Flera apotek och en vårdcentral', local: ['**Centro de Salud Nerja**, Calle Carlos Millón s/n, är den lokala offentliga vårdcentralen. Mottagningstiderna får ni via Salud Responde (**+34 955 54 50 60**) eller direkt hos centret (**+34 951 28 96 62**).', 'För brådskande medicinsk hjälp utan omedelbar livsfara ringer ni **+34 951 03 14 37**. Vid en livshotande medicinsk nödsituation ringer ni **061**; **112** är det allmänna larmnumret. Närmaste sjukhus är Hospital de La Axarquía i Vélez-Málaga.'], amaraTitle: 'Börja på Calle Castilla Pérez', amara: ['Vi rekommenderar först apoteket på Calle Castilla Pérez. Centro de Salud ligger ungefär tio minuters promenad bort.'] }, good: { title: 'De flesta ärenden passar i en promenad', intro: ['Mataffär, bageri, apotek och centrum ligger bekvämt nära.'], localTitle: 'Centrum till vardags; N-340 för förråden', local: ['Skilj storhandlingen vid ankomst från småinköp så behövs bilen inte varje gång.'], amaraTitle: 'Storhandla vid ankomst och lev lokalt sedan', amara: ['Vi använder Lidl eller Aldi vid ankomsten och går sedan till Carrefour Express, Good Stuff och centrum.'] }, mobility: 'Mataffär, bageri, apotek och offentlig vård ingår i en promenadvänlig vardag.' }
-};
+const emergencyCallSummary = {
+  en: 'Give the exact address or your location, say what happened and tell the operator how many people need help.',
+  de: 'Nennt die genaue Adresse oder euren Standort, sagt, was passiert ist und wie viele Menschen Hilfe brauchen.',
+  es: 'Decid la dirección exacta o dónde estáis, qué ha pasado y cuántas personas necesitan ayuda.',
+  nl: 'Noem het precieze adres of jullie locatie, vertel wat er is gebeurd en hoeveel mensen hulp nodig hebben.',
+  sv: 'Uppge den exakta adressen eller er position, berätta vad som hänt och hur många som behöver hjälp.'
+} satisfies LocalizedText;
 
-const tarifaBase: Record<AmaraLanguage, RawLocale> = {
-  en: { title: 'Tarifa outside the door, freedom at home', standfirst: 'Breakfast cafés, chiringuitos and old-town evenings are part of Tarifa. At AMARA you can also **breakfast slowly on the balcony or keep dinner beautifully simple**.', factLabels: ['Closest supermarket', 'Our bread choices', 'Closest pharmacy', 'Hospital care'], facts: ['Mercadona, opposite AMARA', 'Pastelito or Bernal', 'Same street, about 2 minutes', 'Algeciras'], shop: { title: 'The supermarket is directly opposite', intro: ['Our Experience guides share where we like to eat. Sometimes you simply want breakfast on the balcony or bread and wine at home.'], localTitle: 'Supermarkets, small shops and bakeries', local: ['Tarifa has Mercadona, Lidl, DIA, Supeco and smaller shops. The public market and the weekly market are worth a visit of their own.'], amaraTitle: 'The daily shop is literally across the road', amara: ['**Mercadona is directly opposite our apartment**; we use Lidl for a larger shop. For bread we choose **Pastelito or Bernal** — especially Bernal’s delicious **Pan Macho**.'] }, health: { title: 'Pharmacy nearby, clear routes for anything more', intro: ['Tarifa has local public care; hospital care is in Algeciras.'], localTitle: 'Local care, regional hospital', local: ['Use Centro de Salud Tarifa for non-emergency care, call **112** in an emergency, and Hospital Universitario Punta de Europa in Algeciras for hospital care.'], amaraTitle: 'The pharmacy is on our street', amara: ['**La Farmacia del Viento** is on the same street, about 100 metres or two minutes away.'] }, good: { title: 'Short distances matter even more on windy days', intro: ['On a strong Levante day, nearby essentials feel especially valuable.'], localTitle: 'Let the wind shape the day', local: ['Tarifa rewards flexible plans rather than fighting the conditions.'], amaraTitle: 'Keep daily errands local', amara: ['We use Mercadona and the nearby pharmacy daily, Pastelito for quick bread and Bernal when heading into the old town.'] }, mobility: 'Supermarket and pharmacy are on the same street; bakeries and centre combine easily on foot.' },
-  de: { title: 'Tarifa vor der Tür, Freiheit im eigenen Apartment', standfirst: 'Frühstückscafés, Chiringuitos und Abende in der Altstadt gehören zu Tarifa. Bei AMARA könnt ihr genauso gut **auf dem Balkon frühstücken oder das Abendessen herrlich einfach halten**.', factLabels: ['Nächster Supermarkt', 'Unsere Bäckereien', 'Nächste Apotheke', 'Krankenhausversorgung'], facts: ['Mercadona, gegenüber von AMARA', 'Pastelito oder Bernal', 'Gleiche Straße, etwa 2 Minuten', 'Algeciras'], shop: { title: 'Der Supermarkt liegt direkt gegenüber', intro: ['Unsere Experience-Guides zeigen, wo wir gerne essen. Manchmal möchtet ihr einfach auf dem Balkon frühstücken oder Brot und Wein zu Hause genießen.'], localTitle: 'Supermärkte, kleine Läden und Bäckereien', local: ['Tarifa hat Mercadona, Lidl, DIA, Supeco und kleine Geschäfte. Der Mercado Público und der Wochenmarkt sind einen eigenen Besuch wert.'], amaraTitle: 'Der tägliche Einkauf liegt buchstäblich gegenüber', amara: ['**Mercadona liegt direkt gegenüber unserem Apartment**; Lidl nutzen wir für einen größeren Einkauf. Brot holen wir bei **Pastelito oder Bernal** – besonders Bernals sehr leckeres **Pan Macho**.'] }, health: { title: 'Apotheke in der Nähe, klare Wege für alles Weitere', intro: ['Tarifa hat eine öffentliche Versorgung vor Ort; die Krankenhausversorgung liegt in Algeciras.'], localTitle: 'Versorgung vor Ort, Krankenhaus in der Region', local: ['Für Hilfe ohne Notfall nutzt ihr das Centro de Salud Tarifa, im Notfall die **112** und für Krankenhausversorgung das Hospital Universitario Punta de Europa in Algeciras.'], amaraTitle: 'Die Apotheke liegt in unserer Straße', amara: ['Die **Farmacia del Viento** liegt in derselben Straße, etwa 100 Meter beziehungsweise zwei Gehminuten entfernt.'] }, good: { title: 'Kurze Wege sind an windigen Tagen besonders wertvoll', intro: ['An einem kräftigen Levante-Tag merkt ihr besonders, wie angenehm alles in der Nähe liegt.'], localTitle: 'Den Wind in den Tagesplan einbauen', local: ['Tarifa belohnt flexible Pläne, statt gegen die Bedingungen anzukämpfen.'], amaraTitle: 'Die täglichen Wege klein halten', amara: ['Wir nutzen Mercadona und die nahe Apotheke im Alltag, Pastelito für schnelles Brot und Bernal auf dem Weg in die Altstadt.'] }, mobility: 'Supermarkt und Apotheke liegen in derselben Straße; Bäckereien und Zentrum lassen sich zu Fuß verbinden.' },
-  es: { title: 'Tarifa al salir, libertad dentro del apartamento', standfirst: 'Cafeterías, chiringuitos y noches en el casco antiguo forman parte de Tarifa. En AMARA también podéis **desayunar en el balcón o preparar una cena sencilla**.', factLabels: ['Supermercado más cercano', 'Nuestras panaderías', 'Farmacia más cercana', 'Atención hospitalaria'], facts: ['Mercadona, frente a AMARA', 'Pastelito o Bernal', 'Misma calle, unos 2 minutos', 'Algeciras'], shop: { title: 'El supermercado está justo enfrente', intro: ['En las guías de experiencias compartimos dónde comemos. A veces solo apetece desayunar en el balcón o tomar pan y vino en casa.'], localTitle: 'Supermercados, tiendas y panaderías', local: ['Tarifa tiene Mercadona, Lidl, DIA, Supeco y tiendas pequeñas. El Mercado Público y el mercadillo siguen como experiencias propias.'], amaraTitle: 'La compra diaria está literalmente enfrente', amara: ['**Mercadona está justo enfrente del apartamento**; usamos Lidl para una compra grande. Para pan elegimos **Pastelito o Bernal**, especialmente el delicioso **Pan Macho** de Bernal.'] }, health: { title: 'Farmacia cerca y rutas claras para lo demás', intro: ['Tarifa tiene atención pública local; el hospital está en Algeciras.'], localTitle: 'Atención local y hospital comarcal', local: ['Para atención sin emergencia, Centro de Salud Tarifa; ante una emergencia, **112**; para hospital, Hospital Universitario Punta de Europa en Algeciras.'], amaraTitle: 'La farmacia está en nuestra calle', amara: ['La **Farmacia del Viento** está en la misma calle, a unos 100 metros o dos minutos.'] }, good: { title: 'Las distancias cortas valen más con viento', intro: ['Con Levante fuerte se agradece tener lo esencial cerca.'], localTitle: 'Adaptad el día al viento', local: ['Tarifa premia los planes flexibles.'], amaraTitle: 'Mantened cerca los recados', amara: ['Usamos Mercadona y la farmacia cercana a diario, Pastelito para pan rápido y Bernal al ir al casco antiguo.'] }, mobility: 'Supermercado y farmacia están en la misma calle; panaderías y centro se combinan a pie.' },
-  nl: { title: 'Tarifa voor de deur, vrijheid in het appartement', standfirst: 'Ontbijtcafés, chiringuitos en avonden in de oude stad horen bij Tarifa. Bij AMARA kunnen jullie ook **op het balkon ontbijten of eenvoudig thuis eten**.', factLabels: ['Dichtstbijzijnde supermarkt', 'Onze bakkers', 'Dichtstbijzijnde apotheek', 'Ziekenhuiszorg'], facts: ['Mercadona, tegenover AMARA', 'Pastelito of Bernal', 'Dezelfde straat, circa 2 minuten', 'Algeciras'], shop: { title: 'De supermarkt ligt recht tegenover', intro: ['Onze experiencegidsen delen waar wij eten. Soms willen jullie gewoon ontbijt op het balkon of brood en wijn thuis.'], localTitle: 'Supermarkten, kleine winkels en bakkers', local: ['Tarifa heeft Mercadona, Lidl, DIA, Supeco en kleinere winkels. De openbare en weekmarkt blijven aparte belevenissen.'], amaraTitle: 'De dagelijkse boodschappen liggen letterlijk tegenover', amara: ['**Mercadona ligt direct tegenover het appartement**; Lidl gebruiken we voor groot inkopen. Voor brood kiezen we **Pastelito of Bernal**, vooral Bernals heerlijke **Pan Macho**.'] }, health: { title: 'Apotheek dichtbij, duidelijke routes voor de rest', intro: ['Tarifa heeft lokale openbare zorg; ziekenhuiszorg is in Algeciras.'], localTitle: 'Lokale zorg, regionaal ziekenhuis', local: ['Voor zorg zonder nood: Centro de Salud Tarifa; bij nood: **112**; voor ziekenhuiszorg: Hospital Universitario Punta de Europa in Algeciras.'], amaraTitle: 'De apotheek ligt in onze straat', amara: ['**La Farmacia del Viento** ligt in dezelfde straat, circa 100 meter of twee minuten lopen.'] }, good: { title: 'Korte afstanden tellen extra op winderige dagen', intro: ['Bij sterke Levante is alles dichtbij extra prettig.'], localTitle: 'Laat de wind het plan vormen', local: ['Tarifa beloont flexibele plannen.'], amaraTitle: 'Houd dagelijkse boodschappen lokaal', amara: ['Wij gebruiken Mercadona en de apotheek dagelijks, Pastelito voor snel brood en Bernal onderweg naar de oude stad.'] }, mobility: 'Supermarkt en apotheek liggen in dezelfde straat; bakkers en centrum zijn te voet te combineren.' },
-  sv: { title: 'Tarifa utanför dörren, frihet i lägenheten', standfirst: 'Frukostkaféer, chiringuitos och kvällar i gamla stan hör till Tarifa. På AMARA kan ni också **äta frukost på balkongen eller hålla middagen enkel**.', factLabels: ['Närmaste mataffär', 'Våra bagerier', 'Närmaste apotek', 'Sjukhusvård'], facts: ['Mercadona, mittemot AMARA', 'Pastelito eller Bernal', 'Samma gata, cirka 2 minuter', 'Algeciras'], shop: { title: 'Mataffären ligger mitt emot', intro: ['Våra upplevelseguider visar var vi äter. Ibland vill ni bara ha frukost på balkongen eller bröd och vin hemma.'], localTitle: 'Mataffärer, småbutiker och bagerier', local: ['Tarifa har Mercadona, Lidl, DIA, Supeco och mindre butiker. Saluhallen och veckomarknaden är separata upplevelser.'], amaraTitle: 'Vardagsinköpen ligger bokstavligen mittemot', amara: ['**Mercadona ligger direkt mittemot lägenheten**; Lidl använder vi för storhandling. För bröd väljer vi **Pastelito eller Bernal**, särskilt Bernals utsökta **Pan Macho**.'] }, health: { title: 'Apotek nära, tydliga vägar för resten', intro: ['Tarifa har lokal offentlig vård; sjukhusvård finns i Algeciras.'], localTitle: 'Lokal vård, regionalt sjukhus', local: ['För vård utan nödläge: Centro de Salud Tarifa; vid nödläge: **112**; för sjukhusvård: Hospital Universitario Punta de Europa i Algeciras.'], amaraTitle: 'Apoteket ligger på vår gata', amara: ['**La Farmacia del Viento** ligger på samma gata, cirka 100 meter eller två minuter bort.'] }, good: { title: 'Korta avstånd betyder mer på blåsiga dagar', intro: ['Under stark Levante är allt nära extra värdefullt.'], localTitle: 'Låt vinden forma dagen', local: ['Tarifa belönar flexibla planer.'], amaraTitle: 'Håll vardagsärendena lokala', amara: ['Vi använder Mercadona och apoteket dagligen, Pastelito för snabbt bröd och Bernal på väg till gamla stan.'] }, mobility: 'Mataffär och apotek ligger på samma gata; bagerier och centrum kombineras till fots.' }
-};
-raw.nerja = nerjaBase;
-raw.tarifa = tarifaBase;
+const emergencyNote = {
+  en: '112 is free and open around the clock.',
+  de: 'Die 112 ist kostenlos und rund um die Uhr erreichbar.',
+  es: 'El 112 es gratuito y está disponible las 24 horas.',
+  nl: '112 is gratis en dag en nacht bereikbaar.',
+  sv: '112 är gratis och öppet dygnet runt.'
+} satisfies LocalizedText;
+
+const healthContactsChecked = {
+  en: 'Health centre contacts checked in December 2026',
+  de: 'Kontaktdaten der Gesundheitszentren geprüft im Dezember 2026',
+  es: 'Datos de contacto de los centros de salud comprobados en diciembre de 2026',
+  nl: 'Contactgegevens van de gezondheidscentra gecontroleerd in december 2026',
+  sv: 'Vårdcentralernas kontaktuppgifter kontrollerades i december 2026'
+} satisfies LocalizedText;
+
+const shopSourceNames = { frigiliana: 'EROSKI/city', nerja: 'ALDI', tarifa: 'DIA' };
+
 
 function buildLocale(destination: DailyLifeDestination, topic: DailyLifeTopic, lang: AmaraLanguage, place: string, data: RawLocale): DailyLifeGuideLocale {
-  const l = labels[lang];
+  const l = resolveLocale(labels, lang);
   const sourcePair = destination === 'frigiliana' ? [urls.frigilianaShopping, urls.frigilianaHealth] : destination === 'nerja' ? [urls.nerjaShopping, urls.nerjaHealth] : [urls.tarifaShopping, urls.tarifaHealth];
   const makeSection = (id: DailyLifeGuideSection['id'], eyebrow: string, section: RawSection, note?: string): DailyLifeGuideSection => ({
-    id, eyebrow, title: section.title, intro: section.intro,
+    id, eyebrow, title: section.title, intro: id === 'health-emergency' ? [] : section.intro,
     paragraphs: [...section.intro, ...section.local, ...section.amara],
     localContext: { eyebrow: place, title: section.localTitle, paragraphs: section.local },
     amaraContext: { eyebrow: l.host, title: section.amaraTitle, paragraphs: section.amara },
@@ -188,12 +1273,12 @@ function buildLocale(destination: DailyLifeDestination, topic: DailyLifeTopic, l
       title: navLabel,
       subtitle: isShopping ? data.title : data.health.title,
       standfirst: isShopping ? data.standfirst : data.health.intro.join(' '),
-      note: l.note,
-      updated: l.updated
+      note: isShopping ? l.note : emergencyNote[lang],
+      updated: isShopping ? l.updated : healthContactsChecked[lang]
     },
     summary: {
       eyebrow: l.onThisPage,
-      body: isShopping ? data.mobility : data.health.amara.join(' ')
+      body: isShopping ? data.mobility : emergencyCallSummary[lang]
     },
     facts: selectedFacts,
     factIcons: isShopping
@@ -206,9 +1291,9 @@ function buildLocale(destination: DailyLifeDestination, topic: DailyLifeTopic, l
       { token: tokens[1], label: l.discover, text: l.discoverText },
       { token: tokens[2], label: l.more, text: l.moreText }
     ] } : undefined,
-    sources: { eyebrow: l.source, title: l.sourceTitle, intro: l.sourceIntro, checked: l.checked, links: [
+    sources: { eyebrow: l.source, title: l.sourceTitle, intro: l.sourceIntro, checked: isShopping ? l.checked : healthContactsChecked[lang], links: [
       ...(isShopping
-        ? [{ label: 'Supermarkets', text: l.shop, href: sourcePair[0] }]
+        ? [{ label: shopSourceNames[destination], text: l.shop, href: sourcePair[0] }]
         : [
             { label: 'Servicio Andaluz de Salud', text: l.health, href: sourcePair[1] },
             { label: 'Emergencias Sanitarias de Andalucía', text: '061 / 112', href: urls.emergency }
@@ -226,7 +1311,7 @@ export const dailyLifeGuideContent = Object.fromEntries(
     Object.fromEntries((['shopping-markets', 'health-emergency'] as DailyLifeTopic[]).map((topic) => [
       topic,
       Object.fromEntries((['en', 'de', 'es', 'nl', 'sv'] as AmaraLanguage[]).map((lang) => [
-        lang, buildLocale(destination, topic, lang, destination[0].toUpperCase() + destination.slice(1), raw[destination][lang])
+        lang, buildLocale(destination, topic, lang, destination[0].toUpperCase() + destination.slice(1), resolveLocale(raw[destination], lang))
       ]))
     ]))
   ])
