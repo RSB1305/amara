@@ -42,6 +42,11 @@ function deleteAnalyticsCookies(): void {
 }
 
 function loadAnalytics(): void {
+  if (window.location.hostname !== 'amara-lodging.es') {
+    disableAnalytics();
+    return;
+  }
+
   // Re-enabling must always clear the opt-out flag, even when the script tag is
   // already present from an earlier consent in the same document. The injection
   // below stays guarded so the script loads only once.
