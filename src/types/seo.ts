@@ -17,7 +17,7 @@ export interface AmaraAuthoringSeo {
   version: string;
   pageType: AmaraPageType;
   schemaType?: AmaraSchemaType;
-  languages: Record<AmaraLanguage, AmaraSeoLanguageEntry>;
+  languages: Partial<Record<AmaraLanguage, AmaraSeoLanguageEntry>>;
   ogImage?: string;
   collection?: {
     entityKeys: readonly Exclude<AmaraEntityKey, 'amara-brand'>[];

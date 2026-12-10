@@ -7,8 +7,13 @@ import {
   type LinkToken
 } from '../../src/lib/linkResolver';
 import type { AmaraLanguage } from '../../src/types/seo';
+import { getPublicRoute } from '../../src/lib/publicRouteManifest.mjs';
 
 const languages: AmaraLanguage[] = ['en', 'de', 'es', 'nl', 'sv'];
+const localeLimitedRouteKeys: Partial<Record<string, string>> = {
+  tarifa_bildungsurlaub: 'tarifa.kitesurfing.bildungsurlaub',
+  malaga_granada_stay: 'malaga-granada-stay'
+};
 
 test('every registry entry resolves in its published languages', () => {
   for (const [token, entry] of Object.entries(linkRegistry.links)) {
@@ -17,10 +22,12 @@ test('every registry entry resolves in its published languages', () => {
       continue;
     }
 
+    const routeKey = localeLimitedRouteKeys[token];
+    const publishedLocales = routeKey ? getPublicRoute(routeKey).locales : languages;
     for (const language of languages) {
-      if (token === 'tarifa_bildungsurlaub' && language !== 'de') {
+      if (!publishedLocales.includes(language)) {
         expect(entry[language]).toBeUndefined();
-        expect(() => resolveLink(token, language)).toThrow(/Translation missing/);
+        expect(() => resolveLink(token as LinkToken, language)).toThrow(/Translation missing/);
         continue;
       }
       expect(resolveLink(token as LinkToken, language), `${token}:${language}`).toBe(

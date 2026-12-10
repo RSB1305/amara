@@ -97,6 +97,7 @@ const hasProvidedContextNavigation = Astro.slots.has('context-navigation');
 const origin = Astro.url.origin;
 
 const head = resolveSeoHead(seo, origin, pathname, currentLang);
+const contextPageTitle = seo.languages[currentLang]?.title;
 const ldJson = resolveStructuredData(seo, head.canonicalUrl, currentLang, origin);
 const authorityFamilyAttributes = isAmaraAuthorityFamilyId(pageFamily) ? getAuthorityFamilyAttributes(pageFamily) : {};
 const conversionFamilyAttributes = isAmaraConversionFamilyId(pageFamily) ? getConversionFamilyAttributes(pageFamily) : {};
@@ -181,11 +182,11 @@ const conversionFamilyAttributes = isAmaraConversionFamilyId(pageFamily) ? getCo
             <Fragment slot="context-navigation">
               <slot name="context-navigation" />
             </Fragment>
-          ) : shouldShowContextNavigation ? (
+          ) : shouldShowContextNavigation && contextPageTitle ? (
             <GlobalContextNavigation
               slot="context-navigation"
               lang={currentLang}
-              pageTitle={seo.languages[currentLang].title}
+              pageTitle={contextPageTitle}
               breadcrumbTitle={contextBreadcrumbTitle}
               destination={contextDestination}
               pathname={pathname}

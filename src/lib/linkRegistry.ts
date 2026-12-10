@@ -92,6 +92,7 @@ export const linkRegistry = {
     ========================================================= */
     locations_hub: { en: '/en/locations', de: '/de/locations', es: '/locations', nl: '/nl/locations', sv: '/sv/locations' },
     location_frigiliana: buildOwnedLinks('frigiliana'),
+    malaga_granada_stay: buildOwnedLinks('malaga-granada-stay'),
     frigiliana_daily_life: buildOwnedLinks('frigiliana.supermarkets'),
     frigiliana_health_emergency: buildOwnedLinks('frigiliana.health'),
     location_nerja: buildOwnedLinks('nerja'),
