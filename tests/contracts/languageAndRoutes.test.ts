@@ -10,6 +10,7 @@ import {
   isSupportedLanguage
 } from '../../src/lib/routeOwnership';
 import { normalizeLanguage } from '../../src/lib/seo/resolve-seo-head';
+import { buildLegacyPublicRoutePath, resolvePublicRoute } from '../../src/lib/publicRouteManifest.mjs';
 
 test('declares Spanish as the unprefixed default language', () => {
   expect(DEFAULT_LANGUAGE).toBe('es');
@@ -118,4 +119,31 @@ test('publishes Bildungsurlaub only in German without language fallbacks', async
   expect(head.hreflangs).toEqual([{ hreflang: 'de', href: head.canonicalUrl }]);
   const nav = createGlobalNavigationModel({ currentLang: 'de', currentPath: path, languageToken: 'tarifa_bildungsurlaub' });
   expect(nav.languageOptions.map((option) => option.code)).toEqual(['de']);
+});
+
+test('publishes the Málaga–Granada stay only in English as a new route', async () => {
+  const { resolveOptionalLink } = await import('../../src/lib/linkResolver');
+  const { resolveSeoHead } = await import('../../src/lib/seo/resolve-seo-head');
+  const { malagaGranadaStaySeo } = await import('../../src/content/malagaGranadaStayContent');
+  const { flattenGroupLinks, resolveSitemapGroups } = await import('../../src/page-families/sitemap/sitemapContent');
+  const key = 'malaga-granada-stay';
+  const slug = 'where-to-stay-between-malaga-and-granada';
+  const path = '/en/' + slug;
+  const origin = 'https://amara-lodging.es';
+
+  expect(getOwnedRouteFromPathname(path)).toMatchObject({ lang: 'en', route: { key, paths: { en: slug } } });
+  expect(buildLegacyPublicRoutePath(key, 'en')).toBeNull();
+  for (const lang of SUPPORTED_LANGUAGES) {
+    expect(getOwnedPublicRoutes(lang).some((route) => route.key === key)).toBe(lang === 'en');
+    expect(resolveOptionalLink('malaga_granada_stay', lang, { suppressMissing: true })).toBe(lang === 'en' ? path : null);
+    const sitemapLinks = resolveSitemapGroups(lang).flatMap(flattenGroupLinks);
+    expect(sitemapLinks.filter((entry) => entry.href === path)).toHaveLength(lang === 'en' ? 1 : 0);
+    if (lang !== 'en') {
+      expect(resolvePublicRoute((lang === 'es' ? '' : '/' + lang) + '/' + slug)).toBeNull();
+    }
+  }
+
+  const head = resolveSeoHead(malagaGranadaStaySeo, origin, path, 'en');
+  expect(head.canonicalUrl).toBe(origin + path);
+  expect(head.hreflangs).toEqual([{ hreflang: 'en', href: head.canonicalUrl }]);
 });
