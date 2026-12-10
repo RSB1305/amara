@@ -33,7 +33,6 @@ const featureHref = (link?: { token?: LinkToken; anchor?: string }) =>
   link?.token ? requiredLink(link.token) : link?.anchor;
 const aboutHref = requiredLink('about');
 const stayHref = requiredLink('playa');
-const coastalStayHref = resolveOptionalLink('malaga_granada_stay', currentLang, { suppressMissing: true });
 const experienceLinks = content.experience.links ?? [];
 const tradeoffHref = featureHref(content.tradeoffs.link);
 const corridorGroups = [
@@ -122,12 +121,6 @@ const footerHighlights: LabeledLink[] = [
             {content.orientation.paragraphs.map((paragraph) => (
               <p class="am-text-body leading-relaxed text-on-surface-variant"><InlineEmphasis text={paragraph} /></p>
             ))}
-            {coastalStayHref && (
-              <p class="am-text-body leading-relaxed text-on-surface-variant">
-                Make Nerja <a href={coastalStayHref} class="am-inline-link">your coastal stop between Málaga and Granada</a>
-                for a morning on the beach before you head inland.
-              </p>
-            )}
           </div>
           <dl class="mt-10 border-t border-border-subtle">
             {content.orientation.markers.map((marker) => (

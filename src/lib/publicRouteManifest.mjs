@@ -2,7 +2,7 @@
  * AMARA public route manifest — the single declaration of every public page.
  *
  * Each route carries one language-neutral key, one page family, one parent
- * for hierarchy and breadcrumbs, and one path per published locale. Paths are native to
+ * for hierarchy and breadcrumbs, and one path per locale. Paths are native to
  * their market: Spanish stays unprefixed, the other locales carry their
  * prefix, generic segments are written in the visible language, and place
  * names and brand identities stay shared across locales.
@@ -14,8 +14,8 @@
  * ae/oe/ue, Swedish å/ä/ö as a/a/o, Spanish and Dutch accents are dropped.
  *
  * `legacySlug` records the flat English slug the route carried before the
- * hierarchical migration. New routes omit it. It drives the migration redirects
- * and is not a live route. The prebuild route-policy gate verifies this file, the redirects
+ * hierarchical migration. It drives the migration redirects and is not a live
+ * route. The prebuild route-policy gate verifies this file, the redirects
  * and every path helper against each other.
  */
 
@@ -24,11 +24,11 @@ export const DEFAULT_PUBLIC_ROUTE_LOCALE = 'es';
 
 /**
  * @typedef {'es' | 'en' | 'de' | 'nl' | 'sv'} PublicRouteLocale
- * @typedef {Partial<Record<PublicRouteLocale, string>>} LocalizedSegments
+ * @typedef {Record<PublicRouteLocale, string>} LocalizedSegments
  *
  * @typedef {object} PublicRouteDefinition
  * @property {string} key Stable language-neutral identifier, dotted by hierarchy.
- * @property {string} [legacySlug] Flat English slug before the migration; '' for the homepage.
+ * @property {string} legacySlug Flat English slug before the migration; '' for the homepage.
  * @property {string} family Page-family identifier resolved by the route dispatcher.
  * @property {string} [parent] Key of the parent route.
  * @property {LocalizedSegments} [segment] Own path segment per locale, appended to the parent path.
@@ -40,7 +40,7 @@ export const DEFAULT_PUBLIC_ROUTE_LOCALE = 'es';
  *
  * @typedef {object} PublicRoute
  * @property {string} key
- * @property {string} [legacySlug]
+ * @property {string} legacySlug
  * @property {string} family
  * @property {string} [parent]
  * @property {boolean} identity
@@ -617,13 +617,6 @@ const definitions = [
   },
   { key: 'nerja.experience.verano-azul', legacySlug: 'nerja-verano-azul', family: 'nerja-verano-azul', parent: 'nerja.experience', segment: shared('verano-azul') },
 
-  {
-    key: 'malaga-granada-stay',
-    family: 'malaga-granada-stay',
-    locales: ['en'],
-    paths: { en: 'where-to-stay-between-malaga-and-granada' }
-  },
-
   /* =========================================================
      TARIFA
   ========================================================= */
@@ -801,13 +794,17 @@ export const PUBLIC_ROUTES = Object.freeze(
     if (definition.paths) {
       paths = definition.paths;
     } else if (definition.segment && parent) {
-      paths = {};
-      for (const locale of PUBLIC_ROUTE_LOCALES) {
-        const parentPath = parent.paths[locale];
-        const segment = definition.segment[locale];
-        if (parentPath === undefined || segment === undefined) continue;
-        paths[locale] = parentPath ? `${parentPath}/${segment}` : segment;
-      }
+      const segment = definition.segment;
+      paths = /** @type {LocalizedSegments} */ (
+        Object.fromEntries(
+          PUBLIC_ROUTE_LOCALES.map((locale) => [
+            locale,
+            parent.paths[/** @type {PublicRouteLocale} */ (locale)]
+              ? `${parent.paths[/** @type {PublicRouteLocale} */ (locale)]}/${segment[/** @type {PublicRouteLocale} */ (locale)]}`
+              : segment[/** @type {PublicRouteLocale} */ (locale)]
+          ])
+        )
+      );
     } else {
       throw new Error(`[AMARA routes] "${definition.key}" needs either full paths or a parent and a segment.`);
     }
@@ -892,11 +889,10 @@ export function buildPublicRoutePath(key, locale) {
  * The flat pre-migration path of a route, used only to author redirects.
  * @param {string} key
  * @param {string} locale
- * @returns {string | null}
+ * @returns {string}
  */
 export function buildLegacyPublicRoutePath(key, locale) {
-  const { legacySlug } = getPublicRoute(key);
-  return legacySlug === undefined ? null : localizePublicPath(legacySlug, locale);
+  return localizePublicPath(getPublicRoute(key).legacySlug, locale);
 }
 
 /** @type {Map<string, { key: string; locale: PublicRouteLocale }>} */
@@ -904,9 +900,7 @@ const routesByLocalizedPath = new Map();
 
 for (const route of PUBLIC_ROUTES) {
   for (const locale of PUBLIC_ROUTE_LOCALES) {
-    const path = route.paths[locale];
-    if (path === undefined) continue;
-    const localized = localizePublicPath(path, locale);
+    const localized = localizePublicPath(route.paths[/** @type {PublicRouteLocale} */ (locale)], locale);
 
     if (routesByLocalizedPath.has(localized)) {
       throw new Error(

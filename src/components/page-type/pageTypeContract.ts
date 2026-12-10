@@ -77,7 +77,6 @@ export const AMARA_PAGE_FAMILY_PROFILES = {
   'location-frigiliana-faq': { type: 'authority', tier: 'approved' },
   'location-frigiliana-overview': { type: 'authority', tier: 'approved' },
   'location-frigiliana-nerja-comparison': { type: 'authority', tier: 'approved' },
-  'malaga-granada-stay': { type: 'authority', tier: 'approved' },
   'location-frigiliana-streets': { type: 'authority', tier: 'approved' },
   'location-tarifa-overview': { type: 'authority', tier: 'approved' },
   'location-tarifa-where-to-stay': { type: 'authority', tier: 'approved' },

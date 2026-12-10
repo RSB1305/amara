@@ -55,8 +55,8 @@ const locationEssentials: L = { de: 'Ort & Praktisches', en: 'Location & essenti
    Types. A branch may itself carry branches, so the tree can nest as deeply as
    the URL hierarchy (Tarifa → experiences → kitesurfing → spots).
 --------------------------------------------------------------------------- */
-/** Item labels are authored for the locales that publish their route. */
-type Item = { key: string; label: Partial<L> };
+/** Labels are pre-resolved to L at authoring time (the place is known there). */
+type Item = { key: string; label: L };
 type Branch = { label: L; place?: string; key?: string; items: Item[]; branches?: Branch[] };
 type Group = { id: string; title: L; blurb: L; place?: string; items: Item[]; branches: Branch[] };
 
@@ -140,8 +140,7 @@ const GROUPS: Group[] = [
           { key: 'frigiliana.supermarkets', label: supermarkets(PLACES.frigiliana) },
           { key: 'frigiliana.health', label: health(PLACES.frigiliana) },
           { key: 'frigiliana.faq', label: stat({ de: 'Häufige Fragen zu Frigiliana', en: 'Frigiliana FAQ', es: 'Preguntas frecuentes sobre Frigiliana', nl: 'Veelgestelde vragen over Frigiliana', sv: 'Vanliga frågor om Frigiliana' }) },
-          { key: 'frigiliana.or-nerja', label: stat({ de: 'Frigiliana oder Nerja?', en: 'Frigiliana or Nerja?', es: '¿Frigiliana o Nerja?', nl: 'Frigiliana of Nerja?', sv: 'Frigiliana eller Nerja?' }) },
-          { key: 'malaga-granada-stay', label: { en: 'Where to stay between Málaga and Granada' } }
+          { key: 'frigiliana.or-nerja', label: stat({ de: 'Frigiliana oder Nerja?', en: 'Frigiliana or Nerja?', es: '¿Frigiliana o Nerja?', nl: 'Frigiliana of Nerja?', sv: 'Frigiliana eller Nerja?' }) }
         ]
       },
       {
@@ -262,12 +261,10 @@ export type ResolvedSitemapGroup = {
   branches: ResolvedSitemapBranch[];
 };
 
-function resolveItem(item: Item, lang: AmaraLanguage): ResolvedSitemapItem {
-  const label = item.label[lang];
-  if (!label) throw new Error(`[AMARA sitemap] Missing ${lang} label for "${item.key}".`);
-
-  return { label, href: buildPublicRoutePath(item.key, lang) };
-}
+const resolveItem = (item: Item, lang: AmaraLanguage): ResolvedSitemapItem => ({
+  label: item.label[lang],
+  href: buildPublicRoutePath(item.key, lang)
+});
 
 function resolveBranch(branch: Branch, lang: AmaraLanguage): ResolvedSitemapBranch {
   return {

@@ -45,7 +45,6 @@ const oldTownHref = optionalLink('frigiliana_old_town');
 const stairsHref = optionalLink('frigiliana_stairs');
 const dailyLifeHref = optionalLink('frigiliana_daily_life');
 const gettingThereHref = buildOwnedLocalizedPath('frigiliana.arrival', currentLang);
-const coastalStayHref = optionalLink('malaga_granada_stay');
 const parkingHref = buildOwnedLocalizedPath('frigiliana.parking', currentLang);
 const faqHref = buildOwnedLocalizedPath('frigiliana.faq', currentLang);
 const winterHref = optionalLink('frigiliana_winter_stays');
@@ -347,12 +346,6 @@ const casaFacts = [
                   <InlineEmphasis text={paragraph} />
                 </p>
               ))}
-              {coastalStayHref && (
-                <p class="am-text-body leading-relaxed text-on-surface-variant">
-                  Spend <a href={coastalStayHref} class="am-inline-link">a few nights between Málaga and Granada</a> here
-                  and you can walk home from dinner in the village after a day down by the sea.
-                </p>
-              )}
             </div>
             <div class="mt-10">
               <h3 class="am-text-subtitle italic text-on-surface">{c.coast.title}</h3>

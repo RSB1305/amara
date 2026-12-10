@@ -7,7 +7,6 @@ export type AmaraAuthorityFamilyId =
   | 'location-frigiliana-faq'
   | 'location-frigiliana-overview'
   | 'location-frigiliana-nerja-comparison'
-  | 'malaga-granada-stay'
   | 'location-frigiliana-streets'
   | 'location-tarifa-overview'
   | 'location-tarifa-where-to-stay'
@@ -57,7 +56,6 @@ export const AMARA_AUTHORITY_FAMILY_ASSIGNMENTS = {
   'location-parking': 'practical-guidance', 'location-weather': 'practical-guidance',
   'location-geography': 'practical-guidance', 'location-daily-life': 'practical-guidance',
   'location-frigiliana-overview': 'destination-orientation', 'location-frigiliana-nerja-comparison': 'destination-orientation',
-  'malaga-granada-stay': 'destination-orientation',
   'location-tarifa-overview': 'destination-orientation', 'location-tarifa-where-to-stay': 'destination-orientation',
   'nerja-location-hub': 'destination-orientation', 'nerja-where-to-stay': 'destination-orientation',
   'general-faq': 'faq-authority', 'location-frigiliana-faq': 'faq-authority',

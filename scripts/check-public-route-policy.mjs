@@ -122,19 +122,17 @@ for (const route of PUBLIC_ROUTES) {
     violations.push(`Route key "${route.key}" is not lowercase dotted kebab-case.`);
   }
 
-  if (route.legacySlug !== undefined) {
-    if (route.legacySlug && !KEBAB_SEGMENT.test(route.legacySlug)) {
-      violations.push(`Route "${route.key}" has a malformed legacy slug "${route.legacySlug}".`);
-    }
-
-    if (legacySlugs.has(route.legacySlug)) {
-      violations.push(
-        `Legacy slug "${route.legacySlug}" is claimed by both "${legacySlugs.get(route.legacySlug)}" and "${route.key}".`
-      );
-    }
-
-    legacySlugs.set(route.legacySlug, route.key);
+  if (route.legacySlug && !KEBAB_SEGMENT.test(route.legacySlug)) {
+    violations.push(`Route "${route.key}" has a malformed legacy slug "${route.legacySlug}".`);
   }
+
+  if (legacySlugs.has(route.legacySlug)) {
+    violations.push(
+      `Legacy slug "${route.legacySlug}" is claimed by both "${legacySlugs.get(route.legacySlug)}" and "${route.key}".`
+    );
+  }
+
+  legacySlugs.set(route.legacySlug, route.key);
 
   const parent = route.parent ? PUBLIC_ROUTES_BY_KEY.get(route.parent) : undefined;
 
@@ -142,9 +140,7 @@ for (const route of PUBLIC_ROUTES) {
     const path = route.paths[locale];
 
     if (typeof path !== 'string') {
-      if (route.locales.includes(locale) || route.legacySlug !== undefined) {
-        violations.push(`Route "${route.key}" has no ${locale} path.`);
-      }
+      violations.push(`Route "${route.key}" has no ${locale} path.`);
       continue;
     }
 
@@ -168,7 +164,7 @@ for (const route of PUBLIC_ROUTES) {
   }
 
   if (route.identity) {
-    const distinct = new Set(Object.values(route.paths));
+    const distinct = new Set(PUBLIC_ROUTE_LOCALES.map((locale) => route.paths[locale]));
 
     if (distinct.size !== 1) {
       violations.push(`Identity route "${route.key}" must share one path across every locale.`);
@@ -562,8 +558,6 @@ export function auditRedirectInfrastructure({
   for (const route of PUBLIC_ROUTES) {
     for (const locale of PUBLIC_ROUTE_LOCALES) {
       const legacyPath = buildLegacyPublicRoutePath(route.key, locale);
-      if (legacyPath === null) continue;
-
       // Retired Bildungsurlaub locales continue directly to the sole German page.
       const targetLocale = route.locales.includes(locale) ? locale
         : route.key === 'tarifa.kitesurfing.bildungsurlaub' ? 'de' : locale;

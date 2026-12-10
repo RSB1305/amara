@@ -79,9 +79,7 @@ test('excludes retired Bildungsurlaub locales from XML and HTML sitemaps', async
   const route = getPublicRoute('tarifa.kitesurfing.bildungsurlaub');
   const german = pageUrl(buildPublicRoutePath(route.key, 'de'));
   for (const lang of LANGUAGES) {
-    const path = route.paths[lang];
-    if (path === undefined) throw new Error('Missing Bildungsurlaub path for ' + lang);
-    const url = pageUrl(localizePublicPath(path, lang));
+    const url = pageUrl(localizePublicPath(route.paths[lang], lang));
     expect(isSitemapPageAllowed(url)).toBe(lang === 'de');
     expect(normalizeSitemapItem({ url }).links).toEqual(lang === 'de' ? [{ lang: 'de', url: german }] : []);
     const groups = resolveSitemapGroups(lang);
