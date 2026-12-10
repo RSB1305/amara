@@ -549,11 +549,7 @@ function resolveRouteLabel(
 function resolveAncestorLabel(route: PublicRoute, currentLang: AmaraLanguage): string {
   const override = ANCESTOR_LABELS[route.key]?.[currentLang];
 
-  return override ?? resolveRouteLabel(
-    route.key,
-    currentLang,
-    humanizeSlug(route.paths.en ?? buildOwnedLocalizedPath(route.key, currentLang))
-  );
+  return override ?? resolveRouteLabel(route.key, currentLang, humanizeSlug(route.paths.en));
 }
 
 /** Ancestors of a route from the top of its branch down, excluding the homepage. */
