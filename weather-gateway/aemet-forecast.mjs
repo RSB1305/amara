@@ -177,7 +177,7 @@ export function createAemetForecastRoute({ destination = 'frigiliana', fetchImpl
     });
 
     if (edgeCache) {
-      const cached = await edgeCache.match(cacheKey);
+      const cached = await edgeCache.match(cacheKey).catch(() => undefined);
       if (cached) return cached;
     }
 

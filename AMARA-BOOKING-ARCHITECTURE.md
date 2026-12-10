@@ -2,7 +2,7 @@
 
 How this site and the Lodgify booking engine share one brand across two hosts.
 
-Status: implemented in code, **not yet activated in DNS**. See [Cutover Runbook](#cutover-runbook).
+The live apex still serves Lodgify. The Astro build has a Pages staging environment and a parallel isolated Workers target. The domain change requires the separate [cutover runbook](docs/CLOUDFLARE-WORKERS-CUTOVER.md).
 
 ---
 
@@ -12,8 +12,7 @@ The live Lodgify site and this Astro build want the same URLs.
 
 Lodgify currently serves both the content pages and the checkout on `amara-lodging.es`, using
 exactly the slugs this build generates — `amara-lodging.es/en/la-amara-lounis` exists on both
-sides. A domain resolves to one host, so at cutover the entire domain moves to Cloudflare Pages
-and every Lodgify page under it disappears, checkout included.
+sides. The planned cutover places the apex on Workers Static Assets. Lodgify's booking host and checkout must already be independently reachable at that point.
 
 Two collisions existed:
 
@@ -93,8 +92,8 @@ elsewhere. It is not a clickable CTA and must not be removed as "leftover".
 reservations and guest data and can perform write operations, so exposing the credential would be
 a privacy and operational incident.
 
-- Production: encrypted Cloudflare Pages Function secret/binding named `LODGIFY_API_KEY`
-- Local sandbox only: `.env` (covered by `.gitignore`)
+- Pages staging and the future production Worker use separate encrypted `LODGIFY_API_KEY` bindings.
+- Local test values belong in ignored `.env` or `.dev.vars` files, depending on the test entry point.
 - Never: browser JavaScript, public HTML, a `PUBLIC_` environment variable, URL, response, log,
   prompt or Git
 
@@ -119,8 +118,8 @@ languages in `src/content/vacationRentalEntities.ts`; operational data cannot ov
 **Portability objective:** a later PMS/booking-provider change (for example to Cloudbeds) must not require a rewrite of AMARA's public booking UI, live-availability surfaces, promotions/last-minute logic or future AI concierge.
 
 This section supersedes the former absolute build-time-only API rule with one narrow request-time
-exception: Cloudflare Pages Functions may call the approved read-only Booking Gateway after an
-explicit booking interaction. It does not turn Astro into an SSR runtime.
+exception: the Cloudflare edge handlers may call the approved read-only Booking Gateway after an
+explicit booking interaction. Astro renders the website at build time.
 
 **MVP verification, 2026-08-21:** Lodgify API sandbox MVP verified PASS: authentication,
 property/room resolution, availability, rates and quote. The production adapter and sandbox now
@@ -161,7 +160,7 @@ should not unnecessarily change that AMARA-facing interface.
 
 ### Public routes and stable operations
 
-The public Cloudflare Pages Function routes are:
+The public Booking Gateway uses the same fixed routes on Pages and Workers.
 
 - `GET /api/booking/availability`
 - `GET /api/booking/rates`
@@ -259,10 +258,9 @@ Support also corrected a prior reference to "Checkout a booking at the specified
 ### Static-first performance contract
 
 Astro remains static output with no adapter and no global server-runtime change. Homepage, rental,
-Location, Explore and Trust pages make no Lodgify request during normal page load. The Functions
-directory is deployed separately beside `dist/` and runs only when one of the five API routes is
-explicitly requested. `public/_routes.json` restricts Cloudflare Pages Function invocation to
-`/api/booking/*`, so normal static assets do not run through the Worker. The checkout route performs
+Location, Explore and Trust pages make no Lodgify request during normal page load. On Pages, `functions/` and `public/_routes.json` dispatch the five booking routes while Astro serves `dist/`.
+On Workers, the native dispatcher calls the same gateway from the selective Worker-first paths.
+The CDN serves public static assets directly when they match. The checkout route performs
 no provider API call; it validates AMARA inputs, resolves the fixed server-side mapping and returns
 a no-store redirect into Lodgify's provider-owned checkout. Small native interaction
 scripts are limited to the relevant booking surfaces: opening the Homepage finder calendar requests
@@ -270,6 +268,8 @@ the provider-neutral search calendar, and changing destination or guest count re
 is open; a valid submitted search starts availability and quote requests on the static Results page;
 and property calendars request live data only after guest interaction. No framework hydration
 package or global booking script is added.
+
+The [Workers ADR](docs/adr/001-workers-static-assets.md) records the hosting decision and the private Guest Guide asset boundary. Staging and production secrets and deployment targets are covered in the [deployment runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md).
 
 ### Migration principle
 
@@ -285,56 +285,14 @@ AMARA page content, property identity, booking UI, last-minute/promotion logic a
 
 ## Cutover Runbook
 
-Order matters, and not in the obvious way. Lodgify redirects every non-main domain to its main
-domain, so *which* domain is main is a live switch that moves real traffic. Phases 1 and 2 leave
-the public site untouched; everything that actually changes what a visitor sees is concentrated
-in Phase 3.
+The August 2026 plan moved DNS control from IONOS to Cloudflare and considered Pages
+for the Astro apex. The DNS move is recorded in [AMARA-DNS-INVENTORY.md](AMARA-DNS-INVENTORY.md).
+The Workers migration replaces the planned Pages attachment with a separately approved
+Worker Custom Domain and preserves Pages as the Astro fallback.
 
-**Phase 1 — DNS control (site unaffected)**
-1. Inventory the IONOS records — done, see [AMARA-DNS-INVENTORY.md](AMARA-DNS-INVENTORY.md),
-   which also holds the rollback nameservers. DNSSEC is confirmed inactive, so the nameserver
-   change is safe; had it been active, switching without disabling it first would take the
-   domain fully offline
-2. Add the domain to Cloudflare and verify every record against the inventory. Set all records to
-   **DNS only (grey cloud)** — Lodgify already serves the site through Cloudflare for SaaS, so
-   proxying would route Cloudflare to Cloudflare and can break SSL
-3. Switch nameservers at IONOS to Cloudflare — registrar stays IONOS, no transfer, cancel nothing
-4. Send a test email to confirm mail still arrives — silent mail loss is the classic failure here
-5. Observe for a few days; the site still runs on Lodgify throughout
-
-During propagation some resolvers still answer from IONOS and some from Cloudflare. That is
-harmless as long as both return identical records, which is what step 2 guarantees. There is no
-window in which the site "moves".
-
-**Phase 2 — nothing to do**
-
-Originally this phase set up `book.amara-lodging.es`. Lodgify rejects it, so the checkout host is
-`amara.lodgify.com`, which already exists and is active. No domain to add, no DNS records, no
-48h propagation wait. Do **not** set it as main domain yet — that belongs in the cutover window,
-because while the apex still points at Lodgify it would redirect the live site to the new host
-and expose the indexed URLs to Google as 301s.
-
-**Phase 3 — Cutover (one tight window, low-traffic hour)**
-6. Set `amara.lodgify.com` as Lodgify's main domain — the apex now redirects here, so the clock
-   is running
-7. Immediately complete a real test booking on that host
-8. Point the apex at Cloudflare Pages — Astro goes live
-9. Remove `amara-lodging.es` from Lodgify so no redirect remains
-10. Redirect legacy `/{lang}/book/` URLs to the checkout host via `public/_redirects`
-11. Verify booking CTAs on live rental pages in all five languages
-
-Never invert steps 6 and 8. With the apex on Astro while the checkout host is not yet main, that
-host redirects to the apex, whose booking buttons point back at it — an infinite loop with no
-reachable checkout.
-
-### Rollback
-
-Booking links are wrong or unreachable: change `DIRECT_BOOKING_ORIGIN` and redeploy. That is the
-whole rollback — every link derives from it.
-
-Cutover itself needs to be undone: point the apex back at Lodgify and restore
-`amara-lodging.es` as its main domain. DNS records for that state are in
-[AMARA-DNS-INVENTORY.md](AMARA-DNS-INVENTORY.md).
+Follow the [Workers cutover runbook](docs/CLOUDFLARE-WORKERS-CUTOVER.md) for Go/No-Go,
+Lodgify primary-domain verification, the read-only checkout smoke test, TLS and the
+separate Worker-version and DNS/Lodgify rollback paths.
 
 ---
 

@@ -61,6 +61,10 @@ export async function handleExperienceGuide(context) {
   if (resolved && (resolved.kind === 'landing' || resolved.kind === 'access')) {
     return context.next();
   }
+  return handleProtectedExperienceGuide(request, env, () => context.next());
+}
+
+export async function handleProtectedExperienceGuide(request, env, serve) {
   try {
     const secret = getExperienceSecret(env);
     const token = readExperienceCookie(request);
@@ -79,7 +83,7 @@ export async function handleExperienceGuide(context) {
       );
     }
 
-    return protectResponse(await context.next(), refreshedCookie);
+    return protectResponse(await serve(), refreshedCookie);
   } catch (error) {
     return redirect(request, error instanceof ExperienceAccessDenied ? 'session' : 'unavailable');
   }

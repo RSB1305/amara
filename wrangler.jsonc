@@ -1,0 +1,41 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "amara-lodging-workers",
+  "main": "./worker/index.mjs",
+  // Match the workerd release pinned by Wrangler so local and edge use the same flags.
+  "compatibility_date": "2026-12-07",
+  // The cutover is a separate operation. Neither default URL nor Custom Domain is attached.
+  "workers_dev": false,
+  "preview_urls": false,
+  "send_metrics": false,
+  // Guest documents are embedded in the server bundle. Keep source maps out of uploads.
+  "upload_source_maps": false,
+  "observability": {
+    "enabled": true,
+    "logs": { "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+  "assets": {
+    "directory": "./dist-workers/public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/api/booking", "/api/booking/*",
+      "/api/guest", "/api/guest/*",
+      "/api/weather", "/api/weather/*",
+      "/guia-huesped", "/guia-huesped/*", "!/guia-huesped/acceso",
+      "/en/guest-guide", "/en/guest-guide/*", "!/en/guest-guide/access",
+      "/de/gaesteguide", "/de/gaesteguide/*", "!/de/gaesteguide/zugang",
+      "/nl/gastengids", "/nl/gastengids/*", "!/nl/gastengids/toegang",
+      "/sv/gastguide", "/sv/gastguide/*", "!/sv/gastguide/atkomst"
+    ]
+  },
+  "env": {
+    "staging": {
+      "name": "amara-lodging-migration-staging",
+      "workers_dev": true,
+      "preview_urls": false
+    }
+  }
+}

@@ -117,7 +117,7 @@ export function createGuideForecastRoute({ fetchImpl = fetch, cache } = {}) {
     );
 
     if (edgeCache) {
-      const cached = await edgeCache.match(cacheKey);
+      const cached = await edgeCache.match(cacheKey).catch(() => undefined);
       if (cached) return cached;
     }
 

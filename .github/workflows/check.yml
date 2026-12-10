@@ -49,6 +49,13 @@ jobs:
         env:
           PUBLIC_SITE_URL: https://amara-lodging.es
 
+      # Exercise the same bundle, asset router and HTTP surface that Wrangler deploys.
+      - run: npm run workers:prepare
+      - run: npm run test:workers
+      - run: npm exec -- wrangler deploy --env staging --dry-run --outdir .wrangler/bundle
+        env:
+          WRANGLER_WRITE_LOGS: 'false'
+
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15
