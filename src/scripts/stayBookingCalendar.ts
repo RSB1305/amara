@@ -46,26 +46,17 @@ const DESKTOP_MONTHS = '(min-width: 64rem)';
 const element = <T extends Element>(root: ParentNode, selector: string) =>
   root.querySelector<T>(selector);
 
-async function resolveCheckoutHref(handoffUrl: string): Promise<string> {
+function checkoutHrefFromQuote(value: unknown, fallbackHref: string): string {
+  if (typeof value !== 'string') return fallbackHref;
   try {
-    const response = await fetch(handoffUrl, {
-      headers: { Accept: 'application/json' },
-      redirect: 'error',
-      signal: AbortSignal.timeout(2000)
-    });
-    if (response.ok) {
-      const { checkoutUrl } = (await response.json()) as { checkoutUrl?: unknown };
-      if (typeof checkoutUrl === 'string') {
-        const destination = new URL(checkoutUrl);
-        if (destination.protocol === 'https:' && !destination.username && !destination.password) {
-          return destination.href;
-        }
-      }
+    const destination = new URL(value);
+    if (destination.protocol === 'https:' && !destination.username && !destination.password) {
+      return destination.href;
     }
   } catch {
-    // The same-origin redirect remains available if link resolution fails.
+    // The existing handoff can still resolve the provider destination.
   }
-  return handoffUrl;
+  return fallbackHref;
 }
 
 export function enhanceStayBookingCalendars() {
@@ -805,6 +796,7 @@ export function enhanceStayBookingCalendars() {
       try {
         const params = new URLSearchParams({
           stay,
+          lang: language,
           arrival,
           departure,
           adults: String(guests),
@@ -844,11 +836,7 @@ export function enhanceStayBookingCalendars() {
           adults: guests,
           currency: String(quote.currency)
         });
-        const checkoutHref = await resolveCheckoutHref(handoffUrl);
-        if (
-          generation !== quoteGeneration ||
-          [arrivalInput.value, departureInput.value, Number(guestsInput.value)].join('|') !== signature
-        ) return;
+        const checkoutHref = checkoutHrefFromQuote(quote.checkoutUrl, handoffUrl);
         showState({
           state: 'available',
           title: copy.available,
