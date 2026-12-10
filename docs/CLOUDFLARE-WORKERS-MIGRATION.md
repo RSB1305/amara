@@ -4,6 +4,11 @@
 
 ## Ausgangslage
 
+Die folgende Bestandsaufnahme beschreibt den Beginn der Migration. Während
+der Abnahme übernahm `amara-lodging-live` die Hauptadresse auf Pages. Die
+aktuelle Domainzuordnung und das Rückfallziel stehen im
+[Cutover-Runbook](CLOUDFLARE-WORKERS-CUTOVER.md).
+
 | Oberfläche | Verifizierter Stand |
 | --- | --- |
 | Öffentliche Website | `amara-lodging.es` liefert die Lodgify-Website. `www.amara-lodging.es` antwortet mit 301 zur Hauptdomain. |
@@ -140,11 +145,22 @@ Szenario.
 - [ ] DNS, TLS, Mail, Search Console und tatsächlichen Rückfall im Freigabefenster verifizieren.
 - [ ] Ausdrückliche Betreiberfreigabe für den Domainwechsel einholen.
 
+## Nachtrag zur Live-Vorbereitung
+
+- Die geschützte Workers-Testseite lieferte echte Lodgify-Angebote und erreichte
+  den Checkout in allen fünf Sprachen. Eine freigegebene Testbuchung öffnete
+  die zugehörige Gästemappe. Nach der Abmeldung griff die Zugriffssperre.
+- Die früheren Buchungseinstiege für Niederländisch und Schwedisch lieferten
+  bei Lodgify 404. Die vier alten Links führen mit und ohne abschließenden Slash
+  per 301 zur vorhandenen AMARA-Suche in der jeweiligen Sprache. Der
+  workerd-Test prüft alle acht Aufrufe einschließlich Datum und UTM-Parameter.
+- In der Produktionsversion auf Pages antwortete AEMET bei der
+  Frigiliana-Abfrage mit HTTP 401. AMARA lieferte kontrolliert 503. Eine
+  gültige AEMET-Bindung und eine frische Wetterabfrage stehen für die Abnahme aus.
+
 ## Freigabe und Rückfall
 
-**No-Go für den Domainwechsel.** Der produktive Lodgify-Einstieg und Checkout
-müssen getrennt bestätigt werden. Produktionsbindungen, akzeptierter
-Release-Commit, Rollback-Probe, Live-SEO und Analytics gehören zur
-[verbindlichen Go-/No-Go-Liste](CLOUDFLARE-WORKERS-CUTOVER.md). Pages als
-Astro-Rückfall und die bisherige Lodgify/DNS-Zuordnung bleiben verfügbar.
-Das isolierte Staging dient der fachlichen und technischen Prüfung.
+**No-Go für den Domainwechsel.** Der akzeptierte Release-Commit, die
+Produktionsbindungen, die Wetterabnahme und der konkrete DNS-Rückfall
+gehören zur [Go-/No-Go-Liste](CLOUDFLARE-WORKERS-CUTOVER.md).
+Das laufende Pages-Projekt `amara-lodging-live` ist das erste Rückfallziel.

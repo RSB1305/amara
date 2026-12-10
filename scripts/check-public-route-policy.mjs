@@ -57,11 +57,15 @@ const approvedBookingRedirects = new Map([
   ['/en/book/', 'en'],
   ['/de/book/', 'de'],
   ['/es/book/', 'es'],
-  ['/nl/book/', 'nl'],
-  ['/sv/book/', 'sv'],
   ['/de/buchen/', 'de'],
   ['/es/reservar/', 'es'],
+  ['/nl/book', 'nl'],
+  ['/nl/book/', 'nl'],
+  ['/nl/boeken', 'nl'],
   ['/nl/boeken/', 'nl'],
+  ['/sv/book', 'sv'],
+  ['/sv/book/', 'sv'],
+  ['/sv/boka', 'sv'],
   ['/sv/boka/', 'sv']
 ]);
 
@@ -532,7 +536,9 @@ export function auditRedirectInfrastructure({
 
   for (const [source, language] of approvedBookingRedirects) {
     const rule = cloudflareBySource.get(source);
-    const expectedTarget = `${bookingOrigin}/${language}/book/`;
+    const expectedTarget = language === 'nl' || language === 'sv'
+      ? buildPublicRoutePath('stays.search', language)
+      : `${bookingOrigin}/${language}/book/`;
 
     if (!rule || rule.target !== expectedTarget || rule.status !== '301') {
       auditViolations.push(

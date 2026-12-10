@@ -2,22 +2,23 @@
 
 How this site and the Lodgify booking engine share one brand across two hosts.
 
-The live apex still serves Lodgify. The Astro build has a Pages staging environment and a parallel isolated Workers target. The domain change requires the separate [cutover runbook](docs/CLOUDFLARE-WORKERS-CUTOVER.md).
+The Astro site is live at `amara-lodging.es` on the `amara-lodging-live` Cloudflare Pages project. Lodgify uses `amara.lodgify.com` as its primary domain. The parallel Workers deployment and the later move of the live domain follow the [cutover runbook](docs/CLOUDFLARE-WORKERS-CUTOVER.md).
 
 ---
 
 ## The Problem
 
-The live Lodgify site and this Astro build want the same URLs.
+The former Lodgify site and the Astro build originally competed for the same URLs.
 
-Lodgify currently serves both the content pages and the checkout on `amara-lodging.es`, using
-exactly the slugs this build generates — `amara-lodging.es/en/la-amara-lounis` exists on both
-sides. The planned cutover places the apex on Workers Static Assets. Lodgify's booking host and checkout must already be independently reachable at that point.
+Lodgify originally served its content and booking entry on `amara-lodging.es`. The two
+platforms used some of the same paths, including `/en/la-amara-lounis`. The Astro
+Pages deployment now owns the apex. The planned Workers cutover transfers that
+hosting while the independent Lodgify booking host continues to serve checkout.
 
 Two collisions existed:
 
 - 6 rentals x 5 languages = 30 rental URLs
-- `/{lang}/book/`, referenced from Navigation and ~15 page families, with no Astro equivalent
+- `/{lang}/book/`, previously linked from navigation and several page families
 
 ## The Resolution
 
@@ -29,6 +30,10 @@ Astro keeps the apex domain and inherits the indexed URLs. Lodgify moves to a su
 | **`amara.lodgify.com`** | **Lodgify — availability, checkout (in use)** | no |
 | `checkout.lodgify.com` | Lodgify — payment step, not configurable | no |
 | `book.amara-lodging.es` | intended custom host — rejected by Lodgify, see below | no |
+
+The Dutch and Swedish legacy booking links redirect to the localized Astro availability
+search. That search uses the same Booking Gateway and provider-owned checkout as the
+current booking links. The other legacy booking entries retain their Lodgify targets.
 
 Nothing is renamed. Because the hosts differ, the paths stay identical:
 `amara-lodging.es/en/la-amara-lounis` for content, `amara.lodgify.com/en/la-amara-lounis`
@@ -287,8 +292,8 @@ AMARA page content, property identity, booking UI, last-minute/promotion logic a
 
 The August 2026 plan moved DNS control from IONOS to Cloudflare and considered Pages
 for the Astro apex. The DNS move is recorded in [AMARA-DNS-INVENTORY.md](AMARA-DNS-INVENTORY.md).
-The Workers migration replaces the planned Pages attachment with a separately approved
-Worker Custom Domain and preserves Pages as the Astro fallback.
+The Workers migration transfers the active Pages domain binding to a separately approved
+Worker Custom Domain. The `amara-lodging-live` project is the first fallback.
 
 Follow the [Workers cutover runbook](docs/CLOUDFLARE-WORKERS-CUTOVER.md) for Go/No-Go,
 Lodgify primary-domain verification, the read-only checkout smoke test, TLS and the

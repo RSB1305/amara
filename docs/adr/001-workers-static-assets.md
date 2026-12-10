@@ -7,8 +7,9 @@
 AMARA has one Astro static build and a small set of edge handlers. Five booking
 operations and two guest API handlers reside outside Astro, along with six
 weather handlers. The Pages wrapper supplies bindings, middleware routing and
-the weather cache execution context. The apex currently serves Lodgify and
-Cloudflare Pages serves the Astro staging site.
+the weather cache execution context. At the start of this work, Lodgify served
+the apex and Cloudflare Pages served the Astro staging site. The
+[cutover runbook](../CLOUDFLARE-WORKERS-CUTOVER.md) records the current live target.
 
 PR [#153](https://github.com/RSB1305/amara/pull/153) established a native Worker
 on an October baseline. It loaded the complete Astro output as Static Assets.

@@ -30,7 +30,9 @@ in CI. A failing CI browser job can be reproduced in a separate clean checkout.
 ## Workers staging
 
 Staging is `amara-lodging-migration-staging`, a separate named Worker environment.
-Its public hostname is assigned on the account's existing `workers.dev` subdomain.
+Its hostname uses the account's `workers.dev` subdomain. Cloudflare Access
+protects all traffic with the operator-only policy. Verify anonymous redirects
+to Access before installing a provider credential and after every staging deploy.
 Version URLs are disabled; the static header rule covers the account's two-label
 `workers.dev` URLs. The Worker adds `noindex` to its generated responses on
 non-production origins. GA4 on the Astro site is gated to the apex by the
@@ -60,16 +62,17 @@ previews, use isolated preview secrets and bindings and preserve the preview
 ## Production release preparation
 
 The top-level Wrangler target is `amara-lodging-workers`. Its default hostname
-and version URLs are disabled. Prepare its pinned build, record the accepted
-commit and configure runtime secrets through the operator's approved secret
-store and Cloudflare's encrypted Workers bindings. Run the approved deployment
-command `npm exec -- wrangler deploy` in the release window. Follow the
+and version URLs are disabled. Prepare the locally validated build using
+`npm exec -- wrangler deploy` with the top-level configuration and record its
+commit and active version. Verify that the deployment has no Custom Domains,
+routes or public preview URLs. Configure encrypted runtime secrets on this
+confirmed target and check that all three names are present. Follow the
 [separate domain runbook](CLOUDFLARE-WORKERS-CUTOVER.md) for all live routing.
 
 | Runtime secret | Source and handling |
 | --- | --- |
 | `LODGIFY_API_KEY` | Lodgify credential from the operator's secret store. The existing adapter uses fixed read-only endpoints. |
-| `AEMET_API_KEY` | AEMET OpenData credential from the operator's secret store. |
+| `AEMET_API_KEY` | Current AEMET OpenData credential. AEMET issues new keys with three months of validity. [AEMET OpenData notices](https://opendata.aemet.es/centrodedescargas/novedades) |
 | `AMARA_EXPERIENCE_SESSION_SECRET` | At least 32 cryptographically random characters. Reuse an existing production value only when retaining sessions on the same origin is required and the operator approves. |
 
 Use the Dashboard secret editors or `wrangler secret put` interactively against
@@ -79,6 +82,11 @@ diagnostics. Use production bindings only on the confirmed production Worker.
 The cookie is host-only and cannot move between pages.dev, workers.dev and the
 apex. Replacing the secret invalidates existing cookies and guests must sign in
 again. [Cloudflare Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+
+Verify a fresh Frigiliana forecast in protected staging with a valid AEMET
+credential before approving the domain change. The production Pages deployment
+returned `weather_data_unavailable` after AEMET responded with HTTP 401 on
+10 December 2026. A valid replacement key is required for the Workers release.
 
 ## Monitoring and version rollback
 

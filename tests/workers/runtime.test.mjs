@@ -179,6 +179,25 @@ test('static assets, cache policy, preview indexing, sitemap, redirects and 404 
   assert.ok(await missing.text() === await readFile('dist/404.html', 'utf8'));
 });
 
+test('Dutch and Swedish legacy booking links reach the local finder with their query intact', async () => {
+  const query = '?arrival=2027-01-12&departure=2027-01-17&guests=2&utm_source=workers-test';
+  for (const [language, paths] of [
+    ['nl', ['/nl/book', '/nl/book/', '/nl/boeken', '/nl/boeken/']],
+    ['sv', ['/sv/book', '/sv/book/', '/sv/boka', '/sv/boka/']]
+  ]) {
+    const target = new URL(buildPublicRoutePath('stays.search', language) + query, preview);
+    for (const path of paths) {
+      const response = await get(path + query);
+      assert.equal(response.status, 301, path);
+      assert.equal(new URL(response.headers.get('location'), preview).href, target.href, path);
+    }
+
+    const destination = await get(target.pathname + target.search);
+    assert.equal(destination.status, 200, target.pathname);
+    assert.ok((await destination.text()).includes('data-am-stay-search-variant="results"'), target.pathname);
+  }
+});
+
 test('the public upload contains neither Guest Guide HTML nor private fields and server artifacts', async () => {
   const privateValues = new Set([...guestDocuments.values()].flatMap((html) => [
     ...html.matchAll(/Password:\s*<strong[^>]*>([^<]+)<\/strong>/gi)
