@@ -72,6 +72,7 @@
 /en/tarifa/experiences/kitesurfing/bildungsurlaub /de/tarifa/erlebnisse/kitesurfen/bildungsurlaub 301
 /nl/tarifa/ervaringen/kitesurfen/bildungsurlaub /de/tarifa/erlebnisse/kitesurfen/bildungsurlaub 301
 /sv/tarifa/upplevelser/kitesurfing/bildungsurlaub /de/tarifa/erlebnisse/kitesurfen/bildungsurlaub 301
+/es/tarifa-guest-apartment /guia-huesped/acceso 301
 # @astro-redirects:end
 
 # Guest Guide private pages under the old segment (Cloudflare rules; the access page and every
