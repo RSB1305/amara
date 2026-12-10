@@ -60,18 +60,18 @@ export const frigilianaWinterStaysContent = {
       "Vinter i Frigiliana"
     ),
     subtitle: l(
-      "Quiet days, mild sun",
-      "Ruhige Tage, milde Sonne",
-      "Días tranquilos, sol suave",
-      "Rustige dagen, milde zon",
-      "Lugna dagar, mild sol"
+      "Sun on the terrace, warmth after your walk",
+      "Sonne auf der Terrasse, Wärme nach dem Spaziergang",
+      "Sol en la terraza y calor al volver del paseo",
+      "Zon op het terras, warmte na jullie wandeling",
+      "Sol på terrassen och värme när ni kommer hem"
     ),
     standfirst: l(
-      "In winter Frigiliana belongs to its locals again — quiet lanes, no crowds, and days outdoors that are often milder and sunnier than you would expect coming from the north. Swimming is not the point; walking and terrace sun are. Because we rent from a few nights up to three weeks, the quiet weeks suit longer stays well — including working with a view of the mountains and the sea. The village stays steep: narrow, winding lanes and steps, including on the way home after dark. What you get in the evening is a warm house — all four stays with heating and underfloor heating in the bathroom, three of them with a pellet stove. Off-season also means quieter rates; send us your dates and we will tell you what is running that week.",
-      "Im Winter gehört Frigiliana wieder den Einheimischen – ruhige Gassen, keine Menschenmassen, und Tage, die draußen oft milder und sonniger sind, als man aus dem Norden erwartet. Baden ist kein Thema, Wandern und Terrassensonne schon. Weil wir von ein paar Nächten bis zu drei Wochen vermieten, eignen sich die ruhigen Wochen gut für längere Aufenthalte – auch zum Arbeiten mit Blick auf Berg und Meer. Steil bleibt das Dorf: enge, verwinkelte Gassen und Stufen, auch auf dem Rückweg im Dunkeln. Abends habt ihr dafür ein warmes Haus – alle vier Unterkünfte mit Heizung und Fußbodenheizung im Bad, drei davon mit Pelletofen. Nebensaison heißt auch ruhigere Raten; schickt uns eure Reisedaten, dann sagen wir euch, was in der Woche läuft.",
-      "En invierno Frigiliana vuelve a ser de quienes viven aquí: calles tranquilas, sin multitudes, y días al aire libre a menudo más suaves y soleados de lo que se espera viniendo del norte. Bañarse no es el plan; caminar y el sol en la terraza, sí. Como alquilamos desde unas noches hasta tres semanas, las semanas tranquilas se prestan a estancias largas, también para trabajar con vistas a la montaña y al mar. El pueblo sigue siendo empinado: calles estrechas, sinuosas y con escalones, también al volver de noche. A cambio, por la tarde tenéis una casa caliente: los cuatro alojamientos con calefacción y suelo radiante en el baño, tres con estufa de pellets. La temporada baja también significa tarifas más tranquilas; escribidnos vuestras fechas y os decimos qué está abierto esa semana.",
-      "In de winter is Frigiliana weer van de bewoners: rustige straatjes, geen drukte, en dagen buiten die vaak milder en zonniger zijn dan je vanuit het noorden verwacht. Zwemmen is niet het idee; wandelen en zon op het terras wel. Omdat we van een paar nachten tot drie weken verhuren, lenen de rustige weken zich goed voor langere verblijven – ook om te werken met uitzicht op bergen en zee. Het dorp blijft steil: smalle, kronkelende straatjes en trappen, ook op de weg naar huis in het donker. 's Avonds hebben jullie een warm huis – alle vier de verblijven met verwarming en vloerverwarming in de badkamer, drie met een pelletkachel. Laagseizoen betekent ook rustigere tarieven; stuur ons jullie data, dan zeggen we wat er die week draait.",
-      "På vintern tillhör Frigiliana åter sina invånare: lugna gränder, inga folkmassor, och dagar ute som ofta är mildare och soligare än man tror när man kommer från norr. Bad är inte poängen; vandring och sol på terrassen är det. Eftersom vi hyr ut från några nätter upp till tre veckor passar de lugna veckorna bra för längre vistelser – även för att arbeta med utsikt över berg och hav. Byn är fortfarande brant: smala, slingrande gränder och trappsteg, även på vägen hem i mörkret. På kvällen har ni ett varmt hus – alla fyra boenden med värme och golvvärme i badrummet, tre med en pelletskamin. Lågsäsong betyder också lugnare priser; skicka era datum, så berättar vi vad som är igång den veckan."
+      "In winter you can walk from our green front door along Calle Real for coffee, then go up into the lanes while there is still daylight. There are steps on the way home too. At Casa AMARA all four stays have heating and underfloor heating in the bathroom. In Lounis, Zaid and Maha you can sit by a pellet stove in the evening, and we leave the pellets ready for you. We take bookings from a few nights up to three weeks.",
+      "Im Winter geht ihr von unserer grünen Haustür über die Calle Real zum Kaffee und könnt danach noch bei Tageslicht durch die oberen Gassen spazieren. Auf dem Heimweg geht es wieder über Stufen. In allen vier Unterkünften von Casa AMARA habt ihr Heizung und einen warmen Badboden. In Lounis, Zaid und Maha könnt ihr euch abends an den Pelletofen setzen. Wir stellen euch die Pellets bereit. Bei uns könnt ihr ein paar Nächte oder bis zu drei Wochen bleiben.",
+      "En invierno podéis salir por nuestra puerta verde a tomar café en la calle Real y después subir por las calles de arriba mientras aún hay luz. A la vuelta también hay escalones. Los cuatro alojamientos de Casa AMARA tienen calefacción y suelo radiante en el baño. En Lounis, Zaid y Maha podéis sentaros por la noche junto a la estufa de pellets. Os dejamos los pellets preparados. Admitimos estancias desde unas noches hasta tres semanas.",
+      "In de winter lopen jullie vanaf onze groene voordeur over Calle Real voor koffie. Daarna kunnen jullie bij daglicht nog door de hogere straatjes wandelen. Ook op de terugweg komen jullie treden tegen. Alle vier de verblijven in Casa AMARA hebben verwarming en vloerverwarming in de badkamer. In Lounis, Zaid en Maha kunnen jullie ’s avonds bij de pelletkachel zitten. Wij zetten de pellets klaar. Jullie kunnen een paar nachten of tot drie weken bij ons blijven.",
+      "På vintern går ni ut genom vår gröna port för kaffe vid Calle Real och kan sedan promenera upp genom gränderna medan det ännu är ljust. På vägen hem möter ni också trappsteg. Alla fyra boenden på Casa AMARA har värme och golvvärme i badrummet. På Lounis, Zaid och Maha kan ni sätta er vid pelletskaminen på kvällen. Vi ställer fram pelletsen. Hos oss kan ni bo från några nätter upp till tre veckor."
     ),
     note: l(
       "If one detail decides it for you, ask us before you book. We know every stay.",
@@ -103,8 +103,8 @@ export const frigilianaWinterStaysContent = {
       value: l("From a few nights to three weeks", "Von ein paar Nächten bis drei Wochen", "De unas noches a tres semanas", "Van een paar nachten tot drie weken", "Från några nätter till tre veckor")
     },
     {
-      label: l("Not on offer", "Nicht dabei", "Lo que no hay", "Wat er niet is", "Det som inte ingår"),
-      value: l("Beach days like in summer", "Strandtage wie im Sommer", "Días de playa como en verano", "Stranddagen zoals in de zomer", "Stranddagar som på sommaren")
+      label: l("By the coast", "An der Küste", "En la costa", "Aan de kust", "Vid kusten"),
+      value: l("A walk on a mild day", "Spaziergang an milden Tagen", "Un paseo en un día templado", "Een wandeling op een zachte dag", "En promenad en mild dag")
     }
   ],
   sections: [
@@ -139,11 +139,11 @@ export const frigilianaWinterStaysContent = {
       id: "outdoors-in-winter",
       eyebrow: l("Outdoors", "Draußen", "Al aire libre", "Buiten", "Utomhus"),
       title: l(
-        "Walking works. Swimming does not.",
-        "Wandern geht. Baden nicht.",
-        "Caminar sí. Bañarse no.",
-        "Wandelen gaat. Zwemmen niet.",
-        "Vandring fungerar. Bad gör det inte."
+        "Village walks and a day by the sea",
+        "Wege durchs Dorf und ein Tag am Meer",
+        "Paseos por el pueblo y un día junto al mar",
+        "Een dorpswandeling en een dag aan zee",
+        "Gränderna och en dag vid havet"
       ),
       paragraphs: [
         l(
@@ -227,11 +227,11 @@ export const frigilianaWinterStaysContent = {
       id: "what-is-open",
       eyebrow: l("In the village", "Vor Ort", "En el pueblo", "In het dorp", "På plats"),
       title: l(
-        "Not everything is open in winter",
-        "Im Winter hat nicht alles offen",
-        "En invierno no está todo abierto",
-        "In de winter is niet alles open",
-        "På vintern har inte allt öppet"
+        "Cafés and shops in winter",
+        "Cafés und Läden im Winter",
+        "Cafés y tiendas en invierno",
+        "Cafés en winkels in de winter",
+        "Kaféer och butiker på vintern"
       ),
       paragraphs: [
         l(
@@ -322,18 +322,18 @@ export const frigilianaWinterStaysContent = {
   closing: {
     eyebrow: l("Winter at AMARA", "Winter bei AMARA", "Invierno en AMARA", "Winter bij AMARA", "Vinter hos AMARA"),
     title: l(
-      "Tell us when you want to stay with us in Frigiliana",
-      "Sagt uns, wann ihr bei uns in Frigiliana übernachten wollt",
-      "Decidnos cuándo queréis alojaros con nosotros en Frigiliana",
-      "Vertel ons wanneer jullie bij ons in Frigiliana willen overnachten",
-      "Berätta när ni vill bo hos oss i Frigiliana"
+      "A few winter nights at Casa AMARA",
+      "Wintertage bei uns in Casa AMARA",
+      "Unos días de invierno en Casa AMARA",
+      "Winterdagen bij ons in Casa AMARA",
+      "Vinterdagar hos oss på Casa AMARA"
     ),
     body: l(
-      "If a quiet village, walks and long evenings indoors sound right, winter here works. Send us your dates and the one thing that matters most, and we will tell you which of the four fits.",
-      "Wenn ruhiges Dorf, Wanderungen und lange Abende drinnen für euch passen, funktioniert der Winter hier. Schickt uns eure Reisedaten und die eine Sache, die euch am wichtigsten ist — wir sagen euch, welche der vier passt.",
-      "Si os encajan un pueblo tranquilo, caminatas y tardes largas dentro de casa, el invierno aquí funciona. Enviadnos vuestras fechas y lo que más os importa, y os decimos cuál de los cuatro encaja.",
-      "Als een rustig dorp, wandelingen en lange avonden binnen goed klinken, werkt de winter hier. Stuur ons jullie data en het ene dat het belangrijkst is, dan zeggen we welke van de vier past.",
-      "Om en lugn by, vandringar och långa kvällar inomhus låter rätt fungerar vintern här. Skicka era datum och den sak som betyder mest, så säger vi vilket av de fyra som passar."
+      "Farah is on one level once you are past the shared entrance step. Lounis, Zaid and Maha have terraces and further steps. Tell us your dates and we can say what is free and which route to the door would suit you.",
+      "Nach der gemeinsamen Eingangsstufe liegt Farah auf einer Ebene. Lounis, Zaid und Maha haben jeweils eine Terrasse und weitere Stufen. Wenn ihr uns den Zeitraum nennt, sagen wir euch, welche Wohnung frei ist und wie ihr zu ihrer Tür kommt.",
+      "Tras el escalón de la entrada común, Farah queda en una sola planta. Lounis, Zaid y Maha tienen terraza y más escalones. Con vuestras fechas podemos deciros qué alojamiento queda libre y cómo se llega a su puerta.",
+      "Na de trede bij de gezamenlijke ingang ligt Farah op één niveau. Lounis, Zaid en Maha hebben elk een terras en meer treden. Met jullie data kunnen we zeggen wat vrij is en hoe jullie bij de deur komen.",
+      "Efter steget vid den gemensamma porten ligger Farah på ett plan. Lounis, Zaid och Maha har egna terrasser och fler trappsteg. Med era datum kan vi berätta vad som är ledigt och hur ni tar er till dörren."
     ),
     locationLabel: l("Explore Frigiliana", "Frigiliana entdecken", "Descubrir Frigiliana", "Ontdek Frigiliana", "Upptäck Frigiliana"),
     propertyLabel: l("Check winter availability", "Winterverfügbarkeit prüfen", "Consultar disponibilidad", "Bekijk winterbeschikbaarheid", "Kontrollera vintertillgänglighet")

@@ -84,9 +84,10 @@ apex. Replacing the secret invalidates existing cookies and guests must sign in
 again. [Cloudflare Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 
 Verify a fresh Frigiliana forecast in protected staging with a valid AEMET
-credential before approving the domain change. The production Pages deployment
-returned `weather_data_unavailable` after AEMET responded with HTTP 401 on
-10 December 2026. A valid replacement key is required for the Workers release.
+credential before approving the domain change. An earlier production Pages
+deployment returned `weather_data_unavailable` after an AEMET 401 on
+10 December 2026. The current Pages fallback returns fresh forecast data.
+The Workers release uses its own encrypted AEMET binding.
 
 ## Monitoring and version rollback
 

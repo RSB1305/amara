@@ -3,10 +3,11 @@
 **Status · No-Go until the gates below are evidenced and the operator explicitly
 authorizes the domain change.** On 10 December 2026, `amara-lodging.es` and
 `www.amara-lodging.es` are active on Cloudflare Pages project
-`amara-lodging-live`, deployment `8022e09a-861f-45f9-9b31-cee2e86b4fa4`
-from `75cef58455cf8ed5a5d7f5eae37b186363511710`. This is the first fallback
-for a failed Workers cutover. The operator confirmed `amara.lodgify.com`
-as Lodgify's primary domain.
+`amara-lodging-live`, deployment `0db9f40b-a76f-4e39-84fe-1c2ae80a6e20`
+from `9da1efff6edfb514139c334e406dc95c648130c2`. This is the first fallback
+for a failed Workers cutover. The Workers candidate includes the live location
+and weather content from [PR #163](https://github.com/RSB1305/amara/pull/163).
+The operator confirmed `amara.lodgify.com` as Lodgify's primary domain.
 
 ## Go / No-Go
 

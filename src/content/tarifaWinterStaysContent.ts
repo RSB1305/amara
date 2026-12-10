@@ -66,18 +66,18 @@ export const tarifaWinterStaysContent = {
       "Vinter i Tarifa"
     ),
     subtitle: l(
-      "Calmer weeks, the wind stays",
-      "Ruhigere Wochen, der Wind bleibt",
-      "Semanas más tranquilas, el viento sigue",
-      "Rustigere weken, de wind blijft",
-      "Lugnare veckor, vinden stannar"
+      "Atlantic walks and a fire at home",
+      "Atlantikspaziergänge und ein Feuer daheim",
+      "Paseos junto al Atlántico y chimenea al volver",
+      "Een wandeling langs de oceaan en thuis bij de haard",
+      "Atlantpromenader och en brasa hemma"
     ),
     standfirst: l(
-      "In summer Tarifa is in constant motion; in winter it becomes calmer and more familiar. AMARA Family & Surf has 75 m² over two floors, a wood-burning fireplace, heating, a kitchen and a washing machine; the quiet weeks suit longer stays, working included, with the supermarket opposite and Los Lances beach about 500 metres away. The wind still sets the rhythm: Levante or Poniente is decided on the day, which is why a second plan matters here more than elsewhere. A reserved space in the garage comes with the apartment, and the off-season has quieter rates; send us your dates and we will tell you what is running that week.",
-      "Im Sommer ist Tarifa ständig in Bewegung; im Winter wird es ruhiger und vertrauter. AMARA Family & Surf hat 75 m² auf zwei Etagen, Holzkamin, Heizung, Küche und Waschmaschine; die ruhigen Wochen passen zu längeren Aufenthalten, auch zum Arbeiten, mit dem Supermarkt gegenüber und dem Strand Los Lances rund 500 Meter entfernt. Der Wind bleibt der Taktgeber: Levante oder Poniente entscheidet sich am Tag, deshalb lohnt hier ein zweiter Plan mehr als anderswo. Ein reservierter Tiefgaragenplatz gehört zur Wohnung, und die Nebensaison hat ruhigere Raten; schickt uns eure Reisedaten, dann sagen wir euch, was in der Woche läuft.",
-      "En verano Tarifa está en movimiento constante; en invierno se vuelve más tranquila y cercana. AMARA Family & Surf tiene 75 m² en dos plantas, chimenea de leña, calefacción, cocina y lavadora; las semanas tranquilas se prestan a estancias largas, también para trabajar, con el supermercado enfrente y la playa de Los Lances a unos 500 metros. El viento sigue marcando el ritmo: levante o poniente se decide cada día, y por eso aquí un segundo plan vale más que en otros sitios. Una plaza reservada en el garaje va con el apartamento, y la temporada baja tiene tarifas más tranquilas; enviadnos vuestras fechas y os decimos qué hay esa semana.",
-      "In de zomer is Tarifa constant in beweging; in de winter wordt het rustiger en vertrouwder. AMARA Family & Surf heeft 75 m² over twee verdiepingen, een houtkachel, verwarming, een keuken en een wasmachine; de rustige weken passen bij langere verblijven, ook om te werken, met de supermarkt tegenover en het strand Los Lances op ongeveer 500 meter. De wind blijft het ritme bepalen: levante of poniente wordt per dag beslist, en daarom is een tweede plan hier meer waard dan elders. Een gereserveerde plek in de garage hoort bij het appartement, en het laagseizoen heeft rustigere tarieven; stuur ons jullie data en we vertellen wat er die week speelt.",
-      "På sommaren är Tarifa i ständig rörelse; på vintern blir det lugnare och mer förtroligt. AMARA Family & Surf har 75 m² på två plan, vedkamin, värme, kök och tvättmaskin; de lugna veckorna passar längre vistelser, även för att arbeta, med mataffären mittemot och stranden Los Lances cirka 500 meter bort. Vinden sätter fortfarande takten: levante eller poniente avgörs för dagen, och därför är en andra plan värd mer här än någon annanstans. En reserverad plats i garaget hör till lägenheten, och lågsäsongen har lugnare priser; skicka era datum så berättar vi vad som händer den veckan."
+      "On a winter morning you can walk about 500 metres from Family & Surf to Los Lances. When the wind picks up, a walk through the lanes behind the old town walls gives you another way to get outside. Back at our apartment there is heating and a wood-burning fireplace, a kitchen and a washing machine. It is 75 m² over two floors, with a supermarket across the road and a reserved garage space for days when you drive out of town.",
+      "An einem Wintermorgen geht ihr von Family & Surf rund 500 Meter bis Los Lances. Wenn der Wind auffrischt, könnt ihr durch die Gassen hinter den Altstadtmauern spazieren. Zurück in unserer Wohnung habt ihr Heizung, einen Holzkamin, eine Küche und eine Waschmaschine. Auf zwei Etagen habt ihr 75 m² Platz. Der Supermarkt liegt gegenüber und für Ausflüge mit dem Auto habt ihr einen reservierten Stellplatz in der Tiefgarage.",
+      "Una mañana de invierno podéis andar unos 500 metros desde Family & Surf hasta Los Lances. Si arrecia el viento, podéis pasear por las calles al abrigo de las murallas. Al volver a nuestro apartamento tenéis calefacción, chimenea de leña, cocina y lavadora. Son 75 m² en dos plantas, con el supermercado enfrente y una plaza reservada en el garaje para los días de excursión.",
+      "Op een winterochtend lopen jullie vanuit Family & Surf zo’n 500 meter naar Los Lances. Trekt de wind aan, dan kunnen jullie door de straatjes achter de stadsmuren wandelen. Terug in ons appartement hebben jullie verwarming, een haard, een keuken en een wasmachine. Het is 75 m² over twee verdiepingen, met een supermarkt tegenover en een gereserveerde plek in de garage voor uitstapjes met de auto.",
+      "En vintermorgon går ni cirka 500 meter från Family & Surf till Los Lances. Friskar vinden i kan ni promenera i gränderna innanför stadsmuren. Tillbaka i vår lägenhet finns värme, vedeldad öppen spis, kök och tvättmaskin. Lägenheten är 75 m² på två plan, med mataffären mittemot och en reserverad garageplats inför utflykter med bil."
     ),
     note: l(
       "If one detail decides it for you, ask us before you book. We know the apartment.",
@@ -98,7 +98,7 @@ export const tarifaWinterStaysContent = {
   facts: [
     {
       label: l("What sets the day", "Was den Tag bestimmt", "Lo que marca el día", "Wat de dag bepaalt", "Det som styr dagen"),
-      value: l("Levante or Poniente, not the calendar", "Levante oder Poniente, nicht der Kalender", "Levante o Poniente, no el calendario", "Levante of Poniente, niet de kalender", "Levante eller Poniente, inte kalendern")
+      value: l("Wind direction and gusts in the forecast", "Windrichtung und Böen in der Vorhersage", "Dirección del viento y rachas en la previsión", "Windrichting en windstoten in het weerbericht", "Vindriktning och byvindar i prognosen")
     },
     {
       label: l("At home", "Zu Hause", "En casa", "Thuis", "Hemma"),
@@ -118,11 +118,11 @@ export const tarifaWinterStaysContent = {
       id: "calmer-town",
       eyebrow: l("The town", "Der Ort", "El pueblo", "De stad", "Orten"),
       title: l(
-        "In winter Tarifa is a place to live in again",
-        "Im Winter ist Tarifa wieder ein Ort zum Wohnen",
-        "En invierno Tarifa vuelve a ser un sitio para vivir",
-        "In de winter is Tarifa weer een plek om te wonen",
-        "På vintern är Tarifa åter en plats att bo på"
+        "A quieter walk into town",
+        "Ein ruhigerer Weg in die Altstadt",
+        "Un paseo más tranquilo al casco antiguo",
+        "Rustiger wandelen naar de oude stad",
+        "En lugnare promenad in till gamla stan"
       ),
       paragraphs: [
         l(
@@ -145,11 +145,11 @@ export const tarifaWinterStaysContent = {
       id: "the-wind",
       eyebrow: l("The wind", "Der Wind", "El viento", "De wind", "Vinden"),
       title: l(
-        "Levante or Poniente — decided on the day",
-        "Levante oder Poniente — entschieden wird am Tag",
-        "Levante o Poniente: se decide en el día",
-        "Levante of Poniente — bepaald op de dag zelf",
-        "Levante eller Poniente — avgörs på dagen"
+        "The wind on the day",
+        "So weht der Wind an euren Tagen",
+        "El viento del día",
+        "De wind op de dag zelf",
+        "Vinden för dagen"
       ),
       paragraphs: [
         l(
@@ -354,18 +354,18 @@ export const tarifaWinterStaysContent = {
   closing: {
     eyebrow: l("Winter at AMARA", "Winter bei AMARA", "Invierno en AMARA", "Winter bij AMARA", "Vinter hos AMARA"),
     title: l(
-      "Tell us when you want to stay with us in Tarifa",
-      "Sagt uns, wann ihr bei uns in Tarifa übernachten wollt",
-      "Decidnos cuándo queréis alojaros con nosotros en Tarifa",
-      "Vertel ons wanneer jullie bij ons in Tarifa willen overnachten",
-      "Berätta när ni vill bo hos oss i Tarifa"
+      "Winter days at Family & Surf",
+      "Wintertage bei Family & Surf",
+      "Días de invierno en Family & Surf",
+      "Winterdagen bij Family & Surf",
+      "Vinterdagar på Family & Surf"
     ),
     body: l(
-      "If a calmer town, Atlantic air and space to settle in sound right, winter in Tarifa works. Send us your dates and we will tell you what is open that week.",
-      "Wenn ruhigerer Ort, Atlantikluft und Platz zum Ankommen für euch passen, funktioniert der Winter in Tarifa. Schickt uns eure Reisedaten, dann sagen wir euch, was in der Woche offen hat.",
-      "Si os encajan un pueblo más tranquilo, aire atlántico y espacio para instalaros, el invierno en Tarifa funciona. Enviadnos vuestras fechas y os decimos qué abre esa semana.",
-      "Als een rustiger stad, Atlantische lucht en ruimte om aan te komen goed klinken, werkt de winter in Tarifa. Stuur ons jullie data, dan zeggen we wat er die week open is.",
-      "Om en lugnare stad, atlantluft och plats att landa på låter rätt fungerar vintern i Tarifa. Skicka era datum, så berättar vi vad som har öppet den veckan."
+      "For a few nights or a longer winter stay, you can cook at home, walk into town and warm up by the fireplace when you come back. Check Family & Surf for your dates.",
+      "Für ein paar Nächte oder einen längeren Winteraufenthalt könnt ihr bei uns kochen, zu Fuß in den Ort gehen und euch nach der Rückkehr am Kamin wärmen. Für eure Daten seht ihr, wann Family & Surf frei ist.",
+      "Para unas noches o una estancia más larga, podéis cocinar en casa, ir al centro andando y calentaros junto a la chimenea al volver. Consultad si Family & Surf está libre para vuestras fechas.",
+      "Voor een paar nachten of een langer winterverblijf kunnen jullie thuis koken, lopend naar de stad en na thuiskomst opwarmen bij de haard. Bekijk of Family & Surf vrij is op jullie data.",
+      "För några nätter eller en längre vintervistelse kan ni laga mat hemma, gå in till stan och värma er vid brasan när ni kommer tillbaka. Se om Family & Surf är ledig på era datum."
     ),
     locationLabel: l("Explore Tarifa's location", "Tarifas Lage entdecken", "Descubrir la ubicación de Tarifa", "Ontdek de ligging van Tarifa", "Upptäck Tarifas läge"),
     propertyLabel: l("View AMARA Family & Surf", "AMARA Family & Surf ansehen", "Ver AMARA Family & Surf", "Bekijk AMARA Family & Surf", "Se AMARA Family & Surf")

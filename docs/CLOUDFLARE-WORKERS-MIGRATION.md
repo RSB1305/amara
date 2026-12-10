@@ -154,9 +154,14 @@ Szenario.
   bei Lodgify 404. Die vier alten Links führen mit und ohne abschließenden Slash
   per 301 zur vorhandenen AMARA-Suche in der jeweiligen Sprache. Der
   workerd-Test prüft alle acht Aufrufe einschließlich Datum und UTM-Parameter.
-- In der Produktionsversion auf Pages antwortete AEMET bei der
-  Frigiliana-Abfrage mit HTTP 401. AMARA lieferte kontrolliert 503. Eine
-  gültige AEMET-Bindung und eine frische Wetterabfrage stehen für die Abnahme aus.
+- In einer früheren Produktionsversion auf Pages antwortete AEMET bei der
+  Frigiliana-Abfrage mit HTTP 401. AMARA lieferte kontrolliert 503. Die
+  aktuelle Pages-Version liefert wieder drei Vorhersagetage. Die Namen der
+  verschlüsselten Bindungen sind für beide Workers bestätigt. Die
+  Wetterantwort des Workers wird auf der geschützten Testseite geprüft.
+- Die bereits auf Pages veröffentlichten Orts- und Wettertexte aus PR #163
+  gehören zum Workers-Kandidaten. Das aktuelle Pages-Deployment
+  `0db9f40b-a76f-4e39-84fe-1c2ae80a6e20` ist der erste Rückfallpunkt.
 
 ## Freigabe und Rückfall
 
