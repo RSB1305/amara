@@ -8,6 +8,7 @@
  * differ: this view is a button-driven dropdown, the mobile view is a details
  * disclosure list. Both consume the same resolved model.
  */
+import AmaraImage from '../AmaraImage.astro';
 import type { ResolvedGlobalNavGroup } from './globalNavigationModel';
 import GlobalNavigationItemTitle from './GlobalNavigationItemTitle.astro';
 
@@ -57,10 +58,22 @@ const { groups, navigationLabel } = Astro.props;
                       'am-nav__dropdown-link am-text-nav-primary',
                       item.description && 'am-nav__dropdown-link--detailed',
                       group.id === 'stays' && !item.overview && 'am-nav__dropdown-link--nested',
-                      item.overview && 'am-nav__dropdown-link--overview'
+                      item.overview && 'am-nav__dropdown-link--overview',
+                      item.stayImageSrc && 'am-nav-stay-link'
                     ]}
                     aria-current={item.isActive ? 'page' : undefined}
                   >
+                    {item.stayImageSrc && (
+                      <AmaraImage
+                        src={item.stayImageSrc}
+                        alt=""
+                        class="am-nav-stay-image"
+                        width={48}
+                        widths={[48, 96, 144]}
+                        sizes="48px"
+                        fetchpriority="low"
+                      />
+                    )}
                     <GlobalNavigationItemTitle
                       class="am-nav__dropdown-item-title"
                       token={item.token}
