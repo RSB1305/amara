@@ -457,6 +457,11 @@
     text-transform: uppercase;
   }
 
+  .am-text-nav-primary--mixed-case {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
   /* The primary navigation role at regular weight: for a secondary rail that
    * sits below the context row and must read as quieter than the main
    * navigation while keeping its size, tracking and case. */

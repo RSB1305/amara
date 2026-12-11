@@ -1,0 +1,35 @@
+---
+import { Clock, Gift } from '@lucide/astro';
+import type { ResolvedBookingNavLink } from './globalNavigationModel';
+
+interface Props {
+  links: ResolvedBookingNavLink[];
+  navigationLabel: string;
+}
+
+const { links, navigationLabel } = Astro.props;
+---
+
+<nav class="am-nav__booking-links" aria-label={navigationLabel}>
+  {links.map(({ token, href, label, isActive }) => {
+    const lastMinute = token === 'last_minute_stays';
+    const Icon = lastMinute ? Clock : Gift;
+
+    return (
+      <a
+        href={href}
+        class:list={['am-nav__booking-link', lastMinute && 'am-nav__booking-link--last-minute']}
+        aria-current={isActive ? 'page' : undefined}
+        title={label}
+      >
+        <Icon size={16} stroke-width={1.5} aria-hidden="true" />
+        <span class:list={[
+          'sr-only lg:not-sr-only am-text-nav-primary',
+          !lastMinute && 'am-text-nav-primary--mixed-case'
+        ]}>
+          {label}
+        </span>
+      </a>
+    );
+  })}
+</nav>
