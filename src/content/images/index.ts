@@ -1,3 +1,9 @@
+import { aboutImages } from './about';
+import { amaraExperienceImages } from './amara-experience';
+import { aboutReviewsImages } from './about-reviews';
+import { aboutDirectBookingImages } from './about-direct-booking';
+import { aboutAmenitiesImages } from './about-amenities';
+import { aboutFaqImages } from './about-faq';
 import { frigilianaExperienceOldTownCasaDelAperoImages } from './frigiliana-experience-old-town-casa-del-apero';
 import { frigilianaExperienceOldTownSanAntonioImages } from './frigiliana-experience-old-town-san-antonio';
 import { frigilianaWhereToStayImages } from './frigiliana-where-to-stay';
@@ -61,6 +67,12 @@ import { tarifaWhereToStayImages } from './tarifa-where-to-stay';
 import { tarifaImages } from './tarifa';
 
 const sets: readonly RouteImageSet[] = [
+  aboutImages,
+  amaraExperienceImages,
+  aboutReviewsImages,
+  aboutDirectBookingImages,
+  aboutAmenitiesImages,
+  aboutFaqImages,
   frigilianaExperienceOldTownCasaDelAperoImages,
   frigilianaExperienceOldTownSanAntonioImages,
   frigilianaWhereToStayImages,

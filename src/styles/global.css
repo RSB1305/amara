@@ -143,6 +143,16 @@
     line-height: 1.1;
   }
 
+  .am-hero--illustrated .am-text-display {
+    font-size: clamp(2rem, 4.55vw, 4.75rem);
+  }
+
+  @media (max-width: 359px) {
+    .am-hero--illustrated .am-text-display {
+      font-size: clamp(1.75rem, 8.9vw, 2rem);
+    }
+  }
+
   .am-text-title {
     font-family: var(--font-headline);
     font-size: clamp(2.5rem, 5vw, 4.25rem);
