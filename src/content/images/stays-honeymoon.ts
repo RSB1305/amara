@@ -1,18 +1,25 @@
 import { defineRouteImages } from '../../lib/images/routeImageContract';
+import { aiGeneratedImageCaption } from './aiGeneratedImageCaption';
 
 export const staysHoneymoonImages = defineRouteImages({
   routeKey: 'stays.honeymoon',
   images: [
     {
       role: 'hero',
-      src: '/images/amara-lounis/15-amara-frigiliana.jpg',
+      src: '/images/couples/honeymoon-lounis.webp',
+      focalPoint: '10% 50%',
       alt: {
-        en: "Private terrace with white walls and palms at AMARA Lounis in Frigiliana",
-        de: "Private Terrasse mit weißen Mauern und Palmen bei AMARA Lounis in Frigiliana",
-        es: "Terraza privada con paredes blancas y palmeras en AMARA Lounis, Frigiliana",
-        nl: "Privéterras met witte muren en palmen bij AMARA Lounis in Frigiliana",
-        sv: "Privat terrass med vita väggar och palmer vid AMARA Lounis i Frigiliana"
-      }
+        en: "A couple with coffee on the terrace steps at AMARA Lounis in Frigiliana",
+        de: "Ein Paar sitzt mit Kaffee auf der Terrassentreppe bei AMARA Lounis in Frigiliana",
+        es: "Una pareja toma café en los escalones de la terraza de AMARA Lounis en Frigiliana",
+        nl: "Een stel drinkt koffie op de terrastrap van AMARA Lounis in Frigiliana",
+        sv: "Ett par dricker kaffe på terrassens trappa vid AMARA Lounis i Frigiliana"
+      },
+      caption: aiGeneratedImageCaption
+    },
+    {
+      role: 'og',
+      src: '/images/amara-lounis/15-amara-frigiliana.jpg'
     },
     {
       role: 'split',

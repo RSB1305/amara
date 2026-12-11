@@ -1,18 +1,24 @@
 import { defineRouteImages } from '../../lib/images/routeImageContract';
+import { aiGeneratedImageCaption } from './aiGeneratedImageCaption';
 
 export const staysWeddingAnniversaryImages = defineRouteImages({
   routeKey: 'stays.wedding-anniversary',
   images: [
     {
       role: 'hero',
-      src: '/images/amara-lounis/15-amara-frigiliana.jpg',
+      src: '/images/couples/wedding-anniversary.webp',
       alt: {
-        en: "Private terrace with white walls and palms at AMARA Lounis in Frigiliana",
-        de: "Private Terrasse mit weißen Mauern und Palmen bei AMARA Lounis in Frigiliana",
-        es: "Terraza privada con paredes blancas y palmeras en AMARA Lounis, Frigiliana",
-        nl: "Privéterras met witte muren en palmen bij AMARA Lounis in Frigiliana",
-        sv: "Privat terrass med vita väggar och palmer vid AMARA Lounis i Frigiliana"
-      }
+        en: "A couple laughing over dinner on an Andalusian terrace",
+        de: "Ein Paar lacht beim Abendessen auf einer andalusischen Terrasse",
+        es: "Una pareja ríe durante la cena en una terraza andaluza",
+        nl: "Een stel lacht tijdens het eten op een Andalusisch terras",
+        sv: "Ett par skrattar vid middagen på en andalusisk terrass"
+      },
+      caption: aiGeneratedImageCaption
+    },
+    {
+      role: 'og',
+      src: '/images/amara-lounis/15-amara-frigiliana.jpg'
     },
     {
       role: 'split',
