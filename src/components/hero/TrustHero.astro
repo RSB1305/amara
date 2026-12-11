@@ -1,6 +1,8 @@
 ---
 import InlineEmphasis from '../text/InlineEmphasis.astro';
 import AmaraActionLink from '../actions/AmaraActionLink.astro';
+import EditorialHeroImage from './EditorialHeroImage.astro';
+import type { ResolvedRouteImage } from '../../lib/images/routeImages';
 import {
   getAmaraHeroAttributes,
   type AmaraHeroAction,
@@ -19,6 +21,7 @@ interface Props {
   ctaVariant?: 'editorial' | 'conversion';
   supportText?: string;
   spacing?: 'standalone' | 'section';
+  image?: ResolvedRouteImage;
 }
 
 const {
@@ -31,7 +34,8 @@ const {
   ctaLinks = [],
   ctaVariant = 'editorial',
   supportText,
-  spacing = 'standalone'
+  spacing = 'standalone',
+  image
 } = Astro.props;
 
 const resolvedEyebrow = eyebrow ?? subtitle;
@@ -42,46 +46,55 @@ const heroAttributes = getAmaraHeroAttributes({
 });
 ---
 
-<div {...heroAttributes} class:list={['am-exp-hero', { 'am-exp-hero--section': spacing === 'section' }]}>
-  {resolvedEyebrow && (
-    <div class="am-exp-hero__meta">
-      <span class="am-text-eyebrow text-primary">{resolvedEyebrow}</span>
-    </div>
-  )}
-  <h1
-    class:list={[
-      'am-text-display am-exp-hero__title',
-      { 'am-exp-hero__title--wide': titleWidth === 'wide' }
-    ]}
-    set:html={title}
-  />
-  <p class:list={[
-    leadVariant === 'subtitle' ? 'am-text-subtitle' : 'am-text-body',
-    'am-exp-hero__lead text-subtle'
-  ]}><InlineEmphasis text={lead} /></p>
-  {supportText && <p class="am-text-body am-hero-support italic text-muted"><InlineEmphasis text={supportText} /></p>}
-  {ctaLinks.length > 0 && ctaVariant === 'conversion' && (
-    <div class="am-exp-hero__actions">
-      {ctaLinks.map((link, index) => (
-        <AmaraActionLink
-          href={link.href}
-          variant={'style' in link ? link.style : index === 0 ? 'primary' : 'secondary'}
-          class="w-full justify-center sm:w-auto"
-        >
-          {link.label}
-        </AmaraActionLink>
-      ))}
-    </div>
-  )}
-  {ctaLinks.length > 0 && ctaVariant === 'editorial' && (
-    <div class="am-cta-group am-cta-group--left mt-8">
-      {ctaLinks.map((link) => (
-        <AmaraActionLink href={link.href} variant="editorial">
-          {link.label}
-        </AmaraActionLink>
-      ))}
-    </div>
-  )}
+<div
+  {...heroAttributes}
+  class:list={['am-exp-hero', {
+    'am-exp-hero--section': spacing === 'section',
+    'am-hero--illustrated': image
+  }]}
+>
+  <div class="am-exp-hero__copy">
+    {resolvedEyebrow && (
+      <div class="am-exp-hero__meta">
+        <span class="am-text-eyebrow text-primary">{resolvedEyebrow}</span>
+      </div>
+    )}
+    <h1
+      class:list={[
+        'am-text-display am-exp-hero__title',
+        { 'am-exp-hero__title--wide': titleWidth === 'wide' }
+      ]}
+      set:html={title}
+    />
+    <p class:list={[
+      leadVariant === 'subtitle' ? 'am-text-subtitle' : 'am-text-body',
+      'am-exp-hero__lead text-subtle'
+    ]}><InlineEmphasis text={lead} /></p>
+    {supportText && <p class="am-text-body am-hero-support italic text-muted"><InlineEmphasis text={supportText} /></p>}
+    {ctaLinks.length > 0 && ctaVariant === 'conversion' && (
+      <div class="am-exp-hero__actions">
+        {ctaLinks.map((link, index) => (
+          <AmaraActionLink
+            href={link.href}
+            variant={'style' in link ? link.style : index === 0 ? 'primary' : 'secondary'}
+            class="w-full justify-center sm:w-auto"
+          >
+            {link.label}
+          </AmaraActionLink>
+        ))}
+      </div>
+    )}
+    {ctaLinks.length > 0 && ctaVariant === 'editorial' && (
+      <div class="am-cta-group am-cta-group--left mt-8">
+        {ctaLinks.map((link) => (
+          <AmaraActionLink href={link.href} variant="editorial">
+            {link.label}
+          </AmaraActionLink>
+        ))}
+      </div>
+    )}
+  </div>
+  {image && <EditorialHeroImage image={image} />}
 </div>
 
 <style>
@@ -93,6 +106,16 @@ const heroAttributes = getAmaraHeroAttributes({
 
   .am-exp-hero--section {
     padding: 0;
+  }
+
+  .am-exp-hero.am-hero--illustrated {
+    display: grid;
+    align-items: start;
+    gap: clamp(1.75rem, 3vw, 3.5rem);
+  }
+
+  .am-exp-hero__copy {
+    min-width: 0;
   }
 
   .am-exp-hero__meta {
@@ -113,6 +136,10 @@ const heroAttributes = getAmaraHeroAttributes({
   }
 
   @media (min-width: 1024px) {
+    .am-exp-hero.am-hero--illustrated {
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    }
+
     .am-exp-hero__title {
       max-width: 18ch;
     }
@@ -120,6 +147,10 @@ const heroAttributes = getAmaraHeroAttributes({
     .am-exp-hero__title.am-exp-hero__title--wide {
       max-width: none;
     }
+  }
+
+  .am-hero--illustrated .am-exp-hero__title {
+    max-width: none;
   }
 
   .am-exp-hero__lead {

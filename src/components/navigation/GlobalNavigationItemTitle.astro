@@ -1,0 +1,30 @@
+---
+import { BookOpen, CircleQuestionMark, ConciergeBell, Gift, Star, UsersRound } from '@lucide/astro';
+import type { AstroComponent } from '@lucide/astro';
+import type { LinkToken } from '../../lib/linkResolver';
+
+interface Props {
+  label: string;
+  token: LinkToken;
+  class: string;
+}
+
+const aboutIcons: Partial<Record<LinkToken, AstroComponent>> = {
+  about: UsersRound,
+  amara_experience: BookOpen,
+  reviews_hub: Star,
+  direct_booking_benefits: Gift,
+  amenities: ConciergeBell,
+  faq_general: CircleQuestionMark
+};
+
+const { label, token, class: titleClass } = Astro.props;
+const Icon = aboutIcons[token];
+---
+
+<span class:list={[titleClass, Icon && 'am-nav__item-title--with-icon']}>
+  {Icon && (
+    <Icon class="am-nav__item-title-icon" size={16} stroke-width={1.5} aria-hidden="true" />
+  )}
+  {label}
+</span>
