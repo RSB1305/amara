@@ -9,6 +9,7 @@
  * disclosure list. Both consume the same resolved model.
  */
 import type { ResolvedGlobalNavGroup } from './globalNavigationModel';
+import GlobalNavigationItemTitle from './GlobalNavigationItemTitle.astro';
 
 interface Props {
   groups: ResolvedGlobalNavGroup[];
@@ -60,7 +61,11 @@ const { groups, navigationLabel } = Astro.props;
                     ]}
                     aria-current={item.isActive ? 'page' : undefined}
                   >
-                    <span class="am-nav__dropdown-item-title">{item.label}</span>
+                    <GlobalNavigationItemTitle
+                      class="am-nav__dropdown-item-title"
+                      token={item.token}
+                      label={item.label}
+                    />
                     {item.description && (
                       <span class="am-nav__dropdown-item-meta">{item.description}</span>
                     )}
@@ -75,7 +80,11 @@ const { groups, navigationLabel } = Astro.props;
                     ]}
                     aria-disabled="true"
                   >
-                    <span class="am-nav__dropdown-item-title">{item.label}</span>
+                    <GlobalNavigationItemTitle
+                      class="am-nav__dropdown-item-title"
+                      token={item.token}
+                      label={item.label}
+                    />
                     {item.description && (
                       <span class="am-nav__dropdown-item-meta">{item.description}</span>
                     )}
