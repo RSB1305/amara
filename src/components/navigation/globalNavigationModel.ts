@@ -13,6 +13,7 @@ import { experienceAccessHref } from '../../../guest-experience/guide-routes.mjs
 import {
   createGlobalNavGroups,
   globalCtaLabels,
+  globalBookingNavLinks,
   forcedEnabledNavTokens,
   navigationLanguages,
   navigationUtilityLabels,
@@ -22,6 +23,13 @@ import {
 
 export type ResolvedGlobalNavItem = GlobalNavItem & {
   href: string | null;
+  isActive: boolean;
+};
+
+export type ResolvedBookingNavLink = {
+  token: (typeof globalBookingNavLinks)[number]['token'];
+  href: string;
+  label: string;
   isActive: boolean;
 };
 
@@ -52,6 +60,7 @@ export type GlobalNavigationModel = {
   utilityLabels: NavigationUtilityLabels;
   experienceAccessHref: string;
   groups: ResolvedGlobalNavGroup[];
+  bookingLinks: ResolvedBookingNavLink[];
   languageOptions: ResolvedLanguageOption[];
   cta: ResolvedNavigationCta;
 };
@@ -134,6 +143,10 @@ export function createGlobalNavigationModel({
       hasDescriptions: items.some((item) => Boolean(item.description))
     };
   });
+  const bookingLinks = globalBookingNavLinks.flatMap(({ token, labels }) => {
+    const { href, label, isActive } = resolveGlobalNavItem({ token, label: labels[currentLang] });
+    return href ? [{ token, href, label, isActive }] : [];
+  });
   const ctaHref = isPublicLinkEnabled(CTA_TOKEN) ? resolveLink(CTA_TOKEN, currentLang) : null;
   // A call to action pointing at the page a guest is already reading is noise,
   // and on the search page it would stand next to the finder it duplicates.
@@ -151,6 +164,7 @@ export function createGlobalNavigationModel({
     utilityLabels: navigationUtilityLabels[currentLang] ?? navigationUtilityLabels.en,
     experienceAccessHref: experienceAccessHref(currentLang),
     groups,
+    bookingLinks,
     languageOptions,
     cta
   };

@@ -58,6 +58,7 @@ export type NavigationUtilityLabels = {
   openAmaraExperience: string;
   selectLanguage: string;
   mobileNavigation: string;
+  bookingLinks: string;
 };
 
 export const navigationUtilityLabels: Record<AmaraLanguage, NavigationUtilityLabels> = {
@@ -66,35 +67,40 @@ export const navigationUtilityLabels: Record<AmaraLanguage, NavigationUtilityLab
     closeMenu: 'Close menu',
     openAmaraExperience: 'Open the Guest Guide',
     selectLanguage: 'Select language',
-    mobileNavigation: 'Main navigation'
+    mobileNavigation: 'Main navigation',
+    bookingLinks: 'Booking links'
   },
   de: {
     menu: 'Menü öffnen',
     closeMenu: 'Menü schließen',
     openAmaraExperience: 'Gästeguide öffnen',
     selectLanguage: 'Sprache auswählen',
-    mobileNavigation: 'Hauptnavigation'
+    mobileNavigation: 'Hauptnavigation',
+    bookingLinks: 'Links zur Buchung'
   },
   es: {
     menu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     openAmaraExperience: 'Abrir la guía para huéspedes',
     selectLanguage: 'Seleccionar idioma',
-    mobileNavigation: 'Navegación principal'
+    mobileNavigation: 'Navegación principal',
+    bookingLinks: 'Opciones de reserva'
   },
   nl: {
     menu: 'Menu openen',
     closeMenu: 'Menu sluiten',
     openAmaraExperience: 'Gastengids openen',
     selectLanguage: 'Taal selecteren',
-    mobileNavigation: 'Hoofdnavigatie'
+    mobileNavigation: 'Hoofdnavigatie',
+    bookingLinks: 'Boekingslinks'
   },
   sv: {
     menu: 'Öppna meny',
     closeMenu: 'Stäng meny',
     openAmaraExperience: 'Öppna gästguiden',
     selectLanguage: 'Välj språk',
-    mobileNavigation: 'Huvudnavigering'
+    mobileNavigation: 'Huvudnavigering',
+    bookingLinks: 'Bokningslänkar'
   }
 };
 
@@ -276,6 +282,14 @@ export const globalNavLabels = {
     sv: 'Svar om bokning, ankomst och vistelse.'
   }
 } satisfies Record<string, Record<AmaraLanguage, string>>;
+
+export const globalBookingNavLinks = [
+  {
+    token: 'direct_booking_benefits',
+    labels: { ...trustLabels.direct_booking_benefits, de: 'Direktbuchungsvorteile' }
+  },
+  { token: 'last_minute_stays', labels: globalNavLabels.lastMinuteStays }
+] as const satisfies readonly { token: LinkToken; labels: Record<AmaraLanguage, string> }[];
 
 export type GlobalNavItem = {
   token: LinkToken;

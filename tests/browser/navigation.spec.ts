@@ -114,6 +114,13 @@ test('the header exposes three calm desktop groups with the Guest Guide inside A
   }
 
   await expect(page.locator('[data-am-navigation] .am-nav__center > ul > li > a')).toHaveCount(0);
+  const bookingLinks = page.getByRole('navigation', { name: 'Booking links', exact: true });
+  const benefits = bookingLinks.getByRole('link', { name: 'Direct Booking Benefits' });
+  const lastMinute = bookingLinks.getByRole('link', { name: 'Last minute' });
+  await expect(benefits).toHaveAttribute('href', resolveLink('direct_booking_benefits', 'en'));
+  await expect(lastMinute).toHaveAttribute('href', resolveLink('last_minute_stays', 'en'));
+  expect((await benefits.locator('span').boundingBox())?.width).toBeGreaterThan(1);
+
   await triggers.nth(2).click();
   const aboutLinks = page.locator('#am-nav-dropdown-aboutAmara a');
   await expect(aboutLinks.nth(0).locator('.am-nav__dropdown-item-title')).toHaveText('About us');
@@ -199,10 +206,16 @@ test('the mobile menu locks scrolling, inerts the background and restores it on 
   const trigger = page.locator('[data-am-menu-trigger]');
   const menu = page.locator('[data-am-mobile-menu]');
   const root = page.locator('html');
+  const bookingLinks = page.getByRole('navigation', { name: 'Booking links', exact: true });
 
   await expect(trigger).toBeVisible();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect(menu).toHaveAttribute('hidden', '');
+  await expect(bookingLinks.getByRole('link', { name: 'Direct Booking Benefits' })).toBeVisible();
+  await expect(bookingLinks.getByRole('link', { name: 'Last minute' })).toBeVisible();
+  for (const label of await bookingLinks.locator('a > span').all()) {
+    expect((await label.boundingBox())?.width).toBeLessThanOrEqual(1);
+  }
 
   await trigger.click();
 
@@ -218,6 +231,7 @@ test('the mobile menu locks scrolling, inerts the background and restores it on 
   // Header utilities and the page body behind the panel are removed from the a11y tree.
   expect(await isInert(page, '.am-nav__brand')).toBe(true);
   expect(await isInert(page, '.am-nav__center')).toBe(true);
+  expect(await isInert(page, '.am-nav__booking-links')).toBe(true);
   expect(await isInert(page, '.am-nav__slot--experience-access')).toBe(true);
   expect(await isInert(page, '.am-nav__slot--language')).toBe(true);
   expect(await isInert(page, '.am-nav__slot--cta')).toBe(true);
@@ -237,6 +251,7 @@ test('the mobile menu locks scrolling, inerts the background and restores it on 
 
   expect(await isInert(page, '.am-nav__brand')).toBe(false);
   expect(await isInert(page, '.am-nav__center')).toBe(false);
+  expect(await isInert(page, '.am-nav__booking-links')).toBe(false);
   expect(await isInert(page, '.am-nav__slot--experience-access')).toBe(false);
   expect(await isInert(page, '.am-nav__slot--language')).toBe(false);
   expect(await isInert(page, '.am-nav__slot--cta')).toBe(false);
