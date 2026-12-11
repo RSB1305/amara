@@ -1,5 +1,6 @@
 ---
 import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
+import { requireRouteImage } from '../../lib/images/routeImages';
 import EditorialDefinitionList from '../../components/editorial/EditorialDefinitionList.astro';
 import EditorialSplit from '../../components/editorial/EditorialSplit.astro';
 import EditorialClosingCta from '../../components/editorial/EditorialClosingCta.astro';
@@ -61,6 +62,7 @@ const inlineLinks = ([
   footerHighlights={footerHighlights}
   pageId="direct-booking-benefits"
   hero={{
+    image: requireRouteImage('about.direct-booking', 'hero', currentLang),
     subtitle: copy.hero.subtitle[currentLang],
     title: copy.hero.title[currentLang],
     lead: copy.hero.lead[currentLang],

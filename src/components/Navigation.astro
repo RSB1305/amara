@@ -8,7 +8,7 @@
  * CTA are global so guests see one stable route structure across the site.
  *
  * This file is the coordinator only: it accepts the public props, builds the
- * resolved navigation model once and composes the three presentation parts.
+ * resolved navigation model once and composes the presentation parts.
  * Authored menu content lives in `navigation/globalNavigationContent.ts`, link
  * resolution and active state in `navigation/globalNavigationModel.ts`,
  * interaction in `navigation/globalNavigation.client.ts` and presentation rules
@@ -16,6 +16,7 @@
  */
 import type { LinkToken } from '../lib/linkResolver';
 import type { AmaraLanguage } from '../types/seo';
+import GlobalNavigationBookingLinks from './navigation/GlobalNavigationBookingLinks.astro';
 import GlobalNavigationDesktop from './navigation/GlobalNavigationDesktop.astro';
 import GlobalNavigationMobile from './navigation/GlobalNavigationMobile.astro';
 import GlobalNavigationUtilities from './navigation/GlobalNavigationUtilities.astro';
@@ -49,6 +50,7 @@ const {
   utilityLabels,
   experienceAccessHref,
   groups,
+  bookingLinks,
   languageOptions,
   cta: baseCta
 } = createGlobalNavigationModel({
@@ -68,6 +70,7 @@ const cta = contextDestination && baseCta.href
   data-am-navigation
   data-am-navigation-appearance={appearance === 'overlay' ? appearance : undefined}
   data-am-navigation-contextual={hasContextNavigation ? '' : undefined}
+  data-am-navigation-booking-links={bookingLinks.length ? '' : undefined}
 >
   <div class="am-nav max-w-screen-2xl mx-auto">
     <div class="am-nav__brand">
@@ -82,6 +85,13 @@ const cta = contextDestination && baseCta.href
     </div>
 
     <GlobalNavigationDesktop groups={groups} navigationLabel={utilityLabels.mobileNavigation} />
+
+    {bookingLinks.length > 0 && (
+      <GlobalNavigationBookingLinks
+        links={bookingLinks}
+        navigationLabel={utilityLabels.bookingLinks}
+      />
+    )}
 
     <GlobalNavigationUtilities
       currentLang={currentLang}

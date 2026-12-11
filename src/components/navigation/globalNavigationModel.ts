@@ -6,6 +6,7 @@
  * so the Astro components stay presentational and the desktop and mobile views
  * are guaranteed to describe the same resolved routes.
  */
+import { vacationRentalEntities } from '../../content/vacationRentalEntities';
 import { resolveLink, resolveOptionalLink, type LinkToken } from '../../lib/linkResolver';
 import { isPublicLinkEnabled } from '../../lib/routeOwnership';
 import type { AmaraLanguage } from '../../types/seo';
@@ -13,6 +14,7 @@ import { experienceAccessHref } from '../../../guest-experience/guide-routes.mjs
 import {
   createGlobalNavGroups,
   globalCtaLabels,
+  globalBookingNavLinks,
   forcedEnabledNavTokens,
   navigationLanguages,
   navigationUtilityLabels,
@@ -22,6 +24,14 @@ import {
 
 export type ResolvedGlobalNavItem = GlobalNavItem & {
   href: string | null;
+  isActive: boolean;
+  stayImageSrc?: string;
+};
+
+export type ResolvedBookingNavLink = {
+  token: (typeof globalBookingNavLinks)[number]['token'];
+  href: string;
+  label: string;
   isActive: boolean;
 };
 
@@ -52,6 +62,7 @@ export type GlobalNavigationModel = {
   utilityLabels: NavigationUtilityLabels;
   experienceAccessHref: string;
   groups: ResolvedGlobalNavGroup[];
+  bookingLinks: ResolvedBookingNavLink[];
   languageOptions: ResolvedLanguageOption[];
   cta: ResolvedNavigationCta;
 };
@@ -123,7 +134,13 @@ export function createGlobalNavigationModel({
   };
 
   const groups: ResolvedGlobalNavGroup[] = createGlobalNavGroups(currentLang).map((group) => {
-    const items = group.items.map(resolveGlobalNavItem);
+    const items = group.items.map((item) => ({
+      ...resolveGlobalNavItem(item),
+      // Use the photograph guests see first when they open the stay page.
+      stayImageSrc: group.id === 'stays'
+        ? vacationRentalEntities.find((rental) => rental.token === item.token)?.images[0]
+        : undefined
+    }));
 
     return {
       id: group.id,
@@ -133,6 +150,10 @@ export function createGlobalNavigationModel({
       isActive: items.some((item) => item.isActive),
       hasDescriptions: items.some((item) => Boolean(item.description))
     };
+  });
+  const bookingLinks = globalBookingNavLinks.flatMap(({ token, labels }) => {
+    const { href, label, isActive } = resolveGlobalNavItem({ token, label: labels[currentLang] });
+    return href ? [{ token, href, label, isActive }] : [];
   });
   const ctaHref = isPublicLinkEnabled(CTA_TOKEN) ? resolveLink(CTA_TOKEN, currentLang) : null;
   // A call to action pointing at the page a guest is already reading is noise,
@@ -151,6 +172,7 @@ export function createGlobalNavigationModel({
     utilityLabels: navigationUtilityLabels[currentLang] ?? navigationUtilityLabels.en,
     experienceAccessHref: experienceAccessHref(currentLang),
     groups,
+    bookingLinks,
     languageOptions,
     cta
   };

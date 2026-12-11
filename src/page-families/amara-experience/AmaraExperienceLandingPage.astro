@@ -15,12 +15,14 @@ import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
 import EditorialByline from '../../components/editorial/EditorialByline.astro';
 import LocationGuideHero from '../../components/location/LocationGuideHero.astro';
+import EditorialHeroImage from '../../components/hero/EditorialHeroImage.astro';
 import GuestGuidePhone from '../../components/experience/GuestGuidePhone.astro';
 import InlineEmphasis from '../../components/text/InlineEmphasis.astro';
 import villageImage from '../../assets/images/content/amara-frigiliana-pueblo/frigiliana-old-town-steps.jpeg';
 import coastImage from '../../assets/images/content/amara-frigiliana-pueblo/nerja-coast-aerial.jpeg';
 import { amaraExperienceSeo, getAmaraExperienceContent } from '../../content/amaraExperienceContent';
 import { createAmaraImage } from '../../lib/images/amaraImageProfiles';
+import { requireRouteImage } from '../../lib/images/routeImages';
 import { buildOwnedLocalizedPath } from '../../lib/routeOwnership';
 import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
 import type { AmaraLanguage } from '../../types/seo';
@@ -28,6 +30,7 @@ import type { AmaraLanguage } from '../../types/seo';
 const { lang = 'es' } = Astro.props;
 const currentLang = normalizeLanguage(lang as AmaraLanguage);
 const copy = getAmaraExperienceContent(currentLang);
+const heroImage = requireRouteImage('amara-experience', 'hero', currentLang);
 import { experienceAccessHref } from '../../../guest-experience/guide-routes.mjs';
 const accessHref = experienceAccessHref(currentLang);
 const hostHref = buildOwnedLocalizedPath('about', currentLang);
@@ -56,7 +59,7 @@ const benefitIcons = {
   contextBreadcrumbTitle={copy.title}
 >
   <AmaraPageShell family="amara-experience" dataLang={currentLang} class="am-experience-landing" whiteCanvas>
-    <div class="am-experience-editorial-hero" data-am-component="amara-experience-introduction">
+    <div class="am-experience-editorial-hero am-hero--illustrated" data-am-component="amara-experience-introduction">
       <LocationGuideHero
         eyebrow={copy.eyebrow}
         title={copy.title}
@@ -66,6 +69,7 @@ const benefitIcons = {
         family="experience"
         role="hub"
         topic="overview"
+        visualBreakpoint="lg"
       >
         <EditorialByline
           slot="meta"
@@ -76,9 +80,7 @@ const benefitIcons = {
           note={copy.hostNote}
         />
 
-        <div slot="visual" class="flex justify-center py-4 lg:justify-end lg:py-8">
-          <GuestGuidePhone lang={currentLang} destination="frigiliana" />
-        </div>
+        <EditorialHeroImage slot="visual" image={heroImage} class="max-sm:px-6" />
       </LocationGuideHero>
     </div>
 
@@ -180,15 +182,14 @@ const benefitIcons = {
     </AmaraSection>
 
     <AmaraSection surface="tint" family="experience" dataComponent="amara-experience-access">
-      <div class="mx-auto grid max-w-[1100px] gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+      <div class="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16">
         <div class="max-w-[62ch]">
           <p class="am-text-eyebrow mb-5 text-primary">{copy.accessEyebrow}</p>
           <h2 class="am-text-title text-on-surface">{copy.accessTitle}</h2>
           <p class="am-text-body mt-6 leading-relaxed text-on-surface-variant">{copy.accessIntro}</p>
+          <a class="am-btn am-btn--primary mt-8" href={accessHref}>{copy.submitLabel}</a>
         </div>
-        <div>
-          <a class="am-btn am-btn--primary" href={accessHref}>{copy.submitLabel}</a>
-        </div>
+        <GuestGuidePhone lang={currentLang} destination="frigiliana" class="lg:mx-0" />
       </div>
     </AmaraSection>
   </AmaraPageShell>

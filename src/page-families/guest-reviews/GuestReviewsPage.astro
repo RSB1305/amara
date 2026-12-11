@@ -14,6 +14,7 @@ import {
 import { airbnbReviewEvidence } from '../../content/reviewEvidence';
 import { resolveLink, type LabeledLink } from '../../lib/linkResolver';
 import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
+import { requireRouteImage } from '../../lib/images/routeImages';
 import type { AmaraLanguage } from '../../types/seo';
 import awardLounis from '../../assets/images/content/booking-awards-2026/amara-lounis-booking-award-2026.png';
 import awardMaha from '../../assets/images/content/booking-awards-2026/amara-maha-booking-award-2026.png';
@@ -66,6 +67,7 @@ const closingCtaLinks: EditorialClosingCtaLink[] = [
   pageId="guest-reviews"
   pageFamily="guest-reviews"
   hero={{
+    image: requireRouteImage('about.reviews', 'hero', currentLang),
     subtitle: copy.hero.subtitle[currentLang],
     title: copy.hero.title[currentLang],
     titleWidth: 'wide',

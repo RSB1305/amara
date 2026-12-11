@@ -1,5 +1,6 @@
 ---
 import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
+import { requireRouteImage } from '../../lib/images/routeImages';
 import SustainabilityBand from '../../components/editorial/SustainabilityBand.astro';
 import EditorialHostProfile from '../../components/editorial/EditorialHostProfile.astro';
 import TrustFamilyClosing from '../../components/trust/TrustFamilyClosing.astro';
@@ -73,6 +74,7 @@ const heroCtaLinks = page.hero.ctaLinks
   pageId="about"
   pageFamily="trust-content"
   hero={{
+    image: requireRouteImage('about', 'hero', currentLang),
     subtitle: page.hero.subtitle,
     title: page.hero.titleHtml,
     lead: page.hero.lead,
