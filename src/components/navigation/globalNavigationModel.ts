@@ -6,6 +6,7 @@
  * so the Astro components stay presentational and the desktop and mobile views
  * are guaranteed to describe the same resolved routes.
  */
+import { vacationRentalEntities } from '../../content/vacationRentalEntities';
 import { resolveLink, resolveOptionalLink, type LinkToken } from '../../lib/linkResolver';
 import { isPublicLinkEnabled } from '../../lib/routeOwnership';
 import type { AmaraLanguage } from '../../types/seo';
@@ -24,6 +25,7 @@ import {
 export type ResolvedGlobalNavItem = GlobalNavItem & {
   href: string | null;
   isActive: boolean;
+  stayImageSrc?: string;
 };
 
 export type ResolvedBookingNavLink = {
@@ -132,7 +134,13 @@ export function createGlobalNavigationModel({
   };
 
   const groups: ResolvedGlobalNavGroup[] = createGlobalNavGroups(currentLang).map((group) => {
-    const items = group.items.map(resolveGlobalNavItem);
+    const items = group.items.map((item) => ({
+      ...resolveGlobalNavItem(item),
+      // Use the photograph guests see first when they open the stay page.
+      stayImageSrc: group.id === 'stays'
+        ? vacationRentalEntities.find((rental) => rental.token === item.token)?.images[0]
+        : undefined
+    }));
 
     return {
       id: group.id,
