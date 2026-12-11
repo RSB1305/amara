@@ -9,6 +9,7 @@
  */
 import type { ResolvedGlobalNavGroup, ResolvedNavigationCta } from './globalNavigationModel';
 import AmaraActionLink from '../actions/AmaraActionLink.astro';
+import GlobalNavigationItemTitle from './GlobalNavigationItemTitle.astro';
 
 interface Props {
   groups: ResolvedGlobalNavGroup[];
@@ -76,7 +77,11 @@ const {
                     ]}
                     aria-current={item.isActive ? 'page' : undefined}
                   >
-                    <span class="am-nav-mobile__item-title">{item.label}</span>
+                    <GlobalNavigationItemTitle
+                      class="am-nav-mobile__item-title"
+                      token={item.token}
+                      label={item.label}
+                    />
                     {item.description && (
                       <span class="am-nav-mobile__item-meta">{item.description}</span>
                     )}
@@ -91,7 +96,11 @@ const {
                     ]}
                     aria-disabled="true"
                   >
-                    <span class="am-nav-mobile__item-title">{item.label}</span>
+                    <GlobalNavigationItemTitle
+                      class="am-nav-mobile__item-title"
+                      token={item.token}
+                      label={item.label}
+                    />
                     {item.description && (
                       <span class="am-nav-mobile__item-meta">{item.description}</span>
                     )}
