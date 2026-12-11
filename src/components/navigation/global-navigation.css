@@ -1050,6 +1050,10 @@ html.am-nav-lock {
 }
 
 @media (min-width: 1024px) {
+  [data-am-navigation] .am-nav__booking-links {
+    margin-inline-start: clamp(0.5rem, 0.9vw, 1rem);
+  }
+
   [data-am-navigation] .am-nav-mobile {
     display: none;
   }
