@@ -1,18 +1,20 @@
 import { defineRouteImages } from '../../lib/images/routeImageContract';
+import { aiGeneratedImageCaption } from './aiGeneratedImageCaption';
 
 export const frigilianaExperienceWeddingsImages = defineRouteImages({
   routeKey: 'frigiliana.experience.weddings',
   images: [
     {
       role: 'hero',
-      src: '/images/amara-frigiliana-pueblo/JPG_Frigiliana_Pueblo/2000px_72dpi_sRGB/01-frigiliana-pueblo.jpg',
+      src: '/images/couples/frigiliana-wedding.webp',
       alt: {
-        en: "Entrance of San Antonio de Padua church in Frigiliana",
-        de: "Eingang der Kirche San Antonio de Padua in Frigiliana",
-        es: "Entrada de la iglesia de San Antonio de Padua en Frigiliana",
-        nl: "Ingang van de kerk San Antonio de Padua in Frigiliana",
-        sv: "Ingången till San Antonio de Padua-kyrkan i Frigiliana"
-      }
+        en: "Newlyweds walking past pebble-mosaic steps in Frigiliana’s old town",
+        de: "Ein Brautpaar geht an einer Treppe mit Kieselmosaiken in Frigilianas Altstadt vorbei",
+        es: "Una pareja de recién casados pasa junto a una escalera con mosaicos de guijarros en el casco antiguo de Frigiliana",
+        nl: "Een bruidspaar loopt langs een trap met kiezelmozaïeken in het oude centrum van Frigiliana",
+        sv: "Ett brudpar går förbi en trappa med stenmosaik i Frigilianas gamla stad"
+      },
+      caption: aiGeneratedImageCaption
     },
     {
       role: 'split',
