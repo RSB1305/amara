@@ -24,31 +24,31 @@ export const casaAmaraGroupsSeo: AmaraAuthoringSeo = {
   languages: {
     en: {
       title: 'Casa AMARA: four apartments for 4–8 in Frigiliana | AMARA',
-      description: 'Four apartments behind one front door in the heart of Frigiliana’s old town: for two couples, a family with grown-up children or friends. Each with its own bathroom, together on the terrace in the evening.',
+      description: 'Two to four apartments in Frigiliana’s old town for 4–8 guests. Each has its own bathroom, and you can get together on Maha’s terrace.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     de: {
       title: 'Casa AMARA: vier Wohnungen für 4–8 in Frigiliana | AMARA',
-      description: 'Vier Wohnungen hinter einer Haustür mitten in Frigilianas Altstadt: für zwei Paare, eine Familie mit erwachsenen Kindern oder Freunde. Jeder mit eigenem Bad, abends zusammen auf der Terrasse.',
+      description: 'Zwei bis vier Wohnungen in Frigilianas Altstadt für 4–8 Gäste. Jede hat ein eigenes Bad. Auf Mahas Terrasse trefft ihr euch.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     es: {
-      title: 'Casa AMARA: cuatro apartamentos para 4–8 en Frigiliana | AMARA',
-      description: 'Cuatro apartamentos detrás de una misma puerta en pleno casco antiguo de Frigiliana: para dos parejas, una familia con hijos adultos o amigos. Cada uno con su baño, y por la noche juntos en la terraza.',
+      title: 'Casa AMARA en Frigiliana para grupos de 4 a 8 | AMARA',
+      description: 'De dos a cuatro apartamentos para 4 a 8 personas en el casco antiguo de Frigiliana. Baño propio en cada uno y la terraza de Maha para reuniros.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     nl: {
-      title: 'Casa AMARA: vier appartementen voor 4–8 in Frigiliana | AMARA',
-      description: 'Vier appartementen achter één voordeur midden in de oude kern van Frigiliana: voor twee stellen, een gezin met volwassen kinderen of vrienden. Elk met eigen badkamer, ’s avonds samen op het terras.',
+      title: 'Casa AMARA in Frigiliana voor 4–8 gasten | AMARA',
+      description: 'Twee tot vier appartementen in de oude kern van Frigiliana voor 4–8 gasten. Elk heeft een eigen badkamer. Samen op het terras van Maha.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     sv: {
       title: 'Casa AMARA: fyra lägenheter för 4–8 i Frigiliana | AMARA',
-      description: 'Fyra lägenheter bakom en och samma dörr mitt i Frigilianas gamla by: för två par, en familj med vuxna barn eller vänner. Var och en med eget badrum, på kvällen tillsammans på terrassen.',
+      description: 'Två till fyra lägenheter i Frigilianas gamla bykärna för 4–8 gäster. Eget badrum i varje lägenhet. På Mahas terrass kan ni umgås.',
       robots: 'index, follow',
       canonical: 'auto'
     }

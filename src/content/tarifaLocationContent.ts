@@ -92,31 +92,31 @@ const seo: AmaraAuthoringSeo = {
   languages: {
     en: {
       title: 'Tarifa as a Base: Where to Stay and How to Get Around',
-      description: 'Tarifa between the Atlantic and the Strait: Levante and Poniente, Los Lances in front of the balcony, tapas in the old town. Our apartment in La Marina, five minutes to the beach.',
+      description: 'Beaches, the old town and how to get around Tarifa. Our apartment in La Marina is five minutes from the beach.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     de: {
       title: 'Tarifa als Urlaubsort: wohnen, bewegen, vorher wissen',
-      description: 'Tarifa zwischen Atlantik und Meerenge: Levante und Poniente, Los Lances vor dem Balkon, Tapas in der Altstadt. Unsere Wohnung in La Marina, fünf Minuten zum Strand.',
+      description: 'Strände, Altstadt und Tipps für Tarifa. Unsere Ferienwohnung in La Marina liegt fünf Minuten vom Strand entfernt.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     es: {
       title: 'Tarifa como base: dónde alojarse y cómo moverse',
-      description: 'Tarifa entre el Atlántico y el Estrecho: levante y poniente, Los Lances delante del balcón, tapas en el casco antiguo. Nuestro apartamento en La Marina, a cinco minutos de la playa.',
+      description: 'Playas, casco antiguo y cómo moveros por Tarifa. Nuestro apartamento en La Marina está a cinco minutos de la playa.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     nl: {
       title: 'Tarifa als vakantiebasis: wonen, bewegen, weten',
-      description: 'Tarifa tussen Atlantische Oceaan en Straat: Levante en Poniente, Los Lances voor het balkon, tapas in de oude stad. Ons appartement in La Marina, vijf minuten van het strand.',
+      description: 'Stranden, de oude stad en praktische tips voor Tarifa. Ons appartement in La Marina ligt op vijf minuten van het strand.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     sv: {
       title: 'Tarifa som semesterbas: bo, röra sig, veta i förväg',
-      description: 'Tarifa mellan Atlanten och sundet: Levante och Poniente, Los Lances framför balkongen, tapas i gamla stan. Vår lägenhet i La Marina, fem minuter till stranden.',
+      description: 'Stränderna, gamla stan och hur ni tar er runt i Tarifa. Vår lägenhet i La Marina ligger fem minuter från stranden.',
       robots: 'index, follow',
       canonical: 'auto'
     }
