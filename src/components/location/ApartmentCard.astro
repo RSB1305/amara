@@ -84,7 +84,7 @@ const moduleAttributes = getAmaraContentModuleAttributes({
     <h3 class="am-apartment-card__title am-text-subtitle text-on-surface">{title}</h3>
     <p class="am-apartment-card__description am-text-body text-on-surface-variant"><InlineEmphasis text={description} /></p>
     {dataStay && (
-      <>
+      <slot name="stay-details">
         <p class="am-apartment-card__stay-summary am-text-caption text-on-surface-variant" hidden data-am-stay-result-summary></p>
         <div class="am-apartment-card__price" hidden data-am-stay-result-price-wrap>
           <span class="am-text-label text-on-surface-variant">{totalPriceLabel}</span>
@@ -93,7 +93,7 @@ const moduleAttributes = getAmaraContentModuleAttributes({
               won the card. `am-text-price` is the step below. */}
           <strong class="am-text-price text-primary" data-am-stay-result-price></strong>
         </div>
-      </>
+      </slot>
     )}
     <div class="am-apartment-card__cta-wrap">
       <AmaraActionLink
