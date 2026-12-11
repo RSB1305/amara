@@ -1,5 +1,6 @@
 ---
 import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
+import { requireRouteImage } from '../../lib/images/routeImages';
 import type { EditorialClosingCtaLink } from '../../components/editorial/EditorialClosingCta.astro';
 import TrustFamilyClosing from '../../components/trust/TrustFamilyClosing.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
@@ -358,6 +359,7 @@ const closingCtaLinks: EditorialClosingCtaLink[] = [
   pageId="amenities"
   dataLang={currentLang}
   hero={{
+    image: requireRouteImage('about.amenities', 'hero', currentLang),
     subtitle: page.hero.subtitle,
     title: page.hero.title,
     lead: page.hero.lead,

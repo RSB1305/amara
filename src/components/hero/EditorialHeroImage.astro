@@ -1,0 +1,50 @@
+---
+import AmaraImage from '../AmaraImage.astro';
+import AmaraMediaFrame from '../media/AmaraMediaFrame.astro';
+import type { ResolvedRouteImage } from '../../lib/images/routeImages';
+
+interface Props {
+  image: ResolvedRouteImage;
+  class?: string;
+}
+
+const { image, class: className } = Astro.props;
+---
+
+<div class:list={['am-editorial-hero-image', className]} data-am-editorial-hero-image>
+  <AmaraMediaFrame role="hero" surface="plain">
+    <AmaraImage
+      src={image.src}
+      alt={image.alt}
+      profile="hero"
+      mediaRole="hero"
+      width={1280}
+      widths={[320, 480, 640, 960, 1280]}
+      sizes={image.sizes ?? '(min-width: 1536px) 660px, (min-width: 1024px) 42vw, calc(100vw - 3rem)'}
+      focalPoint={image.focalPoint}
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </AmaraMediaFrame>
+</div>
+
+<style>
+  .am-editorial-hero-image {
+    min-width: 0;
+  }
+
+  .am-editorial-hero-image :global(.am-media__viewport) {
+    --am-editorial-hero-fade: linear-gradient(to bottom, transparent, black 7%, black 94%, transparent);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    -webkit-mask-image: var(--am-editorial-hero-fade);
+    mask-image: var(--am-editorial-hero-fade);
+  }
+
+  @media (min-width: 1024px) {
+    .am-editorial-hero-image :global(.am-media__viewport) {
+      --am-editorial-hero-fade: linear-gradient(to right, transparent, black 18%);
+    }
+  }
+</style>

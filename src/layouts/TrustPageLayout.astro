@@ -3,6 +3,7 @@ import TrustHero from '../components/hero/TrustHero.astro';
 import AmaraPageShell from '../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../components/layout/AmaraSection.astro';
 import type { LinkToken } from '../lib/linkResolver';
+import type { ResolvedRouteImage } from '../lib/images/routeImages';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 import BaseLayout from './BaseLayout.astro';
 import type { AmaraPageFamilyId } from '../components/page-type/pageTypeContract';
@@ -32,6 +33,7 @@ interface Props {
     supportText?: string;
     ctaLinks?: HeroLink[];
     ctaVariant?: 'editorial' | 'conversion';
+    image?: ResolvedRouteImage;
   };
 }
 
@@ -70,6 +72,7 @@ const trustFamilyAttributes = isAmaraTrustFamilyId(pageFamily) ? getTrustFamilyA
         supportText={hero.supportText}
         ctaLinks={hero.ctaLinks}
         ctaVariant={hero.ctaVariant}
+        image={hero.image}
         spacing="section"
       />
     </AmaraSection>
