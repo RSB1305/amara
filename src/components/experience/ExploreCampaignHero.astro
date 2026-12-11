@@ -7,6 +7,8 @@ import InlineEmphasis from '../text/InlineEmphasis.astro';
 interface Props {
   imageSrc: ImageMetadata | string;
   imageAlt: string;
+  imageCaption?: string;
+  imageFocalPoint?: string;
   kicker: string;
   kickerDecoration?: 'heart';
   title: string;
@@ -15,10 +17,26 @@ interface Props {
   action: { href: string; label: string };
 }
 
-const { imageSrc, imageAlt, kicker, kickerDecoration, title, lead, paragraphs, action } = Astro.props;
+const {
+  imageSrc,
+  imageAlt,
+  imageCaption,
+  imageFocalPoint,
+  kicker,
+  kickerDecoration,
+  title,
+  lead,
+  paragraphs,
+  action
+} = Astro.props;
 ---
 
-<Hero imageSrc={imageSrc} imageAlt={imageAlt}>
+<Hero
+  imageSrc={imageSrc}
+  imageAlt={imageAlt}
+  imageCaption={imageCaption}
+  imageFocalPoint={imageFocalPoint}
+>
   <span class="am-text-label mb-8 block text-primary">
     {kickerDecoration === 'heart' && <span class="mr-2" aria-hidden="true">❤︎</span>}
     <span>{kicker}</span>

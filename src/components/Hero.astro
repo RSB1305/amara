@@ -11,6 +11,8 @@ import { getAmaraHeroAttributes } from './hero/heroContract';
 interface Props {
   imageSrc: ImageMetadata | string;
   imageAlt: string;
+  imageCaption?: string;
+  imageFocalPoint?: string;
   imageWidth?: number;
   imageSizes?: string;
   align?: 'start' | 'center';
@@ -22,6 +24,8 @@ interface Props {
 const {
   imageSrc,
   imageAlt,
+  imageCaption,
+  imageFocalPoint,
   imageWidth = 1080,
   imageSizes = '(max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) 60vw, 40vw',
   align = 'center',
@@ -54,19 +58,25 @@ const heroAttributes = getAmaraHeroAttributes({
       <slot />
     </div>
 
-    <div class="am-mobile-full-bleed md:col-span-5">
-      <AmaraImage
-        src={imageSrc}
-        alt={imageAlt}
-        profile="hero"
-        width={imageWidth}
-        widths={[480, 640, 800, imageWidth]}
-        sizes={imageSizes}
-        class="w-full h-auto aspect-[3/4] object-cover"
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-      />
-    </div>
+    <figure class="md:col-span-5">
+      <div class="am-mobile-full-bleed">
+        <AmaraImage
+          src={imageSrc}
+          alt={imageAlt}
+          profile="hero"
+          width={imageWidth}
+          widths={[480, 640, 800, imageWidth]}
+          sizes={imageSizes}
+          focalPoint={imageFocalPoint}
+          class="w-full h-auto aspect-[3/4] object-cover"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </div>
+      {imageCaption && (
+        <figcaption class="am-text-caption mt-3 text-on-surface-variant">{imageCaption}</figcaption>
+      )}
+    </figure>
   </div>
 </section>
