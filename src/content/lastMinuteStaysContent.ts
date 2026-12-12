@@ -1,6 +1,7 @@
 import type { LocalizedText } from '../types/content';
 import type { LinkToken } from '../lib/linkResolver';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
+import type { VacationRentalBookingKey } from './vacationRentalEntities';
 
 const l = (en: string, de: string, es: string, nl: string, sv: string): LocalizedText => ({
   en,
@@ -10,39 +11,51 @@ const l = (en: string, de: string, es: string, nl: string, sv: string): Localize
   sv
 });
 
+export interface LastMinutePromotion {
+  stay: VacationRentalBookingKey;
+  arrival: string;
+  departure: string;
+  guests: number;
+  regularTotalCents: number;
+}
+
+// The regular EUR total must be the genuine price for these dates, guests and fees.
+// The live Lodgify quote must already include the reduction.
+export const lastMinutePromotions: readonly LastMinutePromotion[] = [];
+
 export const lastMinuteStaysSeo: AmaraAuthoringSeo = {
-  version: '2026-08-25-last-minute-stays-v2.0-D',
+  version: '2026-12-11-last-minute-stays-v3.0-D',
   pageType: 'D',
   schemaType: 'none',
   entityKey: 'amara-brand',
   languages: {
     en: {
-      title: 'Free at short notice in Frigiliana, Nerja & Tarifa | AMARA',
-      description: 'Which AMARA apartment is still free in the next three weeks, with nights and total price straight from our calendar.',
+      title: 'Last-minute stays in Frigiliana, Nerja & Tarifa | AMARA',
+      description: 'Book a spontaneous stay in Andalusia. See available dates and the total price for each stay in the next three weeks.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     de: {
-      title: 'Kurzfristig frei in Frigiliana, Nerja & Tarifa | AMARA',
-      description: 'Welche AMARA-Wohnung in den nächsten drei Wochen noch frei ist, mit Nächten und Gesamtpreis direkt aus unserem Kalender.',
+      title: 'Last Minute in Frigiliana, Nerja & Tarifa | AMARA',
+      description: 'Bucht eure spontane Auszeit in Andalusien. Hier findet ihr freie Reisetermine in den nächsten drei Wochen mit Gesamtpreis für den Aufenthalt.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     es: {
-      title: 'Libre a corto plazo en Frigiliana, Nerja y Tarifa | AMARA',
-      description: 'Qué apartamento AMARA sigue libre en las próximas tres semanas, con noches y precio total directamente de nuestro calendario.',
+      title: 'Estancias de última hora en Frigiliana, Nerja y Tarifa | AMARA',
+      description: 'Reservad una escapada a Andalucía. Consultad las fechas disponibles en las próximas tres semanas y el precio total de cada estancia.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     nl: {
-      title: 'Op korte termijn vrij in Frigiliana, Nerja & Tarifa | AMARA',
-      description: 'Welk AMARA-appartement de komende drie weken nog vrij is, met nachten en totaalprijs rechtstreeks uit onze kalender.',
+      title: 'Last minute in Frigiliana, Nerja & Tarifa | AMARA',
+      description: 'Boek een spontane vakantie in Andalusië. Bekijk de vrije data in de komende drie weken met de totaalprijs per verblijf.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     sv: {
-      title: 'Ledigt med kort varsel i Frigiliana, Nerja & Tarifa | AMARA',
-      description: 'Vilken AMARA-lägenhet som fortfarande är ledig de närmaste tre veckorna, med nätter och totalpris direkt från vår kalender.',
+      title: 'Sista minuten i Frigiliana, Nerja och Tarifa | AMARA',
+      description: 'Boka en spontan resa till Andalusien. Se lediga datum de närmaste tre veckorna med totalpris för varje vistelse.',
       robots: 'index, follow',
       canonical: 'auto'
     }
@@ -53,49 +66,38 @@ export const lastMinuteStaysSeo: AmaraAuthoringSeo = {
 export const lastMinuteStaysCopy = {
   hero: {
     breadcrumb: l('Last Minute', 'Last Minute', 'Última hora', 'Last minute', 'Sista minuten'),
-    eyebrow: l('Free at short notice', 'Kurzfristig frei', 'Libre a corto plazo', 'Op korte termijn vrij', 'Ledigt med kort varsel'),
-    title: l('Sometimes the right stay opens up at just the right moment', 'Manchmal wird genau im richtigen Moment etwas frei', 'A veces, el alojamiento adecuado queda disponible en el momento justo', 'Soms komt het juiste verblijf precies op het juiste moment beschikbaar', 'Ibland blir rätt boende tillgängligt i precis rätt ögonblick'),
+    title: l('Last minute in Andalusia', 'Last Minute in Andalusien', 'Última hora en Andalucía', 'Last minute in Andalusië', 'Sista minuten i Andalusien'),
     lead: l(
-      'Plans change, for our guests too. Then an apartment is free in the next three weeks that otherwise would not be. Here you see which.',
-      'Pläne ändern sich, auch bei unseren Gästen. Dann ist in den nächsten drei Wochen eine Wohnung frei, die es sonst nicht wäre. Hier seht ihr, welche.',
-      'Los planes cambian, también los de nuestros huéspedes. Entonces queda libre en las próximas tres semanas un apartamento que de otro modo no lo estaría. Aquí veis cuál.',
-      'Plannen veranderen, ook bij onze gasten. Dan is er de komende drie weken een appartement vrij dat anders bezet zou zijn. Hier zien jullie welk.',
-      'Planer ändras, även för våra gäster. Då blir en lägenhet ledig de närmaste tre veckorna som annars inte skulle vara det. Här ser ni vilken.'
-    ),
-    support: l(
-      'The page queries our calendar when it opens; nights and price are as of now.',
-      'Die Seite fragt beim Öffnen unseren Kalender ab; Nächte und Preis sind die von jetzt.',
-      'La página consulta nuestro calendario al abrirse; noches y precio son los de ahora mismo.',
-      'De pagina raadpleegt bij het openen onze kalender; nachten en prijs zijn die van nu.',
-      'Sidan frågar vår kalender när den öppnas; nätter och pris är de som gäller nu.'
+      'A few days together in the hills or by the sea.',
+      'Ein paar Tage zu zweit zwischen Bergdorf und Meer.',
+      'Unos días en pareja entre pueblos blancos y mar.',
+      'Een paar dagen samen in de heuvels of aan zee.',
+      'Några dagar tillsammans bland bergen eller vid havet.'
     )
   },
   live: {
-    eyebrow: l('Free right now', 'Gerade frei', 'Libre ahora', 'Nu vrij', 'Ledigt just nu'),
-    title: l('What works in the next three weeks', 'Was in den nächsten drei Wochen geht', 'Lo que es posible en las próximas tres semanas', 'Wat de komende drie weken kan', 'Vad som går de närmaste tre veckorna'),
+    title: l('Available stays', 'Freie Reisetermine', 'Estancias disponibles', 'Beschikbare verblijven', 'Lediga vistelser'),
     intro: l(
-      'Up to four gaps from the next 21 days, one per apartment, with the total price for exactly these nights.',
-      'Bis zu vier Lücken aus den nächsten 21 Tagen, je Wohnung eine, mit dem Gesamtpreis für genau diese Nächte.',
-      'Hasta cuatro huecos de los próximos 21 días, uno por apartamento, con el precio total para exactamente esas noches.',
-      'Tot vier gaten uit de komende 21 dagen, één per appartement, met de totaalprijs voor precies deze nachten.',
-      'Upp till fyra luckor ur de närmaste 21 dagarna, en per lägenhet, med totalpriset för exakt dessa nätter.'
+      'Selected dates in the next three weeks.',
+      'Ausgewählte Termine in den nächsten drei Wochen.',
+      'Fechas seleccionadas para las próximas tres semanas.',
+      'Geselecteerde data in de komende drie weken.',
+      'Utvalda datum de närmaste tre veckorna.'
     ),
     guests: l('Guests', 'Gäste', 'Huéspedes', 'Gasten', 'Gäster'),
     guest: l('{count} guest', '{count} Gast', '{count} huésped', '{count} gast', '{count} gäst'),
     guestsPlural: l('{count} guests', '{count} Gäste', '{count} huéspedes', '{count} gasten', '{count} gäster'),
     loading: l('Checking the calendar…', 'Wir schauen in den Kalender …', 'Miramos el calendario…', 'We kijken in de kalender…', 'Vi tittar i kalendern…'),
     ready: l('Free for {guests}', 'Frei für {guests}', 'Libre para {guests}', 'Vrij voor {guests}', 'Ledigt för {guests}'),
-    empty: l('For this number of guests nothing is free at short notice in the next three weeks. The regular search shows all dates.', 'Für diese Gästezahl ist in den nächsten drei Wochen gerade nichts kurzfristig frei. Die normale Suche zeigt alle Termine.', 'Para este número de huéspedes no hay nada libre a corto plazo en las próximas tres semanas. La búsqueda normal muestra todas las fechas.', 'Voor dit aantal gasten is er de komende drie weken niets op korte termijn vrij. De gewone zoekfunctie toont alle data.', 'För det här antalet gäster är inget ledigt med kort varsel de närmaste tre veckorna. Den vanliga sökningen visar alla datum.'),
+    empty: l('There are currently no last-minute stays for this number of guests. See all dates to find more availability.', 'Für eure Gästezahl ist gerade kein Last-Minute-Aufenthalt dabei. In der Suche findet ihr weitere freie Termine.', 'Ahora mismo no tenemos estancias de última hora para ese número de huéspedes. En el buscador encontraréis más fechas libres.', 'Voor dit aantal gasten hebben we op dit moment geen lastminuteverblijven. In de zoekfunctie vinden jullie meer vrije data.', 'Just nu har vi inga sista minuten-vistelser för det här antalet gäster. I sökningen hittar ni fler lediga datum.'),
     error: l('Our calendar is not responding right now. Try again in a moment or use the regular availability search.', 'Unser Kalender antwortet gerade nicht. Versucht es gleich noch einmal oder nutzt die normale Verfügbarkeitssuche.', 'Nuestro calendario no responde ahora mismo. Probad de nuevo en un momento o usad la búsqueda normal de disponibilidad.', 'Onze kalender reageert even niet. Probeer het zo opnieuw of gebruik de gewone beschikbaarheidszoeker.', 'Vår kalender svarar inte just nu. Försök igen om en stund eller använd den vanliga tillgänglighetssökningen.'),
-    availableWindow: l('Free at short notice', 'Kurzfristig frei', 'Libre a corto plazo', 'Op korte termijn vrij', 'Ledigt med kort varsel'),
-    fromNight: l('bookable from {count} night', 'buchbar ab {count} Nacht', 'reservable desde {count} noche', 'te boeken vanaf {count} nacht', 'kan bokas från {count} natt'),
-    fromNights: l('bookable from {count} nights', 'buchbar ab {count} Nächten', 'reservable desde {count} noches', 'te boeken vanaf {count} nachten', 'kan bokas från {count} nätter'),
-    exampleStay: l('Example', 'Beispiel', 'Ejemplo', 'Voorbeeld', 'Exempel'),
-    totalPrice: l('Total price', 'Gesamtpreis', 'Precio total', 'Totaalprijs', 'Totalpris'),
+    totalPrice: l('Last-minute total', 'Last-Minute-Gesamtpreis', 'Total de última hora', 'Totaalprijs last minute', 'Totalpris sista minuten'),
+    regularPrice: l('Regular total', 'Regulärer Gesamtpreis', 'Precio total habitual', 'Normale totaalprijs', 'Ordinarie totalpris'),
+    discount: l('−10%', '−10 %', '−10 %', '−10%', '−10 %'),
+    bookStay: l('Book this stay', 'Aufenthalt buchen', 'Reservar estancia', 'Boek dit verblijf', 'Boka vistelsen'),
     viewStayDetails: l('View stay', 'Unterkunft ansehen', 'Ver alojamiento', 'Verblijf bekijken', 'Visa boendet'),
     night: l('{count} night', '{count} Nacht', '{count} noche', '{count} nacht', '{count} natt'),
     nights: l('{count} nights', '{count} Nächte', '{count} noches', '{count} nachten', '{count} nätter'),
-    priceNote: l('This is our normal direct price for exactly these nights. Coming at short notice gets you a gap in the calendar, not a discount campaign.', 'Das ist unser normaler Direktpreis für genau diese Nächte. Wer kurzfristig kommt, bekommt keine Rabattaktion, sondern eine Lücke im Kalender.', 'Este es nuestro precio directo normal para exactamente esas noches. Quien viene a corto plazo no recibe una oferta de descuento, sino un hueco en el calendario.', 'Dit is onze normale directe prijs voor precies deze nachten. Wie op korte termijn komt, krijgt geen kortingsactie maar een gat in de kalender.', 'Det här är vårt vanliga direktpris för exakt dessa nätter. Den som kommer med kort varsel får ingen rabattkampanj utan en lucka i kalendern.'),
     noScript: l('JavaScript is required for the live search. You can still use the regular availability search.', 'Für die Live-Suche ist JavaScript erforderlich. Ihr könnt weiterhin die reguläre Verfügbarkeitssuche nutzen.', 'La búsqueda en directo necesita JavaScript. También podéis utilizar la búsqueda habitual de disponibilidad.', 'Voor de live zoekopdracht is JavaScript nodig. Jullie kunnen ook de gewone beschikbaarheidszoeker gebruiken.', 'JavaScript krävs för live-sökningen. Ni kan också använda den vanliga tillgänglighetssökningen.'),
     regularSearch: l('See all dates', 'Alle Termine ansehen', 'Ver todas las fechas', 'Alle data bekijken', 'Se alla datum')
   },
@@ -126,19 +128,19 @@ export const lastMinuteStaysCopy = {
   faqTitle: l('Quick questions', 'Kurz gefragt', 'Preguntas rápidas', 'Kort gevraagd', 'Kort frågat'),
   faq: [
     {
-      id: 'discount',
-      question: l('Are these discounted prices?', 'Sind das reduzierte Preise?', '¿Son precios rebajados?', 'Zijn dit kortingsprijzen?', 'Är det rabatterade priser?'),
-      answer: l('It is our normal direct price for these nights, all fees included.', 'Es ist unser normaler Direktpreis für diese Nächte, alle Gebühren inklusive.', 'Es nuestro precio directo normal para esas noches, con todas las tasas incluidas.', 'Het is onze normale directe prijs voor deze nachten, alle kosten inbegrepen.', 'Det är vårt vanliga direktpris för dessa nätter, alla avgifter inkluderade.')
+      id: 'price',
+      question: l('What does the total cover?', 'Für welche Nächte gilt der Gesamtpreis?', '¿Qué cubre el precio total?', 'Waarvoor geldt de totaalprijs?', 'Vad omfattar totalpriset?'),
+      answer: l('The total applies to all the nights shown and the number of guests selected. Any discount shown is already included.', 'Der Gesamtpreis gilt für alle angegebenen Nächte und die ausgewählte Gästezahl. Ein angezeigter Rabatt ist bereits eingerechnet.', 'El total corresponde a todas las noches indicadas y al número de huéspedes seleccionado. Si veis un descuento, ya está incluido.', 'De totaalprijs geldt voor alle getoonde nachten en het gekozen aantal gasten. Een getoonde korting is al verrekend.', 'Totalpriset gäller alla nätter som visas och det valda antalet gäster. En eventuell rabatt som visas är redan avdragen.')
     },
     {
       id: 'selection',
-      question: l('Why do I only see four?', 'Warum sehe ich nur vier?', '¿Por qué solo veo cuatro?', 'Waarom zie ik er maar vier?', 'Varför ser jag bara fyra?'),
-      answer: l('The page shows one gap per apartment from the next three weeks. All dates with prices are in the regular search.', 'Die Seite zeigt je Wohnung eine Lücke aus den nächsten drei Wochen. Alle Termine mit Preis stehen in der normalen Suche.', 'La página muestra un hueco por apartamento de las próximas tres semanas. Todas las fechas con precio están en la búsqueda normal.', 'De pagina toont per appartement één gat uit de komende drie weken. Alle data met prijs staan in de gewone zoekfunctie.', 'Sidan visar en lucka per lägenhet ur de närmaste tre veckorna. Alla datum med pris finns i den vanliga sökningen.')
+      question: l('Can we book different dates?', 'Können wir andere Reisedaten buchen?', '¿Podemos reservar otras fechas?', 'Kunnen we andere data boeken?', 'Kan vi boka andra datum?'),
+      answer: l('Use our availability search for more dates and their current prices.', 'In unserer Verfügbarkeitssuche findet ihr weitere Termine mit den aktuellen Preisen.', 'En nuestro buscador de disponibilidad encontraréis más fechas con sus precios actuales.', 'In onze zoekfunctie vinden jullie meer vrije data en de actuele prijzen.', 'I vår sökning hittar ni fler lediga datum och deras aktuella priser.')
     },
     {
       id: 'confirmation',
-      question: l('Is the gap reserved for me?', 'Ist die Lücke für mich reserviert?', '¿El hueco está reservado para mí?', 'Is het gat voor mij gereserveerd?', 'Är luckan reserverad för mig?'),
-      answer: l('Only once you book. Until then anyone who sees it first can take it.', 'Erst mit der Buchung. Bis dahin kann sie jeder nehmen, der sie zuerst sieht.', 'Solo al reservar. Hasta entonces puede cogerlo quien lo vea primero.', 'Pas met de boeking. Tot dan kan iedereen die het eerst ziet het nemen.', 'Först när ni bokar. Fram till dess kan vem som helst som ser den först ta den.')
+      question: l('When are the dates reserved for us?', 'Ab wann ist der Termin für uns reserviert?', '¿Cuándo quedan reservadas las fechas?', 'Wanneer staan de data voor ons vast?', 'När är datumen reserverade för oss?'),
+      answer: l('Your dates are reserved as soon as your booking is confirmed.', 'Mit eurer Buchungsbestätigung ist der Aufenthalt für euch reserviert.', 'Las fechas quedan reservadas en cuanto se confirma vuestra reserva.', 'Jullie data staan vast zodra jullie boeking is bevestigd.', 'Datumen är reserverade för er så snart bokningen är bekräftad.')
     }
   ]
 } as const;

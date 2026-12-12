@@ -8,6 +8,7 @@ import ApartmentCard from '../../components/location/ApartmentCard.astro';
 import InlineEmphasis from '../../components/text/InlineEmphasis.astro';
 import {
   lastMinuteLocale,
+  lastMinutePromotions,
   lastMinuteStaysCopy,
   lastMinuteStaysSeo
 } from '../../content/lastMinuteStaysContent';
@@ -32,10 +33,6 @@ const footerHighlights: LabeledLink[] = [
   { token: 'direct_booking_benefits', label: t({ en: 'Why book direct', de: 'Warum direkt buchen', es: 'Por qué reservar directamente', nl: 'Waarom direct boeken', sv: 'Varför boka direkt' }) },
   { token: 'faq_general', label: t({ en: 'Stay FAQ', de: 'Aufenthalts-FAQ', es: 'Preguntas sobre la estancia', nl: 'Veelgestelde vragen', sv: 'Vanliga frågor' }) }
 ];
-const firstSentence = (value: string) => {
-  const end = value.indexOf('.');
-  return end === -1 ? value : value.slice(0, end + 1);
-};
 const guestCapacity = (count: number) =>
   t(count === 1 ? lastMinuteStaysCopy.live.guest : lastMinuteStaysCopy.live.guestsPlural)
     .replace('{count}', String(count));
@@ -60,38 +57,35 @@ const destinationLinks = lastMinuteStaysCopy.destinations.map((destination) => (
   navigationLanguageToken="last_minute_stays"
 >
   <AmaraPageShell family="last-minute-stays" dataLang={currentLang}>
-    <AmaraSection variant="hero" labelledby="last-minute-title" dataComponent="last-minute-hero">
+    <AmaraSection variant="hero" labelledby="last-minute-title" dataComponent="last-minute-hero" class="am-last-minute-hero">
       <div class="max-w-4xl">
-        <p class="am-text-eyebrow text-primary">{t(lastMinuteStaysCopy.hero.eyebrow)}</p>
-        <h1 id="last-minute-title" class="am-text-display mt-5 text-on-surface">
+        <h1 id="last-minute-title" class="am-text-display text-on-surface">
           {t(lastMinuteStaysCopy.hero.title)}
         </h1>
-        <p class="am-text-subtitle mt-7 max-w-3xl text-on-surface">
+        <p class="am-text-subtitle mt-4 text-on-surface">
           {t(lastMinuteStaysCopy.hero.lead)}
-        </p>
-        <p class="am-text-body mt-5 max-w-2xl text-on-surface-variant">
-          {t(lastMinuteStaysCopy.hero.support)}
         </p>
       </div>
     </AmaraSection>
 
-    <AmaraSection labelledby="last-minute-live-title" dataComponent="last-minute-live">
+    <AmaraSection variant="compact" labelledby="last-minute-live-title" dataComponent="last-minute-live" class="am-last-minute-live">
       <div
         data-am-last-minute-stays
         data-am-last-minute-lang={currentLang}
         data-am-last-minute-language={lastMinuteLocale[currentLang]}
         data-am-last-minute-copy={JSON.stringify(liveCopy)}
+        data-am-last-minute-promotions={JSON.stringify(lastMinutePromotions)}
         aria-busy="true"
       >
-        <div class="grid gap-8 border-b border-border-subtle pb-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-end">
-          <AmaraSectionIntro
-            title={t(lastMinuteStaysCopy.live.title)}
-            titleId="last-minute-live-title"
-            eyebrow={t(lastMinuteStaysCopy.live.eyebrow)}
-            intro={t(lastMinuteStaysCopy.live.intro)}
-            variant="standard"
-            spacing="none"
-          />
+        <div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_12rem] md:items-end">
+          <div>
+            <h2 id="last-minute-live-title" class="am-text-subtitle text-on-surface">
+              {t(lastMinuteStaysCopy.live.title)}
+            </h2>
+            <p class="am-text-body mt-1 text-on-surface-variant">
+              {t(lastMinuteStaysCopy.live.intro)}
+            </p>
+          </div>
           <label class="block">
             <span class="am-text-label text-on-surface-variant">{t(lastMinuteStaysCopy.live.guests)}</span>
             <AmaraFormControl
@@ -116,29 +110,43 @@ const destinationLinks = lastMinuteStaysCopy.destinations.map((destination) => (
           {t(lastMinuteStaysCopy.live.loading)}
         </p>
 
-        <div class="mt-10" hidden data-am-last-minute-results>
-          <div class="am-last-minute-grid">
+        <div class="mt-7" hidden data-am-last-minute-results>
+          <div class="am-last-minute-grid" data-am-last-minute-grid>
             {cards.map(({ rental, href, destination }) => (
               <ApartmentCard
                 href={href}
                 imageSrc={rental.images[0]}
                 imageAlt={rental.imageAlt[currentLang] ?? rental.imageAlt.en}
-                meta={`${rental.city} · ${guestCapacity(rental.occupancy)}`}
+                meta={rental.city}
                 title={rental.name}
-                description={firstSentence(rental.lead[currentLang] ?? rental.lead.en)}
-                ctaLabel={t(lastMinuteStaysCopy.live.viewStayDetails)}
+                description={(rental.highlights[currentLang] ?? rental.highlights.en)[0]}
+                ctaLabel={t(lastMinuteStaysCopy.live.bookStay)}
                 linkAriaLabel={`${t(lastMinuteStaysCopy.live.viewStayDetails)}: ${rental.name}`}
                 dataStay={rental.bookingKey}
                 dataDestination={destination}
                 dataOccupancy={rental.occupancy}
-                totalPriceLabel={t(lastMinuteStaysCopy.live.totalPrice)}
                 hidden
-              />
+              >
+                <div slot="stay-details" class="am-last-minute-offer">
+                  <div>
+                    <p class="am-text-label text-on-surface" data-am-last-minute-dates></p>
+                    <p class="am-text-caption mt-1 text-on-surface-variant" data-am-last-minute-party></p>
+                  </div>
+                  <div class="am-last-minute-price">
+                    <span class="am-text-label text-on-surface-variant">{t(lastMinuteStaysCopy.live.totalPrice)}</span>
+                    <div class="am-last-minute-price__totals">
+                      <div class="am-last-minute-price__comparison" hidden data-am-last-minute-discount>
+                        <span class="sr-only">{t(lastMinuteStaysCopy.live.regularPrice)} </span>
+                        <s class="am-text-caption text-on-surface-variant" data-am-last-minute-regular-price></s>
+                        <span class="am-last-minute-price__badge am-text-caption">{t(lastMinuteStaysCopy.live.discount)}</span>
+                      </div>
+                      <strong class="am-text-price text-primary" data-am-stay-result-price></strong>
+                    </div>
+                  </div>
+                </div>
+              </ApartmentCard>
             ))}
           </div>
-          <p class="am-text-caption mt-8 max-w-3xl text-on-surface-variant">
-            {t(lastMinuteStaysCopy.live.priceNote)}
-          </p>
           <a class="am-btn am-btn--secondary mt-6" href={regularSearchHref}>
             {t(lastMinuteStaysCopy.live.regularSearch)}
           </a>
@@ -218,14 +226,92 @@ const destinationLinks = lastMinuteStaysCopy.destinations.map((destination) => (
 </BaseLayout>
 
 <style is:global>
+  .am-last-minute-hero {
+    padding-block: clamp(2rem, 3.5vw, 3.5rem);
+  }
+
+  .am-last-minute-live {
+    padding-block-start: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
   .am-last-minute-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 3rem 2rem;
+    gap: 1.5rem;
+  }
+
+  .am-last-minute-grid .am-apartment-card {
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0.875rem;
   }
 
   .am-last-minute-grid .am-apartment-card[hidden] {
     display: none;
+  }
+
+  .am-last-minute-grid .am-apartment-card__figure {
+    aspect-ratio: 3 / 2;
+  }
+
+  .am-last-minute-grid .am-apartment-card__body {
+    padding: 1.125rem;
+  }
+
+  .am-last-minute-grid .am-apartment-card__title {
+    min-height: 0;
+  }
+
+  .am-last-minute-grid .am-apartment-card__description {
+    flex: 0 0 auto;
+  }
+
+  .am-last-minute-offer {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .am-last-minute-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.375rem 0.75rem;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--color-surface-container-low);
+  }
+
+  .am-last-minute-price__totals {
+    display: grid;
+    gap: 0.25rem;
+    justify-items: end;
+    margin-inline-start: auto;
+  }
+
+  .am-last-minute-price__comparison:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .am-last-minute-price__badge {
+    padding: 0.25rem 0.45rem;
+    border-radius: 0.25rem;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  .am-last-minute-grid .am-apartment-card__cta-wrap {
+    margin-top: 0;
+    padding-top: 0.35rem;
+  }
+
+  .am-last-minute-grid .am-apartment-card__cta-wrap .am-btn {
+    width: 100%;
   }
 
   [data-am-component='last-minute-faq'] summary::-webkit-details-marker {
@@ -239,26 +325,6 @@ const destinationLinks = lastMinuteStaysCopy.destinations.map((destination) => (
   @media (min-width: 48rem) {
     .am-last-minute-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 0.5rem;
-    }
-
-    .am-last-minute-grid .am-apartment-card {
-      display: grid;
-      grid-row: span 7;
-      grid-template-rows: subgrid;
-      row-gap: 0.5rem;
-    }
-
-    .am-last-minute-grid .am-apartment-card__body {
-      display: contents;
-    }
-
-    .am-last-minute-grid .am-apartment-card__meta {
-      margin-top: 0.75rem;
-    }
-
-    .am-last-minute-grid .am-apartment-card__cta-wrap {
-      padding-bottom: 2.5rem;
     }
   }
 
