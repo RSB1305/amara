@@ -6,6 +6,7 @@
   ],
   "exclude": [
     "dist",
+    "dist-workers",
     "src/pages/_tools"
   ]
 }

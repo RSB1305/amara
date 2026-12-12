@@ -45,3 +45,8 @@ src/assets/images/content/**/*.heic
 
 # Local sitemap export for external SEO reviews (copy of dist/sitemap-0.xml)
 sitemap-full.xml
+
+# Workers build, local runtime state and secrets
+dist-workers/
+.wrangler/
+.dev.vars*

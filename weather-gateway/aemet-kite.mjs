@@ -434,7 +434,7 @@ export function createKiteBriefingRoute({ site = 'tarifa', fetchImpl = fetch, ca
     const cacheKey = new Request(new URL(`/api/weather/${site}-kite`, request.url), { method: 'GET' });
 
     if (edgeCache) {
-      const cached = await edgeCache.match(cacheKey);
+      const cached = await edgeCache.match(cacheKey).catch(() => undefined);
       if (cached) return cached;
     }
 
