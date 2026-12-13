@@ -186,7 +186,13 @@ export const tarifaExperienceContent = {
       },
       {
         title: l("Wind and watersports", "Wind und Wassersport", "Viento y deportes acuáticos", "Wind en watersport", "Vind och vattensport"),
-        text: l("Onto the water if that is why you came. Beginners too — through our friends at Tarifa Surf Club, which we arrange before you arrive.", "Aufs Wasser, wenn ihr dafür gekommen seid. Anfänger ebenso – über unsere Freunde vom Tarifa Surf Club, mit denen wir das vor eurer Anreise organisieren.", "Al agua, si habéis venido para eso. También quienes empiezan, con nuestros amigos del Tarifa Surf Club, que organizamos antes de vuestra llegada.", "Het water op, als je daarvoor bent gekomen. Beginners ook — via onze vrienden van Tarifa Surf Club, wat we vóór jullie aankomst regelen.", "Ge er ut på vattnet om det är därför ni kom. Även nybörjare – via våra vänner på Tarifa Surf Club; det ordnar vi före er ankomst."),
+        text: l(
+          'At Tarifa Surf Club you can learn together or work on the skills you already have. If you want to get on the water, we can talk to the club before you arrive about the right option for you.',
+          'Beim Tarifa Surf Club könnt ihr gemeinsam mit dem Kitesurfen anfangen oder weiter an eurem Können arbeiten. Wenn ihr aufs Wasser möchtet, stimmen wir vor eurer Anreise mit dem Club ab, was zu euch passt.',
+          'En Tarifa Surf Club podéis empezar juntos a hacer kitesurf o seguir mejorando. Si queréis salir al agua, podemos hablar con el club antes de vuestra llegada para ver qué os encaja.',
+          'Bij Tarifa Surf Club kunnen jullie samen leren kitesurfen of verder werken aan wat jullie al kunnen. Als jullie het water op willen, kunnen we vóór jullie aankomst met de club afstemmen wat bij jullie past.',
+          'Hos Tarifa Surf Club kan ni börja kitesurfa tillsammans eller bygga vidare på det ni redan kan. Vill ni ut på vattnet kan vi prata med klubben före er ankomst om vad som passar er.'
+        ),
         token: "tarifa_kitesurfing_hub" as LinkToken,
         linkLabel: l("Spots, season and courses for beginners", "Spots, Saison und Kurse für Anfänger", "Spots, temporada y cursos para principiantes", "Spots, seizoen en cursussen voor beginners", "Spots, säsong och kurser för nybörjare")
       },
@@ -263,8 +269,20 @@ export const tarifaExperienceContent = {
     }
   ],
   closing: {
-    title: l("Tarifa starts just outside AMARA Family & Surf", "Bei AMARA Family & Surf beginnt Tarifa vor der Haustür", "Tarifa empieza a la puerta de AMARA Family & Surf", "Tarifa begint voor de deur van AMARA Family & Surf", "Tarifa börjar utanför dörren till AMARA Family & Surf"),
-    lead: l("AMARA Family & Surf is in La Marina, around 500 metres from Los Lances and about a 10–15 minute walk from the Old Town. The reserved underground parking also makes days out by car straightforward.", "AMARA Family & Surf liegt in La Marina, rund 500 Meter von Los Lances und etwa 10–15 Minuten zu Fuß von der Altstadt entfernt. Der reservierte Tiefgaragenplatz macht Ausflüge mit dem Auto unkompliziert.", "AMARA Family & Surf está en La Marina, a unos 500 metros de Los Lances y a unos 10–15 minutos a pie del casco antiguo. La plaza reservada en el garaje facilita también las excursiones en coche.", "AMARA Family & Surf ligt in La Marina, op ongeveer 500 meter van Los Lances en circa 10–15 minuten lopen van de oude stad. De gereserveerde garageplaats maakt uitstapjes met de auto ook eenvoudig.", "AMARA Family & Surf ligger i La Marina, cirka 500 meter från Los Lances och omkring 10–15 minuters promenad från gamla stan. Den reserverade garageplatsen gör även utflykter med bil enkla."),
+    title: l(
+      'Out for the day, back by the Atlantic',
+      'Draußen unterwegs, abends zurück am Atlantik',
+      'Un día fuera y la tarde de vuelta junto al Atlántico',
+      'Overdag op pad, ’s avonds terug aan de Atlantische Oceaan',
+      'Ute under dagen, tillbaka vid Atlanten på kvällen'
+    ),
+    lead: l(
+      'From AMARA Family & Surf in La Marina it’s around 500 metres to Los Lances and a ten- to fifteen-minute walk to the old town. After a day out or time on the water, spend the evening on your private balcony overlooking the Atlantic. If you drive to Bolonia, you can park in your reserved underground space when you get back.',
+      'Von AMARA Family & Surf in La Marina sind es rund 500 Meter bis Los Lances und etwa zehn bis fünfzehn Gehminuten in die Altstadt. Nach einem Ausflug oder einem Tag auf dem Wasser könnt ihr euch auf euren privaten Balkon setzen und über den Atlantik schauen. Wenn ihr nach Bolonia fahrt, wartet bei der Rückkehr euer reservierter Tiefgaragenplatz.',
+      'Desde AMARA Family & Surf, en La Marina, hay unos 500 metros hasta Los Lances y diez a quince minutos a pie hasta el casco antiguo. Después de una excursión o un día en el agua, podéis sentaros en vuestro balcón privado con vistas al Atlántico. Si vais a Bolonia en coche, al volver tenéis vuestra plaza reservada en el garaje subterráneo.',
+      'Vanaf AMARA Family & Surf in La Marina is het ongeveer 500 meter naar Los Lances en tien tot vijftien minuten lopen naar de oude stad. Na een uitstapje of een dag op het water kunnen jullie op jullie eigen balkon uitkijken over de Atlantische Oceaan. Rijden jullie naar Bolonia, dan hebben jullie bij terugkomst een gereserveerde plek in de ondergrondse garage.',
+      'Från AMARA Family & Surf i La Marina är det ungefär 500 meter till Los Lances och tio till femton minuters promenad till gamla stan. Efter en utflykt eller en dag på vattnet kan ni slå er ner på den egna balkongen med utsikt över Atlanten. Kör ni till Bolonia har ni en reserverad plats i garaget när ni kommer tillbaka.'
+    ),
     ctaLabel: l("View AMARA Family & Surf", "AMARA Family & Surf ansehen", "Ver AMARA Family & Surf", "Bekijk AMARA Family & Surf", "Visa AMARA Family & Surf"),
     token: "tarifa" as LinkToken,
     secondaryLabel: l("Where to stay in Tarifa", "Wo in Tarifa übernachten?", "Dónde alojarse en Tarifa", "Waar overnachten in Tarifa?", "Var ska man bo i Tarifa?"),
