@@ -3,7 +3,9 @@
  * AMARA stay collection — six-property shortlist page.
  * The legacy route remains unchanged; stable property facts come from the rental SSOT.
  */
+import { Armchair, Landmark, Sunset, type AstroComponent } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { amenityIcons } from '../../components/amenities/amenityIcons';
 import TrustHero from '../../components/hero/TrustHero.astro';
 import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
@@ -374,23 +376,25 @@ const apartmentsWithLinks = stayCollectionEntityKeys.flatMap((entityKey) => {
 });
 
 const stayWishes = [
-  { id: 'cosy', matches: (rental) => rental.token === 'farah' },
-  { id: 'historic', matches: (rental) => rental.token === 'lounis' },
-  { id: 'hammock', matches: (rental) => hasAmenity(rental, 'privateTerrace') && hasAmenity(rental, 'hammock') },
-  { id: 'doubleShower', matches: (rental) => hasAmenity(rental, 'doubleRainShower') },
-  { id: 'largeBed', matches: (rental) => rental.bed.some((bed) => bed.typeOfBed === 'King') },
-  { id: 'outdoorCooking', matches: (rental) => hasAmenity(rental, 'outdoorGrill') },
-  { id: 'mediterraneanView', matches: (rental) => ['lounis', 'zaid', 'maha'].includes(rental.token) },
-  { id: 'beachWalk', matches: (rental) => hasAmenity(rental, 'beachAccess') || rental.token === 'tarifa' },
-  { id: 'sunsets', matches: (rental) => rental.token === 'tarifa' },
-  { id: 'fireplace', matches: (rental) => hasAmenity(rental, 'pelletStove') || hasAmenity(rental, 'fireplace') }
+  { id: 'cosy', icon: Armchair, matches: (rental) => rental.token === 'farah' },
+  { id: 'historic', icon: Landmark, matches: (rental) => rental.token === 'lounis' },
+  { id: 'hammock', icon: amenityIcons.terrace, matches: (rental) => hasAmenity(rental, 'privateTerrace') && hasAmenity(rental, 'hammock') },
+  { id: 'doubleShower', icon: amenityIcons.shower, matches: (rental) => hasAmenity(rental, 'doubleRainShower') },
+  { id: 'largeBed', icon: amenityIcons.bed, matches: (rental) => rental.bed.some((bed) => bed.typeOfBed === 'King') },
+  { id: 'outdoorCooking', icon: amenityIcons.kitchen, matches: (rental) => hasAmenity(rental, 'outdoorGrill') },
+  { id: 'mediterraneanView', icon: amenityIcons.view, matches: (rental) => ['lounis', 'zaid', 'maha'].includes(rental.token) },
+  { id: 'beachWalk', icon: amenityIcons.access, matches: (rental) => hasAmenity(rental, 'beachAccess') || rental.token === 'tarifa' },
+  { id: 'sunsets', icon: Sunset, matches: (rental) => rental.token === 'tarifa' },
+  { id: 'fireplace', icon: amenityIcons.fireplace, matches: (rental) => hasAmenity(rental, 'pelletStove') || hasAmenity(rental, 'fireplace') }
 ] satisfies {
   id: keyof typeof romanticHideawayWishes;
+  icon: AstroComponent;
   matches: (rental: VacationRentalEntity) => boolean;
 }[];
 
-const wishRows = stayWishes.map(({ id, matches }) => ({
+const wishRows = stayWishes.map(({ id, icon, matches }) => ({
   id,
+  icon,
   wish: t(romanticHideawayWishes[id]),
   stays: apartmentsWithLinks.filter(({ rental }) => matches(rental))
 })).filter(({ stays }) => stays.length > 0);
@@ -480,7 +484,7 @@ const wishRows = stayWishes.map(({ id, matches }) => ({
       <h2 id="stay-wishes-title" class="max-w-3xl am-text-subtitle text-on-surface">{t(copy.selectionTitle)}</h2>
       <div class="mt-6 max-w-3xl md:mt-8">
         <table class="w-full table-fixed border-collapse text-left am-text-body" aria-labelledby="stay-wishes-title">
-          <colgroup><col class="w-7/12 sm:w-1/2" /><col /></colgroup>
+          <colgroup><col class="w-5/8 sm:w-1/2" /><col /></colgroup>
           <thead>
             <tr class="border-b border-border-subtle am-text-caption am-text-caption--upper text-on-surface-variant">
               <th scope="col" class="pb-3 pr-4 align-bottom">{t(copy.wishColumn)}</th>
@@ -488,12 +492,17 @@ const wishRows = stayWishes.map(({ id, matches }) => ({
             </tr>
           </thead>
           <tbody>
-            {wishRows.map((row) => (
-              <tr class="border-b border-border-subtle last:border-b-0" data-am-stay-wish={row.id}>
-                <th scope="row" class="break-words py-3 pr-4 text-left align-top font-medium text-on-surface">{row.wish}</th>
+            {wishRows.map(({ id, icon: Icon, wish, stays }) => (
+              <tr class="border-b border-border-subtle last:border-b-0" data-am-stay-wish={id}>
+                <th scope="row" class="py-3 pr-4 text-left align-top font-medium text-on-surface">
+                  <div class="flex items-start gap-2">
+                    <Icon class="mt-1 shrink-0 text-primary" size={18} stroke-width={1.5} aria-hidden="true" focusable="false" />
+                    <span class="min-w-0 break-words hyphens-auto">{wish}</span>
+                  </div>
+                </th>
                 <td class="break-words py-3 align-top">
                   <ul class="flex flex-wrap gap-x-3 gap-y-1">
-                    {row.stays.map(({ rental, href }) => (
+                    {stays.map(({ rental, href }) => (
                       <li>
                         <a class="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary" href={href}>{rental.shortName}</a>
                       </li>
