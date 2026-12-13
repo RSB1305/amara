@@ -4,10 +4,11 @@ import type { LinkToken } from '../lib/linkResolver';
  * Used by HomePage.astro + HomeCinematicMain.astro props.
  */
 import type { AmaraLanguage } from '../types/seo';
+import type { LocalizedText } from '../types/content';
 import { airbnbRatingLabel, airbnbReviewEvidence, hostTrustEvidence } from './reviewEvidence';
 import { stayCollectionLabels } from './stayCollectionLabels';
 
-export type CopyRow = Record<AmaraLanguage, string>;
+export type CopyRow = LocalizedText;
 
 /** Deliberately Spanish in every locale as AMARA's fixed hospitality welcome. */
 export const cinematicWelcome = 'Bienvenidos a AMARA';
@@ -26,6 +27,14 @@ export const cinematicHeroLead: CopyRow = {
   es: 'Lugares especiales para disfrutar juntos.',
   nl: 'Bijzondere plekken voor tijd samen.',
   sv: 'Särskilda platser för tid tillsammans.'
+};
+
+export const cinematicHeroIntro: CopyRow = {
+  en: 'Private terraces with beautiful views, cosy rooms with character and thoughtful details that make you feel at home. Discover our six individual stays in Andalusia.',
+  de: 'Private Terrassen mit traumhaften Ausblicken, gemütliche Räume mit Charakter und besondere Details zum Wohlfühlen. Entdeckt unsere sechs individuellen Unterkünfte in Andalusien.',
+  es: 'Terrazas privadas con vistas de ensueño, espacios acogedores con carácter y detalles pensados para que os sintáis a gusto. Descubrid nuestros seis alojamientos con personalidad propia en Andalucía.',
+  nl: 'Privéterrassen met prachtig uitzicht, gezellige kamers met karakter en bijzondere details waardoor jullie je meteen thuis voelen. Ontdek onze zes unieke verblijven in Andalusië.',
+  sv: 'Privata terrasser med härlig utsikt, ombonade rum med egen karaktär och omtänksamma detaljer som får er att trivas. Upptäck våra sex unika boenden i Andalusien.'
 };
 
 export const cinematicHeroImageAlt: CopyRow = {
@@ -93,11 +102,11 @@ export const cinematicCollectionEyebrow: CopyRow = {
 };
 
 export const cinematicCollectionTitle: CopyRow = {
-  en: 'Boutique stays, each with a character of its own.',
-  de: 'Boutique-Unterkünfte mit ganz eigenem Charakter.',
-  es: 'Alojamientos boutique, cada uno con personalidad propia.',
-  nl: 'Boutiqueverblijven, elk met een geheel eigen karakter.',
-  sv: 'Boutiqueboenden, alla med sin egen karaktär.'
+  en: 'What kind of getaway suits you both?',
+  de: 'Welche Auszeit passt zu euch?',
+  es: '¿Qué escapada va con vosotros?',
+  nl: 'Welk verblijf past bij jullie?',
+  sv: 'Hur vill ni tillbringa era lediga dagar?'
 };
 
 /**
@@ -110,6 +119,14 @@ export const cinematicTrustQuote: CopyRow = {
   es: 'Disfrutamos especialmente de las horas en el balcón, con esas vistas de ensueño a las montañas de alrededor y a la costa andaluza.',
   nl: 'We genoten vooral van de uren op het balkon, met dat droomachtige uitzicht op de omliggende bergen en de Andalusische kust.',
   sv: 'Vi njöt särskilt av timmarna på balkongen, med den drömlika utsikten över bergen runt omkring och den andalusiska kusten.'
+};
+
+export const cinematicTrustTitle: CopyRow = {
+  en: 'What our guests say',
+  de: 'Das sagen unsere Gäste',
+  es: 'Lo que dicen nuestros huéspedes',
+  nl: 'Dit zeggen onze gasten',
+  sv: 'Så säger våra gäster'
 };
 
 export const cinematicTrustQuoteAttribution: CopyRow = {
@@ -245,24 +262,116 @@ export interface CinematicAptDef {
   exploreLabel: CopyRow;
 }
 
+export const cinematicPromiseTitle: CopyRow = {
+  en: 'A lovely time away together.',
+  de: 'Einfach eine schöne Zeit zu zweit.',
+  es: 'Unos días para disfrutar juntos.',
+  nl: 'Gewoon een fijne tijd samen.',
+  sv: 'En fin tid på tu man hand.'
+};
+
+export const cinematicPromise = [
+  {
+    id: 'retreat',
+    stay: 'zaid',
+    title: {
+      en: 'A hideaway of your own',
+      de: 'Euer eigener Rückzugsort',
+      es: 'Vuestro propio refugio',
+      nl: 'Een plekje voor jullie alleen',
+      sv: 'En plats bara för er'
+    },
+    body: {
+      en: 'Lie in the hammock, look across the mango and avocado groves to the Mediterranean or watch the sun set over the Atlantic. Explore our stays with private terraces and views worth lingering over.',
+      de: 'In der Hängematte liegen, über die Mango- und Avocadoplantagen bis zum Mittelmeer schauen oder den Sonnenuntergang über dem Atlantik genießen. Entdeckt unsere Unterkünfte mit privaten Terrassen und besonderen Ausblicken.',
+      es: 'Tumbaos en la hamaca, contemplad los cultivos de mango y aguacate con el Mediterráneo al fondo o disfrutad de la puesta de sol sobre el Atlántico. Descubrid nuestros alojamientos con terrazas privadas y vistas para quedarse un rato más.',
+      nl: 'Lig samen lui in de hangmat, kijk over de mango- en avocadoplantages uit tot aan de Middellandse Zee of geniet van de zonsondergang boven de Atlantische Oceaan. Ontdek onze verblijven met privéterrassen en bijzonder uitzicht.',
+      sv: 'Ligg i hängmattan, blicka ut över mango- och avokadoodlingarna ända till Medelhavet eller njut av solnedgången över Atlanten. Upptäck våra boenden med privata terrasser och utsikter att dröja sig kvar vid.'
+    },
+    imageAlt: {
+      en: 'Seating beside a white curtain on Zaid’s terrace, with the Mediterranean in the distance',
+      de: 'Sitzplatz mit weißem Vorhang auf Zaids Terrasse mit Blick zum Mittelmeer',
+      es: 'Rincón para sentarse junto a una cortina blanca en la terraza de Zaid, con el Mediterráneo al fondo',
+      nl: 'Zitplek naast een wit gordijn op het terras van Zaid, met de Middellandse Zee in de verte',
+      sv: 'Sittplats vid en vit gardin på Zaids terrass med Medelhavet i fjärran'
+    }
+  },
+  {
+    id: 'comfort',
+    stay: 'tarifa',
+    title: {
+      en: 'Time to get comfortable',
+      de: 'Zeit zum Wohlfühlen',
+      es: 'Tiempo para estar a gusto',
+      nl: 'Tijd om het jullie gemakkelijk te maken',
+      sv: 'Tid att ha det riktigt skönt'
+    },
+    body: {
+      en: 'A big bed for a lie-in, a double shower with room for two or a cosy evening by the fire. Each of our stays has its own little touches.',
+      de: 'Ein großes Bett zum Ausschlafen, eine Doppeldusche mit Platz für zwei oder ein gemütlicher Abend am Kamin. Jede unserer Unterkünfte hat ihre eigenen kleinen Besonderheiten.',
+      es: 'Una cama grande para dormir hasta tarde, una ducha doble con espacio para dos o una velada junto a la chimenea. Cada alojamiento tiene esos pequeños detalles que lo hacen especial.',
+      nl: 'Een groot bed om uit te slapen, een dubbele douche met ruimte voor twee of een gezellige avond bij de haard. Elk van onze verblijven heeft zo zijn eigen fijne details.',
+      sv: 'En stor säng för sovmorgon, en dubbeldusch med plats för två eller en mysig kväll framför brasan. Varje boende har sina egna små detaljer.'
+    },
+    imageAlt: {
+      en: 'Sofa and fireplace in the living room at AMARA Family & Surf',
+      de: 'Sofa und Kamin im Wohnzimmer von AMARA Family & Surf',
+      es: 'Sofá y chimenea en el salón de AMARA Family & Surf',
+      nl: 'Bank en haard in de woonkamer van AMARA Family & Surf',
+      sv: 'Soffa och kamin i vardagsrummet på AMARA Family & Surf'
+    }
+  },
+  {
+    id: 'character',
+    stay: 'lounis',
+    title: {
+      en: 'Stays with character',
+      de: 'Wohnen mit Charakter',
+      es: 'Alojamientos con carácter',
+      nl: 'Logeren met karakter',
+      sv: 'Bo med karaktär'
+    },
+    body: {
+      en: 'Old Andalusian walls, original tiles, Moroccan touches and rooms furnished individually. Every AMARA stay has a charm of its own.',
+      de: 'Alte andalusische Mauern, erhaltene Originalfliesen, marokkanische Elemente und individuell gestaltete Räume. Jede AMARA-Unterkunft hat ihren ganz eigenen Charme.',
+      es: 'Muros andaluces antiguos, azulejos originales que hemos conservado, detalles marroquíes y habitaciones decoradas una a una. Cada alojamiento AMARA tiene su propio encanto.',
+      nl: 'Oude Andalusische muren, bewaard gebleven originele tegels, Marokkaanse details en ruimtes met een eigen inrichting. Elk AMARA-verblijf heeft zijn eigen charme.',
+      sv: 'Gamla andalusiska murar, bevarat originalkakel, marockanska inslag och rum med personlig inredning. Varje AMARA-boende har sin egen charm.'
+    },
+    imageAlt: {
+      en: 'Exposed stone walls and patterned floor tiles in the kitchen at AMARA Lounis',
+      de: 'Freigelegte Steinmauern und gemusterte Bodenfliesen in der Küche von AMARA Lounis',
+      es: 'Muros de piedra vista y suelo de baldosas estampadas en la cocina de AMARA Lounis',
+      nl: 'Vrijgelegde stenen muren en tegels met een patroon in de keuken van AMARA Lounis',
+      sv: 'Frilagda stenmurar och mönstrade golvplattor i köket på AMARA Lounis'
+    }
+  }
+] as const satisfies readonly {
+  id: string;
+  stay: CinematicAptToken;
+  title: LocalizedText;
+  body: LocalizedText;
+  imageAlt: LocalizedText;
+}[];
+
 export const cinematicApartments: CinematicAptDef[] = [
   {
     id: 'farah',
     token: 'farah',
     name: 'Farah',
     subtitle: {
-      en: 'Compact suite in the old town',
-      de: 'Kompakte Suite in der Altstadt',
-      es: 'Suite compacta en el casco antiguo',
-      nl: 'Compacte suite in de oude kern',
-      sv: 'Kompakt svit i gamla stan'
+      en: 'Small, cosy and full of charm.',
+      de: 'Klein, gemütlich und voller Charme.',
+      es: 'Pequeña, acogedora y llena de encanto.',
+      nl: 'Klein, knus en vol charme.',
+      sv: 'Litet, mysigt och fullt av charm.'
     },
     desc: {
-      en: 'A compact choice for a few days in the old town: two rooms, a tea kitchen and **just one step at the entrance**.',
-      de: 'Kompakt und unkompliziert für ein paar Tage in der Altstadt: zwei Räume, eine kleine Küchenzeile für Kaffee und Tee und **nur eine Stufe am Eingang**.',
-      es: 'Una opción compacta para pasar unos días en el casco antiguo: dos estancias, zona de café y té y **un solo escalón en la entrada**.',
-      nl: 'Compact en makkelijk voor een paar dagen in de oude kern: twee ruimtes, een kitchenette en **maar één trede bij de ingang**.',
-      sv: 'Ett kompakt och enkelt val för några dagar i gamla stan: två rum, ett pentry och **bara ett trappsteg vid entrén**.'
+      en: 'A cosy suite in the historic old town, with a separate bedroom, rain shower and underfloor heating in the bathroom. It’s a lovely base for a few days together in Frigiliana. The suite is entirely indoors, with a small tea and coffee area and a fridge. There’s one step at the entrance.',
+      de: 'Eine gemütliche Suite mitten in der historischen Altstadt, mit separatem Schlafzimmer, Regendusche und Fußbodenheizung im Bad. Ideal für ein paar schöne Tage zu zweit in Frigiliana. Zur Suite gehören ausschließlich Innenräume und eine kleine Teeküche mit Kühlschrank für Kaffee und Tee. Eine Stufe führt hinein.',
+      es: 'Una suite acogedora en pleno casco histórico, con dormitorio independiente, ducha de lluvia y suelo radiante en el baño. Ideal para pasar unos días agradables en pareja en Frigiliana. La suite ocupa solo espacios interiores y tiene un rincón para preparar café y té con nevera. Hay un escalón en la entrada.',
+      nl: 'Een knusse suite midden in de historische oude stad, met een aparte slaapkamer, regendouche en vloerverwarming in de badkamer. Ideaal voor een paar fijne dagen samen in Frigiliana. De suite bestaat uit binnenruimtes, met een koffie- en theehoek met koelkast. Bij de ingang is één trede.',
+      sv: 'En mysig svit mitt i den historiska gamla stan, med separat sovrum, regndusch och golvvärme i badrummet. Här har ni en fin plats för några dagar på tu man hand i Frigiliana. Sviten består av rum inomhus och har en liten hörna för kaffe och te med kylskåp. Vid entrén finns ett trappsteg.'
     },
     imageAlt: {
       en: 'Bright bedroom with a green wooden window and brick arches in AMARA Farah, Frigiliana',
@@ -284,25 +393,25 @@ export const cinematicApartments: CinematicAptDef[] = [
     token: 'lounis',
     name: 'Lounis',
     subtitle: {
-      en: 'Historic apartment with an old well',
-      de: 'Historisches Apartment mit altem Brunnen',
-      es: 'Apartamento histórico con pozo antiguo',
-      nl: 'Historisch appartement met oude waterput',
-      sv: 'Historisk lägenhet med gammal brunn'
+      en: 'A place steeped in history and tradition.',
+      de: 'Wohnen mit Geschichte und Tradition.',
+      es: 'Un alojamiento con historia y tradición.',
+      nl: 'Logeren tussen geschiedenis en traditie.',
+      sv: 'Bo med historia och tradition.'
     },
     desc: {
-      en: 'For those who like old houses with a story: terrace, sheltered cave and **a private eight-metre-deep well**.',
-      de: 'Für alle, die alte Häuser mit Geschichte mögen: Terrasse, eine Höhle gleich nebenan und **ein acht Meter tiefer Privatbrunnen**.',
-      es: 'Para quienes disfrutan de las casas antiguas con historia: terraza, cueva resguardada y **un pozo privado de ocho metros**.',
-      nl: 'Voor wie houdt van oude huizen met een verhaal: een terras, een beschutte grot en **een acht meter diepe privéwaterput**.',
-      sv: 'För er som tycker om gamla hus med en historia: terrass, skyddad grotta och **en åtta meter djup privat brunn**.'
+      en: 'Centuries-old walls, original tiles and plenty of room for the two of you. There’s a double shower and a terrace of your own with a hammock and views towards the sea.',
+      de: 'Jahrhundertealte Mauern, erhaltene Originalfliesen und viel Platz für euch zwei. Dazu eine Doppeldusche und eure eigene Terrasse mit Hängematte und Blick Richtung Meer.',
+      es: 'Muros centenarios, azulejos originales que hemos conservado y espacio de sobra para los dos. Tenéis además una ducha doble y vuestra propia terraza con hamaca y vistas hacia el mar.',
+      nl: 'Eeuwenoude muren, behouden originele tegels en alle ruimte voor jullie twee. Jullie hebben een dubbele douche en een eigen terras met hangmat en uitzicht richting zee.',
+      sv: 'Murar som är flera hundra år gamla, bevarat originalkakel och gott om plats för er två. Här finns också en dubbeldusch och en egen terrass med hängmatta och utsikt mot havet.'
     },
     imageAlt: {
-      en: 'Whitewashed terraces and palm trees at AMARA Lounis in Frigiliana',
-      de: 'Weiß getünchte Terrassen und Palmen bei AMARA Lounis in Frigiliana',
-      es: 'Terrazas encaladas y palmeras en AMARA Lounis, Frigiliana',
-      nl: 'Witgekalkte terrassen en palmbomen bij AMARA Lounis in Frigiliana',
-      sv: 'Vitkalkade terrasser och palmer vid AMARA Lounis i Frigiliana'
+      en: 'Old brick arch and exposed masonry inside AMARA Lounis in Frigiliana',
+      de: 'Alter Backsteinbogen und freigelegtes Mauerwerk in AMARA Lounis in Frigiliana',
+      es: 'Arco antiguo de ladrillo y mampostería vista en AMARA Lounis, Frigiliana',
+      nl: 'Oude bakstenen boog en vrijgelegd metselwerk in AMARA Lounis in Frigiliana',
+      sv: 'Gammalt tegelvalv och frilagt murverk i AMARA Lounis i Frigiliana'
     },
     exploreLabel: {
       en: 'Explore Lounis',
@@ -317,25 +426,25 @@ export const cinematicApartments: CinematicAptDef[] = [
     token: 'zaid',
     name: 'Zaid',
     subtitle: {
-      en: 'Terrace apartment with a wide view',
-      de: 'Terrassen-Apartment mit weitem Blick',
-      es: 'Apartamento con terraza y vistas amplias',
-      nl: 'Terrasappartement met ruim uitzicht',
-      sv: 'Terrasslägenhet med vid utsikt'
+      en: 'Your own hideaway with a wonderful view.',
+      de: 'Euer Rückzugsort mit traumhafter Aussicht.',
+      es: 'Vuestro refugio con vistas de ensueño.',
+      nl: 'Jullie eigen plekje met prachtig uitzicht.',
+      sv: 'Ert eget krypin med härlig utsikt.'
     },
     desc: {
-      en: 'Zaid overlooks the plantations towards the sea and has **Casa AMARA’s widest bed** — a good combination when terrace and view matter most.',
-      de: 'Wenn euch Terrasse und Aussicht am wichtigsten sind: Zaid blickt über die Plantagen bis zum Meer und hat **das breiteste Bett in Casa AMARA**.',
-      es: 'Si lo más importante para vosotros son la terraza y las vistas, Zaid ofrece vistas sobre los cultivos hasta el mar y tiene **la cama más ancha de Casa AMARA**.',
-      nl: 'Als terras en uitzicht het belangrijkst zijn: Zaid kijkt over de plantages naar zee en heeft **het breedste bed van Casa AMARA**.',
-      sv: 'Om terrassen och utsikten är viktigast: Zaid blickar över odlingarna mot havet och har **Casa AMARAs bredaste säng**.'
+      en: 'Make yourselves comfortable in the hammock on your private terrace and look out across the mango and avocado groves to the Mediterranean. Inside you’ll find a king-size bed and a double shower.',
+      de: 'Entspannt in der Hängematte auf eurer privaten Terrasse und genießt den Blick über die Mango- und Avocadoplantagen bis zum Mittelmeer. Mit Kingsize-Bett und Doppeldusche.',
+      es: 'Relajaos en la hamaca de vuestra terraza privada y disfrutad de las vistas sobre los cultivos de mango y aguacate hasta el Mediterráneo. Dentro os esperan una cama king size y una ducha doble.',
+      nl: 'Kom tot rust in de hangmat op jullie privéterras en kijk uit over de mango- en avocadoplantages tot aan de Middellandse Zee. Binnen hebben jullie een kingsize bed en een dubbele douche.',
+      sv: 'Koppla av i hängmattan på er privata terrass och låt blicken vandra över mango- och avokadoodlingarna ända till Medelhavet. Inne väntar en king size-säng och en dubbeldusch.'
     },
     imageAlt: {
-      en: 'Outdoor rain shower with handmade tiles on the private terrace of AMARA Zaid in Frigiliana',
-      de: 'Außendusche mit handgefertigten Fliesen auf der privaten Terrasse von AMARA Zaid in Frigiliana',
-      es: 'Ducha exterior con azulejos artesanales en la terraza privada de AMARA Zaid, Frigiliana',
-      nl: 'Buitendouche met handgemaakte tegels op het privéterras van AMARA Zaid in Frigiliana',
-      sv: 'Utomhusdusch med handgjorda kakelplattor på AMARA Zaids privata terrass i Frigiliana'
+      en: 'Hammock overlooking the groves from AMARA Zaid’s private terrace',
+      de: 'Hängematte mit Blick über die Plantagen auf der privaten Terrasse von AMARA Zaid',
+      es: 'Hamaca con vistas a los cultivos desde la terraza privada de AMARA Zaid',
+      nl: 'Hangmat met uitzicht over de plantages op het privéterras van AMARA Zaid',
+      sv: 'Hängmatta med utsikt över odlingarna på AMARA Zaids privata terrass'
     },
     exploreLabel: {
       en: 'Explore Zaid',
@@ -350,25 +459,25 @@ export const cinematicApartments: CinematicAptDef[] = [
     token: 'maha',
     name: 'Maha',
     subtitle: {
-      en: 'Roof terrace under open sky',
-      de: 'Dachterrasse unter freiem Himmel',
-      es: 'Terraza en la azotea, a cielo abierto',
-      nl: 'Dakterras onder de blote hemel',
-      sv: 'Takterrass under bar himmel'
+      en: 'Your open-air living room.',
+      de: 'Euer Wohnzimmer unter freiem Himmel.',
+      es: 'Vuestro salón al aire libre.',
+      nl: 'Jullie woonkamer in de openlucht.',
+      sv: 'Ert vardagsrum under bar himmel.'
     },
     desc: {
-      en: 'Maha is at the top of the house — right for you if you want the widest view and **an outdoor kitchen on your own roof terrace**.',
-      de: 'Maha liegt ganz oben im Haus: Hier habt ihr die weiteste Aussicht und **eine Außenküche auf der eigenen Dachterrasse**.',
-      es: 'Maha está en lo más alto de la casa: es vuestra opción si buscáis las vistas más amplias y **una cocina exterior en vuestra propia azotea**.',
-      nl: 'Maha ligt boven in het huis — passend als jullie het ruimste uitzicht en **een buitenkeuken op een eigen dakterras** willen.',
-      sv: 'Maha ligger högst upp i huset — rätt för er om ni vill ha den vidaste utsikten och **ett utekök på en egen takterrass**.'
+      en: 'Cook together outdoors, linger over breakfast and spend long evenings on your 64 m² private roof terrace. There’s an outdoor kitchen, a hammock and a sweeping view.',
+      de: 'Gemeinsam draußen kochen, ausgiebig frühstücken und lange Abende auf eurer 64 m² großen privaten Dachterrasse verbringen. Mit Außenküche, Hängematte und weitem Panoramablick.',
+      es: 'Cocinad juntos al aire libre, desayunad sin prisas y alargad la velada en vuestra azotea privada de 64 m². Tenéis cocina exterior, hamaca y amplias vistas panorámicas.',
+      nl: 'Samen buiten koken, uitgebreid ontbijten en lange avonden doorbrengen op jullie privé-dakterras van 64 m². Met buitenkeuken, hangmat en weids uitzicht.',
+      sv: 'Laga mat tillsammans ute, ät en lång frukost och njut av långa kvällar på er privata takterrass på 64 m². Här finns utekök, hängmatta och vidsträckt utsikt.'
     },
     imageAlt: {
-      en: 'Shaded private terrace with an outdoor sofa at AMARA Maha in Frigiliana',
-      de: 'Beschattete private Terrasse mit Outdoor-Sofa bei AMARA Maha in Frigiliana',
-      es: 'Terraza privada con sombra y sofá exterior en AMARA Maha, Frigiliana',
-      nl: 'Beschaduwd privéterras met buitenbank bij AMARA Maha in Frigiliana',
-      sv: 'Skuggad privat terrass med utomhussoffa på AMARA Maha i Frigiliana'
+      en: 'Sofa and outdoor kitchen on the private roof terrace at AMARA Maha',
+      de: 'Sofa und Außenküche auf der privaten Dachterrasse von AMARA Maha',
+      es: 'Sofá y cocina exterior en la azotea privada de AMARA Maha',
+      nl: 'Bank en buitenkeuken op het privé-dakterras van AMARA Maha',
+      sv: 'Soffa och utekök på den privata takterrassen hos AMARA Maha'
     },
     exploreLabel: {
       en: 'Explore Maha',
@@ -383,25 +492,25 @@ export const cinematicApartments: CinematicAptDef[] = [
     token: 'playa',
     name: 'Playa',
     subtitle: {
-      en: 'Between the beach and the Balcón de Europa',
-      de: 'Zwischen Strand und Balcón de Europa',
-      es: 'Entre la playa y el Balcón de Europa',
-      nl: 'Tussen het strand en het Balcón de Europa',
-      sv: 'Mellan stranden och Balcón de Europa'
+      en: 'Sleep in, then head for the sea.',
+      de: 'Ausschlafen, dann ans Meer.',
+      es: 'Dormid hasta tarde y luego, al mar.',
+      nl: 'Uitslapen en dan naar zee.',
+      sv: 'Sov ut och gå ner till havet.'
     },
     desc: {
-      en: 'For beach and town without a car: 200 metres to Torrecilla beach, 500 to the Balcón de Europa — **yet still quiet**.',
-      de: 'Für Strand und Zentrum ohne Auto: 200 Meter zum Torrecilla-Strand, 500 Meter zum Balcón de Europa – **und trotzdem ruhig**.',
-      es: 'Para disfrutar de la playa y el centro sin coche: 200 metros hasta Torrecilla y 500 hasta el Balcón de Europa, **y aun así está en una zona tranquila**.',
-      nl: 'Voor strand en centrum zonder auto: 200 meter naar Torrecilla en 500 meter naar het Balcón de Europa — **en toch rustig**.',
-      sv: 'För strand och centrum utan bil: 200 meter till Torrecillastranden och 500 till Balcón de Europa — **men ändå lugnt**.'
+      en: 'A two-metre-wide bed, a balcony with a side sea view and around 200 metres to the beach. A quiet retreat in the heart of Nerja.',
+      de: 'Ein zwei Meter breites Bett, ein Balkon mit seitlichem Meerblick und nur rund 200 Meter bis zum Strand. Ein ruhiger Rückzugsort mitten in Nerja.',
+      es: 'Una cama de dos metros de ancho, un balcón con vistas laterales al mar y la playa a unos 200 metros. Un refugio tranquilo en pleno centro de Nerja.',
+      nl: 'Een bed van twee meter breed, een balkon met zijdelings zeezicht en het strand op zo’n 200 meter. Een rustig plekje midden in Nerja.',
+      sv: 'En två meter bred säng, en balkong med havsutsikt åt sidan och bara runt 200 meter till stranden. En lugn plats mitt i Nerja.'
     },
     imageAlt: {
-      en: 'Blue-and-white living and dining room with balcony at AMARA Playa in Nerja',
-      de: 'Blau-weißer Wohn- und Essbereich mit Balkon bei AMARA Playa in Nerja',
-      es: 'Salón comedor en azul y blanco con balcón en AMARA Playa, Nerja',
-      nl: 'Blauw-witte woon- en eetkamer met balkon bij AMARA Playa in Nerja',
-      sv: 'Blåvitt vardagsrum och matplats med balkong på AMARA Playa i Nerja'
+      en: 'Wide bed by the bedroom window at AMARA Playa in Nerja',
+      de: 'Breites Bett am Schlafzimmerfenster in AMARA Playa in Nerja',
+      es: 'Cama amplia junto a la ventana del dormitorio en AMARA Playa, Nerja',
+      nl: 'Breed bed bij het slaapkamerraam in AMARA Playa in Nerja',
+      sv: 'Bred säng vid sovrumsfönstret i AMARA Playa i Nerja'
     },
     exploreLabel: {
       en: 'Explore Playa',
@@ -416,25 +525,25 @@ export const cinematicApartments: CinematicAptDef[] = [
     token: 'tarifa',
     name: 'Family & Surf',
     subtitle: {
-      en: 'Two levels above the Atlantic',
-      de: 'Zwei Ebenen über dem Atlantik',
-      es: 'Dos plantas sobre el Atlántico',
-      nl: 'Twee verdiepingen boven de Atlantische Oceaan',
-      sv: 'Två våningar över Atlanten'
+      en: 'Unforgettable sunsets over the Atlantic.',
+      de: 'Unvergessliche Sonnenuntergänge über dem Atlantik.',
+      es: 'Atardeceres inolvidables sobre el Atlántico.',
+      nl: 'Onvergetelijke zonsondergangen boven de Atlantische Oceaan.',
+      sv: 'Oförglömliga solnedgångar över Atlanten.'
     },
     desc: {
-      en: 'The roomier choice: two bedrooms, two bathrooms, a shared pool and **your own underground parking**, with Atlantic sunsets from the balcony.',
-      de: 'Die geräumigere Wahl: zwei Schlafzimmer, zwei Bäder, Gemeinschaftspool und **eigener Tiefgaragenplatz** – dazu Sonnenuntergänge über dem Atlantik.',
-      es: 'La opción con más espacio: dos dormitorios, dos baños, piscina comunitaria y **garaje propio**, con puestas de sol sobre el Atlántico.',
-      nl: 'De ruimere keuze: twee slaapkamers, twee badkamers, een gedeeld zwembad en **een eigen plek in de parkeergarage**, met zonsondergangen boven de Atlantische Oceaan.',
-      sv: 'Det rymligare valet: två sovrum, två badrum, gemensam pool och **egen garageplats**, med solnedgång över Atlanten.'
+      en: 'Beach days together, sunsets from your private balcony and cosy winter evenings by the fire. There’s room for the two of you or your small family, with two bedrooms, two bathrooms, a shared pool and your own underground parking space.',
+      de: 'Gemeinsame Strandtage, wunderschöne Sonnenuntergänge auf eurem privaten Balkon und im Winter gemütliche Abende am Kamin. Für euch zwei oder eure kleine Familie. Dazu gehören zwei Schlafzimmer, zwei Bäder, ein Gemeinschaftspool und ein eigener Tiefgaragenplatz.',
+      es: 'Días de playa juntos, preciosas puestas de sol desde vuestro balcón privado y tardes de invierno junto a la chimenea. Para vosotros dos o vuestra pequeña familia, con dos dormitorios, dos baños, piscina comunitaria y plaza propia de garaje subterráneo.',
+      nl: 'Samen naar het strand, prachtige zonsondergangen vanaf jullie privébalkon en ’s winters gezellige avonden bij de haard. Voor jullie twee of jullie kleine gezin, met twee slaapkamers, twee badkamers, een gedeeld zwembad en een eigen plek in de parkeergarage.',
+      sv: 'Stranddagar tillsammans, vackra solnedgångar från er privata balkong och mysiga vinterkvällar framför brasan. För er två eller er lilla familj, med två sovrum, två badrum, gemensam pool och egen plats i garaget.'
     },
     imageAlt: {
-      en: 'Living room with colorful artwork and an open staircase at AMARA Family & Surf in Tarifa',
-      de: 'Wohnzimmer mit farbenfroher Kunst und offener Treppe bei AMARA Family & Surf in Tarifa',
-      es: 'Salón con obras de arte coloridas y escalera abierta en AMARA Family & Surf, Tarifa',
-      nl: 'Woonkamer met kleurrijke kunst en open trap bij AMARA Family & Surf in Tarifa',
-      sv: 'Vardagsrum med färgstark konst och öppen trappa på AMARA Family & Surf i Tarifa'
+      en: 'View towards the Atlantic from the private balcony at AMARA Family & Surf in Tarifa',
+      de: 'Blick zum Atlantik vom privaten Balkon von AMARA Family & Surf in Tarifa',
+      es: 'Vistas hacia el Atlántico desde el balcón privado de AMARA Family & Surf en Tarifa',
+      nl: 'Uitzicht richting de Atlantische Oceaan vanaf het privébalkon van AMARA Family & Surf in Tarifa',
+      sv: 'Utsikt mot Atlanten från den privata balkongen på AMARA Family & Surf i Tarifa'
     },
     exploreLabel: {
       en: 'Explore Family & Surf',
@@ -467,27 +576,11 @@ export const cinematicHeroProofRating: CopyRow = {
   sv: `${airbnbRatingLabel.sv} · ${airbnbReviewEvidence.reviewCountLabel} Airbnb-omdömen`
 };
 
-export const cinematicHeroDirectBenefitsLabel: CopyRow = {
-  en: 'Direct booking benefits',
-  de: 'Vorteile der Direktbuchung',
-  es: 'Ventajas de la reserva directa',
-  nl: 'Voordelen van direct boeken',
-  sv: 'Fördelar med direktbokning'
-};
-
 /* =========================================================
    THREE DESTINATIONS
    The home weights the locations deliberately: four of the six stays
    are in Frigiliana, so Frigiliana leads this section.
 ========================================================= */
-
-export const cinematicPlacesEyebrow: CopyRow = {
-  en: 'Three destinations, one promise.',
-  de: 'Drei Reiseziele, ein Versprechen.',
-  es: 'Tres destinos, una promesa.',
-  nl: 'Drie bestemmingen, één belofte.',
-  sv: 'Tre resmål, ett löfte.'
-};
 
 export const cinematicPlacesTitle: CopyRow = {
   en: 'Frigiliana, Nerja or Tarifa?',
@@ -495,14 +588,6 @@ export const cinematicPlacesTitle: CopyRow = {
   es: '¿Frigiliana, Nerja o Tarifa?',
   nl: 'Frigiliana, Nerja of Tarifa?',
   sv: 'Frigiliana, Nerja eller Tarifa?'
-};
-
-export const cinematicPlacesPromise: CopyRow = {
-  en: 'Whichever destination you choose, we prepare your AMARA hideaway with the same care and attention to detail, so you can arrive, feel at ease and enjoy more time together.',
-  de: 'Für welches Reiseziel ihr euch entscheidet: Wir bereiten euer AMARA Hideaway mit derselben Sorgfalt und Liebe zum Detail vor, damit ihr in Ruhe ankommen und mehr gemeinsame Zeit genießen könnt.',
-  es: 'Elijáis el destino que elijáis, preparamos vuestro AMARA Hideaway con el mismo cuidado y atención a los detalles, para que podáis llegar con calma y disfrutar de más tiempo juntos.',
-  nl: 'Welke bestemming jullie ook kiezen, we bereiden jullie AMARA-hideaway met dezelfde zorg en aandacht voor detail voor, zodat jullie rustig kunnen aankomen en meer tijd voor elkaar hebben.',
-  sv: 'Oavsett vilket resmål ni väljer förbereder vi ert AMARA-hideaway med samma omsorg och känsla för detaljer, så att ni kan landa i lugn och ro och få mer tid tillsammans.'
 };
 
 /** `{n}` is replaced with the number of stays actually registered for the place. */
@@ -519,8 +604,9 @@ export interface CinematicPlaceDef {
   /** Matches the `city` value carried by the vacation rental entities. */
   city: 'Frigiliana' | 'Nerja' | 'Tarifa';
   token: LinkToken;
+  subtitle: CopyRow;
   character: CopyRow;
-  /** Only distances and durations already verified in AMARA content are stated. */
+  /** Practical details from the existing location and stay content. */
   travel: CopyRow;
   ctaLabel: CopyRow;
 }
@@ -530,12 +616,19 @@ export const cinematicPlaces: CinematicPlaceDef[] = [
     id: 'frigiliana',
     city: 'Frigiliana',
     token: 'location_frigiliana',
+    subtitle: {
+      en: 'Andalusia with a charm all its own',
+      de: 'Andalusien mit ganz besonderem Charme',
+      es: 'Andalucía con un encanto especial',
+      nl: 'Andalusië met een heel eigen charme',
+      sv: 'Andalusien med en alldeles egen charm'
+    },
     character: {
-      en: 'One of Spain’s most beautiful white villages, with a character all its own above the mango and avocado plantations. Four of our stays are here, all in Casa AMARA.',
-      de: 'Eines der schönsten weißen Dörfer Spaniens, mit ganz eigenem Flair über den Mango- und Avocadoplantagen. Vier unserer Unterkünfte liegen hier, alle in Casa AMARA.',
-      es: 'Uno de los pueblos blancos más bonitos de España, con un encanto muy suyo sobre los cultivos de mango y aguacate. Cuatro de nuestros alojamientos están aquí, todos en Casa AMARA.',
-      nl: 'Een van de mooiste witte dorpen van Spanje, met een heel eigen sfeer boven de mango- en avocadoplantages. Vier van onze verblijven liggen hier, allemaal in Casa AMARA.',
-      sv: 'En av Spaniens vackraste vita byar, med en alldeles egen charm ovanför mango- och avokadoodlingarna. Fyra av våra boenden ligger här, alla i Casa AMARA.'
+      en: 'Stroll together through the white lanes of the historic old town and stop for a meal at a little restaurant. From your private terrace at Lounis, Zaid or Maha you can look across the groves to the sea. Four of our individual hideaways are here at Casa AMARA.',
+      de: 'Schlendert gemeinsam durch die weißen Gassen der historischen Altstadt und kehrt in kleinen Restaurants ein. Von eurer privaten Terrasse bei Lounis, Zaid oder Maha schaut ihr über die Plantagen bis zum Meer. Vier unserer individuellen Hideaways liegen hier in Casa AMARA.',
+      es: 'Pasead juntos por las calles blancas del casco histórico y parad a comer en alguno de sus pequeños restaurantes. Desde vuestra terraza privada en Lounis, Zaid o Maha podéis mirar por encima de los cultivos hasta el mar. Cuatro de nuestros alojamientos con personalidad propia están aquí, en Casa AMARA.',
+      nl: 'Slenter samen door de witte straatjes van de historische oude stad en schuif aan in een klein restaurant. Vanaf jullie privéterras bij Lounis, Zaid of Maha kijken jullie over de plantages tot aan zee. Vier van onze unieke hideaways liggen hier in Casa AMARA.',
+      sv: 'Strosa tillsammans genom vita gränder i gamla stan och slå er ner på en liten restaurang. Från er privata terrass i Lounis, Zaid eller Maha ser ni ut över odlingarna ända till havet. Fyra av våra unika hideaways ligger här i Casa AMARA.'
     },
     travel: {
       en: 'Right in the old town · diagonally opposite San Antonio church',
@@ -556,19 +649,26 @@ export const cinematicPlaces: CinematicPlaceDef[] = [
     id: 'nerja',
     city: 'Nerja',
     token: 'location_nerja',
+    subtitle: {
+      en: 'Easy days by the Mediterranean',
+      de: 'Schöne Tage am Mittelmeer',
+      es: 'Días tranquilos junto al Mediterráneo',
+      nl: 'Fijne dagen aan de Middellandse Zee',
+      sv: 'Sköna dagar vid Medelhavet'
+    },
     character: {
-      en: 'Famous across Spain since the TV series Verano Azul – an absolute favourite for feeling at home. One apartment, fifth floor with a lift.',
-      de: 'Spanienweit berühmt seit der Fernsehserie Verano Azul – ein absoluter Lieblingsort zum Wohlfühlen. Ein Apartment, im fünften Stock mit Aufzug.',
-      es: 'Famoso en toda España desde la serie Verano Azul: un lugar favorito para sentirse a gusto. Un apartamento, en la quinta planta con ascensor.',
-      nl: 'In heel Spanje bekend sinds de tv-serie Verano Azul – een absolute favoriet om je thuis te voelen. Eén appartement, vijfde verdieping met lift.',
-      sv: 'Känt i hela Spanien sedan tv-serien Verano Azul – en absolut favorit för att trivas. En lägenhet, femte våningen med hiss.'
+      en: 'Sleep in, walk down to the beach, find a little cove and spend the evening in one of the town’s many restaurants. Our AMARA Playa apartment is around 200 metres from Torrecilla beach.',
+      de: 'Morgens ausschlafen, zu Fuß zum Strand gehen, kleine Buchten entdecken und den Abend in einem der vielen Restaurants verbringen. AMARA Playa liegt nur rund 200 Meter vom Strand Torrecilla entfernt.',
+      es: 'Dormid hasta tarde, bajad andando a la playa, descubrid pequeñas calas y cenad en uno de los muchos restaurantes del pueblo. Nuestro apartamento AMARA Playa está a unos 200 metros de la playa de Torrecilla.',
+      nl: 'Slaap uit, wandel naar het strand, ontdek kleine baaitjes en schuif ’s avonds aan in een van de vele restaurants. Ons appartement AMARA Playa ligt op zo’n 200 meter van het Torrecilla-strand.',
+      sv: 'Sov ut, promenera till stranden, upptäck små badvikar och tillbringa kvällen på någon av stadens många restauranger. Vår lägenhet AMARA Playa ligger bara runt 200 meter från Torrecillastranden.'
     },
     travel: {
-      en: '200 metres to Torrecilla beach · under 5 minutes to the Balcón de Europa',
-      de: '200 Meter zum Strand Torrecilla · unter 5 Minuten zum Balcón de Europa',
-      es: '200 metros a la playa de Torrecilla · a menos de 5 minutos del Balcón de Europa',
-      nl: '200 meter naar het Torrecilla-strand · onder 5 minuten naar de Balcón de Europa',
-      sv: '200 meter till Torrecillastranden · under 5 minuter till Balcón de Europa'
+      en: 'Around 500 metres to the Balcón de Europa · fifth floor with a lift',
+      de: 'Rund 500 Meter zum Balcón de Europa · fünfter Stock mit Aufzug',
+      es: 'Unos 500 metros hasta el Balcón de Europa · quinta planta con ascensor',
+      nl: 'Zo’n 500 meter naar het Balcón de Europa · vijfde verdieping met lift',
+      sv: 'Runt 500 meter till Balcón de Europa · femte våningen med hiss'
     },
     ctaLabel: {
       en: 'Nerja as a place to stay',
@@ -582,19 +682,26 @@ export const cinematicPlaces: CinematicPlaceDef[] = [
     id: 'tarifa',
     city: 'Tarifa',
     token: 'location_tarifa',
+    subtitle: {
+      en: 'Feel the freedom of the Atlantic together',
+      de: 'Gemeinsam die Freiheit des Atlantiks erleben',
+      es: 'Vivid juntos la libertad del Atlántico',
+      nl: 'Ervaar samen de vrijheid van de Atlantische Oceaan',
+      sv: 'Upplev friheten vid Atlanten tillsammans'
+    },
     character: {
-      en: 'One of the world’s kitesurf hotspots, where the Atlantic meets the Mediterranean – wide beaches and a surfer vibe all its own. One penthouse over two floors.',
-      de: 'Einer der Kitesurf-Hotspots der Welt, wo Atlantik und Mittelmeer sich treffen – weite Strände und ein ganz besonderer Surfer-Vibe. Ein Penthouse über zwei Etagen.',
-      es: 'Uno de los hotspots de kitesurf del mundo, donde el Atlántico se encuentra con el Mediterráneo: playas amplias y un ambiente surfero muy especial. Un ático de dos plantas.',
-      nl: 'Een van de kitesurf-hotspots ter wereld, waar de Atlantische Oceaan en de Middellandse Zee elkaar ontmoeten – brede stranden en een heel eigen surfsfeer. Eén penthouse over twee verdiepingen.',
-      sv: 'En av världens kitesurf-hotspots, där Atlanten möter Medelhavet – vida stränder och en alldeles egen surfarkänsla. Ett penthouse över två våningar.'
+      en: 'Miles of beach, adventures on the water together and beautiful sunsets where the Atlantic meets the Mediterranean. AMARA Family & Surf, our two-storey penthouse, is your base for active days and cosy evenings by the Atlantic.',
+      de: 'Kilometerlange Strände, gemeinsame Abenteuer auf dem Wasser und wunderschöne Sonnenuntergänge, wo Atlantik und Mittelmeer aufeinandertreffen. Unser zweistöckiges Penthouse AMARA Family & Surf ist euer Ausgangspunkt für aktive Tage und gemütliche Abende am Atlantik.',
+      es: 'Kilómetros de playa, aventuras juntos en el agua y puestas de sol preciosas donde el Atlántico se encuentra con el Mediterráneo. Nuestro ático de dos plantas, AMARA Family & Surf, es vuestro punto de partida para días activos y veladas tranquilas junto al Atlántico.',
+      nl: 'Kilometers strand, samen het water op en prachtige zonsondergangen waar de Atlantische Oceaan en de Middellandse Zee samenkomen. Ons penthouse AMARA Family & Surf heeft twee verdiepingen en is jullie uitvalsbasis voor actieve dagen en gezellige avonden aan de Atlantische kust.',
+      sv: 'Kilometerlånga stränder, gemensamma äventyr på vattnet och vackra solnedgångar där Atlanten möter Medelhavet. Vår taklägenhet AMARA Family & Surf har två plan och är er utgångspunkt för aktiva dagar och mysiga kvällar vid Atlanten.'
     },
     travel: {
-      en: '10 minutes to the old town · 5 minutes to Los Lances beach · ideal for kiting in the low season',
-      de: '10 Minuten zur Altstadt · 5 Minuten zum Strand Los Lances · ideal zum Kiten in der Nebensaison',
-      es: '10 minutos al casco antiguo · 5 minutos a la playa de Los Lances · ideal para el kite en temporada baja',
-      nl: '10 minuten naar de oude stad · 5 minuten naar het strand van Los Lances · ideaal om te kiten in het laagseizoen',
-      sv: '10 minuter till Gamla stan · 5 minuter till Los Lances-stranden · perfekt för kite i lågsäsong'
+      en: '10–15 minutes on foot to the old town · around 500 metres to Los Lances beach · great for kitesurfing in the low season',
+      de: '10–15 Gehminuten zur Altstadt · rund 500 Meter zum Strand Los Lances · ideal zum Kiten in der Nebensaison',
+      es: '10–15 minutos a pie al casco antiguo · unos 500 metros a la playa de Los Lances · ideal para el kitesurf en temporada baja',
+      nl: '10–15 minuten lopen naar de oude stad · zo’n 500 meter naar het strand van Los Lances · ideaal om te kitesurfen in het laagseizoen',
+      sv: '10–15 minuters promenad till gamla stan · cirka 500 meter till stranden Los Lances · perfekt för kitesurfing under lågsäsong'
     },
     ctaLabel: {
       en: 'Tarifa as a place to stay',
@@ -743,20 +850,20 @@ export const cinematicDirectCtaLabel: CopyRow = {
    POSITIONING
 ========================================================= */
 
-export const cinematicHoneymoonEyebrow: CopyRow = {
-  en: 'Just married',
-  de: 'Frisch verheiratet',
-  es: 'Recién casados',
-  nl: 'Net getrouwd',
-  sv: 'Nygifta'
+export const cinematicHoneymoonTitle: CopyRow = {
+  en: 'Sometimes you just need somewhere special for two.',
+  de: 'Manchmal braucht es einen besonderen Ort für zwei.',
+  es: 'A veces hace falta un lugar especial para dos.',
+  nl: 'Soms hebben jullie gewoon een bijzondere plek voor twee nodig.',
+  sv: 'Ibland behövs en speciell plats för två.'
 };
 
-export const cinematicHoneymoonTitle: CopyRow = {
-  en: 'We have a hideaway for you both.',
-  de: 'Wir haben ein Hideaway für euch zwei.',
-  es: 'Tenemos un hideaway para vosotros dos.',
-  nl: 'Wij hebben een hideaway voor jullie twee.',
-  sv: 'Vi har ett hideaway för er två.'
+export const cinematicHoneymoonBody: CopyRow = {
+  en: 'For a honeymoon, a wedding anniversary or just a few days to yourselves, discover our Romantic Hideaways in Andalusia.',
+  de: 'Ob Flitterwochen, Hochzeitstag oder einfach ein paar Tage nur für euch – entdeckt unsere Romantic Hideaways in Andalusien.',
+  es: 'Para vuestra luna de miel, vuestro aniversario de boda o unos días solo para vosotros, descubrid nuestros Romantic Hideaways en Andalucía.',
+  nl: 'Voor jullie huwelijksreis, trouwdag of gewoon een paar dagen samen. Ontdek onze Romantic Hideaways in Andalusië.',
+  sv: 'För er smekmånad, bröllopsdag eller bara några dagar för er själva. Upptäck våra Romantic Hideaways i Andalusien.'
 };
 
 export const cinematicHoneymoonCtaLabel: CopyRow = {
@@ -772,6 +879,30 @@ export const cinematicHoneymoonCtaLabel: CopyRow = {
    The brand leads; the host appears at avatar scale with a route
    to the full story on the about page.
 ========================================================= */
+
+export const cinematicHostMessage: CopyRow = {
+  en: 'For me, the loveliest places to stay are the ones where you’re happy to spend time. Somewhere with character, where you can feel at home, switch off together and enjoy a few days away.',
+  de: 'Für mich sind die schönsten Unterkünfte diejenigen, in denen man gerne seine Zeit verbringt. Ein Ort mit Charakter, an dem ihr euch wohlfühlt, gemeinsam abschalten und ein paar schöne Tage genießen könnt.',
+  es: 'Para mí, los mejores alojamientos son aquellos en los que apetece quedarse. Un lugar con carácter, donde os sintáis a gusto, desconectéis juntos y disfrutéis de unos días de descanso.',
+  nl: 'Voor mij zijn de fijnste verblijven plekken waar jullie graag tijd doorbrengen. Een plek met karakter waar jullie je thuis voelen, samen kunnen ontspannen en een paar mooie dagen kunnen genieten.',
+  sv: 'För mig är de finaste boendena de där man gärna vill stanna kvar. En plats med karaktär där ni trivs, kan koppla av tillsammans och njuta av några fina dagar.'
+};
+
+export const cinematicHostClosing: CopyRow = {
+  en: 'I look forward to welcoming you to AMARA.',
+  de: 'Ich freue mich, euch bei AMARA willkommen zu heißen.',
+  es: 'Me hace ilusión daros la bienvenida a AMARA.',
+  nl: 'Ik kijk ernaar uit jullie bij AMARA te verwelkomen.',
+  sv: 'Jag ser fram emot att välkomna er till AMARA.'
+};
+
+export const cinematicHostSignature: CopyRow = {
+  en: 'Robert, your host',
+  de: 'Robert – euer Gastgeber',
+  es: 'Robert, vuestro anfitrión',
+  nl: 'Robert, jullie gastheer',
+  sv: 'Robert, er värd'
+};
 
 export const cinematicHostLabel: CopyRow = {
   en: 'About AMARA ❤︎ and your host',

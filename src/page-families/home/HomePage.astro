@@ -1,8 +1,11 @@
 ---
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StaySearchFinder from '../../components/booking/StaySearchFinder.astro';
 import HomeCinematicMain, { type CinematicFact } from '../../components/home/HomeCinematicMain.astro';
 import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
+import GlobalNavigationBookingLinks from '../../components/navigation/GlobalNavigationBookingLinks.astro';
+import { createGlobalNavigationModel } from '../../components/navigation/globalNavigationModel';
 import { createAmaraImage } from '../../lib/images/amaraImageProfiles';
 import { resolveOptionalLink, type LinkToken } from '../../lib/linkResolver';
 import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
@@ -14,20 +17,27 @@ import {
   vacationRentalEntitiesByToken
 } from '../../content/vacationRentalEntities';
 import { airbnbReviewEvidence, completedStaysLabel } from '../../content/reviewEvidence';
+import { guestReviewsCopy } from '../../content/guestReviewsContent';
 import {
   cancellationAssuranceBadge,
   cancellationAssuranceDetail,
   directBookingTrustSignals
 } from '../../content/directBookingBenefitsContent';
 import {
+  type CinematicAptToken,
   cinematicApartments,
   cinematicHeroKicker,
   cinematicHeroLead,
+  cinematicHeroIntro,
   cinematicHeroProofBooking,
   cinematicHeroProofRating,
-  cinematicHeroDirectBenefitsLabel,
+  cinematicPromise,
+  cinematicPromiseTitle,
   cinematicHostLabel,
   cinematicHostAvatarAlt,
+  cinematicHostMessage,
+  cinematicHostClosing,
+  cinematicHostSignature,
   cinematicWelcome,
   cinematicFactInteriorLabel,
   cinematicFactOutdoorLabel,
@@ -36,13 +46,11 @@ import {
   cinematicPriceFromLabel,
   cinematicPriceUnitLabel,
   cinematicPlaces,
-  cinematicPlacesEyebrow,
-  cinematicPlacesPromise,
   cinematicPlacesTitle,
   cinematicQuoteTranslationNote,
-  cinematicCollectionEyebrow,
   cinematicCollectionTitle,
   cinematicCollectionCtaLabel,
+  cinematicTrustTitle,
   cinematicTrustQuote,
   cinematicTrustQuoteAttribution,
   cinematicTrustCta,
@@ -50,8 +58,8 @@ import {
   cinematicDirectEyebrow,
   cinematicDirectTitle,
   cinematicDirectCtaLabel,
-  cinematicHoneymoonEyebrow,
   cinematicHoneymoonTitle,
+  cinematicHoneymoonBody,
   cinematicHoneymoonCtaLabel
 } from '../../content/homeCinematicCopy';
 import { stayCardImageByToken } from '../../lib/images/stayCardImages';
@@ -59,16 +67,22 @@ import imgHost from '../../assets/images/content/robert-amara-host.jpg';
 import imgHeroLounis from '../../assets/images/content/amara-lounis/17-amara-frigiliana.jpg';
 import imgHeroFarah from '../../assets/images/content/amara-farah/72-amara-frigiliana.jpg';
 import imgHeroMaha from '../../assets/images/content/amara-maha/31-amara-frigiliana.jpg';
-import imgHeroZaid from '../../assets/images/content/amara-zaid/cara-rural-frigiliana-amara-said-terraza-6.jpg';
+import imgHeroZaid from '../../assets/images/content/amara-zaid/cara-rural-frigiliana-amara-said-terraza-2.jpg';
+import imgPromiseRetreat from '../../assets/images/content/amara-zaid/cara-rural-frigiliana-amara-said-terraza.jpg';
+import imgPromiseComfort from '../../assets/images/content/amara-tarifa/amara-tarifa-apartment09.webp';
+import imgPromiseCharacter from '../../assets/images/content/amara-lounis/10-amara-frigiliana.jpg';
+import imgCardLounis from '../../assets/images/content/amara-lounis/110-amara-frigiliana.jpg';
+import imgCardZaid from '../../assets/images/content/amara-zaid/cara-rural-frigiliana-amara-said-terraza-3.jpg';
+import imgCardMaha from '../../assets/images/content/amara-maha/32-amara-frigiliana.jpg';
+import imgCardPlaya from '../../assets/images/content/amara-playa/apartment/chaparril-02.webp';
+import imgCardTarifa from '../../assets/images/content/amara-tarifa/amara-tarifa-apartment15.webp';
 
 const homeHeroSizes = '100vw';
-// The hero has its own Frigiliana sequence so the apartment cards below retain
-// distinct recognition images instead of immediately repeating the same frames.
 const heroSources = [
+  { id: 'zaid-terrace', image: imgHeroZaid },
   { id: 'lounis-detail', image: imgHeroLounis },
   { id: 'farah-detail', image: imgHeroFarah },
-  { id: 'maha-detail', image: imgHeroMaha },
-  { id: 'zaid-detail', image: imgHeroZaid }
+  { id: 'maha-detail', image: imgHeroMaha }
 ] as const;
 const heroImages = await Promise.all(
   heroSources.map(async ({ id, image }) => {
@@ -83,7 +97,7 @@ const heroImages = await Promise.all(
     };
   })
 );
-const heroImage = heroImages[0];
+const ogImage = heroImages.find(({ id }) => id === 'lounis-detail')?.src;
 const trustImage = await createAmaraImage(stayCardImageByToken.zaid, 'background', { quality: 55 });
 const hostAvatar = await createAmaraImage(imgHost, 'card', { quality: 60 });
 
@@ -93,6 +107,11 @@ interface Props {
 
 const { lang = 'es' } = Astro.props as Props;
 const currentLang = normalizeLanguage(lang as AmaraLanguage);
+const { bookingLinks, utilityLabels } = createGlobalNavigationModel({
+  currentLang,
+  currentPath: Astro.url.pathname,
+  languageToken: 'home'
+});
 
 const t = <T extends Record<AmaraLanguage, string>>(row: T) => row[currentLang] ?? row.en;
 
@@ -100,7 +119,7 @@ const seo: AmaraAuthoringSeo = {
   version: '2026-08-24-amara-home-romantic-hideaways-v5.0-A',
   pageType: 'A',
   entityKey: 'amara-brand',
-  ogImage: heroImage.src,
+  ogImage,
   languages: {
     en: {
       title: 'AMARA — Romantic Hideaways in Andalusia',
@@ -177,11 +196,15 @@ function cardFacts(rental: RentalEntity): CinematicFact[] {
   ].filter((fact): fact is CinematicFact => Boolean(fact));
 }
 
-/**
- * Card facts come from the rental entities so the four Frigiliana stays read as
- * four different places. Guest count is deliberately absent: five of six carry
- * the same value and it differentiates nothing on the home.
- */
+// Editorial photos for the homepage only. Other stay lists keep the shared card images.
+const homeCardImageOverrides: Partial<Record<CinematicAptToken, ImageMetadata>> = {
+  lounis: imgCardLounis,
+  zaid: imgCardZaid,
+  maha: imgCardMaha,
+  playa: imgCardPlaya,
+  tarifa: imgCardTarifa
+};
+
 const cinematicApartmentsProps = (
   await Promise.all(
     cinematicApartments.map(async (apt) => {
@@ -191,7 +214,8 @@ const cinematicApartmentsProps = (
       }
 
       const rental = vacationRentalEntitiesByToken[apt.token];
-      const optimized = await createAmaraImage(stayCardImageByToken[apt.token], 'card', { quality: 60 });
+      const source = homeCardImageOverrides[apt.token] ?? stayCardImageByToken[apt.token];
+      const optimized = await createAmaraImage(source, 'card', { quality: 60 });
       return {
         id: apt.id,
         name: apt.name,
@@ -208,18 +232,39 @@ const cinematicApartmentsProps = (
         imgWidth: optimized.attributes.width as number,
         imgHeight: optimized.attributes.height as number,
         imgSrcSet: optimized.srcSet.attribute,
-        imgSizes: `(max-width: 639px) 100vw, ${optimized.attributes.sizes as string}`,
+        imgSizes: '(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1535px) 33vw, 460px',
         exploreHref
       };
     })
   )
 ).filter((apt): apt is NonNullable<typeof apt> => Boolean(apt));
 
-/**
- * The "{n} of six hideaways" label is gone: each place's own copy already opens
- * with the count ("Four of our stays are here"), so the label restated it as a
- * fraction beside the city name and made the band read like arithmetic.
- */
+const promiseImages = {
+  retreat: imgPromiseRetreat,
+  comfort: imgPromiseComfort,
+  character: imgPromiseCharacter
+} satisfies Record<(typeof cinematicPromise)[number]['id'], ImageMetadata>;
+
+const promiseStories = await Promise.all(
+  cinematicPromise.map(async (story) => {
+    const optimized = await createAmaraImage(promiseImages[story.id], 'gallery');
+    return {
+      id: story.id,
+      title: t(story.title),
+      body: t(story.body),
+      caption: vacationRentalEntitiesByToken[story.stay].name,
+      image: {
+        src: optimized.src,
+        srcSet: optimized.srcSet.attribute,
+        sizes: '(max-width: 767px) calc(100vw - 3rem), (max-width: 1279px) 50vw, 600px',
+        width: optimized.attributes.width as number,
+        height: optimized.attributes.height as number,
+        alt: t(story.imageAlt)
+      }
+    };
+  })
+);
+
 const placesProps = cinematicPlaces
   .map((place) => {
     const href = resolveOptionalLink(place.token, currentLang, { suppressMissing: true });
@@ -229,6 +274,7 @@ const placesProps = cinematicPlaces
     return {
       id: place.id,
       city: place.city,
+      subtitle: t(place.subtitle),
       character: t(place.character),
       travel: t(place.travel),
       href,
@@ -256,11 +302,7 @@ const homeFooterHighlights: { token: LinkToken; label: string }[] = [
   { token: 'casa_amara_groups', label: vacationRentalUi.groupStay[currentLang] }
 ];
 
-/**
- * The opening viewport keeps its evidence compact. Later sections substantiate
- * the Booking.com and Airbnb signals without repeating the full proof here.
- */
-const heroProof = [
+const trustProof = [
   {
     label: t(cinematicHeroProofBooking),
     href: trustReviewsHref ? `${trustReviewsHref}#booking-awards` : null
@@ -269,27 +311,33 @@ const heroProof = [
     label: t(cinematicHeroProofRating),
     href: airbnbReviewEvidence.sourceUrl,
     external: true
-  }
+  },
+  { label: t(completedStaysLabel) }
 ];
 
-/**
- * The Booking.com recognition now belongs to the opening proof strip. The
- * later testimonial band keeps only the separate stay-volume signal, so it
- * adds depth instead of restating the Hero.
- */
-const trustChips = [t(completedStaysLabel)];
+const featuredReviewAuthors = ['Scott & Michelle', 'Linda'];
+const featuredReviews = guestReviewsCopy.reviews.filter(({ meta }) =>
+  featuredReviewAuthors.includes(meta.en.split(' - ')[0])
+);
+
+const trustQuotes = [
+  {
+    quote: t(cinematicTrustQuote),
+    attribution: t(cinematicTrustQuoteAttribution),
+    translationNote: currentLang === 'de' ? null : t(cinematicQuoteTranslationNote)
+  },
+  ...featuredReviews.map((review) => ({
+    quote: t(review.copy),
+    attribution: `${t(review.meta)} · ${airbnbReviewEvidence.platform}`,
+    translationNote: t(guestReviewsCopy.sections.reviewsNote)
+  }))
+];
 
 const directBenefits = [
   t(directBookingTrustSignals.lowestAvailablePrice),
   t(directBookingTrustSignals.midStayCleaning),
   t(directBookingTrustSignals.directHostContact)
 ];
-
-/**
- * Both displayed guest reviews are German originals. Other locales show a
- * translation, and the note keeps that provenance visible.
- */
-const quoteTranslationNote = currentLang === 'de' ? null : t(cinematicQuoteTranslationNote);
 ---
 
 <BaseLayout
@@ -313,20 +361,22 @@ const quoteTranslationNote = currentLang === 'de' ? null : t(cinematicQuoteTrans
         heroImages={heroImages}
         heroKicker={t(cinematicHeroKicker)}
         heroLead={t(cinematicHeroLead)}
-        heroProof={heroProof}
-        heroDirectBenefitsLabel={t(cinematicHeroDirectBenefitsLabel)}
+        heroIntro={t(cinematicHeroIntro)}
+        trustProof={trustProof}
+        promiseTitle={t(cinematicPromiseTitle)}
+        promiseStories={promiseStories}
         welcomeMessage={cinematicWelcome}
         hostAvatarSrc={hostAvatar.src}
         hostAvatarSrcSet={hostAvatar.srcSet.attribute}
-        hostAvatarSizes="40px"
+        hostAvatarSizes="80px"
         hostAvatarAlt={t(cinematicHostAvatarAlt)}
         hostAboutHref={hostAboutHref}
         hostAboutLabel={t(cinematicHostLabel)}
-        placesEyebrow={t(cinematicPlacesEyebrow)}
+        hostMessage={t(cinematicHostMessage)}
+        hostClosing={t(cinematicHostClosing)}
+        hostSignature={t(cinematicHostSignature)}
         placesTitle={t(cinematicPlacesTitle)}
-        placesPromise={t(cinematicPlacesPromise)}
         places={placesProps}
-        collectionEyebrow={t(cinematicCollectionEyebrow)}
         collectionTitle={t(cinematicCollectionTitle)}
         apartments={cinematicApartmentsProps}
         collectionCtaHref={collectionCtaHref}
@@ -336,14 +386,13 @@ const quoteTranslationNote = currentLang === 'de' ? null : t(cinematicQuoteTrans
         trustBgSizes={trustImage.attributes.sizes as string}
         trustImageWidth={trustImage.attributes.width as number}
         trustImageHeight={trustImage.attributes.height as number}
-        trustQuote={t(cinematicTrustQuote)}
-        trustQuoteAttribution={t(cinematicTrustQuoteAttribution)}
-        trustChips={trustChips}
+        trustTitle={t(cinematicTrustTitle)}
+        trustQuotes={trustQuotes}
+        trustQuoteSource={airbnbReviewEvidence.sourceUrl}
         trustCta={t(cinematicTrustCta)}
         trustReviewsHref={trustReviewsHref}
         trustCtaPrimary={t(cinematicTrustCtaPrimary)}
         trustBookingHref={trustBookingHref}
-        quoteTranslationNote={quoteTranslationNote}
         directEyebrow={t(cinematicDirectEyebrow)}
         directTitle={t(cinematicDirectTitle)}
         directBenefits={directBenefits}
@@ -351,11 +400,19 @@ const quoteTranslationNote = currentLang === 'de' ? null : t(cinematicQuoteTrans
         cancellationDetail={t(cancellationAssuranceDetail)}
         directHref={directHref}
         directCtaLabel={t(cinematicDirectCtaLabel)}
-        honeymoonEyebrow={t(cinematicHoneymoonEyebrow)}
         honeymoonTitle={t(cinematicHoneymoonTitle)}
+        honeymoonBody={t(cinematicHoneymoonBody)}
         honeymoonHref={honeymoonHref}
         honeymoonCtaLabel={t(cinematicHoneymoonCtaLabel)}
       >
+        {bookingLinks.length > 0 && (
+          <div slot="heroBookingLinks" class="mt-6 lg:hidden" data-am-home-booking-links>
+            <GlobalNavigationBookingLinks
+              links={bookingLinks}
+              navigationLabel={utilityLabels.bookingLinks}
+            />
+          </div>
+        )}
         {staySearchResultsHref && (
           <StaySearchFinder
             slot="bookingFinder"
