@@ -194,7 +194,7 @@ const hasPlaces = places.length > 0;
 
 <div class="bg-surface relative min-h-screen selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
   <section
-    class="relative z-[2] h-[88vh] min-h-[28rem] w-full overflow-hidden bg-inverse-surface supports-[height:100svh]:h-[88svh]"
+    class="relative z-[2] grid min-h-[max(28rem,88vh)] w-full overflow-hidden bg-inverse-surface supports-[height:100svh]:min-h-[max(28rem,88svh)]"
   >
     <div class="absolute inset-0 h-full w-full" data-am-home-hero-rotator>
       {/* An always-opaque base frame sits behind the crossfading slides. The
@@ -237,7 +237,7 @@ const hasPlaces = places.length > 0;
       <div class="absolute left-1/2 top-1/2 h-[58%] w-[min(92%,52rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-inverse-surface/45 blur-3xl"></div>
     </div>
 
-    <div class="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pb-12 pt-28 text-center text-inverted-on-surface md:pb-16 md:pt-32">
+    <div class="relative z-10 flex flex-col items-center justify-center px-6 pb-12 pt-28 text-center text-inverted-on-surface md:pb-16 md:pt-32">
       <span class="mb-4 am-text-section-caption text-inverted-on-surface/90">
         {heroKicker}
       </span>
@@ -245,7 +245,8 @@ const hasPlaces = places.length > 0;
         AMARA<span class="sr-only"> — {heroKicker}</span>
       </h1>
       <p class="am-home-hero-lead max-w-md am-text-body text-inverted-on-surface"><InlineEmphasis text={heroLead} /></p>
-      <p class="mt-4 max-w-lg am-text-body text-inverted-on-surface">{heroIntro}</p>
+      <p class="mt-4 max-w-lg am-text-body text-inverted-on-surface" data-am-home-hero-intro>{heroIntro}</p>
+      <slot name="heroBookingLinks" />
     </div>
   </section>
 
