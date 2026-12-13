@@ -115,7 +115,7 @@ test('the header exposes three calm desktop groups with the Guest Guide inside A
   }
 
   await expect(page.locator('[data-am-navigation] .am-nav__center > ul > li > a')).toHaveCount(0);
-  const bookingLinks = page.getByRole('navigation', { name: 'Booking links', exact: true });
+  const bookingLinks = page.locator('[data-am-navigation]').getByRole('navigation', { name: 'Booking links', exact: true });
   const benefits = bookingLinks.getByRole('link', { name: 'Direct Booking Benefits' });
   const lastMinute = bookingLinks.getByRole('link', { name: 'Last minute' });
   await expect(benefits).toHaveAttribute('href', resolveLink('direct_booking_benefits', 'en'));
@@ -218,22 +218,55 @@ test('the mobile menu locks scrolling, inerts the background and restores it on 
   const trigger = page.locator('[data-am-menu-trigger]');
   const menu = page.locator('[data-am-mobile-menu]');
   const root = page.locator('html');
-  const bookingLinks = page.getByRole('navigation', { name: 'Booking links', exact: true });
+  const headerBookingLinks = '[data-am-navigation] .am-nav__booking-links';
+  const bookingLinks = menu.locator('.am-nav-mobile__booking-links');
 
   await expect(trigger).toBeVisible();
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect(menu).toHaveAttribute('hidden', '');
-  await expect(bookingLinks.getByRole('link', { name: 'Direct Booking Benefits' })).toBeVisible();
-  await expect(bookingLinks.getByRole('link', { name: 'Last minute' })).toBeVisible();
-  for (const label of await bookingLinks.locator('a > span').all()) {
-    expect((await label.boundingBox())?.width).toBeLessThanOrEqual(1);
-  }
+  await expect(page.locator(headerBookingLinks)).toBeHidden();
+  await expect(bookingLinks).toBeHidden();
 
   await trigger.click();
 
   await expect(menu).not.toHaveAttribute('hidden', '');
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   await expect(root).toHaveClass(/am-nav-lock/);
+
+  await expect(bookingLinks).toBeVisible();
+  const benefits = bookingLinks.getByRole('link', { name: 'Direct Booking Benefits' });
+  const lastMinute = bookingLinks.getByRole('link', { name: 'Last minute' });
+  await expect(benefits).toBeVisible();
+  await expect(benefits).toHaveAttribute('href', resolveLink('direct_booking_benefits', 'en'));
+  await expect(lastMinute).toBeVisible();
+  await expect(lastMinute).toHaveAttribute('href', resolveLink('last_minute_stays', 'en'));
+  await expect(benefits.locator('.lucide-gift[aria-hidden="true"]')).toBeVisible();
+  await expect(lastMinute.locator('.lucide-clock[aria-hidden="true"]')).toBeVisible();
+  await expect(menu.locator(`a[href="${resolveLink('direct_booking_benefits', 'en')}"]`)).toHaveCount(1);
+  await expect(menu.locator(`a[href="${resolveLink('last_minute_stays', 'en')}"]`)).toHaveCount(1);
+  const menuItemTitle = menu.locator('.am-nav-mobile__links .am-nav-mobile__item-title').first();
+  const menuTextStyle = await menuItemTitle.evaluate((element) => {
+    const { fontFamily, fontSize } = getComputedStyle(element);
+    return { fontFamily, fontSize };
+  });
+  for (const label of await bookingLinks.locator('a > span').all()) {
+    await expect(label).toHaveCSS('font-family', menuTextStyle.fontFamily);
+    await expect(label).toHaveCSS('font-size', menuTextStyle.fontSize);
+  }
+
+  await page.evaluate(() => document.fonts.ready);
+  const linkTops = () => bookingLinks.getByRole('link').evaluateAll(
+    (links) => links.map((link) => link.getBoundingClientRect().top)
+  );
+
+  await page.setViewportSize({ ...MOBILE_VIEWPORT, width: 650 });
+  const [wideFirstTop, wideLastTop] = await linkTops();
+  expect(wideLastTop).toBe(wideFirstTop);
+
+  await page.setViewportSize({ ...MOBILE_VIEWPORT, width: 320 });
+  const [narrowFirstTop, narrowLastTop] = await linkTops();
+  expect(narrowLastTop).toBeGreaterThan(narrowFirstTop);
+  await page.setViewportSize(MOBILE_VIEWPORT);
 
   const focusedInsideMenu = await menu.evaluate(
     (element) => document.activeElement !== null && element.contains(document.activeElement)
@@ -243,7 +276,8 @@ test('the mobile menu locks scrolling, inerts the background and restores it on 
   // Header utilities and the page body behind the panel are removed from the a11y tree.
   expect(await isInert(page, '.am-nav__brand')).toBe(true);
   expect(await isInert(page, '.am-nav__center')).toBe(true);
-  expect(await isInert(page, '.am-nav__booking-links')).toBe(true);
+  expect(await isInert(page, headerBookingLinks)).toBe(true);
+  expect(await isInert(page, '.am-nav-mobile__booking-links')).toBe(false);
   expect(await isInert(page, '.am-nav__slot--experience-access')).toBe(true);
   expect(await isInert(page, '.am-nav__slot--language')).toBe(true);
   expect(await isInert(page, '.am-nav__slot--cta')).toBe(true);
@@ -260,10 +294,11 @@ test('the mobile menu locks scrolling, inerts the background and restores it on 
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect(root).not.toHaveClass(/am-nav-lock/);
   await expect(trigger).toBeFocused();
+  await expect(bookingLinks).toBeHidden();
 
   expect(await isInert(page, '.am-nav__brand')).toBe(false);
   expect(await isInert(page, '.am-nav__center')).toBe(false);
-  expect(await isInert(page, '.am-nav__booking-links')).toBe(false);
+  expect(await isInert(page, headerBookingLinks)).toBe(false);
   expect(await isInert(page, '.am-nav__slot--experience-access')).toBe(false);
   expect(await isInert(page, '.am-nav__slot--language')).toBe(false);
   expect(await isInert(page, '.am-nav__slot--cta')).toBe(false);
@@ -422,6 +457,21 @@ test('the destination branch disclosures stay distinct from the global menu', as
   await page.keyboard.press('Escape');
   await expect(experienceDisclosure).not.toHaveAttribute('open', '');
   await expect(experienceDisclosure.locator('summary')).toBeFocused();
+
+  const bookingLinks = page.locator('[data-am-mobile-menu] .am-nav-mobile__booking-links');
+  await expect(bookingLinks).toBeHidden();
+  await globalTrigger.click();
+  await expect(bookingLinks).toBeVisible();
+  await expect(bookingLinks.getByRole('link', { name: 'Direktbuchungsvorteile' })).toHaveAttribute(
+    'href',
+    resolveLink('direct_booking_benefits', 'de')
+  );
+  await expect(bookingLinks.getByRole('link', { name: 'Last Minute' })).toHaveAttribute(
+    'href',
+    resolveLink('last_minute_stays', 'de')
+  );
+  await page.keyboard.press('Escape');
+  await expect(bookingLinks).toBeHidden();
 
   await page.setViewportSize({ width: 1180, height: 900 });
   await expect(globalTrigger).toBeHidden();
