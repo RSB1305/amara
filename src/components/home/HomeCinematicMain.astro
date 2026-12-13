@@ -1,18 +1,8 @@
 ---
-/**
- * AMARA homepage composition.
- *
- * Architectural intent:
- * The home is the brand's front door and must do four things in order: say what
- * AMARA is, show the six stays, weight the three locations honestly, and hand
- * off to booking. Deeper brand and location stories belong on their own pages.
- *
- * The collection is deliberately a comparable grid, not a stack of full-width
- * blocks: choosing between six stays needs them side by side, and the full
- * storytelling belongs on each rental page.
- */
 import { amenityIcons } from '../amenities/amenityIcons';
 import AmaraActionLink from '../actions/AmaraActionLink.astro';
+import AmaraSection from '../layout/AmaraSection.astro';
+import AmaraMediaFrame from '../media/AmaraMediaFrame.astro';
 import InlineEmphasis from '../text/InlineEmphasis.astro';
 
 /**
@@ -65,6 +55,7 @@ export interface CinematicApartment {
 export interface CinematicPlace {
   id: string;
   city: string;
+  subtitle: string;
   character: string;
   travel: string;
   href: string;
@@ -80,7 +71,21 @@ export interface CinematicHeroImage {
   height: number;
 }
 
-interface CinematicHeroProof {
+interface CinematicPromiseStory {
+  id: string;
+  title: string;
+  body: string;
+  caption: string;
+  image: Omit<CinematicHeroImage, 'id'> & { alt: string };
+}
+
+interface CinematicTrustQuote {
+  quote: string;
+  attribution: string;
+  translationNote: string | null;
+}
+
+interface CinematicTrustProof {
   label: string;
   href?: string | null;
   external?: boolean;
@@ -90,8 +95,10 @@ interface Props {
   heroImages: CinematicHeroImage[];
   heroKicker: string;
   heroLead: string;
-  heroProof: CinematicHeroProof[];
-  heroDirectBenefitsLabel: string;
+  heroIntro: string;
+  trustProof: CinematicTrustProof[];
+  promiseTitle: string;
+  promiseStories: CinematicPromiseStory[];
   welcomeMessage: string;
   hostAvatarSrc: string;
   hostAvatarSrcSet?: string;
@@ -99,11 +106,11 @@ interface Props {
   hostAvatarAlt: string;
   hostAboutHref: string | null;
   hostAboutLabel: string;
-  placesEyebrow: string;
+  hostMessage: string;
+  hostClosing: string;
+  hostSignature: string;
   placesTitle: string;
-  placesPromise: string;
   places: CinematicPlace[];
-  collectionEyebrow: string;
   collectionTitle: string;
   apartments: CinematicApartment[];
   collectionCtaHref: string | null;
@@ -113,15 +120,13 @@ interface Props {
   trustBgSizes?: string;
   trustImageWidth: number;
   trustImageHeight: number;
-  trustQuote: string;
-  trustQuoteAttribution: string;
-  trustChips: string[];
+  trustTitle: string;
+  trustQuotes: CinematicTrustQuote[];
+  trustQuoteSource: string;
   trustCta: string;
   trustReviewsHref: string | null;
   trustCtaPrimary: string;
   trustBookingHref: string | null;
-  /** Present only where the shown citation is a translation of its original. */
-  quoteTranslationNote: string | null;
   directEyebrow: string;
   directTitle: string;
   directBenefits: string[];
@@ -129,8 +134,8 @@ interface Props {
   cancellationDetail: string;
   directHref: string | null;
   directCtaLabel: string;
-  honeymoonEyebrow: string;
   honeymoonTitle: string;
+  honeymoonBody: string;
   honeymoonHref: string | null;
   honeymoonCtaLabel: string;
 }
@@ -139,8 +144,10 @@ const {
   heroImages,
   heroKicker,
   heroLead,
-  heroProof,
-  heroDirectBenefitsLabel,
+  heroIntro,
+  trustProof,
+  promiseTitle,
+  promiseStories,
   welcomeMessage,
   hostAvatarSrc,
   hostAvatarSrcSet,
@@ -148,11 +155,11 @@ const {
   hostAvatarAlt,
   hostAboutHref,
   hostAboutLabel,
-  placesEyebrow,
+  hostMessage,
+  hostClosing,
+  hostSignature,
   placesTitle,
-  placesPromise,
   places,
-  collectionEyebrow,
   collectionTitle,
   apartments,
   collectionCtaHref,
@@ -162,14 +169,13 @@ const {
   trustBgSizes,
   trustImageWidth,
   trustImageHeight,
-  trustQuote,
-  trustQuoteAttribution,
-  trustChips,
+  trustTitle,
+  trustQuotes,
+  trustQuoteSource,
   trustCta,
   trustReviewsHref,
   trustCtaPrimary,
   trustBookingHref,
-  quoteTranslationNote,
   directEyebrow,
   directTitle,
   directBenefits,
@@ -177,8 +183,8 @@ const {
   cancellationDetail,
   directHref,
   directCtaLabel,
-  honeymoonEyebrow,
   honeymoonTitle,
+  honeymoonBody,
   honeymoonHref,
   honeymoonCtaLabel,
 } = Astro.props;
@@ -188,7 +194,7 @@ const hasPlaces = places.length > 0;
 
 <div class="bg-surface relative min-h-screen selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
   <section
-    class="relative z-[2] h-[88vh] min-h-[28rem] w-full overflow-hidden bg-inverse-surface supports-[height:100svh]:h-[88svh]"
+    class="relative z-[2] grid min-h-[max(28rem,88vh)] w-full overflow-hidden bg-inverse-surface supports-[height:100svh]:min-h-[max(28rem,88svh)]"
   >
     <div class="absolute inset-0 h-full w-full" data-am-home-hero-rotator>
       {/* An always-opaque base frame sits behind the crossfading slides. The
@@ -231,77 +237,69 @@ const hasPlaces = places.length > 0;
       <div class="absolute left-1/2 top-1/2 h-[58%] w-[min(92%,52rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-inverse-surface/45 blur-3xl"></div>
     </div>
 
-    <div class="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pb-12 pt-28 text-center text-inverted-on-surface md:pb-16 md:pt-32">
+    <div class="relative z-10 flex flex-col items-center justify-center px-6 pb-12 pt-28 text-center text-inverted-on-surface md:pb-16 md:pt-32">
       <span class="mb-4 am-text-section-caption text-inverted-on-surface/90">
         {heroKicker}
       </span>
       <h1 class="mb-5 am-text-display">
         AMARA<span class="sr-only"> — {heroKicker}</span>
       </h1>
-      <p class="am-home-hero-lead max-w-md am-text-body text-inverted-on-surface/90"><InlineEmphasis text={heroLead} /></p>
-
-      <div class="mt-6 flex max-w-3xl flex-col items-center gap-3">
-        {
-          heroProof.length > 0 && (
-            <ul class="am-home-hero-proof flex flex-col items-center gap-2 sm:flex-row sm:gap-6">
-              {heroProof.map((proof) => (
-                <li class="am-text-form-value am-text-form-value--compact text-center text-inverted-on-surface/85">
-                  {proof.href
-                    ? <AmaraActionLink href={proof.href} variant="editorial" external={proof.external} class="am-home-hero-proof-action">{proof.label}</AmaraActionLink>
-                    : proof.label}
-                </li>
-              ))}
-            </ul>
-          )
-        }
-        {
-          directHref && (
-            <div class="am-home-hero-direct-link">
-              <AmaraActionLink href={directHref} variant="editorial" class="am-home-hero-direct-action">
-                {heroDirectBenefitsLabel}
-              </AmaraActionLink>
-            </div>
-          )
-        }
-      </div>
+      <p class="am-home-hero-lead max-w-md am-text-body text-inverted-on-surface"><InlineEmphasis text={heroLead} /></p>
+      <p class="mt-4 max-w-lg am-text-body text-inverted-on-surface">{heroIntro}</p>
     </div>
-
   </section>
+
+  <div class="relative z-[2] bg-surface-container-low px-6 pb-14 pt-6 md:px-12" data-am-home-proof>
+    <ul class="mx-auto flex max-w-screen-xl flex-col items-center justify-center gap-x-8 gap-y-2 sm:flex-row sm:flex-wrap">
+      {trustProof.map((proof) => (
+        <li class="am-text-caption text-center text-on-surface-variant">
+          {proof.href
+            ? <AmaraActionLink href={proof.href} variant="editorial" external={proof.external}>{proof.label}</AmaraActionLink>
+            : proof.label}
+        </li>
+      ))}
+    </ul>
+  </div>
 
   <slot name="bookingFinder" />
 
-  <div
-    class="relative z-[2] flex flex-col items-center gap-5 bg-surface-white px-6 py-16 text-center md:px-12 md:py-24"
-    data-am-home-welcome
-  >
-    <p lang="es" class="am-text-title text-balance italic text-primary">
-      {welcomeMessage}<span aria-hidden="true"> ❤︎</span>
-    </p>
-    {
-      hostAboutHref && (
-        <a href={hostAboutHref} class="group inline-flex items-center gap-3 text-on-surface-variant transition-colors hover:text-primary">
-          <img
-            src={hostAvatarSrc}
-            srcset={hostAvatarSrcSet}
-            sizes={hostAvatarSizes}
-            alt={hostAvatarAlt}
-            class="h-10 w-10 rounded-full object-cover"
-            width="40"
-            height="40"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="am-text-caption uppercase tracking-widest">{hostAboutLabel}</span>
-        </a>
-      )
-    }
+  <div class="relative z-[2] mx-auto max-w-screen-xl px-6 pt-6 md:px-12 md:pt-8">
+    <AmaraSection labelledby="home-promise-title">
+      <h2 id="home-promise-title" class="mb-10 am-text-title text-balance text-on-surface md:mb-14">{promiseTitle}</h2>
+
+      <div class="grid gap-12 md:gap-16">
+        {promiseStories.map((story, index) => (
+          <article class="grid items-center gap-5 md:grid-cols-2 md:gap-12 lg:gap-16" data-am-home-promise-story={story.id}>
+            <AmaraMediaFrame
+              role="editorial"
+              caption={story.caption}
+              class={index === 1 ? 'md:order-last' : undefined}
+            >
+              <img
+                src={story.image.src}
+                srcset={story.image.srcSet}
+                sizes={story.image.sizes}
+                width={story.image.width}
+                height={story.image.height}
+                alt={story.image.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </AmaraMediaFrame>
+            <div class="max-w-md">
+              <h3 class="mb-3 am-text-subtitle text-on-surface">{story.title}</h3>
+              <p class="am-text-body text-on-surface-variant">{story.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </AmaraSection>
   </div>
 
-  <section class="relative z-[2] border-y border-outline-variant/10 bg-surface-container-low py-20 md:py-28">
+  <section class="relative z-[2] bg-surface-container-low py-20 md:py-28" aria-labelledby="home-collection-title">
     <div class="mx-auto max-w-screen-2xl">
       <div class="mb-14 px-6 text-center md:px-12">
-        <span class="mb-4 block am-text-caption uppercase tracking-widest text-primary">{collectionEyebrow}</span>
-        <h2 class="am-text-title text-on-surface">{collectionTitle}</h2>
+        <h2 id="home-collection-title" class="am-text-title text-balance text-on-surface">{collectionTitle}</h2>
       </div>
 
       {/* The grid is edge-to-edge below sm so the photograph, not its gutter,
@@ -309,7 +307,7 @@ const hasPlaces = places.length > 0;
       <div class="am-home-stay-grid grid gap-x-8 gap-y-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 md:px-12">
         {
           apartments.map((apt) => (
-            <article class="am-home-stay-card group relative flex flex-col">
+            <article class="am-home-stay-card group relative flex flex-col" data-am-home-stay={apt.id}>
               <div class="overflow-hidden">
                 <img
                   src={apt.img}
@@ -334,9 +332,7 @@ const hasPlaces = places.length > 0;
                 </h3>
                 <p class="am-home-stay-card__subtitle mt-1 am-text-caption italic text-primary">{apt.subtitle}</p>
 
-                {/* Atmosphere belongs on the rental page on a phone; the grid
-                    is for choosing between six stays, not for reading six. */}
-                <p class="am-home-stay-card__description mt-4 hidden am-text-body text-on-surface-variant sm:block sm:pb-5">
+                <p class="am-home-stay-card__description mt-4 am-text-body text-on-surface-variant sm:pb-5">
                   <InlineEmphasis text={apt.desc} />
                 </p>
 
@@ -388,12 +384,12 @@ const hasPlaces = places.length > 0;
     hasPlaces && (
       <section
         id="places"
+        aria-labelledby="home-places-title"
         class="relative z-[2] scroll-mt-[104px] bg-surface py-20 md:py-28 lg:scroll-mt-[136px]"
       >
         <div class="mx-auto max-w-screen-xl px-6 md:px-12">
           <div class="mb-14 max-w-2xl">
-            <span class="mb-4 block am-text-caption uppercase tracking-widest text-primary">{placesEyebrow}</span>
-            <h2 class="am-text-title text-on-surface">{placesTitle}</h2>
+            <h2 id="home-places-title" class="am-text-title text-on-surface">{placesTitle}</h2>
           </div>
 
           <div class="grid gap-10 md:grid-cols-3 lg:gap-12">
@@ -407,7 +403,8 @@ const hasPlaces = places.length > 0;
                   ]}
                 >
                   <div>
-                    <h3 class="mb-3 am-text-subtitle text-on-surface">{place.city}</h3>
+                    <h3 class="mb-1 am-text-subtitle text-on-surface">{place.city}</h3>
+                    <p class="mb-4 am-text-body font-semibold text-primary">{place.subtitle}</p>
                     <p class="mb-4 am-text-body text-on-surface-variant">{place.character}</p>
                     <p class="am-text-caption text-on-surface-variant">{place.travel}</p>
                   </div>
@@ -421,15 +418,13 @@ const hasPlaces = places.length > 0;
                 </article>
               ))}
           </div>
-
-          <p class="mt-14 max-w-3xl am-text-body text-on-surface md:mt-16">{placesPromise}</p>
         </div>
       </section>
     )
   }
 
-  <section class="relative z-[2] overflow-hidden border-y border-outline-variant/30 bg-surface-container-high py-24 text-on-surface md:py-32">
-    <div class="pointer-events-none absolute left-0 top-0 h-full w-full opacity-20">
+  <section class="relative z-[2] overflow-hidden bg-surface-container-high py-20 text-on-surface md:py-28" aria-labelledby="home-reviews-title">
+    <div class="pointer-events-none absolute inset-0 opacity-10">
       <img
         src={trustBgSrc}
         srcset={trustBgSrcSet}
@@ -444,25 +439,22 @@ const hasPlaces = places.length > 0;
     </div>
 
     <div class="relative z-10 mx-auto max-w-screen-xl px-6 text-center md:px-12">
-      {/* A guest speaks here, so the type stays at quote scale. Set at title
-          scale this band read as AMARA shouting a testimonial. */}
-      <figure>
-        <blockquote class="mx-auto mb-6 max-w-3xl am-text-subtitle italic text-on-surface">
-          <span aria-hidden="true">&ldquo;</span>{trustQuote}<span aria-hidden="true">&rdquo;</span>
-        </blockquote>
-        <figcaption class="am-text-caption uppercase tracking-widest text-on-surface-variant">
-          {trustQuoteAttribution}{quoteTranslationNote ? ` · ${quoteTranslationNote}` : ''}
-        </figcaption>
-      </figure>
-
-      <div class="mb-12 mt-12 flex flex-wrap justify-center gap-4 md:gap-6">
-        {
-          trustChips.map((feature) => (
-            <span class="rounded-full border border-outline-variant px-6 py-2 am-text-caption normal-case tracking-normal text-on-surface-variant">
-              {feature}
-            </span>
-          ))
-        }
+      <h2 id="home-reviews-title" class="mb-10 am-text-title text-on-surface md:mb-14">{trustTitle}</h2>
+      <div class="mx-auto mb-12 grid max-w-4xl gap-x-12 gap-y-10 sm:grid-cols-2">
+        {trustQuotes.map((review, index) => (
+          <figure class:list={['mx-auto max-w-3xl', index === 0 && 'sm:col-span-2']}>
+            <blockquote
+              cite={trustQuoteSource}
+              class:list={['mb-4 italic text-on-surface', index === 0 ? 'am-text-subtitle' : 'am-text-body']}
+            >
+              <span aria-hidden="true">&ldquo;</span>{review.quote}<span aria-hidden="true">&rdquo;</span>
+            </blockquote>
+            <figcaption class="am-text-caption text-on-surface-variant">
+              {review.attribution}
+              {review.translationNote && <span class="mt-1 block">{review.translationNote}</span>}
+            </figcaption>
+          </figure>
+        ))}
       </div>
 
       <div class="flex flex-wrap justify-center gap-4">
@@ -477,11 +469,46 @@ const hasPlaces = places.length > 0;
     </div>
   </section>
 
-  <section class="relative z-[2] bg-surface py-20 md:py-28">
+  <section
+    class="relative z-[2] bg-surface-white px-6 py-20 text-center md:px-12 md:py-24"
+    aria-labelledby="home-host-title"
+    data-am-home-welcome
+  >
+    <h2 id="home-host-title" lang="es" class="mb-6 am-text-title text-balance italic text-primary">
+      {welcomeMessage}<span aria-hidden="true"> ❤︎</span>
+    </h2>
+    <figure class="mx-auto max-w-2xl">
+      <blockquote class="space-y-4 am-text-body text-on-surface-variant">
+        <p>{hostMessage}</p>
+        <p>{hostClosing}</p>
+      </blockquote>
+      <figcaption class="mt-6 flex flex-col items-center gap-3">
+        <img
+          src={hostAvatarSrc}
+          srcset={hostAvatarSrcSet}
+          sizes={hostAvatarSizes}
+          alt={hostAvatarAlt}
+          class="h-20 w-20 rounded-full object-cover"
+          width="80"
+          height="80"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="am-text-caption text-on-surface">{hostSignature}</span>
+      </figcaption>
+    </figure>
+    {hostAboutHref && (
+      <AmaraActionLink href={hostAboutHref} variant="editorial" class="mt-6">
+        {hostAboutLabel}
+      </AmaraActionLink>
+    )}
+  </section>
+
+  <section class="relative z-[2] bg-surface-container-low py-20 md:py-28" aria-labelledby="home-direct-title">
     <div class="mx-auto grid max-w-screen-xl gap-12 px-6 md:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center">
       <div>
         <span class="mb-4 block am-text-caption uppercase tracking-widest text-primary">{directEyebrow}</span>
-        <h2 class="mb-6 am-text-title text-on-surface">{directTitle}</h2>
+        <h2 id="home-direct-title" class="mb-6 am-text-title text-on-surface">{directTitle}</h2>
         <ul class="flex flex-col gap-3 am-text-body text-on-surface-variant">
           {directBenefits.map((benefit) => (
             <li class="flex gap-3">
@@ -518,11 +545,13 @@ const hasPlaces = places.length > 0;
 
   {
     honeymoonHref && (
-      <section class="relative z-[2] bg-surface-container-low py-16 md:py-20">
+      <section class="relative z-[2] bg-surface py-16 md:py-20" aria-labelledby="home-honeymoon-title">
         <div class="mx-auto flex max-w-screen-xl flex-col items-start gap-6 px-6 md:flex-row md:items-center md:justify-between md:px-12">
           <div>
-            <span class="mb-3 block am-text-caption uppercase tracking-widest text-primary">{honeymoonEyebrow}</span>
-            <h2 class="am-home-honeymoon-title max-w-xl am-text-subtitle text-on-surface"><InlineEmphasis text={honeymoonTitle} /><span aria-hidden="true" class="text-primary"> ❤︎</span></h2>
+            <h2 id="home-honeymoon-title" class="max-w-xl am-text-subtitle text-balance text-on-surface">
+              {honeymoonTitle}<span aria-hidden="true" class="text-primary"> ❤︎</span>
+            </h2>
+            <p class="mt-4 max-w-xl am-text-body text-on-surface-variant">{honeymoonBody}</p>
           </div>
           <AmaraActionLink href={honeymoonHref} variant="editorial" class="am-cta-link--accent shrink-0">
             {honeymoonCtaLabel}
@@ -566,63 +595,9 @@ const hasPlaces = places.length > 0;
     }
   }
 
-  .am-home-honeymoon-title :global(strong) {
-    font-weight: 700;
-  }
-
   .am-home-hero-lead.am-text-body {
     font-size: clamp(1.25rem, 1.175rem + 0.375vw, 1.5rem);
     line-height: 1.5;
-  }
-
-  .am-home-hero-proof {
-    --color-on-surface: var(--color-inverted-on-surface);
-    --color-border-subtle: color-mix(in srgb, var(--color-inverted-on-surface) 45%, transparent);
-    --color-border-hover: var(--color-inverted-on-surface);
-  }
-
-  .am-home-hero-direct-link {
-    --color-on-surface: var(--color-inverted-on-surface);
-    --color-border-subtle: color-mix(in srgb, var(--color-inverted-on-surface) 45%, transparent);
-    --color-border-hover: var(--color-inverted-on-surface);
-  }
-
-  :global(.am-home-hero-direct-action),
-  :global(.am-home-hero-proof-action) {
-    padding-bottom: 0;
-    font-size: 0.8125rem;
-    font-weight: 400;
-    letter-spacing: normal;
-    text-transform: none;
-  }
-
-  :global(.am-home-hero-direct-action)::before {
-    display: none;
-  }
-
-  :global(.am-home-hero-direct-action)::after {
-    margin-inline-start: 0.5rem;
-    font-size: 0.875rem;
-  }
-
-  :global(.am-home-hero-proof-action[href]) {
-    padding-bottom: 2px;
-  }
-
-  :global(.am-home-hero-proof-action[href])::before {
-    display: block;
-    width: 100%;
-  }
-
-  :global(.am-home-hero-proof-action[href])::after {
-    content: "→";
-    display: inline-block;
-    margin-inline-start: 0.5rem;
-    font-size: 0.875rem;
-  }
-
-  :global(.am-home-hero-proof-action[href]:hover)::after {
-    transform: translateX(0.25rem);
   }
 
   /**

@@ -38,6 +38,7 @@ interface Props {
   eyebrow: string;
   title: string;
   headline: string;
+  intro?: string;
   keyFactsLabel: string;
   keyFacts: KeyFact[];
   collectionLink?: AmaraHeroAction;
@@ -59,6 +60,7 @@ const {
   eyebrow,
   title,
   headline,
+  intro,
   keyFactsLabel,
   keyFacts,
   collectionLink,
@@ -137,7 +139,13 @@ const hasBookingModule = Astro.slots.has('booking-module');
     <div class="mt-6 max-w-4xl md:mt-10">
       <p class="am-text-eyebrow text-primary">{eyebrow}</p>
       <h1 class="am-text-display mt-3 max-w-4xl text-balance text-on-surface">{title}</h1>
-      <p class="am-text-title mt-4 max-w-4xl text-balance text-on-surface">{headline}</p>
+      <p class:list={[
+        'mt-4 max-w-4xl text-balance',
+        intro ? 'am-text-subtitle text-primary' : 'am-text-title text-on-surface'
+      ]}>{headline}</p>
+      {intro && (
+        <p class="am-text-body mt-4 max-w-2xl leading-relaxed text-on-surface-variant">{intro}</p>
+      )}
 
       <ul
         class="am-text-body mt-6 flex flex-wrap gap-x-5 gap-y-2 text-on-surface"

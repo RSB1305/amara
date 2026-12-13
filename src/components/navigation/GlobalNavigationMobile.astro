@@ -8,12 +8,15 @@
  * because the two views carry different semantics for the same resolved routes.
  */
 import AmaraImage from '../AmaraImage.astro';
-import type { ResolvedGlobalNavGroup, ResolvedNavigationCta } from './globalNavigationModel';
+import type { ResolvedBookingNavLink, ResolvedGlobalNavGroup, ResolvedNavigationCta } from './globalNavigationModel';
 import AmaraActionLink from '../actions/AmaraActionLink.astro';
+import GlobalNavigationBookingLinks from './GlobalNavigationBookingLinks.astro';
 import GlobalNavigationItemTitle from './GlobalNavigationItemTitle.astro';
 
 interface Props {
   groups: ResolvedGlobalNavGroup[];
+  bookingLinks: ResolvedBookingNavLink[];
+  bookingLinksLabel: string;
   cta: ResolvedNavigationCta;
   hasContextNavigation?: boolean;
   showBookingCta: boolean;
@@ -22,11 +25,18 @@ interface Props {
 
 const {
   groups,
+  bookingLinks,
+  bookingLinksLabel,
   cta,
   hasContextNavigation = false,
   showBookingCta,
   navigationLabel
 } = Astro.props;
+
+const mobileGroups = groups.map((group) => ({
+  ...group,
+  items: group.items.filter((item) => !bookingLinks.some((link) => link.token === item.token))
+}));
 ---
 
 <div
@@ -40,7 +50,7 @@ const {
 
   <nav class="am-nav-mobile__inner" aria-label={navigationLabel}>
     <div class="am-nav-mobile__groups">
-      {groups.map((group) => (
+      {mobileGroups.map((group) => (
         <details class="am-nav-mobile__group" open={group.isActive}>
           <summary class="am-nav-mobile__summary">
             <span>{group.label}</span>
@@ -125,6 +135,14 @@ const {
         </details>
       ))}
     </div>
+
+    {bookingLinks.length > 0 && (
+      <GlobalNavigationBookingLinks
+        links={bookingLinks}
+        navigationLabel={bookingLinksLabel}
+        variant="mobile-menu"
+      />
+    )}
 
     {showBookingCta && !cta.hidden && (
       <AmaraActionLink
