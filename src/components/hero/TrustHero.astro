@@ -70,6 +70,7 @@ const heroAttributes = getAmaraHeroAttributes({
       leadVariant === 'subtitle' ? 'am-text-subtitle' : 'am-text-body',
       'am-exp-hero__lead text-subtle'
     ]}><InlineEmphasis text={lead} /></p>
+    <slot name="introduction" />
     {supportText && <p class="am-text-body am-hero-support italic text-muted"><InlineEmphasis text={supportText} /></p>}
     {ctaLinks.length > 0 && ctaVariant === 'conversion' && (
       <div class="am-exp-hero__actions">

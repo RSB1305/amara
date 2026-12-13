@@ -14,15 +14,26 @@ import AmaraActionLink from '../../components/actions/AmaraActionLink.astro';
 import { resolveOptionalLink, type LinkToken, type LabeledLink } from '../../lib/linkResolver';
 import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
 import { comfortAmenitiesLinkLabel } from '../../content/comfortAmenitiesLinkLabel';
-import { guestReviewsCopy } from '../../content/guestReviewsContent';
-import { airbnbRatingLabel, airbnbReviewEvidence } from '../../content/reviewEvidence';
+import {
+  romanticHideawaysCopy,
+  romanticHideawayCards,
+  romanticHideawayReviewFeatures,
+  romanticHideawayWishes
+} from '../../content/romanticHideawaysContent';
+import {
+  airbnbRatingLabel,
+  airbnbReviewEvidence,
+  travellerReviewAwardLabel
+} from '../../content/reviewEvidence';
 import {
   vacationRentalEntitiesByKey,
   type VacationRentalAmenityFeature,
   type VacationRentalEntity,
   type VacationRentalEntityKey
 } from '../../content/vacationRentalEntities';
-import { routeImageAltText, routeImageSrc } from '../../lib/images/routeImages';
+import { requireRouteImage } from '../../lib/images/routeImages';
+import type { LocalizedText } from '../../types/content';
+import imgFamilySurfSunset from '../../assets/images/content/amara-tarifa/amara-apartment-tarifa-la-marina-sunset-2.jpg';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../../types/seo';
 
 interface Props {
@@ -87,32 +98,10 @@ const seo: AmaraAuthoringSeo = {
   ogImage: '/images/hero-frigiliana.jpg'
 };
 
-type CopyRow = Record<AmaraLanguage, string>;
-const bookingAwardCount =
-  guestReviewsCopy.awards.frigiliana.length + guestReviewsCopy.awards.coast.length;
+type CopyRow = LocalizedText;
 
 const copy = {
-  heroSubtitle: {
-    en: 'Six stays · Three destinations',
-    de: 'Sechs Unterkünfte · Drei Orte',
-    es: 'Seis alojamientos · Tres destinos',
-    nl: 'Zes verblijven · Drie plaatsen',
-    sv: 'Sex boenden · Tre resmål'
-  } satisfies CopyRow,
-  heroTitleHtml: {
-    en: 'AMARA stays <br />in Frigiliana, Nerja &amp; Tarifa',
-    de: 'AMARA-Unterkünfte <br />in Frigiliana, Nerja &amp; Tarifa',
-    es: 'Alojamientos AMARA <br />en Frigiliana, Nerja y Tarifa',
-    nl: 'AMARA-verblijven <br />in Frigiliana, Nerja &amp; Tarifa',
-    sv: 'AMARA-boenden <br />i Frigiliana, Nerja &amp; Tarifa'
-  } satisfies CopyRow,
-  heroLead: {
-    en: 'Four of our stays are in Frigiliana’s old town. Playa is 200 metres from the beach in Nerja, while Family & Surf in Tarifa sleeps up to four guests.',
-    de: 'Vier unserer Unterkünfte liegen mitten in Frigilianas Altstadt. Playa ist 200 Meter vom Strand in Nerja entfernt, Family & Surf bietet in Tarifa Platz für bis zu vier Gäste.',
-    es: 'Cuatro de nuestros alojamientos están en el casco antiguo de Frigiliana. Playa queda a 200 metros de la playa en Nerja y Family & Surf, en Tarifa, tiene espacio para cuatro huéspedes.',
-    nl: 'Vier van onze verblijven liggen midden in de oude kern van Frigiliana. Playa ligt op 200 meter van het strand in Nerja en Family & Surf in Tarifa biedt plaats aan maximaal vier gasten.',
-    sv: 'Fyra av våra boenden ligger mitt i Frigilianas gamla stad. Playa ligger 200 meter från stranden i Nerja och Family & Surf i Tarifa har plats för upp till fyra gäster.'
-  } satisfies CopyRow,
+  ...romanticHideawaysCopy,
   ctaBook: {
     en: 'Check availability',
     de: 'Verfügbarkeit prüfen',
@@ -127,26 +116,13 @@ const copy = {
     nl: 'Verblijven vergelijken',
     sv: 'Jämför boendena'
   } satisfies CopyRow,
-  ctaReviews: {
-    en: 'Read reviews',
-    de: 'Bewertungen lesen',
-    es: 'Leer reseñas',
-    nl: 'Reviews lezen',
-    sv: 'Läs recensioner'
-  } satisfies CopyRow,
-  trustBooking: {
-    en: 'Booking.com Traveller Award',
-    de: `${bookingAwardCount} Booking.com Traveller Review Awards 2026`,
-    es: 'Booking.com Traveller Award',
-    nl: 'Booking.com Traveller Award',
-    sv: 'Booking.com Traveller Award'
-  } satisfies CopyRow,
+  trustBooking: travellerReviewAwardLabel,
   trustAirbnb: {
-    en: `${airbnbReviewEvidence.reviewCountLabel} Airbnb guest reviews`,
+    en: `${airbnbReviewEvidence.reviewCountLabel} Airbnb guest reviews · ${airbnbRatingLabel.en}/5`,
     de: `${airbnbReviewEvidence.reviewCountLabel} Airbnb-Gästebewertungen · ${airbnbRatingLabel.de}/5`,
-    es: `${airbnbReviewEvidence.reviewCountLabel} reseñas de huéspedes en Airbnb`,
-    nl: `${airbnbReviewEvidence.reviewCountLabel} Airbnb-gastbeoordelingen`,
-    sv: `${airbnbReviewEvidence.reviewCountLabel} gästrecensioner på Airbnb`
+    es: `${airbnbReviewEvidence.reviewCountLabel} reseñas de huéspedes en Airbnb · ${airbnbRatingLabel.es}/5`,
+    nl: `${airbnbReviewEvidence.reviewCountLabel} Airbnb-gastbeoordelingen · ${airbnbRatingLabel.nl}/5`,
+    sv: `${airbnbReviewEvidence.reviewCountLabel} gästrecensioner på Airbnb · ${airbnbRatingLabel.sv}/5`
   } satisfies CopyRow,
   trustDirect: {
     en: 'Direct booking benefits',
@@ -154,13 +130,6 @@ const copy = {
     es: 'Ventajas de reserva directa',
     nl: 'Voordelen van direct boeken',
     sv: 'Fördelar med direktbokning'
-  } satisfies CopyRow,
-  collectionTitle: {
-    en: 'All six AMARA stays',
-    de: 'Alle sechs AMARA-Unterkünfte',
-    es: 'Los seis alojamientos AMARA',
-    nl: 'Alle zes AMARA-verblijven',
-    sv: 'Alla sex AMARA-boenden'
   } satisfies CopyRow,
   reviewsEyebrow: {
     en: 'Guest-verified',
@@ -192,8 +161,7 @@ const copy = {
   } satisfies CopyRow
 };
 
-const t = <T extends Record<AmaraLanguage, string>>(row: T) => row[currentLang] ?? row.en;
-
+const t = (row: LocalizedText) => row[currentLang];
 
 const footerHighlights: LabeledLink[] = [
   {
@@ -212,45 +180,6 @@ const footerHighlights: LabeledLink[] = [
   { token: 'wedding_anniversary', label: t({ en: 'Wedding anniversary in Andalusia', de: 'Hochzeitstag in Andalusien', es: 'Aniversario de boda en Andalucía', nl: 'Huwelijksverjaardag in Andalusië', sv: 'Bröllopsdag i Andalusien' }) }
 ];
 
-type ReviewFeature = {
-  label: string;
-  note?: string;
-  icon: 'cleanliness' | 'quiet-nights' | 'good-sleep' | 'quick-replies';
-};
-
-const reviewFeaturesByLang: Record<AmaraLanguage, ReviewFeature[]> = {
-  en: [
-    { label: 'Cleanliness', icon: 'cleanliness' },
-    { label: 'Quiet nights', icon: 'quiet-nights' },
-    { label: 'Good sleep', icon: 'good-sleep' },
-    { label: 'Quick replies', icon: 'quick-replies' }
-  ],
-  de: [
-    { label: 'Sauberkeit', icon: 'cleanliness' },
-    { label: 'Ruhige Nächte', icon: 'quiet-nights' },
-    { label: 'Guter Schlaf', icon: 'good-sleep' },
-    { label: 'Schnelle Antworten', icon: 'quick-replies' }
-  ],
-  es: [
-    { label: 'Limpieza', icon: 'cleanliness' },
-    { label: 'Noches tranquilas', icon: 'quiet-nights' },
-    { label: 'Buen descanso', icon: 'good-sleep' },
-    { label: 'Respuestas rápidas', icon: 'quick-replies' }
-  ],
-  nl: [
-    { label: 'Schoonmaak', icon: 'cleanliness' },
-    { label: 'Rustige nachten', icon: 'quiet-nights' },
-    { label: 'Goed slapen', icon: 'good-sleep' },
-    { label: 'Snelle antwoorden', icon: 'quick-replies' }
-  ],
-  sv: [
-    { label: 'Renlighet', icon: 'cleanliness' },
-    { label: 'Lugna nätter', icon: 'quiet-nights' },
-    { label: 'God sömn', icon: 'good-sleep' },
-    { label: 'Snabba svar', icon: 'quick-replies' }
-  ]
-};
-
 type ApartmentToken = VacationRentalEntity['token'];
 
 const guestCountLabels: Record<AmaraLanguage, (count: number) => string> = {
@@ -262,6 +191,13 @@ const guestCountLabels: Record<AmaraLanguage, (count: number) => string> = {
 };
 
 const selectionLabels = {
+  teaKitchenUse: {
+    en: 'for coffee and tea',
+    de: 'für Kaffee und Tee',
+    es: 'para preparar café y té',
+    nl: 'voor koffie en thee',
+    sv: 'för kaffe och te'
+  },
   washingMachine: {
     en: 'Washing machine',
     de: 'Waschmaschine',
@@ -321,7 +257,7 @@ const selectionSignalsByToken: Record<ApartmentToken, SelectionSignal[]> = {
   zaid: ['kitchen', 'washingMachine'],
   maha: ['kitchen', 'noWashingMachine'],
   playa: ['kitchen', 'washingMachine'],
-  tarifa: ['kitchen', 'washingMachine']
+  tarifa: ['kitchen', 'washingMachine', 'outdoor']
 };
 
 function amenityValue(
@@ -335,18 +271,15 @@ function hasAmenity(rental: VacationRentalEntity, name: string): boolean {
   return amenityValue(rental, name) === true;
 }
 
-function firstSentence(text: string): string {
-  const end = text.indexOf('.');
-  return end === -1 ? text : text.slice(0, end + 1);
-}
-
 function selectionSignal(
   signal: SelectionSignal,
   rental: VacationRentalEntity
 ): string | undefined {
   switch (signal) {
     case 'kitchen':
-      return rental.kitchenNote[currentLang];
+      return amenityValue(rental, 'kitchen') === false
+        ? `${t(rental.kitchenNote)} (${t(selectionLabels.teaKitchenUse)})`
+        : t(rental.kitchenNote);
     case 'washingMachine':
       return hasAmenity(rental, 'washingMachine')
         ? selectionLabels.washingMachine[currentLang]
@@ -370,23 +303,23 @@ function selectionSignal(
   }
 }
 
-function physicalAccessSummary(token: ApartmentToken, rental: VacationRentalEntity): string {
-  if (token === 'playa' || token === 'tarifa') return rental.accessNote[currentLang];
+function physicalAccessSummary(rental: VacationRentalEntity): string {
+  if (rental.token !== 'zaid') return t(rental.accessNote);
 
-  const summary = token === 'zaid' && currentLang === 'sv'
+  const summary = currentLang === 'sv'
     ? `Ett trappsteg vid huvudentrén och därefter ${rental.accessFacts.insideBuildingStepsToUnitOrLift} trappsteg upp till lägenheten.`
-    : firstSentence(rental.accessNote[currentLang]);
-  return token === 'zaid'
-    ? `${summary} ${selectionLabels.noInternalStairs[currentLang]}.`
-    : summary;
+    : t(rental.accessNote);
+  return `${summary} ${t(selectionLabels.noInternalStairs)}.`;
 }
 
-function cardDescription(token: ApartmentToken, rental: VacationRentalEntity): string {
-  const signals = selectionSignalsByToken[token]
+function practicalFacts(rental: VacationRentalEntity): string[] {
+  const capacity = guestCountLabels[currentLang](rental.occupancy);
+  // The German access note already includes Playa's interior area.
+  const area = rental.token === 'playa' && currentLang !== 'de' ? rental.interiorAreaSqm : undefined;
+  const signals = selectionSignalsByToken[rental.token]
     .map((signal) => selectionSignal(signal, rental))
     .filter((value): value is string => Boolean(value));
-
-  return `**${rental.headline[currentLang]}**. ${signals.join(' · ')}. ${physicalAccessSummary(token, rental)}`;
+  return [capacity, ...(area ? [`${area} m²`] : []), ...signals];
 }
 
 function cardCtaLabel(rental: VacationRentalEntity): string {
@@ -406,42 +339,83 @@ const collectionHref = '#booking';
 const bookHref = optionalLink('book');
 const directBookingHref = optionalLink('direct_booking_benefits');
 const reviewsHref = optionalLink('reviews_hub');
-const apartmentRows = stayCollectionEntityKeys.map((entityKey) => {
-  const rental = vacationRentalEntitiesByKey[entityKey];
-  const token = rental.token;
-  const href = optionalLink(token);
-  if (!href) return null;
 
-  return {
-    token,
+const collectionGalleryIds = {
+  farah: 'photo-01',
+  lounis: 'photo-23',
+  zaid: 'photo-16',
+  maha: 'photo-02',
+  playa: 'photo-03'
+} as const;
+
+const apartmentsWithLinks = stayCollectionEntityKeys.flatMap((entityKey) => {
+  const rental = vacationRentalEntitiesByKey[entityKey];
+  const { token } = rental;
+  const href = optionalLink(token);
+  if (!href) return [];
+
+  const editorial = romanticHideawayCards[token];
+  const photo = token === 'tarifa'
+    ? { src: imgFamilySurfSunset, alt: t(copy.sunsetAlt) }
+    : requireRouteImage(rental.slug, collectionGalleryIds[token], currentLang);
+
+  return [{
+    rental,
     href,
-    image: routeImageSrc('stays', token),
-    imageAlt: routeImageAltText('stays', token),
-    meta: `${rental.city} · ${guestCountLabels[currentLang](rental.occupancy)}`,
-    title: rental.name,
-    description: cardDescription(token, rental),
+    image: photo.src,
+    imageAlt: token === 'lounis' ? t(copy.lounisAlt) : photo.alt,
+    character: t(editorial.character),
+    description: t(editorial.description),
+    qualities: t(editorial.qualities),
+    facts: practicalFacts(rental),
+    access: physicalAccessSummary(rental),
     ctaLabel: cardCtaLabel(rental)
-  };
+  }];
 });
-const apartmentsWithLinks = apartmentRows.filter(
-  (apt): apt is NonNullable<(typeof apartmentRows)[number]> => Boolean(apt)
-);
+
+const stayWishes = [
+  { id: 'cosy', matches: (rental) => rental.token === 'farah' },
+  { id: 'historic', matches: (rental) => rental.token === 'lounis' },
+  { id: 'hammock', matches: (rental) => hasAmenity(rental, 'privateTerrace') && hasAmenity(rental, 'hammock') },
+  { id: 'doubleShower', matches: (rental) => hasAmenity(rental, 'doubleRainShower') },
+  { id: 'largeBed', matches: (rental) => rental.bed.some((bed) => bed.typeOfBed === 'King') },
+  { id: 'outdoorCooking', matches: (rental) => hasAmenity(rental, 'outdoorGrill') },
+  { id: 'mediterraneanView', matches: (rental) => ['lounis', 'zaid', 'maha'].includes(rental.token) },
+  { id: 'beachWalk', matches: (rental) => hasAmenity(rental, 'beachAccess') || rental.token === 'tarifa' },
+  { id: 'sunsets', matches: (rental) => rental.token === 'tarifa' },
+  { id: 'fireplace', matches: (rental) => hasAmenity(rental, 'pelletStove') || hasAmenity(rental, 'fireplace') }
+] satisfies {
+  id: keyof typeof romanticHideawayWishes;
+  matches: (rental: VacationRentalEntity) => boolean;
+}[];
+
+const wishRows = stayWishes.map(({ id, matches }) => ({
+  id,
+  wish: t(romanticHideawayWishes[id]),
+  stays: apartmentsWithLinks.filter(({ rental }) => matches(rental))
+})).filter(({ stays }) => stays.length > 0);
 ---
 
 <BaseLayout seo={seo} pageLang={currentLang} footerHighlights={footerHighlights} pageFamily="romantic-hideaways" navigationLanguageToken="romantic_hideaways">
   <AmaraPageShell family="romantic-hideaways" dataLang={currentLang}>
     <AmaraSection variant="hero" dataComponent="stay-collection-hero">
       <TrustHero
-        eyebrow={t(copy.heroSubtitle)}
-        title={t(copy.heroTitleHtml)}
-        lead={t(copy.heroLead)}
+        eyebrow={t(copy.heroEyebrow)}
+        title={t(copy.heroTitle)}
+        titleWidth="wide"
+        lead={t(copy.heroSubtitle)}
+        leadVariant="subtitle"
         spacing="section"
         ctaVariant="conversion"
         ctaLinks={[
           ...(bookHref ? [{ href: bookHref, label: t(copy.ctaBook), style: 'primary' as const }] : []),
           { href: collectionHref, label: t(copy.ctaCollection), style: 'secondary' as const }
         ]}
-      />
+      >
+        <div slot="introduction" class="mt-5 max-w-2xl space-y-3 am-text-body text-subtle">
+          {copy.heroIntro[currentLang].map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </TrustHero>
 
       <div
         class="flex flex-wrap items-center gap-x-8 gap-y-4 mt-12 pt-8 border-t border-border-subtle am-text-body text-on-surface-variant"
@@ -475,17 +449,62 @@ const apartmentsWithLinks = apartmentRows.filter(
             <ApartmentCard
               href={apt.href}
               imageSrc={apt.image}
-              imageAlt={t(apt.imageAlt)}
+              imageAlt={apt.imageAlt}
               loading={index === 0 ? 'eager' : 'lazy'}
               fetchpriority={index === 0 ? 'high' : undefined}
-              meta={apt.meta}
-              title={apt.title}
+              meta={apt.rental.city}
+              title={apt.rental.name}
               description={apt.description}
               ctaLabel={apt.ctaLabel}
-            />
+              linkAriaLabel={apt.ctaLabel}
+            >
+              <p slot="tagline" class="am-text-body font-semibold text-primary">{apt.character}</p>
+              <div slot="details" class="mt-2 space-y-3">
+                <div>
+                  <p class="mb-1 am-text-caption am-text-caption--upper text-on-surface">{t(copy.qualitiesLabel)}</p>
+                  <p class="am-text-body text-on-surface-variant">{apt.qualities}</p>
+                </div>
+                <div class="border-t border-border-subtle pt-3">
+                  <p class="mb-1 am-text-caption am-text-caption--upper text-on-surface">{t(copy.practicalLabel)}</p>
+                  <p class="am-text-form-value text-on-surface-variant">{apt.facts.join(' · ')}</p>
+                  <p class="mt-2 am-text-form-value text-on-surface-variant">{apt.access}</p>
+                </div>
+              </div>
+            </ApartmentCard>
           ))
         }
       </ApartmentGrid>
+    </AmaraSection>
+
+    <AmaraSection variant="compact" family="stay" labelledby="stay-wishes-title" dataComponent="stay-wishes">
+      <h2 id="stay-wishes-title" class="max-w-3xl am-text-subtitle text-on-surface">{t(copy.selectionTitle)}</h2>
+      <div class="mt-6 max-w-3xl md:mt-8">
+        <table class="w-full table-fixed border-collapse text-left am-text-body" aria-labelledby="stay-wishes-title">
+          <colgroup><col class="w-7/12 sm:w-1/2" /><col /></colgroup>
+          <thead>
+            <tr class="border-b border-border-subtle am-text-caption am-text-caption--upper text-on-surface-variant">
+              <th scope="col" class="pb-3 pr-4 align-bottom">{t(copy.wishColumn)}</th>
+              <th scope="col" class="pb-3 align-bottom">{t(copy.staysColumn)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {wishRows.map((row) => (
+              <tr class="border-b border-border-subtle last:border-b-0" data-am-stay-wish={row.id}>
+                <th scope="row" class="break-words py-3 pr-4 text-left align-top font-medium text-on-surface">{row.wish}</th>
+                <td class="break-words py-3 align-top">
+                  <ul class="flex flex-wrap gap-x-3 gap-y-1">
+                    {row.stays.map(({ rental, href }) => (
+                      <li>
+                        <a class="text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary" href={href}>{rental.shortName}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </AmaraSection>
 
     {
@@ -497,7 +516,7 @@ const apartmentsWithLinks = apartmentRows.filter(
             body={t(copy.reviewsBody)}
             reviewsHref={reviewsHref}
             reviewsCtaLabel={t(copy.reviewsCta)}
-            features={reviewFeaturesByLang[currentLang]}
+            features={romanticHideawayReviewFeatures.map(({ icon, label }) => ({ icon, label: t(label) }))}
           />
         </AmaraSection>
       )
