@@ -11,6 +11,7 @@ import EditorialCallout from '../../components/content/EditorialCallout.astro';
 import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
 import {
+  frigilianaWeddingStayCopy,
   frigilianaWeddingsContent,
   frigilianaWeddingsSeo
 } from '../../content/frigilianaWeddingsContent';
@@ -157,7 +158,7 @@ const parishHref = 'https://diocesismalaga.es/parroquias/145/san-antonio-de-padu
 
         <div class="mt-20 border-t border-outline-variant/10 pt-12">
           <p class="am-text-body max-w-3xl leading-relaxed text-on-surface-variant">
-            {copy.stayOptions.intro}
+            {frigilianaWeddingStayCopy.intro[currentLang]}
           </p>
           <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             {copy.stayOptions.items.map((item) => (
@@ -171,7 +172,7 @@ const parishHref = 'https://diocesismalaga.es/parroquias/145/san-antonio-de-padu
             ))}
           </div>
           <EditorialCallout class="mt-10 max-w-4xl">
-            {copy.stayOptions.note}
+            {frigilianaWeddingStayCopy.note[currentLang]}
           </EditorialCallout>
           <div class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
             {apartmentLinks.map((item) => (

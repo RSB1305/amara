@@ -1,3 +1,4 @@
+import type { LocalizedText } from '../types/content';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 
 type WeddingPlanningLinkToken =
@@ -26,13 +27,11 @@ interface FrigilianaWeddingsCopy {
   };
   stayOptions: {
     title: string;
-    intro: string;
     items: Array<{
       eyebrow: string;
       title: string;
       text: string;
     }>;
-    note: string;
     cta: string;
     apartmentsCta: string;
   };
@@ -121,6 +120,23 @@ export const frigilianaWeddingsSeo: AmaraAuthoringSeo = {
   }
 };
 
+export const frigilianaWeddingStayCopy = {
+  intro: {
+    en: 'Our historic Casa AMARA is a place to stay for the days around the wedding. The house has four separate apartments for two guests each. Lounis still has its original tiles and historic masonry, and Lounis, Zaid and Maha each have a private terrace. Depending on availability, you can reserve one apartment for yourselves or more for your closest guests.',
+    de: 'Casa AMARA ist euer Zuhause für die Tage rund um die Hochzeit. In dem historischen Haus liegen vier eigenständige Wohnungen für jeweils zwei Gäste. In Lounis sind alte Mauern und Originalfliesen erhalten. Lounis, Zaid und Maha haben jeweils eine private Terrasse. Je nach Verfügbarkeit könnt ihr eine Wohnung für euch oder mehrere für eure engsten Gäste buchen.',
+    es: 'Nuestra casa histórica Casa AMARA os acoge durante los días en torno a la boda. Tiene cuatro apartamentos independientes para dos personas cada uno. En Lounis se conservan muros históricos y baldosas originales. Lounis, Zaid y Maha tienen terraza privada. Según la disponibilidad, podéis reservar un apartamento para vosotros o varios para vuestros invitados más cercanos.',
+    nl: 'Ons historische Casa AMARA is een plek om te overnachten rond de bruiloft. Er zijn vier afzonderlijke appartementen voor elk twee gasten. In Lounis zijn oude muren en originele vloertegels bewaard gebleven. Lounis, Zaid en Maha hebben elk een privéterras. Afhankelijk van de beschikbaarheid boeken jullie één appartement voor jezelf of meerdere voor jullie naaste gasten.',
+    sv: 'Historiska Casa AMARA är ett boende för dagarna runt bröllopet. Huset har fyra separata lägenheter för två gäster vardera. I Lounis finns gamla murar och originalplattor kvar. Lounis, Zaid och Maha har varsin privat terrass. I mån av plats kan ni boka en lägenhet för er själva eller flera för era närmaste gäster.'
+  },
+  note: {
+    en: 'Talk to us directly about the apartments and your arrival. Arrange the ceremony with the parish and discuss the celebration with your chosen venue.',
+    de: 'Bei Fragen zu den Wohnungen und eurer Anreise erreicht ihr uns persönlich. Die Trauung besprecht ihr mit der Pfarrei und die Feier mit eurem Veranstaltungsort.',
+    es: 'Si tenéis dudas sobre los apartamentos o vuestra llegada, podéis hablar directamente con nosotros. Acordad la ceremonia con la parroquia y la celebración con el lugar que hayáis elegido.',
+    nl: 'Met vragen over de appartementen en jullie aankomst kunnen jullie rechtstreeks bij ons terecht. De trouwceremonie stemmen jullie af met de parochie en het feest met jullie feestlocatie.',
+    sv: 'Frågor om lägenheterna och er ankomst kan ni ta direkt med oss. Stäm av vigseln med församlingen och festen med den plats ni valt för firandet.'
+  }
+} satisfies { intro: LocalizedText; note: LocalizedText };
+
 export const frigilianaWeddingsContent: Record<
   AmaraLanguage,
   FrigilianaWeddingsCopy
@@ -157,8 +173,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Stay at AMARA',
-      intro:
-        'For couples and wedding guests looking for accommodation in Frigiliana, Casa AMARA offers four independent stays for two guests each. Depending on availability, a wedding booking can be kept small or bring a close group together in the same house.',
       items: [
         {
           eyebrow: 'ONE STAY',
@@ -179,8 +193,6 @@ export const frigilianaWeddingsContent: Record<
             'Subject to combined availability, all four stays in Casa AMARA can be reserved together for up to eight overnight guests.'
         }
       ],
-      note:
-        'Booking the whole house means: four independent apartments in the same old building for up to eight guests. The wedding and the celebration happen in the church and the restaurant; in the house you sleep.',
       cta: 'Check availability',
       apartmentsCta: 'Compare the AMARA stays'
     },
@@ -322,8 +334,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Übernachten bei AMARA',
-      intro:
-        'Als Unterkunft für Hochzeitsgäste in Frigiliana bietet Casa AMARA vier eigenständige Unterkünfte für jeweils zwei Gäste. Je nach Verfügbarkeit kann eure Hochzeitsbuchung klein bleiben oder eine enge Gruppe im selben Haus zusammenbringen.',
       items: [
         {
           eyebrow: 'EINE UNTERKUNFT',
@@ -344,8 +354,6 @@ export const frigilianaWeddingsContent: Record<
             'Wenn alle vier Unterkünfte gemeinsam verfügbar sind, könnt ihr Casa AMARA für bis zu acht Übernachtungsgäste zusammen reservieren.'
         }
       ],
-      note:
-        'Eine Buchung des ganzen Hauses heißt: vier eigene Wohnungen im selben alten Gebäude für bis zu acht Gäste. Getraut und gefeiert wird in der Kirche und im Restaurant; im Haus wird geschlafen.',
       cta: 'Verfügbarkeit prüfen',
       apartmentsCta: 'AMARA-Unterkünfte vergleichen'
     },
@@ -487,8 +495,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Alojarse en AMARA',
-      intro:
-        'Como alojamiento para invitados de boda en Frigiliana, Casa AMARA reúne cuatro alojamientos independientes para dos huéspedes cada uno. Según disponibilidad, la reserva puede ser pequeña o reunir a un grupo cercano dentro de la misma casa.',
       items: [
         {
           eyebrow: 'UN ALOJAMIENTO',
@@ -509,8 +515,6 @@ export const frigilianaWeddingsContent: Record<
             'Si los cuatro alojamientos están disponibles a la vez, podéis reservar Casa AMARA en conjunto para hasta ocho huéspedes.'
         }
       ],
-      note:
-        'Reservar la casa entera significa: cuatro apartamentos independientes en el mismo edificio antiguo para hasta ocho huéspedes. La boda y la celebración son en la iglesia y el restaurante; en la casa se dorme.',
       cta: 'Consultar disponibilidad',
       apartmentsCta: 'Comparar alojamientos AMARA'
     },
@@ -652,8 +656,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Overnachten bij AMARA',
-      intro:
-        'Als accommodatie voor bruiloftsgasten in Frigiliana biedt Casa AMARA vier zelfstandige verblijven voor elk twee gasten. Afhankelijk van de beschikbaarheid kan de boeking klein blijven of een hechte groep in hetzelfde huis samenbrengen.',
       items: [
         {
           eyebrow: 'ÉÉN VERBLIJF',
@@ -674,8 +676,6 @@ export const frigilianaWeddingsContent: Record<
             'Wanneer alle vier de verblijven tegelijk beschikbaar zijn, kunnen jullie heel Casa AMARA reserveren voor maximaal acht overnachtende gasten.'
         }
       ],
-      note:
-        'Het hele huis boeken betekent: vier eigen appartementen in hetzelfde oude gebouw voor maximaal acht gasten. Getrouwd en gevierd wordt in de kerk en het restaurant; in het huis wordt geslapen.',
       cta: 'Bekijk beschikbaarheid',
       apartmentsCta: 'Vergelijk de AMARA-verblijven'
     },
@@ -817,8 +817,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Bo hos AMARA',
-      intro:
-        'Som boende för bröllopsgäster i Frigiliana erbjuder Casa AMARA fyra fristående boenden för två gäster vardera. Beroende på tillgänglighet kan bokningen vara liten eller samla en nära grupp i samma hus.',
       items: [
         {
           eyebrow: 'ETT BOENDE',
@@ -839,8 +837,6 @@ export const frigilianaWeddingsContent: Record<
             'När alla fyra boenden är lediga samtidigt kan ni boka hela Casa AMARA för upp till åtta övernattande gäster.'
         }
       ],
-      note:
-        'Att boka hela huset betyder: fyra egna lägenheter i samma gamla byggnad för upp till åtta gäster. Vigseln och festen sker i kyrkan och på restaurangen; i huset sover man.',
       cta: 'Se tillgänglighet',
       apartmentsCta: 'Jämför AMARA-boendena'
     },
