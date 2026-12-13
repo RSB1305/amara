@@ -509,11 +509,11 @@ export const aboutUsContent: AboutUsContent = {
     title: { en: 'Responsible by design', de: 'Verantwortung gehört dazu', es: 'Responsabilidad en cada decisión', nl: 'Verant\u00ADwoordelijkheid hoort erbij', sv: 'Ansvar är en självklar del' },
     subtitle: { en: 'Sustainable by choice.', de: 'Nachhaltig aus Überzeugung.', es: 'Sostenible por convicción.', nl: 'Duurzaam uit overtuiging.', sv: 'Hållbart av övertygelse.' },
     lead: {
-      en: 'What we do for it is below. At most you will notice it at the coffee machine.',
-      de: 'Was wir dafür tun, steht unten. Ihr merkt es höchstens an der Kaffeemaschine.',
-      es: 'Lo que hacemos para ello está abajo. Como mucho lo notaréis en la cafetera.',
-      nl: 'Wat we ervoor doen staat hieronder. Jullie merken het hoogstens aan het koffiezetapparaat.',
-      sv: 'Vad vi gör för det står nedan. Ni märker det på sin höjd på kaffemaskinen.'
+      en: 'When choosing what goes into our apartments, we look for ways to save energy and water and reduce packaging waste.',
+      de: 'Bei der Ausstattung achten wir darauf, im Alltag Energie und Wasser zu sparen und Verpackungsmüll zu vermeiden.',
+      es: 'Al equipar nuestros alojamientos, buscamos ahorrar energía y agua y generar menos residuos de envases.',
+      nl: 'Bij de inrichting van onze verblijven letten we op het verbruik van energie en water en proberen we verpakkingsafval te beperken.',
+      sv: 'Vi utrustar våra boenden så att det går åt mindre energi och vatten och blir mindre förpackningsavfall.'
     },
     listColumns: [
       {
@@ -531,7 +531,7 @@ export const aboutUsContent: AboutUsContent = {
           { en: 'Low-flow showers', de: 'Wassersparende Duschen', es: 'Duchas de bajo caudal', nl: 'Waterbesparende douches', sv: 'Snålspolande duschar' },
           { en: 'Recycling', de: 'Recycling', es: 'Reciclaje', nl: 'Recycling', sv: 'Återvinning' },
           { en: 'Refillable amenities', de: 'Nachfüllbare Pflegeprodukte', es: 'Amenities recargables', nl: 'Navulbare voorzieningen', sv: 'Påfyllningsbara produkter' },
-          { en: 'No capsule coffee systems', de: 'Keine Kapsel-Kaffeesysteme', es: 'Sin cafeteras de cápsulas', nl: 'Geen koffiecapsulesystemen', sv: 'Inga kaffekapselsystem' }
+          { en: 'Coffee without capsules', de: 'Kaffee ohne Kapseln', es: 'Café sin cápsulas', nl: 'Koffie zonder capsules', sv: 'Kaffe utan kapslar' }
         ]
       }
     ]
