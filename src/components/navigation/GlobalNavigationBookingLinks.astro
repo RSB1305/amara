@@ -32,10 +32,10 @@ const LinkGroup = inMobileMenu ? 'div' : 'nav';
         aria-current={isActive ? 'page' : undefined}
         title={inMobileMenu ? undefined : label}
       >
-        <Icon size={16} stroke-width={1.5} aria-hidden="true" />
+        <Icon size={inMobileMenu ? 18 : 16} stroke-width={1.5} aria-hidden="true" />
         <span class:list={[
-          'am-text-nav-primary',
-          (inMobileMenu || !lastMinute) && 'am-text-nav-primary--mixed-case'
+          inMobileMenu ? 'am-nav-mobile__item-title' : 'am-text-nav-primary',
+          !inMobileMenu && !lastMinute && 'am-text-nav-primary--mixed-case'
         ]}>
           {label}
         </span>
@@ -88,13 +88,19 @@ const LinkGroup = inMobileMenu ? 'div' : 'nav';
   }
 
   .am-nav-mobile__booking-links {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
     padding-block: 0.5rem;
     border-bottom: 1px solid color-mix(in srgb, var(--color-outline-variant) 28%, transparent);
   }
 
   .am-nav-mobile__booking-link {
+    flex: 1 1 max-content;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     gap: 0.65rem;
+    overflow-wrap: anywhere;
     text-decoration: none;
   }
 

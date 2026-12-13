@@ -234,9 +234,29 @@ test('the mobile menu locks scrolling, inerts the background and restores it on 
   await expect(lastMinute.locator('.lucide-clock[aria-hidden="true"]')).toBeVisible();
   await expect(menu.locator(`a[href="${resolveLink('direct_booking_benefits', 'en')}"]`)).toHaveCount(1);
   await expect(menu.locator(`a[href="${resolveLink('last_minute_stays', 'en')}"]`)).toHaveCount(1);
+  const menuItemTitle = menu.locator('.am-nav-mobile__links .am-nav-mobile__item-title').first();
+  const menuTextStyle = await menuItemTitle.evaluate((element) => {
+    const { fontFamily, fontSize } = getComputedStyle(element);
+    return { fontFamily, fontSize };
+  });
   for (const label of await bookingLinks.locator('a > span').all()) {
-    expect((await label.boundingBox())?.width).toBeGreaterThan(1);
+    await expect(label).toHaveCSS('font-family', menuTextStyle.fontFamily);
+    await expect(label).toHaveCSS('font-size', menuTextStyle.fontSize);
   }
+
+  await page.evaluate(() => document.fonts.ready);
+  const linkTops = () => bookingLinks.getByRole('link').evaluateAll(
+    (links) => links.map((link) => link.getBoundingClientRect().top)
+  );
+
+  await page.setViewportSize({ ...MOBILE_VIEWPORT, width: 650 });
+  const [wideFirstTop, wideLastTop] = await linkTops();
+  expect(wideLastTop).toBe(wideFirstTop);
+
+  await page.setViewportSize({ ...MOBILE_VIEWPORT, width: 320 });
+  const [narrowFirstTop, narrowLastTop] = await linkTops();
+  expect(narrowLastTop).toBeGreaterThan(narrowFirstTop);
+  await page.setViewportSize(MOBILE_VIEWPORT);
 
   const focusedInsideMenu = await menu.evaluate(
     (element) => document.activeElement !== null && element.contains(document.activeElement)
