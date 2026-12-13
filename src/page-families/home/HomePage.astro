@@ -4,8 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import StaySearchFinder from '../../components/booking/StaySearchFinder.astro';
 import HomeCinematicMain, { type CinematicFact } from '../../components/home/HomeCinematicMain.astro';
 import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
-import GlobalNavigationBookingLinks from '../../components/navigation/GlobalNavigationBookingLinks.astro';
-import { createGlobalNavigationModel } from '../../components/navigation/globalNavigationModel';
 import { createAmaraImage } from '../../lib/images/amaraImageProfiles';
 import { resolveOptionalLink, type LinkToken } from '../../lib/linkResolver';
 import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
@@ -107,11 +105,6 @@ interface Props {
 
 const { lang = 'es' } = Astro.props as Props;
 const currentLang = normalizeLanguage(lang as AmaraLanguage);
-const { bookingLinks, utilityLabels } = createGlobalNavigationModel({
-  currentLang,
-  currentPath: Astro.url.pathname,
-  languageToken: 'home'
-});
 
 const t = <T extends Record<AmaraLanguage, string>>(row: T) => row[currentLang] ?? row.en;
 
@@ -354,7 +347,7 @@ const directBenefits = [
     flush
     whiteCanvas
     edgeToEdge
-    class="-mt-[104px] lg:-mt-[112px]"
+    class="-mt-20 lg:-mt-[112px]"
   >
     <div class="w-full pb-20">
       <HomeCinematicMain
@@ -405,14 +398,6 @@ const directBenefits = [
         honeymoonHref={honeymoonHref}
         honeymoonCtaLabel={t(cinematicHoneymoonCtaLabel)}
       >
-        {bookingLinks.length > 0 && (
-          <div slot="heroBookingLinks" class="mt-6 lg:hidden" data-am-home-booking-links>
-            <GlobalNavigationBookingLinks
-              links={bookingLinks}
-              navigationLabel={utilityLabels.bookingLinks}
-            />
-          </div>
-        )}
         {staySearchResultsHref && (
           <StaySearchFinder
             slot="bookingFinder"
