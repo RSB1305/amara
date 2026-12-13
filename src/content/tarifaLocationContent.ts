@@ -1,4 +1,5 @@
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
+import type { LocalizedText, LocalizedTextList } from '../types/content';
 
 export type TarifaLocationHubLinkToken =
   | 'getting_to_tarifa'
@@ -121,6 +122,23 @@ const seo: AmaraAuthoringSeo = {
       canonical: 'auto'
     }
   }
+};
+
+const tarifaAmaraStayEditorial = {
+  title: {
+    en: 'Active days and evenings by the Atlantic',
+    de: 'Aktive Tage und schöne Abende am Atlantik',
+    es: 'Días activos y buenas veladas junto al Atlántico',
+    nl: 'Actieve dagen en fijne avonden aan de Atlantische Oceaan',
+    sv: 'Aktiva dagar och fina kvällar vid Atlanten'
+  } satisfies LocalizedText,
+  paragraphs: {
+    en: ['From AMARA Family & Surf in La Marina you can walk to Los Lances and to the restaurants in the old town. After a beach day or a kitesurfing session, sit out on your private west-facing balcony looking out over the Atlantic. With a clear horizon you can watch the sun go down. The bedroom above the balcony has the same sea view. In winter you can sit by the fireplace indoors.', 'Robert spent months at a time here over the years, kitesurfing and seeing his friends. When the apartment came up for sale, we bought it and renovated it.', 'There are 75 square metres over two floors, with two bedrooms and two bathrooms. It suits a couple or two adults with one or two younger children. The lift takes you to the apartment door. Stairs inside lead to the bedrooms. The apartment has a reserved underground space for your car and boards, and the supermarket is opposite.', 'The shared pool opens in the summer season. Check the current opening period before booking. If you like to have the Castillo on your doorstep, look for a stay in the old town.'],
+    de: ['Von AMARA Family & Surf in La Marina erreicht ihr Los Lances und die Restaurants der Altstadt zu Fuß. Nach einem Strandtag oder einer Kitesurf-Session sitzt ihr auf eurem privaten Westbalkon über dem Atlantik. Bei freiem Horizont seht ihr dort die Sonne untergehen. Das Schlafzimmer darüber blickt ebenfalls aufs Meer. Im Winter macht ihr es euch drinnen am Kamin gemütlich.', 'Robert hat hier immer wieder monatelang gewohnt, zum Kitesurfen und mit Freunden. Als die Wohnung zum Verkauf stand, haben wir sie gekauft und modernisiert.', 'Die 75 Quadratmeter auf zwei Etagen mit zwei Schlafzimmern und zwei Bädern eignen sich für zwei oder für zwei Erwachsene mit einem oder zwei jüngeren Kindern. Der Aufzug bringt euch bis vor die Wohnungstür. Drinnen führt eine Treppe zu den Schlafzimmern. Für Auto und Boards gehört ein reservierter Tiefgaragenplatz dazu. Der Supermarkt liegt gegenüber.', 'Der Gemeinschaftspool öffnet in der Sommersaison. Erkundigt euch vor der Buchung nach dem Öffnungszeitraum für eure Reisedaten. Wenn ihr das Castillo direkt vor der Tür haben möchtet, bietet sich eine Unterkunft in der Altstadt an.'],
+    es: ['Desde AMARA Family & Surf, en La Marina, podéis ir andando a Los Lances y a los restaurantes del casco antiguo. Después de un día de playa o de una sesión de kitesurf, vuestro balcón privado mira hacia el oeste, sobre el Atlántico. Con el horizonte despejado podéis ver ponerse el sol. El dormitorio de arriba tiene las mismas vistas al mar y, en invierno, podéis disfrutar de la chimenea.', 'Robert ha vivido aquí temporadas de varios meses, haciendo kitesurf y pasando tiempo con sus amigos. Cuando el apartamento salió a la venta, lo compramos y lo renovamos.', 'Son 75 metros cuadrados en dos plantas, con dos dormitorios y dos baños, para dos personas o para dos adultos con uno o dos niños pequeños. El ascensor llega hasta la puerta del apartamento. Dentro hay una escalera hasta los dormitorios. Tenéis una plaza reservada en el garaje subterráneo para el coche y las tablas, y un supermercado enfrente.', 'La piscina comunitaria abre en la temporada de verano. Consultad el periodo de apertura antes de reservar. Si queréis el Castillo en la puerta, buscad alojamiento en el casco antiguo.'],
+    nl: ['Vanaf AMARA Family & Surf in La Marina lopen jullie naar Los Lances en naar de restaurants in de oude stad. Na een stranddag of een kitesurfsessie zitten jullie op jullie eigen balkon op het westen, met uitzicht over de Atlantische Oceaan. Bij een vrije horizon zien jullie de zon ondergaan. De slaapkamer erboven kijkt ook uit over zee en in de winter is er binnen de open haard.', 'Robert woonde hier geregeld maanden achter elkaar om te kitesurfen en vrienden te zien. Toen het appartement te koop kwam, kochten en moderniseerden we het.', 'Jullie hebben 75 vierkante meter op twee verdiepingen, met twee slaapkamers en twee badkamers. Dat past bij een stel of twee volwassenen met een of twee jonge kinderen. De lift komt tot de voordeur van het appartement. Binnen leidt een trap naar de slaapkamers. Jullie hebben een gereserveerde ondergrondse parkeerplaats voor de auto en boards, en er ligt een supermarkt tegenover.', 'Het gezamenlijke zwembad is open in het zomerseizoen. Vraag voor het boeken naar de huidige openingsperiode. Willen jullie het Castillo direct voor de deur, dan ligt een verblijf in de oude stad voor de hand.'],
+    sv: ['Från AMARA Family & Surf i La Marina kan ni gå till Los Lances och till restaurangerna i gamla stan. Efter en stranddag eller kitesurfingstund kan ni sitta på er privata västbalkong med utsikt över Atlanten. När horisonten är fri kan ni se solen gå ner. Sovrummet ovanför har också havsutsikt och på vintern kan ni slå er ner vid öppna spisen.', 'Robert bodde här i flera månader åt gången genom åren för att kitesurfa och träffa sina vänner. När lägenheten blev till salu köpte vi den och rustade upp den.', 'Lägenheten har 75 kvadratmeter i två plan med två sovrum och två badrum. Den passar för två eller för två vuxna med ett eller två yngre barn. Hissen går fram till lägenhetsdörren och inne leder en trappa till sovrummen. Ni har en reserverad plats för bil och brädor i garaget och mataffären ligger mittemot.', 'Den gemensamma poolen öppnar under sommarsäsongen. Kontrollera öppettiderna innan ni bokar. Vill ni ha Castillo alldeles utanför dörren passar ett boende i gamla stan.']
+  } satisfies LocalizedTextList
 };
 
 export const tarifaLocationContent: {
@@ -246,18 +264,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Our apartment',
-        title: 'Why we live in La Marina',
-        paragraphs: [
-          'The balcony faces west over the Atlantic; in the evening the sun goes down into the sea there. Above it is the bedroom with the same view: you wake up with the sea, and when there is wind, you see it in the kites over Los Lances.',
-          'Robert has lived here for months at a time, again and again, to kitesurf and to be with friends. When the apartment came up for sale, we bought it and modernised it. Because of the evenings, and because it simply works day to day: 75 square metres on two floors, two bedrooms, two bathrooms, underground garage for car and boards, the supermarket opposite.',
-          'The pool belongs to the complex and is open in summer. If you want the Castillo outside the door, you are better off in the old town; if you want to see the beach, with us.',
-          'One thing worth saying plainly: if you want historic Tarifa right outside your door, the Old Town will suit you better than we do. The pool belongs to the complex rather than the apartment and operates seasonally; check the current opening period before booking.'
-        ],
+        title: tarifaAmaraStayEditorial.title.en,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.en,
         facts: [
           '75 m² on two levels, bedroom with sea view',
           'West-facing balcony over the Atlantic',
           'Underground parking space for car and boards',
-          'Supermarket opposite, Los Lances five minutes on foot',
+          'Supermarket opposite, around 500 m to Los Lances',
           'Old town ten to fifteen minutes on foot'
         ],
         link: { label: 'View AMARA Family & Surf', token: 'tarifa' }
@@ -391,17 +404,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Unsere Wohnung',
-        title: 'Warum wir in La Marina wohnen',
-        paragraphs: [
-          'Der Balkon zeigt nach Westen über den Atlantik, abends geht dort die Sonne ins Meer. Darüber liegt das Schlafzimmer mit demselben Blick: Ihr wacht mit dem Meer auf, und wenn Wind steht, seht ihr es an den Kites über Los Lances.',
-          'Robert hat hier immer wieder monatelang gelebt, zum Kitesurfen und mit Freunden. Als die Wohnung zum Verkauf stand, haben wir sie gekauft und modernisiert. Wegen der Abende, und weil sie im Alltag einfach funktioniert: 75 Quadratmeter auf zwei Etagen, zwei Schlafzimmer, zwei Bäder, Tiefgarage für Auto und Boards, der Supermarkt gegenüber.',
-          'Der Pool gehört zur Anlage und ist im Sommer geöffnet. Wer das Castillo vor der Tür haben will, wohnt besser in der Altstadt; wer den Strand sehen will, bei uns.'
-        ],
+        title: tarifaAmaraStayEditorial.title.de,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.de,
         facts: [
           '75 m² auf zwei Ebenen, Schlafzimmer mit Meerblick',
           'Westbalkon über dem Atlantik',
           'Tiefgaragenplatz für Auto und Boards',
-          'Supermarkt gegenüber, Los Lances fünf Minuten zu Fuß',
+          'Supermarkt gegenüber, rund 500 m zum Strand Los Lances',
           'Altstadt zehn bis fünfzehn Minuten zu Fuß'
         ],
         link: { label: 'AMARA Family & Surf ansehen', token: 'tarifa' }
@@ -537,18 +546,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Nuestro apartamento',
-        title: 'Por qué vivimos en La Marina',
-        paragraphs: [
-          'El balcón mira al oeste, sobre el Atlántico; por la tarde el sol se pone allí en el mar. Encima está el dormitorio con la misma vista: os despertáis con el mar, y cuando hay viento lo veis en las cometas sobre Los Lances.',
-          'Robert ha vivido aquí una y otra vez durante meses, para hacer kitesurf y con amigos. Cuando el apartamento salió a la venta, lo compramos y lo modernizamos. Por las tardes, y porque en el día a día simplemente funciona: 75 metros cuadrados en dos plantas, dos dormitorios, dos baños, garaje para el coche y las tablas, el supermercado enfrente.',
-          'La piscina es de la urbanización y abre en verano. Quien quiera el castillo en la puerta, mejor en el casco antiguo; quien quiera ver la playa, con nosotros.',
-          'Lo decimos con claridad: si queréis la Tarifa histórica justo en la puerta, el casco antiguo os encajará mejor que nosotros. La piscina pertenece a la comunidad, no al apartamento, y funciona por temporada; comprobad el periodo actual antes de reservar.'
-        ],
+        title: tarifaAmaraStayEditorial.title.es,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.es,
         facts: [
           '75 m² en dos niveles, dormitorio con vistas al mar',
           'Balcón al oeste sobre el Atlántico',
           'Plaza de garaje para coche y tablas',
-          'Supermercado enfrente, Los Lances a cinco minutos a pie',
+          'Supermercado enfrente, unos 500 m a Los Lances',
           'Casco antiguo a diez o quince minutos a pie'
         ],
         link: { label: 'Ver AMARA Family & Surf', token: 'tarifa' }
@@ -684,18 +688,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Ons appartement',
-        title: 'Waarom wij in La Marina wonen',
-        paragraphs: [
-          'Het balkon kijkt naar het westen over de Atlantische Oceaan, ’s avonds gaat daar de zon in zee. Daarboven ligt de slaapkamer met hetzelfde uitzicht: je wordt wakker met de zee, en als er wind staat, zie je het aan de kites boven Los Lances.',
-          'Robert heeft hier steeds weer maandenlang gewoond, om te kitesurfen en met vrienden. Toen het appartement te koop kwam, hebben we het gekocht en gemoderniseerd. Vanwege de avonden, en omdat het in het dagelijks leven gewoon werkt: 75 vierkante meter op twee verdiepingen, twee slaapkamers, twee badkamers, ondergrondse garage voor auto en boards, de supermarkt aan de overkant.',
-          'Het zwembad hoort bij het complex en is in de zomer open. Wie het Castillo voor de deur wil, woont beter in de oude stad; wie het strand wil zien, bij ons.',
-          'Eén ding zeggen we open: willen jullie het historische Tarifa direct voor de deur, dan past de oude stad beter bij jullie dan wij. Het zwembad hoort bij het complex, niet bij het appartement, en is seizoensgebonden; controleer de actuele openingsperiode voor het boeken.'
-        ],
+        title: tarifaAmaraStayEditorial.title.nl,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.nl,
         facts: [
           '75 m² op twee niveaus, slaapkamer met zeezicht',
           'Westbalkon boven de Atlantische Oceaan',
           'Ondergrondse parkeerplaats voor auto en boards',
-          'Supermarkt aan de overkant, Los Lances vijf minuten te voet',
+          'Supermarkt aan de overkant, circa 500 m naar Los Lances',
           'Oude stad tien tot vijftien minuten te voet'
         ],
         link: { label: 'Bekijk AMARA Family & Surf', token: 'tarifa' }
@@ -831,18 +830,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Vår lägenhet',
-        title: 'Varför vi bor i La Marina',
-        paragraphs: [
-          'Balkongen vetter mot väster över Atlanten, på kvällen går solen ner i havet där. Ovanför ligger sovrummet med samma utsikt: ni vaknar med havet, och när det blåser ser ni det på kitarna över Los Lances.',
-          'Robert har gång på gång bott här i månader, för att kitesurfa och med vänner. När lägenheten kom ut till försäljning köpte vi den och moderniserade den. För kvällarnas skull, och för att den helt enkelt fungerar i vardagen: 75 kvadratmeter på två plan, två sovrum, två badrum, garage för bil och brädor, mataffären mittemot.',
-          'Poolen tillhör anläggningen och är öppen på sommaren. Den som vill ha Castillo utanför dörren bor bättre i gamla stan; den som vill se stranden, hos oss.',
-          'En sak säger vi rakt ut: vill ni ha det historiska Tarifa direkt utanför dörren passar gamla stan er bättre än vi gör. Poolen tillhör anläggningen, inte lägenheten, och drivs säsongsvis; kontrollera den aktuella öppningsperioden före bokning.'
-        ],
+        title: tarifaAmaraStayEditorial.title.sv,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.sv,
         facts: [
           '75 m² på två plan, sovrum med havsutsikt',
           'Västbalkong över Atlanten',
           'Garageplats för bil och brädor',
-          'Mataffär mittemot, Los Lances fem minuter till fots',
+          'Mataffär mittemot, cirka 500 m till Los Lances',
           'Gamla stan tio till femton minuter till fots'
         ],
         link: { label: 'Visa AMARA Family & Surf', token: 'tarifa' }

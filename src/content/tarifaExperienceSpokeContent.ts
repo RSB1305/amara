@@ -347,8 +347,20 @@ const food: TarifaExperienceSpokeContent = {
   },
   closing: {
     eyebrow: shared.closingEyebrow,
-    title: l('Into town on foot in the evening', 'Abends zu Fuß in die Stadt', 'Por la noche, a pie al pueblo', '’s Avonds te voet de stad in', 'Till fots in till stan på kvällen'),
-    body: l('From Family & Surf it is ten to fifteen minutes on foot into the old town, and for evenings at home the supermarket is opposite.', 'Von Family & Surf sind es zehn bis fünfzehn Minuten zu Fuß in die Altstadt, und für die Abende zu Hause liegt der Supermarkt gegenüber.', 'Desde Family & Surf son diez o quince minutos a pie hasta el casco antiguo, y para las noches en casa el supermercado está enfrente.', 'Vanaf Family & Surf is het tien tot vijftien minuten te voet naar de oude stad, en voor de avonden thuis ligt de supermarkt aan de overkant.', 'Från Family & Surf är det tio till femton minuter till fots in till gamla stan, och för kvällarna hemma ligger mataffären mittemot.'),
+    title: l(
+      'After dinner, walk home towards the Atlantic',
+      'Nach dem Essen zu Fuß zurück zum Atlantik',
+      'Después de cenar, a pie de vuelta al Atlántico',
+      'Na het eten te voet terug naar de Atlantische Oceaan',
+      'Gå tillbaka mot Atlanten efter middagen'
+    ),
+    body: l(
+      'After tapas or dinner in the old town you can walk back to Family & Surf in ten to fifteen minutes. If you want to stay outside a little longer, take a seat on your private Atlantic balcony. The supermarket is opposite if you’d prefer to eat at home another evening.',
+      'Nach Tapas oder einem Abendessen in der Altstadt geht ihr in zehn bis fünfzehn Minuten zu Fuß zu Family & Surf zurück. Wenn ihr noch etwas länger draußen sitzen möchtet, habt ihr euren eigenen Balkon am Atlantik. Für einen Abend mit selbst gekochtem Essen liegt der Supermarkt gegenüber.',
+      'Después de unas tapas o de cenar en el casco antiguo, podéis volver andando a Family & Surf en diez a quince minutos. Si os apetece seguir un rato al aire libre, tenéis vuestro balcón privado con vistas al Atlántico. Si otra noche preferís cocinar, el supermercado está enfrente.',
+      'Na tapas of een diner in de oude stad lopen jullie in tien tot vijftien minuten terug naar Family & Surf. Willen jullie nog even buiten zitten, dan kan dat op jullie eigen balkon met uitzicht over de Atlantische Oceaan. Voor een avond thuis koken ligt de supermarkt tegenover.',
+      'Efter tapas eller middag i gamla stan går ni tillbaka till Family & Surf på tio till femton minuter. Vill ni sitta ute en stund till har ni er egen balkong med utsikt över Atlanten. Mataffären ligger mittemot om ni hellre vill laga maten hemma en annan kväll.'
+    ),
     hubLabel: shared.hubLabel,
     propertyLabel: shared.propertyLabel
   }

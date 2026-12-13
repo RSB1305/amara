@@ -67,8 +67,20 @@ export const nerjaExperienceHubContent = {
   },
   intro: {
     eyebrow: l("Four good ways to spend a day", "Vier gute Ideen für euren Tag", "Cuatro buenas formas de pasar el día", "Vier fijne manieren om de dag door te brengen", "Fyra fina sätt att tillbringa dagen"),
-    title: l("Close by or out for the day", "Ganz in der Nähe oder einen Tag unterwegs", "Cerca de casa o de excursión", "Dicht bij huis of een dag op pad", "Nära hemmet eller på dagsutflykt"),
-    text: l("These are the four things we would start with: the coast, the caves, good food and one unhurried day trip.", "Damit würden wir anfangen: Küste, Höhlen, gutes Essen und ein Tagesausflug ohne Zeitdruck.", "Nosotros empezaríamos por aquí: la costa, las cuevas, buena comida y una excursión sin prisas.", "Hier zouden wij mee beginnen: de kust, de grotten, lekker eten en één ontspannen dagtocht.", "Vi skulle börja här: kusten, grottorna, god mat och en dagsutflykt utan stress.")
+    title: l(
+      'A few days between the old town and the sea',
+      'Ein paar schöne Tage zwischen Altstadt und Meer',
+      'Unos días entre el casco antiguo y el mar',
+      'Een paar fijne dagen tussen oude stad en zee',
+      'Några fina dagar mellan gamla stan och havet'
+    ),
+    text: l(
+      'Spend one day by the town beaches and walk into the old town for dinner. Leave another morning for the coves near Maro or the caves. If you have time for a change of scene, Frigiliana makes a short outing and the places farther away are worth a day of their own.',
+      'Verbringt einen Tag an den Stadtstränden und geht abends in der Altstadt essen. Nehmt euch einen anderen Vormittag für die Buchten bei Maro oder die Höhlen. Für einen Tapetenwechsel reicht ein kurzer Ausflug nach Frigiliana. Für die weiter entfernten Ziele lohnt sich ein eigener Tag.',
+      'Pasad un día en las playas urbanas y salid a cenar al casco antiguo. Reservad otra mañana para las calas de Maro o las cuevas. Si os apetece cambiar de paisaje, Frigiliana da para una salida corta y los destinos más alejados merecen un día entero.',
+      'Breng een dag door aan de stadsstranden en wandel ’s avonds de oude stad in om te eten. Neem een andere ochtend voor de baaien bij Maro of de grotten. Zin in een andere omgeving? Frigiliana is een kort uitstapje en voor verder gelegen plekken is een hele dag de moeite waard.',
+      'Tillbringa en dag på stadsstränderna och gå in i gamla stan för att äta på kvällen. Avsätt en annan förmiddag för vikarna vid Maro eller grottorna. När ni vill byta miljö passar Frigiliana för en kortare utflykt, medan målen längre bort är värda en egen dag.'
+    )
   },
   moreThemes: {
     eyebrow: l("Three more sides of Nerja", "Drei weitere Seiten von Nerja", "Tres facetas más de Nerja", "Nog drie kanten van Nerja", "Tre andra sidor av Nerja"),
@@ -137,8 +149,20 @@ export const nerjaExperienceHubContent = {
   ],
   closing: {
     eyebrow: l("Stay close to the sea", "Nah am Meer wohnen", "Alojarse cerca del mar", "Dicht bij zee verblijven", "Bo nära havet"),
-    title: l("Stay close enough to do the simple things twice.", "Nah genug, um die einfachen Dinge zweimal zu machen.", "Lo bastante cerca para repetir las cosas sencillas.", "Dichtbij genoeg om de eenvoudige dingen nog een keer te doen.", "Nära nog för att göra de enkla sakerna en gång till."),
-    text: l("From AMARA Playa you can return to Torrecilla for a second swim or walk into the old town again after dinner. That short distance is what makes the location so pleasant.", "Von AMARA Playa könnt ihr für ein zweites Bad noch einmal nach Torrecilla gehen oder nach dem Essen durch die Altstadt zurücklaufen. Genau diese kurzen Wege machen die Lage so angenehm.", "Desde AMARA Playa podéis volver a Torrecilla para daros otro baño o regresar andando por el casco antiguo después de cenar. Esas distancias cortas hacen que la ubicación resulte tan agradable.", "Vanaf AMARA Playa loop je makkelijk terug naar Torrecilla voor een tweede duik of na het eten nog eens door de oude stad. Juist die korte afstanden maken de ligging zo prettig.", "Från AMARA Playa kan ni gå tillbaka till Torrecilla för ett andra dopp eller ta en ny promenad genom gamla stan efter middagen. De korta avstånden gör läget så trivsamt."),
+    title: l(
+      'From your door to the beach and back',
+      'Vom Strand kurz zurück nach Hause',
+      'De la playa al apartamento en un paseo',
+      'Even terug naar huis vanaf het strand',
+      'En kort promenad hem från stranden'
+    ),
+    text: l(
+      'At AMARA Playa, it’s easy to go back to Torrecilla for another swim or walk home through the old town after dinner. Back at the apartment there’s a side view of the sea from the balcony, and in the morning you can linger in the two-metre-wide bed.',
+      'Von AMARA Playa könnt ihr leicht für ein zweites Bad nach Torrecilla gehen oder nach dem Essen zu Fuß durch die Altstadt zurücklaufen. Auf dem Balkon schaut ihr seitlich aufs Meer. Am nächsten Morgen könnt ihr im zwei Meter breiten Bett ausschlafen.',
+      'Desde AMARA Playa podéis acercaros a Torrecilla para un segundo baño o volver andando por el casco antiguo después de cenar. Desde el balcón tenéis vistas laterales al mar. A la mañana siguiente podéis dormir sin prisas en la cama de dos metros de ancho.',
+      'Vanaf AMARA Playa lopen jullie makkelijk nog een keer naar Torrecilla voor een duik of na het eten door de oude stad terug naar huis. Op het balkon kijken jullie zijdelings richting zee. De volgende ochtend kunnen jullie uitslapen in het bed van twee meter breed.',
+      'Från AMARA Playa kan ni enkelt gå tillbaka till Torrecilla för ett andra dopp eller gå hem genom gamla stan efter middagen. På balkongen har ni havsutsikt åt sidan. Nästa morgon kan ni sova ut i den två meter breda sängen.'
+    ),
     stayLabel: l("View AMARA Playa", "AMARA Playa ansehen", "Ver AMARA Playa", "Bekijk AMARA Playa", "Se AMARA Playa")
   }
 };

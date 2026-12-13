@@ -738,18 +738,18 @@ export const frigilianaOldTownCopy = {
   },
   closing: {
     title: l(
-      'Stay inside the story, not next to it',
-      'Mittendrin wohnen, nicht daneben',
-      'Alojarse dentro del relato, no al lado',
-      'Verblijf in het verhaal, niet ernaast',
-      'Bo mitt i berättelsen, inte bredvid'
+      'Stay in Frigiliana’s old town',
+      'Mitten in der Altstadt wohnen',
+      'Alojaos en el casco antiguo de Frigiliana',
+      'Overnachten in de oude dorpskern',
+      'Bo mitt i Frigilianas gamla by'
     ),
     lead: l(
-      'Casa AMARA sits in the lower part of the historic centre, near San Antonio. From here you reach Calle Real and several everyday destinations without the long stair runs of the upper Barribarto — which makes a practical difference with shopping, luggage or several trips in a day.',
-      'Casa AMARA liegt im unteren Bereich des historischen Zentrums bei San Antonio. Von hier erreicht ihr die Calle Real und mehrere alltägliche Ziele ohne die langen Treppenfolgen des oberen Barribarto — bei Einkäufen, Gepäck oder mehreren Wegen am Tag macht das einen praktischen Unterschied.',
-      'Casa AMARA está en la parte baja del casco histórico, junto a San Antonio. Desde aquí se llega a la calle Real y a varios destinos cotidianos sin los largos tramos de escaleras del Barribarto alto, lo que marca una diferencia práctica con la compra, el equipaje o varios recorridos en un mismo día.',
-      'Casa AMARA ligt in het lagere deel van de historische kern, bij San Antonio. Vanaf hier bereik je Calle Real en verschillende dagelijkse bestemmingen zonder de lange trappenreeksen van het hogere Barribarto — met boodschappen, bagage of meerdere tochtjes op een dag scheelt dat praktisch.',
-      'Casa AMARA ligger i den nedre delen av den historiska kärnan, nära San Antonio. Härifrån når ni Calle Real och flera vardagliga mål utan de långa trapploppen i övre Barribarto – med matinköp, bagage eller flera turer på en dag gör det praktisk skillnad.'
+      'Casa AMARA sits in the lower part of the historic centre by San Antonio. From our door you reach Calle Real without the long flights of steps in the upper Barribarto, which helps with luggage, shopping and short walks through the village on different days. At Lounis, the story continues indoors in the old walls and original floor tiles we kept.',
+      'Casa AMARA liegt im unteren Teil des historischen Dorfkerns bei San Antonio. Zur Calle Real geht ihr von unserer Tür aus ohne die langen Treppenfolgen des oberen Barribarto. Das hilft mit Gepäck, beim Einkaufen und wenn ihr an mehreren Tagen nur eine kurze Runde drehen möchtet. In Lounis entdeckt ihr die Geschichte des Dorfes auch drinnen. Dort haben wir altes Mauerwerk und Originalfliesen erhalten.',
+      'Casa AMARA está en la parte baja del casco histórico, junto a San Antonio. Desde nuestra puerta llegáis a la calle Real sin subir los largos tramos de escaleras del Barribarto alto. Se agradece con el equipaje, al hacer la compra o al salir a dar un paseo corto varios días. En Lounis, la historia del pueblo sigue dentro, entre los muros antiguos y las baldosas originales que conservamos.',
+      'Casa AMARA ligt in het lagere deel van de oude kern bij San Antonio. Vanaf onze deur bereiken jullie Calle Real zonder de lange trappen van het hogere Barribarto. Dat scheelt met bagage, boodschappen en als jullie op verschillende dagen even een rondje willen lopen. In Lounis gaat de geschiedenis binnen verder, met oud metselwerk en originele vloertegels die we hebben behouden.',
+      'Casa AMARA ligger i historiska bykärnans nedre del vid San Antonio. Från vår dörr når ni Calle Real utan de långa trapporna i övre Barribarto. Det underlättar med packning, inköp och korta promenader genom byn under flera dagar. I Lounis möter ni byns historia också inomhus, i det gamla murverket och originalgolvets plattor som vi bevarat.'
     ),
     availabilityCta: l(
       'Check availability',

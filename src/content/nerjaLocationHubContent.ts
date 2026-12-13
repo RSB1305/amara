@@ -1,4 +1,5 @@
 import type { LinkToken } from '../lib/linkResolver';
+import type { LocalizedText, LocalizedTextList } from '../types/content';
 import { routeOgImage } from '../lib/images/routeImages';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 
@@ -98,6 +99,23 @@ const seo: AmaraAuthoringSeo = {
       canonical: 'auto'
     }
   }
+};
+
+const nerjaAmaraStayEditorial = {
+  title: {
+    en: 'Walk to the sea and the old town',
+    de: 'Das Meer und die Altstadt zu Fuß',
+    es: 'El mar y el casco antiguo, a pie',
+    nl: 'Te voet naar zee en de oude stad',
+    sv: 'Till havet och gamla stan till fots'
+  } satisfies LocalizedText,
+  paragraphs: {
+    en: ['We stayed in this apartment ourselves for years before we bought it. Walking to the Balcón after dinner was a habit. At AMARA Playa you can walk down to Torrecilla in the morning, come back to the apartment during the day and go out for dinner in the old town on foot.', 'The apartment faces the courtyard from the fifth floor, away from most street noise. The bedroom has a two-metre-wide bed and the balcony has a side view towards the sea.', 'Ten steps lead to the lift. If you come by car, use the public parking in Nerja. In summer you can head down to the sea before breakfast. In winter a walk along the seafront makes for a good start, and the caves or museum are options on a grey day.'],
+    de: ['Wir waren jahrelang selbst Gäste in dieser Wohnung, bevor wir sie gekauft haben. Nach dem Essen sind wir oft noch zum Balcón gegangen. Von AMARA Playa könnt ihr morgens zu Fuß nach Torrecilla, zwischendurch in die Wohnung zurück und abends zu Fuß in die Altstadt zum Essen.', 'Die Wohnung liegt im fünften Stock zum Innenhof, abseits des meisten Straßenlärms. Vom Balkon blickt ihr seitlich aufs Meer. Im Schlafzimmer steht ein zwei Meter breites Bett.', 'Zum Aufzug führen zehn Stufen. Wenn ihr mit dem Auto anreist, parkt ihr öffentlich. Im Sommer könnt ihr vor dem Frühstück ans Meer. Im Winter bietet sich ein Spaziergang an der Promenade an, an einem grauen Tag die Höhlen oder das Museum.'],
+    es: ['Durante años nos alojamos en este apartamento antes de comprarlo. Pasear hasta el Balcón después de cenar era una costumbre. Desde AMARA Playa podéis ir andando a Torrecilla por la mañana, volver al apartamento durante el día y salir a cenar al casco antiguo a pie.', 'El apartamento está en la quinta planta y da al patio interior, apartado de la mayor parte del ruido de la calle. Desde el balcón tenéis vistas laterales al mar y en el dormitorio hay una cama de dos metros de ancho.', 'Hay diez escalones hasta el ascensor. Si venís en coche, aparcaréis en los espacios públicos de Nerja. En verano podéis acercaros al mar antes de desayunar. En invierno apetece pasear junto al mar y, para un día gris, están las cuevas o el museo.'],
+    nl: ['We kwamen zelf jarenlang als gast in dit appartement voordat we het kochten. Na het eten wandelden we vaak nog naar het Balcón. Vanaf AMARA Playa lopen jullie ’s ochtends naar Torrecilla, komen jullie tussendoor terug naar het appartement en gaan jullie ’s avonds te voet uit eten in de oude stad.', 'Het appartement ligt op de vijfde verdieping aan de binnenplaats, met het meeste straatgeluid op afstand. Op het balkon hebben jullie zijdelings zeezicht en in de slaapkamer staat een bed van twee meter breed.', 'Er zijn tien treden tot de lift. Komen jullie met de auto, dan parkeren jullie op een openbare plek. In de zomer kunnen jullie voor het ontbijt naar zee. In de winter is de boulevard fijn voor een wandeling, en op een grijze dag zijn de grotten of het museum een optie.'],
+    sv: ['I flera år bodde vi själva som gäster i den här lägenheten innan vi köpte den. Efter middagen brukade vi promenera till Balcón. Från AMARA Playa kan ni gå till Torrecilla på morgonen, komma tillbaka till lägenheten under dagen och promenera till gamla stan för att äta på kvällen.', 'Lägenheten ligger på femte våningen mot innergården, på avstånd från det mesta av gatuljudet. Från balkongen ser ni havet åt sidan och i sovrummet står en två meter bred säng.', 'Det är tio trappsteg fram till hissen. Kommer ni med bil parkerar ni på allmän parkering. På sommaren kan ni gå ner till havet före frukost. Vintertid passar en tur på strandpromenaden, och en grå dag finns grottorna eller museet som alternativ.']
+  } satisfies LocalizedTextList
 };
 
 export const nerjaLocationHubContent: {
@@ -224,13 +242,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Your Nerja base',
-        title: 'From guest to host in Nerja',
-        paragraphs: [
-          'For years we were guests in this apartment ourselves before we bought it. The walk to the Balcón was never an item on a programme, but a habit after dinner.',
-          'The apartment is on the fifth floor with a lift, at the back and therefore quiet, with a balcony and a side view of the sea. Before the lift there are ten steps, there is no private parking; in return the car simply stays parked during the day.',
-          'In summer you swim before breakfast and eat at nine. In winter the promenade is yours, and on a grey day the cave and the museum are open.',
-          'Address: Calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.en,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.en, 'Address: Calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m to Torrecilla beach',
           '500 m to the Balcón de Europa',
@@ -364,13 +377,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Eure Basis in Nerja',
-        title: 'Vom Gast zum Gastgeber in Nerja',
-        paragraphs: [
-          'Wir waren jahrelang selbst Gäste in dieser Wohnung, bevor wir sie gekauft haben. Der Weg zum Balcón war nie ein Programmpunkt, sondern eine Gewohnheit nach dem Essen.',
-          'Die Wohnung liegt im fünften Stock mit Aufzug, nach hinten raus und deshalb ruhig, mit Balkon und seitlichem Meerblick. Vor dem Aufzug sind es zehn Stufen, einen eigenen Parkplatz gibt es nicht; dafür bleibt das Auto tagsüber einfach stehen.',
-          'Im Sommer geht ihr vor dem Frühstück ins Meer und esst um neun. Im Winter gehört euch die Promenade, und an einem grauen Tag sind Höhle und Museum offen.',
-          'Adresse: Calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.de,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.de, 'Adresse: Calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m zum Strand Torrecilla',
           '500 m zum Balcón de Europa',
@@ -504,13 +512,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Vuestra base en Nerja',
-        title: 'De huéspedes a anfitriones en Nerja',
-        paragraphs: [
-          'Durante años fuimos nosotros los huéspedes de este apartamento antes de comprarlo. El paseo al Balcón nunca fue un punto del programa, sino una costumbre después de cenar.',
-          'El apartamento está en un quinto con ascensor, en la parte trasera y por eso tranquilo, con balcón y vistas laterales al mar. Antes del ascensor hay diez escalones, no hay aparcamiento propio; a cambio, el coche se queda aparcado durante el día.',
-          'En verano os bañáis antes del desayuno y cenáis a las nueve. En invierno el paseo es vuestro, y en un día gris la cueva y el museo están abiertos.',
-          'Dirección: calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.es,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.es, 'Dirección: calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m a la playa de Torrecilla',
           '500 m al Balcón de Europa',
@@ -644,13 +647,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Jullie uitvalsbasis in Nerja',
-        title: 'Van gast naar gastheer in Nerja',
-        paragraphs: [
-          'Jarenlang waren we zelf gast in dit appartement voordat we het kochten. De wandeling naar de Balcón was nooit een programmapunt, maar een gewoonte na het eten.',
-          'Het appartement ligt op de vijfde verdieping met lift, aan de achterkant en daarom rustig, met balkon en zijdelings zeezicht. Voor de lift zijn er tien treden, een eigen parkeerplaats is er niet; daarvoor blijft de auto overdag gewoon staan.',
-          'In de zomer ga je voor het ontbijt de zee in en eet je om negen uur. In de winter is de promenade van jullie, en op een grijze dag zijn grot en museum open.',
-          'Adres: Calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.nl,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.nl, 'Adres: Calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m naar het strand Torrecilla',
           '500 m naar de Balcón de Europa',
@@ -784,13 +782,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Er bas i Nerja',
-        title: 'Från gäst till värd i Nerja',
-        paragraphs: [
-          'I flera år var vi själva gäster i den här lägenheten innan vi köpte den. Promenaden till Balcón var aldrig en programpunkt utan en vana efter maten.',
-          'Lägenheten ligger på femte våningen med hiss, mot baksidan och därför stilla, med balkong och havsutsikt åt sidan. Före hissen är det tio trappsteg, egen parkering finns inte; i gengäld står bilen bara kvar under dagen.',
-          'På sommaren badar ni före frukost och äter vid nio. På vintern är strandpromenaden er, och en grå dag har grottan och museet öppet.',
-          'Adress: Calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.sv,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.sv, 'Adress: Calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m till stranden Torrecilla',
           '500 m till Balcón de Europa',
@@ -835,8 +828,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja is flat and compact; the difference is proximity: to the beach, to the tapas, to the quiet.']
     },
     amara: {
-      eyebrow: 'Our apartment',
-      title: 'AMARA Playa: fifth floor, sea view, 200 metres to the beach'
+      eyebrow: 'Our apartment'
     },
     seasons: {
       eyebrow: 'Seasons',
@@ -881,8 +873,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja ist eben und kompakt, den Unterschied macht die Nähe: zum Strand, zu den Tapas, zur Ruhe.']
     },
     amara: {
-      eyebrow: 'Unsere Wohnung',
-      title: 'AMARA Playa: fünfter Stock, Meerblick, 200 Meter zum Strand'
+      eyebrow: 'Unsere Wohnung'
     },
     seasons: {
       eyebrow: 'Jahreszeiten',
@@ -927,8 +918,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja es llana y compacta; la diferencia está en la cercanía: a la playa, a las tapas, a la tranquilidad.']
     },
     amara: {
-      eyebrow: 'Nuestro apartamento',
-      title: 'AMARA Playa: quinta planta, vistas al mar, 200 metros a la playa'
+      eyebrow: 'Nuestro apartamento'
     },
     seasons: {
       eyebrow: 'Estaciones',
@@ -973,8 +963,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja is vlak en compact, het verschil zit in de nabijheid: van het strand, van de tapas, van de rust.']
     },
     amara: {
-      eyebrow: 'Ons appartement',
-      title: 'AMARA Playa: vijfde verdieping, zeezicht, 200 meter naar het strand'
+      eyebrow: 'Ons appartement'
     },
     seasons: {
       eyebrow: 'Seizoenen',
@@ -1019,8 +1008,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja är platt och kompakt, skillnaden ligger i närheten: till stranden, till tapasen, till lugnet.']
     },
     amara: {
-      eyebrow: 'Vår lägenhet',
-      title: 'AMARA Playa: femte våningen, havsutsikt, 200 meter till stranden'
+      eyebrow: 'Vår lägenhet'
     },
     seasons: {
       eyebrow: 'Årstider',
@@ -1046,7 +1034,7 @@ const nerjaLocationPeopleFirstCopy = {
   hero: NerjaLocationHubLocale['hero'];
   orientation: Pick<NerjaLocationHubLocale['orientation'], 'eyebrow' | 'title' | 'paragraphs'>;
   areas: Pick<NerjaLocationHubLocale['areas'], 'eyebrow' | 'title' | 'paragraphs'>;
-  amara: Pick<NerjaLocationHubLocale['amara'], 'eyebrow' | 'title'>;
+  amara: Pick<NerjaLocationHubLocale['amara'], 'eyebrow'>;
   seasons: NerjaLocationHubLocale['seasons'];
   experience: Pick<NerjaLocationHubLocale['experience'], 'eyebrow' | 'title' | 'paragraphs' | 'links'>;
 }>;
