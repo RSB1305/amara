@@ -33,32 +33,44 @@ export const weddingAnniversarySeo: AmaraAuthoringSeo = {
 
 export const weddingAnniversaryContent = {
   hero: {
-    kicker: l('WEDDING ANNIVERSARY IN ANDALUSIA', 'HOCHZEITSTAG IN ANDALUSIEN', 'ANIVERSARIO DE BODA EN ANDALUCÍA', 'HUWELIJKSVERJAARDAG IN ANDALUSIË', 'BRÖLLOPSDAG I ANDALUSIEN'),
-    title: l('A few special days for the two of you', 'Ein paar besondere Tage für euch zwei', 'Unos días especiales para vosotros dos', 'Een paar bijzondere dagen voor jullie samen', 'Några speciella dagar för er två'),
+    kicker: l('FRIGILIANA · NERJA · TARIFA', 'FRIGILIANA · NERJA · TARIFA', 'FRIGILIANA · NERJA · TARIFA', 'FRIGILIANA · NERJA · TARIFA', 'FRIGILIANA · NERJA · TARIFA'),
+    title: l(
+      'Wedding anniversary in Andalusia',
+      'Hochzeitstag in Andalusien',
+      'Aniversario de boda en Andalucía',
+      'Huwelijksverjaardag in Andalusië',
+      'Bröllopsdag i Andalusien'
+    ),
     lead: l(
-      'A few days just for you: a terrace, a good dinner, a place you both like being.',
-      'Ein paar Tage nur für euch: eine Terrasse, ein gutes Abendessen, ein Ort, an dem ihr beide gern seid.',
-      'Unos días solo para vosotros: una terraza, una buena cena, un lugar en el que os gusta estar a los dos.',
-      'Een paar dagen alleen voor jullie: een terras, een goed diner, een plek waar jullie allebei graag zijn.',
-      'Några dagar bara för er: en terrass, en god middag, en plats där ni båda gärna är.'
+      'A few special days just for you.',
+      'Ein paar besondere Tage nur für euch.',
+      'Unos días especiales solo para vosotros.',
+      'Een paar bijzondere dagen alleen voor jullie.',
+      'Några speciella dagar bara för er.'
     ),
     paragraphs: lp(
-      ['AMARA has six stays in Frigiliana, Nerja and Tarifa. Depending on the hideaway, you can have a generous bathroom, a double shower, a 180 or 200 centimetre-wide bed, a private terrace with a hammock, quiet or views towards the sea. No single stay has everything. A terrace in Frigiliana, the beach within easy walking distance in Nerja or more room with an Atlantic view in Tarifa can shape these days in very different ways. We look after every stay ourselves and will tell you honestly which one has the details that matter to you.'],
-      ['AMARA hat sechs Unterkünfte in Frigiliana, Nerja und Tarifa. Je nach Hideaway bekommt ihr ein großzügiges Bad, eine Doppeldusche, ein 180 oder 200 Zentimeter breites Bett, eine private Terrasse mit Hängematte, Ruhe oder Aussicht bis zum Meer. Keine Unterkunft hat alles. Eine Terrasse in Frigiliana, der Strand zu Fuß in Nerja oder mehr Raum mit Atlantikblick geben diesen Tagen jeweils einen ganz eigenen Charakter. Wir betreuen jede Unterkunft selbst und sagen euch ehrlich, wo ihr die Details findet, die euch wichtig sind.'],
-      ['AMARA reúne seis alojamientos en Frigiliana, Nerja y Tarifa. Según el refugio, tendréis un baño amplio, ducha doble, una cama de 180 o 200 centímetros de ancho, terraza privada con hamaca, tranquilidad o vistas hacia el mar. Ningún alojamiento lo tiene todo. Una terraza en Frigiliana, la playa a pie en Nerja o más espacio con vistas al Atlántico dan un carácter distinto a esos días. Cuidamos personalmente cada alojamiento y os diremos con sinceridad cuál tiene los detalles que más os importan.'],
-      ['AMARA heeft zes verblijven in Frigiliana, Nerja en Tarifa. Afhankelijk van de hideaway krijgen jullie een ruime badkamer, dubbele douche, een bed van 180 of 200 centimeter breed, een privéterras met hangmat, rust of uitzicht richting zee. Geen enkel verblijf heeft alles. Een terras in Frigiliana, het strand op loopafstand in Nerja of meer ruimte met uitzicht op de Atlantische Oceaan geven deze dagen elk een ander karakter. We beheren elk verblijf zelf en zeggen eerlijk waar jullie de details vinden die belangrijk zijn.'],
-      ['AMARA har sex boenden i Frigiliana, Nerja och Tarifa. Beroende på hideaway får ni ett rymligt badrum, dubbeldusch, en 180 eller 200 centimeter bred säng, privat terrass med hängmatta, lugn eller utsikt mot havet. Inget boende har allt. En terrass i Frigiliana, gångavstånd till stranden i Nerja eller mer utrymme med utsikt över Atlanten ger dagarna helt olika karaktär. Vi tar hand om varje boende själva och berättar ärligt var ni hittar detaljerna som betyder mest för er.']
+      ['Sleep in, linger over breakfast, walk through the old town or watch the sun set over the Atlantic. A place you both love and a few days with time for each other may be just what you want for your anniversary.', 'We have six individual stays for that kind of break in Frigiliana, Nerja and Tarifa.'],
+      ['Gemeinsam ausschlafen, ausgiebig frühstücken, durch die Altstadt spazieren oder den Sonnenuntergang über dem Atlantik genießen. Vielleicht ist ein schöner Ort mit viel Zeit füreinander genau das, was ihr euch zu eurem Hochzeitstag wünscht.', 'Bei AMARA findet ihr sechs individuelle Unterkünfte für eine solche Auszeit in Frigiliana, Nerja und Tarifa.'],
+      ['Dormid sin prisas, alargad el desayuno, pasead por el casco antiguo o ved ponerse el sol sobre el Atlántico. Quizá, para vuestro aniversario, os apetezca pasar unos días en un lugar que os guste, con tiempo para los dos.', 'En AMARA tenemos seis alojamientos distintos para esa escapada en Frigiliana, Nerja y Tarifa.'],
+      ['Samen uitslapen, uitgebreid ontbijten, door de oude stad wandelen of de zon zien ondergaan boven de Atlantische Oceaan. Misschien is een fijne plek met veel tijd voor elkaar wel precies wat jullie je wensen voor jullie huwelijksverjaardag.', 'Bij AMARA vinden jullie zes verschillende verblijven voor zo’n vakantie in Frigiliana, Nerja en Tarifa.'],
+      ['Sov ut tillsammans, ät långfrukost, strosa i gamla stan eller se solen gå ner över Atlanten. Kanske är en plats ni båda tycker om och några dagar med tid för varandra precis vad ni önskar er på bröllopsdagen.', 'Hos AMARA finns sex individuella boenden för en sådan paus i Frigiliana, Nerja och Tarifa.']
     ),
     cta: l('See which stay fits', 'Schaut, welche Unterkunft passt', 'Ver qué alojamiento encaja', 'Bekijk welk verblijf past', 'Se vilket boende som passar'),
   },
   choice: {
-    title: l('Make the stay the celebration', 'Macht den Aufenthalt selbst zum Fest', 'Que la estancia sea la celebración', 'Laat het verblijf zelf de viering zijn', 'Låt vistelsen vara firandet'),
+    title: l(
+      'An anniversary at your own pace',
+      'Euer Hochzeitstag in eurem Tempo',
+      'Vuestro aniversario a vuestro ritmo',
+      'Jullie huwelijksverjaardag in jullie eigen tempo',
+      'Er bröllopsdag i er egen takt'
+    ),
     paragraphs: lp(
-      ['Sleep in, have breakfast outside and walk out for dinner when you feel like it. A private terrace, a generous shower or a wide view often does more for time together than a pre-arranged programme.', 'We keep it simple: send us your dates and ask if a detail matters. We will tell you exactly which hideaway has it.'],
-      ['Ausschlafen, draußen frühstücken und am Abend spontan essen gehen: Eine private Terrasse, eine großzügige Dusche oder ein weiter Blick tun für die gemeinsame Zeit oft mehr als ein vorgefertigtes Programm.', 'Wir halten es einfach: Schickt uns eure Reisedaten und fragt nach, wenn euch ein Detail wichtig ist. Wir sagen euch genau, in welchem Hideaway ihr es findet.'],
-      ['Dormir sin prisa, desayunar fuera y salir a cenar cuando os apetezca: una terraza privada, una ducha amplia o unas vistas abiertas suelen aportar más al tiempo juntos que un programa preparado.', 'Lo hacemos sencillo: enviadnos las fechas y preguntad si algún detalle os importa. Os diremos exactamente qué refugio lo tiene.'],
-      ['Uitslapen, buiten ontbijten en spontaan uit eten gaan: een privéterras, een ruime douche of een weids uitzicht doet vaak meer voor jullie tijd samen dan een vooraf bedacht programma.', 'We houden het eenvoudig: stuur ons jullie data en vraag het als een detail belangrijk is. We zeggen precies in welke hideaway jullie het vinden.'],
-      ['Sov länge, ät frukost ute och gå ut på middag när ni känner för det. En privat terrass, en rymlig dusch eller vid utsikt gör ofta mer för tiden tillsammans än ett färdigt program.', 'Vi håller det enkelt: skicka era datum och fråga om en detalj är viktig. Vi säger exakt vilket hideaway som har den.']
+      ['Book a table for two or see which tapas bar looks inviting when you’re out in the evening. A walk through the white lanes or along the water makes a good afternoon together, even outside the summer months.', 'When the days are cooler, find somewhere cosy to come back to. The stay options below show you where to find a terrace for the two of you, a big bed or a place by the fire.'],
+      ['Reserviert einen Tisch für zwei oder schaut abends, welche Tapas-Bar euch gefällt. Ein Spaziergang durch die weißen Gassen oder am Wasser ist auch außerhalb der Hauptsaison ein schöner gemeinsamer Nachmittag.', 'An kühleren Tagen ist es schön, in eine gemütliche Unterkunft zurückzukommen. In der Auswahl seht ihr, wo euch eine private Terrasse, ein großes Bett oder ein Platz am Feuer erwartet.'],
+      ['Reservad una mesa para dos o elegid el bar de tapas que más os apetezca al salir por la noche. Pasear entre las calles blancas o junto al agua es una buena forma de pasar la tarde juntos también fuera del verano.', 'Cuando refresca, da gusto volver a un alojamiento acogedor. En la selección podéis ver dónde os esperan una terraza privada, una cama grande o un rincón junto al fuego.'],
+      ['Reserveer een tafel voor twee of kijk ’s avonds welke tapasbar jullie aanspreekt. Wandelen door de witte straatjes of langs het water is ook buiten de zomer een fijne manier om samen de middag door te brengen.', 'Als het wat frisser is, komen jullie graag terug in een knus verblijf. In de keuze hieronder zien jullie waar een privéterras, een groot bed of een plek bij het vuur op jullie wacht.'],
+      ['Boka ett bord för två eller se vilken tapasbar som lockar när ni går ut på kvällen. En promenad genom de vita gränderna eller längs vattnet är en fin eftermiddag tillsammans även utanför sommaren.', 'När det är svalare är det skönt att komma hem till ett ombonat boende. I urvalet nedan ser ni var det finns en egen terrass, en stor säng eller en plats vid brasan.']
     ),
   },
   stayOptions: honeymoonContent.stayOptions,
