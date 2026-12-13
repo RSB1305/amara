@@ -53,7 +53,10 @@ const moduleAttributes = getAmaraContentModuleAttributes({
 
 <div
   {...moduleAttributes}
-  class="am-apartment-card am-apartment-card--hover"
+  class:list={[
+    'am-apartment-card am-apartment-card--hover',
+    Astro.slots.has('details') && 'am-apartment-card--with-details'
+  ]}
   hidden={hidden}
   data-am-stay-result={dataStay}
   data-am-stay-destination={dataDestination}
@@ -82,7 +85,9 @@ const moduleAttributes = getAmaraContentModuleAttributes({
   <div class="am-apartment-card__body">
     <small class="am-apartment-card__meta am-text-caption text-on-surface-variant">{meta}</small>
     <h3 class="am-apartment-card__title am-text-subtitle text-on-surface">{title}</h3>
+    <slot name="tagline" />
     <p class="am-apartment-card__description am-text-body text-on-surface-variant"><InlineEmphasis text={description} /></p>
+    <slot name="details" />
     {dataStay && (
       <>
         <p class="am-apartment-card__stay-summary am-text-caption text-on-surface-variant" hidden data-am-stay-result-summary></p>
@@ -160,6 +165,10 @@ const moduleAttributes = getAmaraContentModuleAttributes({
     margin: 0;
   }
 
+  .am-apartment-card--with-details .am-apartment-card__description {
+    flex: none;
+  }
+
   .am-apartment-card__cta-wrap {
     margin-top: auto;
     padding-top: 0.75rem;
@@ -182,6 +191,10 @@ const moduleAttributes = getAmaraContentModuleAttributes({
   @media (min-width: 768px) {
     .am-apartment-card__title {
       min-height: 2.3em;
+    }
+
+    .am-apartment-card--with-details .am-apartment-card__title {
+      min-height: 0;
     }
   }
 
