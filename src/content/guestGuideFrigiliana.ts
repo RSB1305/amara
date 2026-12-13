@@ -22,11 +22,11 @@ const PERSONAL_RECOMMENDATIONS_MENU_TITLE: LocalizedText = {
 };
 
 const PERSONAL_RECOMMENDATIONS_MENU_SUBTITLE: LocalizedText = {
-  en: 'Breakfast · Restaurants · Beaches · Day trips',
-  de: 'Frühstück · Restaurants · Strände · Ausflüge',
-  es: 'Desayunos · Restaurantes · Playas · Excursiones',
-  nl: 'Ontbijt · Restaurants · Stranden · Dagtrips',
-  sv: 'Frukost · Restauranger · Stränder · Utflykter'
+  en: 'Breakfast · Restaurants · Old town walks · Beaches',
+  de: 'Frühstück · Restaurants · Altstadtspaziergänge · Strände',
+  es: 'Desayunos · Restaurantes · Paseos por el casco antiguo · Playas',
+  nl: 'Ontbijt · Restaurants · Wandelingen door de oude stad · Stranden',
+  sv: 'Frukost · Restauranger · Promenader i gamla stan · Stränder'
 };
 
 const STAY_ESSENTIALS_SUBTITLE: LocalizedText = {
@@ -910,11 +910,11 @@ const frigilianaFarahHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Frigiliana'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Frigiliana with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Frigiliana mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Frigiliana con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en van Frigiliana te genieten.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Frigiliana med lätthet.'
+    en: 'We’re glad you’re here. From Farah you step straight out into the whitewashed lanes of Frigiliana’s old town.',
+    de: 'Schön, dass ihr da seid. Von Farah tretet ihr direkt in die weißen Gassen von Frigilianas Altstadt.',
+    es: 'Nos alegra que estéis aquí. Al salir de Farah estáis en las calles blancas del casco antiguo de Frigiliana.',
+    nl: 'Fijn dat jullie er zijn. Vanuit Farah stappen jullie zo de witte straatjes van het oude Frigiliana in.',
+    sv: 'Vad roligt att ni är här. Från Farah kliver ni rakt ut bland de vitkalkade gränderna i Frigilianas gamla stadskärna.'
   },
   menuLinks: [
     {
@@ -3681,11 +3681,11 @@ const frigilianaLounisHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Frigiliana'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Frigiliana with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Frigiliana mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Frigiliana con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en van Frigiliana te genieten.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Frigiliana med lätthet.'
+    en: 'We’re glad you’re here. At Lounis you’ll stay within the historic walls of Casa AMARA and can have breakfast on your own terrace.',
+    de: 'Schön, dass ihr da seid. In Lounis wohnt ihr zwischen den alten Mauern von Casa AMARA und könnt auf eurer eigenen Terrasse frühstücken.',
+    es: 'Nos alegra que estéis aquí. En Lounis os alojáis entre los muros históricos de Casa AMARA y podéis desayunar en vuestra propia terraza.',
+    nl: 'Fijn dat jullie er zijn. In Lounis verblijven jullie tussen de oude muren van Casa AMARA en kunnen jullie ontbijten op jullie eigen terras.',
+    sv: 'Vad roligt att ni är här. I Lounis bor ni innanför Casa AMARAs gamla murar och kan äta frukost på er egen terrass.'
   },
   menuLinks: [
     {
@@ -3882,11 +3882,11 @@ const frigilianaZaidHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Frigiliana'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Frigiliana with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Frigiliana mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Frigiliana con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en van Frigiliana te genieten.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Frigiliana med lätthet.'
+    en: 'We’re glad you’re here. From your terrace at Zaid you can look out across the mango and avocado groves towards the sea.',
+    de: 'Schön, dass ihr da seid. Auf eurer Terrasse bei Zaid schaut ihr über die Mango- und Avocadoplantagen bis zum Meer.',
+    es: 'Nos alegra que estéis aquí. Desde vuestra terraza en Zaid podéis ver las plantaciones de mango y aguacate y, al fondo, el mar.',
+    nl: 'Fijn dat jullie er zijn. Vanaf jullie terras bij Zaid kijken jullie over de mango- en avocadoplantages uit tot aan zee.',
+    sv: 'Vad roligt att ni är här. Från er terrass på Zaid ser ni ut över mango- och avokadoodlingarna ända till havet.'
   },
   menuLinks: [
     {
@@ -4077,11 +4077,11 @@ const frigilianaMahaHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Frigiliana'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Frigiliana with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Frigiliana mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Frigiliana con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en Frigiliana ontspannen te beleven.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Frigiliana med lätthet.'
+    en: 'We’re glad you’re here. On Maha’s rooftop terrace you can have breakfast together and cook outdoors in the evening.',
+    de: 'Schön, dass ihr da seid. Auf Mahas Dachterrasse könnt ihr zusammen frühstücken und abends draußen kochen.',
+    es: 'Nos alegra que estéis aquí. En la azotea de Maha podéis desayunar juntos y cocinar al aire libre por la noche.',
+    nl: 'Fijn dat jullie er zijn. Op het dakterras van Maha kunnen jullie samen ontbijten en ’s avonds buiten koken.',
+    sv: 'Vad roligt att ni är här. På Mahas takterrass kan ni äta frukost tillsammans och laga middag utomhus.'
   },
   menuLinks: [
     {
@@ -4272,11 +4272,11 @@ const nerjaPlayaHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Nerja'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Nerja with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Nerja mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Nerja con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en Nerja ontspannen te beleven.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Nerja med lätthet.'
+    en: 'We’re glad you’re here. From Playa you can walk to the sea and into Nerja’s old town.',
+    de: 'Schön, dass ihr da seid. Von Playa kommt ihr zu Fuß ans Meer und in Nerjas Altstadt.',
+    es: 'Nos alegra que estéis aquí. Desde Playa podéis ir andando al mar y al casco antiguo de Nerja.',
+    nl: 'Fijn dat jullie er zijn. Vanuit Playa lopen jullie zo naar zee en naar de oude stad van Nerja.',
+    sv: 'Vad roligt att ni är här. Från Playa kan ni promenera till havet och till Nerjas gamla stadskärna.'
   },
   menuLinks: [
     {
@@ -4296,7 +4296,13 @@ const nerjaPlayaHub: GuestGuideEntry = {
       icon: 'compass',
       targetSlug: 'nerja-guest-recommendations',
       title: PERSONAL_RECOMMENDATIONS_MENU_TITLE,
-      subtitle: PERSONAL_RECOMMENDATIONS_MENU_SUBTITLE
+      subtitle: {
+        en: 'Beaches · Balcón de Europa · Restaurants',
+        de: 'Strände · Balcón de Europa · Restaurants',
+        es: 'Playas · Balcón de Europa · Restaurantes',
+        nl: 'Stranden · Balcón de Europa · Restaurants',
+        sv: 'Stränder · Balcón de Europa · Restauranger'
+      }
     }
   ],
   closingParagraphs: [

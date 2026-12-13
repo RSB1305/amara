@@ -222,11 +222,11 @@ const tarifaFamilySurfHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Tarifa'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Tarifa with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Tarifa mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Tarifa con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en Tarifa ontspannen te beleven.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Tarifa med lätthet.'
+    en: 'We’re glad you’re here. You can see the Atlantic from your balcony, and Los Lances is a lovely place for a sunset walk.',
+    de: 'Schön, dass ihr da seid. Von eurem Balkon seht ihr den Atlantik. Zum Sonnenuntergang lohnt sich ein Spaziergang an Los Lances.',
+    es: 'Nos alegra que estéis aquí. Desde vuestro balcón se ve el Atlántico, y la playa de Los Lances invita a pasear al atardecer.',
+    nl: 'Fijn dat jullie er zijn. Vanaf jullie balkon zien jullie de Atlantische Oceaan. Bij zonsondergang is Los Lances een fijne plek voor een wandeling.',
+    sv: 'Vad roligt att ni är här. Från er balkong ser ni Atlanten, och på Los Lances är det fint att promenera i solnedgången.'
   },
   menuLinks: [
     {
@@ -259,11 +259,11 @@ const tarifaFamilySurfHub: GuestGuideEntry = {
         sv: 'AMARA Experience'
       },
       subtitle: {
-        en: 'Kitesurfing · Food & drinks · Beaches · Activities',
-        de: 'Kitesurfen · Essen & Trinken · Strände · Aktivitäten',
-        es: 'Kitesurf · Comer y beber · Playas · Actividades',
-        nl: 'Kitesurfen · Eten & drinken · Stranden · Activiteiten',
-        sv: 'Kitesurfing · Mat & dryck · Stränder · Aktiviteter'
+        en: 'Los Lances · Kitesurfing · Food & drinks',
+        de: 'Los Lances · Kitesurfen · Essen & Trinken',
+        es: 'Los Lances · Kitesurf · Comer y beber',
+        nl: 'Los Lances · Kitesurfen · Eten & drinken',
+        sv: 'Los Lances · Kitesurfing · Mat & dryck'
       }
     }
   ],

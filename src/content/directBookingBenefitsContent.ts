@@ -169,17 +169,11 @@ export const directBookingBenefitsCopy = {
   hero: {
 
     subtitle: {
-
-      en: 'Book with us',
-
-      de: 'Direkt bei uns',
-
-      es: 'Reservad con nosotros',
-
-      nl: 'Boek bij ons',
-
-      sv: 'Boka hos oss'
-
+      en: 'Personal help from the start',
+      de: 'Von Anfang an persönlich betreut',
+      es: 'Atención personal desde el principio',
+      nl: 'Persoonlijk contact vanaf het begin',
+      sv: 'Personlig hjälp från början'
     },
 
     title: {
@@ -197,17 +191,11 @@ export const directBookingBenefitsCopy = {
     },
 
     lead: {
-
-      en: 'When you book direct with us, you receive your private AMARA Guest Guide, our lowest available price and practical extras for your stay. Robert is personally involved from the start.',
-
-      de: 'Wenn ihr direkt bei uns bucht, erhaltet ihr euren privaten AMARA Gästeguide, unseren niedrigsten verfügbaren Preis und praktische Extras für euren Aufenthalt. Robert ist von Anfang an persönlich eingebunden.',
-
-      es: 'Al reservar directamente con nosotros recibís vuestra guía privada para huéspedes de AMARA, nuestro precio más bajo disponible y ventajas prácticas para vuestra estancia. Robert participa personalmente desde el principio.',
-
-      nl: 'Wanneer jullie direct bij ons boeken, krijgen jullie een privé AMARA Gastengids, onze laagste beschikbare prijs en praktische extra’s voor jullie verblijf. Robert is vanaf het begin persoonlijk betrokken.',
-
-      sv: 'När ni bokar direkt hos oss får ni en privat AMARA Gästguide, vårt lägsta tillgängliga pris och praktiska fördelar för vistelsen. Robert är personligen med från början.'
-
+      en: 'We know each of our six stays and are happy to help you find the right one for your time away. When you book direct, you’re in touch with Robert from the start and get your private AMARA Guest Guide, our lowest available rate and the extras that come with your stay.',
+      de: 'Wir kennen unsere sechs Unterkünfte persönlich und helfen euch gerne, die passende für eure Auszeit zu finden. Bei einer Direktbuchung habt ihr von Anfang an Kontakt zu Robert. Dazu kommen euer privater AMARA Gästeguide, unser niedrigster verfügbarer Preis und die Extras eurer Unterkunft.',
+      es: 'Conocemos de primera mano los seis alojamientos y os ayudamos a encontrar el que mejor encaje con vuestra escapada. Al reservar directamente, habláis con Robert desde el principio y tenéis vuestra guía privada de AMARA, nuestro precio más bajo disponible y los extras de vuestro alojamiento.',
+      nl: 'We kennen alle zes onze verblijven zelf en helpen jullie graag een fijne plek voor jullie vakantie te vinden. Boeken jullie rechtstreeks, dan hebben jullie vanaf het begin contact met Robert en krijgen jullie de privé-AMARA-gastengids, ons laagste beschikbare tarief en de extra’s die bij jullie verblijf horen.',
+      sv: 'Vi känner alla våra sex boenden och hjälper er gärna att hitta ett som passar er. När ni bokar direkt har ni kontakt med Robert från början och får er privata AMARA-gästguide, vårt lägsta tillgängliga pris och de förmåner som hör till ert boende.'
     },
 
     supportText: {

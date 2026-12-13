@@ -72,25 +72,18 @@ const content = {
     "AMARA Gästguide",
   ),
   subtitle: text(
-    "The addresses we give our friends.",
-    "Die Adressen, die wir Freunden geben.",
-    "Las direcciones que damos a nuestros amigos.",
-    "De adressen die we onze vrienden geven.",
-    "Adresserna vi ger våra vänner.",
+    'More time for your holiday.',
+    'Mehr Zeit für euren Urlaub.',
+    'Más tiempo para vuestras vacaciones.',
+    'Meer tijd voor jullie vakantie.',
+    'Mer tid för er semester.'
   ),
   directAnswer: text(
-    "Book directly with us and after confirmation you receive the AMARA Guest Guide: our restaurants, beaches and walks in Frigiliana, Nerja and Tarifa, with phone number, directions and what we experienced there ourselves. Plus everything about the house, from the wifi to the coffee machine.",
-    "Wer direkt bei uns bucht, bekommt nach der Bestätigung den AMARA Gästeguide: unsere Restaurants, Strände und Wege in Frigiliana, Nerja und Tarifa, mit Telefonnummer, Anfahrt und dem, was wir dort selbst erlebt haben. Dazu alles zum Haus, vom WLAN bis zur Kaffeemaschine.",
-    "Quien reserva directamente con nosotros recibe tras la confirmación la Guía de huéspedes AMARA: nuestros restaurantes, playas y caminos en Frigiliana, Nerja y Tarifa, con teléfono, cómo llegar y lo que hemos vivido allí. Además, todo sobre la casa, del wifi a la cafetera.",
-    "Wie rechtstreeks bij ons boekt, krijgt na de bevestiging de AMARA gastengids: onze restaurants, stranden en wandelingen in Frigiliana, Nerja en Tarifa, met telefoonnummer, route en wat we er zelf hebben beleefd. Plus alles over het huis, van de wifi tot het koffiezetapparaat.",
-    "Den som bokar direkt hos oss får efter bekräftelsen AMARA gästguide: våra restauranger, stränder och promenader i Frigiliana, Nerja och Tarifa, med telefonnummer, vägbeskrivning och det vi själva upplevt där. Dessutom allt om huset, från wifi till kaffemaskin.",
-  ),
-  heroAccent: text(
-    "Less searching, more holiday.",
-    "Weniger suchen, mehr Urlaub.",
-    "Menos buscar, más vacaciones.",
-    "Minder zoeken, meer vakantie.",
-    "Mindre letande, mer semester.",
+    'Where’s a good place for dinner tonight? Which beach suits the weather, and where could you go for a walk or a day out together? In the AMARA Guest Guide you’ll find our personal tips for Frigiliana, Nerja and Tarifa, plus the essentials for your stay, from Wi-Fi to the coffee machine. Book directly and you’ll receive the guide once your booking is confirmed.',
+    'Wo könnt ihr heute Abend schön essen? Welcher Strand passt zum Wetter und wo lohnt sich ein Spaziergang oder ein Ausflug zu zweit? Im AMARA Gästeguide findet ihr unsere persönlichen Tipps für Frigiliana, Nerja und Tarifa und praktische Infos zu eurer Unterkunft, vom WLAN bis zur Kaffeemaschine. Bei einer Direktbuchung erhaltet ihr den Gästeguide nach der Bestätigung.',
+    '¿Dónde os apetece cenar esta noche? ¿Qué playa os conviene según el tiempo y por dónde podéis dar un paseo o hacer una excursión en pareja? En la guía para huéspedes de AMARA encontraréis nuestras recomendaciones para Frigiliana, Nerja y Tarifa y lo esencial sobre vuestro alojamiento, del wifi a la cafetera. Si reserváis directamente, recibiréis la guía una vez confirmada la reserva.',
+    'Waar kunnen jullie vanavond lekker eten? Welk strand past bij het weer en waar kunnen jullie samen wandelen of een dag op pad? In de AMARA Gastengids vinden jullie onze persoonlijke tips voor Frigiliana, Nerja en Tarifa en praktische informatie over jullie verblijf, van wifi tot koffiezetapparaat. Als jullie rechtstreeks boeken, ontvangen jullie de gids zodra de boeking is bevestigd.',
+    'Var äter ni gott i kväll? Vilken strand passar vädret, och vart kan ni gå på promenad eller göra en utflykt tillsammans? I AMARAs gästguide hittar ni våra personliga tips för Frigiliana, Nerja och Tarifa och det ni behöver veta om boendet, från wifi till kaffemaskinen. När ni bokar direkt får ni guiden så snart bokningen är bekräftad.'
   ),
   promiseEyebrow: text(
     "What is inside",

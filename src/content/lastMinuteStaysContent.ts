@@ -53,21 +53,33 @@ export const lastMinuteStaysSeo: AmaraAuthoringSeo = {
 export const lastMinuteStaysCopy = {
   hero: {
     breadcrumb: l('Last Minute', 'Last Minute', 'Última hora', 'Last minute', 'Sista minuten'),
-    eyebrow: l('Free at short notice', 'Kurzfristig frei', 'Libre a corto plazo', 'Op korte termijn vrij', 'Ledigt med kort varsel'),
-    title: l('Sometimes the right stay opens up at just the right moment', 'Manchmal wird genau im richtigen Moment etwas frei', 'A veces, el alojamiento adecuado queda disponible en el momento justo', 'Soms komt het juiste verblijf precies op het juiste moment beschikbaar', 'Ibland blir rätt boende tillgängligt i precis rätt ögonblick'),
+    eyebrow: l(
+      'A few spontaneous days away',
+      'Spontan ein paar schöne Tage',
+      'Unos días de escapada improvisada',
+      'Spontaan een paar fijne dagen weg',
+      'Några fina dagar med kort varsel'
+    ),
+    title: l(
+      'Last minute in Andalusia',
+      'Last Minute in Andalusien',
+      'Última hora en Andalucía',
+      'Last minute in Andalusië',
+      'Sista minuten i Andalusien'
+    ),
     lead: l(
-      'Plans change, for our guests too. Then an apartment is free in the next three weeks that otherwise would not be. Here you see which.',
-      'Pläne ändern sich, auch bei unseren Gästen. Dann ist in den nächsten drei Wochen eine Wohnung frei, die es sonst nicht wäre. Hier seht ihr, welche.',
-      'Los planes cambian, también los de nuestros huéspedes. Entonces queda libre en las próximas tres semanas un apartamento que de otro modo no lo estaría. Aquí veis cuál.',
-      'Plannen veranderen, ook bij onze gasten. Dan is er de komende drie weken een appartement vrij dat anders bezet zou zijn. Hier zien jullie welk.',
-      'Planer ändras, även för våra gäster. Då blir en lägenhet ledig de närmaste tre veckorna som annars inte skulle vara det. Här ser ni vilken.'
+      'If you have time for a getaway together, see what’s available over the next three weeks in Frigiliana, Nerja and Tarifa.',
+      'Wenn ihr kurzfristig Zeit für eine gemeinsame Auszeit habt, findet ihr hier freie Aufenthalte in den nächsten drei Wochen in Frigiliana, Nerja und Tarifa.',
+      'Si os apetece una escapada juntos con poca antelación, aquí podéis ver las estancias disponibles durante las próximas tres semanas en Frigiliana, Nerja y Tarifa.',
+      'Hebben jullie binnenkort tijd om er samen uit te gaan? Hier zien jullie welke verblijven de komende drie weken vrij zijn in Frigiliana, Nerja en Tarifa.',
+      'Har ni tid för några dagar tillsammans med kort varsel? Här ser ni vad som är ledigt de närmaste tre veckorna i Frigiliana, Nerja och Tarifa.'
     ),
     support: l(
-      'The page queries our calendar when it opens; nights and price are as of now.',
-      'Die Seite fragt beim Öffnen unseren Kalender ab; Nächte und Preis sind die von jetzt.',
-      'La página consulta nuestro calendario al abrirse; noches y precio son los de ahora mismo.',
-      'De pagina raadpleegt bij het openen onze kalender; nachten en prijs zijn die van nu.',
-      'Sidan frågar vår kalender när den öppnas; nätter och pris är de som gäller nu.'
+      'We check the booking calendar when you open this page and show the available nights and their total prices.',
+      'Beim Öffnen laden wir die verfügbaren Nächte und ihre Gesamtpreise aus unserem Buchungskalender.',
+      'Al abrir la página, consultamos el calendario de reservas y mostramos las noches disponibles con sus precios totales.',
+      'Bij het openen van deze pagina halen we de beschikbare nachten en de bijbehorende totaalprijzen op uit onze boekingskalender.',
+      'När ni öppnar sidan hämtar vi lediga nätter och deras totalpriser från vår bokningskalender.'
     )
   },
   live: {
