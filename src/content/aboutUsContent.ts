@@ -98,31 +98,31 @@ export const aboutUsContent: AboutUsContent = {
     languages: {
       en: {
         title: 'About AMARA: Romantic Hideaways in Andalusia',
-        description: 'Discover AMARA — special places for shared time as a couple, shaped by clear standards and people who take responsibility.',
+        description: 'Six places to stay in Frigiliana, Nerja and Tarifa. Meet the people who look after your stay and find out how AMARA began.',
         robots: 'index, follow',
         canonical: 'auto'
       },
       de: {
         title: 'Über AMARA: Romantic Hideaways in Andalusien',
-        description: 'Entdeckt AMARA — besondere Orte für gemeinsame Zeit zu zweit, geprägt von klaren Standards und Menschen, die Verantwortung übernehmen.',
+        description: 'Sechs Unterkünfte in Frigiliana, Nerja und Tarifa. Lernt die Geschichte von AMARA und die Menschen kennen, die euch während eures Aufenthalts betreuen.',
         robots: 'index, follow',
         canonical: 'auto'
       },
       es: {
         title: 'Sobre AMARA: refugios románticos en Andalucía',
-        description: 'Descubrid AMARA: lugares especiales para compartir tiempo en pareja, con estándares claros y personas que asumen la responsabilidad.',
+        description: 'Seis alojamientos en Frigiliana, Nerja y Tarifa. Conoced la historia de AMARA y a quienes os atienden durante vuestra estancia.',
         robots: 'index, follow',
         canonical: 'auto'
       },
       nl: {
         title: 'Over AMARA: Romantic Hideaways in Andalusië',
-        description: 'Ontdek AMARA: bijzondere plekken voor tijd samen, gevormd door duidelijke standaarden en mensen die verantwoordelijkheid nemen.',
+        description: 'Zes accommodaties in Frigiliana, Nerja en Tarifa. Lees hoe AMARA is ontstaan en maak kennis met de mensen die jullie verblijf verzorgen.',
         robots: 'index, follow',
         canonical: 'auto'
       },
       sv: {
         title: 'Om AMARA: Romantic Hideaways i Andalusien',
-        description: 'Upptäck AMARA: särskilda platser för gemensam tid som par, formade av tydliga standarder och människor som tar ansvar.',
+        description: 'Sex boenden i Frigiliana, Nerja och Tarifa. Läs hur AMARA började och lär känna dem som tar hand om er under vistelsen.',
         robots: 'index, follow',
         canonical: 'auto'
       }
@@ -176,11 +176,11 @@ export const aboutUsContent: AboutUsContent = {
       sv: 'AMARA, Romantic Hideaways'
     },
     lead: {
-      en: 'Six apartments in Frigiliana, Nerja and Tarifa, made for two and looked after by us ourselves.',
-      de: 'Sechs Wohnungen in Frigiliana, Nerja und Tarifa, für zwei gemacht und von uns selbst betreut.',
-      es: 'Seis apartamentos en Frigiliana, Nerja y Tarifa, hechos para dos y atendidos por nosotros mismos.',
-      nl: 'Zes appartementen in Frigiliana, Nerja en Tarifa, gemaakt voor twee en door onszelf verzorgd.',
-      sv: 'Sex lägenheter i Frigiliana, Nerja och Tarifa, gjorda för två och skötta av oss själva.'
+      en: 'Six places to stay in Frigiliana, Nerja and Tarifa, looked after by us and our local partners.',
+      de: 'Sechs Unterkünfte in Frigiliana, Nerja und Tarifa, die wir gemeinsam mit unseren Partnern vor Ort betreuen.',
+      es: 'Seis alojamientos en Frigiliana, Nerja y Tarifa, que cuidamos junto con nuestros colaboradores locales.',
+      nl: 'Zes vakantieverblijven in Frigiliana, Nerja en Tarifa. Samen met onze lokale partners zorgen we dat alles klaarstaat voor jullie.',
+      sv: 'Sex boenden i Frigiliana, Nerja och Tarifa. Vi tar hand om dem tillsammans med våra lokala samarbetspartner.'
     },
     ctaLinks: [
       {
@@ -281,8 +281,8 @@ export const aboutUsContent: AboutUsContent = {
           en: 'Wedding anniversary in Andalusia',
           de: 'Hochzeitstag in Andalusien',
           es: 'Aniversario de boda en Andalucía',
-          nl: 'Huwelijksverjaardag in Andalusië',
-          sv: 'Bröllopsdag i Andalusien'
+          nl: 'Jullie huwelijksverjaardag vieren in Andalusië',
+          sv: 'Fira årsdagen av ert bröllop i Andalusien'
         }
       },
       {
@@ -506,8 +506,13 @@ export const aboutUsContent: AboutUsContent = {
     ]
   },
   sustainability: {
-    title: { en: 'Responsible by design', de: 'Verantwortung gehört dazu', es: 'Responsabilidad en cada decisión', nl: 'Verant\u00ADwoordelijkheid hoort erbij', sv: 'Ansvar är en självklar del' },
-    subtitle: { en: 'Sustainable by choice.', de: 'Nachhaltig aus Überzeugung.', es: 'Sostenible por convicción.', nl: 'Duurzaam uit overtuiging.', sv: 'Hållbart av övertygelse.' },
+    title: {
+      en: 'Energy, water and packaging',
+      de: 'Energie, Wasser und Verpackungen',
+      es: 'Energía, agua y envases',
+      nl: 'Energie, water en verpakkingen',
+      sv: 'Energi, vatten och förpackningar'
+    },
     lead: {
       en: 'When choosing what goes into our apartments, we look for ways to save energy and water and reduce packaging waste.',
       de: 'Bei der Ausstattung achten wir darauf, im Alltag Energie und Wasser zu sparen und Verpackungsmüll zu vermeiden.',
@@ -519,8 +524,6 @@ export const aboutUsContent: AboutUsContent = {
       {
         label: { en: 'Energy', de: 'Energie', es: 'Energía', nl: 'Energie', sv: 'Energi' },
         items: [
-          { en: 'Solar hot water', de: 'Solar erwärmtes Warmwasser', es: 'Agua caliente solar', nl: 'Zonneverwarmd warm water', sv: 'Soluppvärmt varmvatten' },
-          { en: 'Renewable electricity', de: 'Erneuerbarer Strom', es: 'Electricidad renovable', nl: 'Hernieuwbare elektriciteit', sv: 'Förnybar el' },
           { en: 'LED lighting', de: 'LED-Beleuchtung', es: 'Iluminación LED', nl: 'LED-verlichting', sv: 'LED-belysning' },
           { en: 'Efficient appliances', de: 'Effiziente Geräte', es: 'Electrodomésticos eficientes', nl: 'Efficiënte apparaten', sv: 'Effektiva apparater' }
         ]
@@ -530,8 +533,7 @@ export const aboutUsContent: AboutUsContent = {
         items: [
           { en: 'Low-flow showers', de: 'Wassersparende Duschen', es: 'Duchas de bajo caudal', nl: 'Waterbesparende douches', sv: 'Snålspolande duschar' },
           { en: 'Recycling', de: 'Recycling', es: 'Reciclaje', nl: 'Recycling', sv: 'Återvinning' },
-          { en: 'Refillable amenities', de: 'Nachfüllbare Pflegeprodukte', es: 'Amenities recargables', nl: 'Navulbare voorzieningen', sv: 'Påfyllningsbara produkter' },
-          { en: 'Coffee without capsules', de: 'Kaffee ohne Kapseln', es: 'Café sin cápsulas', nl: 'Koffie zonder capsules', sv: 'Kaffe utan kapslar' }
+          { en: 'Toiletries in refillable containers', de: 'Nachfüllbare Pflegeprodukte', es: 'Productos de aseo en envases recargables', nl: 'Verzorgingsproducten in navulbare verpakkingen', sv: 'Hygienprodukter i påfyllningsbara behållare' },
         ]
       }
     ]
@@ -543,8 +545,8 @@ export const aboutUsContent: AboutUsContent = {
         en: 'AMARA is made for two: a honeymoon, an anniversary, a few days off.',
         de: 'AMARA ist für zwei gemacht: Flitterwochen, ein Hochzeitstag, ein paar freie Tage.',
         es: 'AMARA está hecho para dos: una luna de miel, un aniversario, unos días libres.',
-        nl: 'AMARA is gemaakt voor twee: een huwelijksreis, een trouwdag, een paar vrije dagen.',
-        sv: 'AMARA är gjort för två: en smekmånad, en bröllopsdag, några lediga dagar.'
+        nl: 'Bij AMARA kunnen jullie samen op huwelijksreis, jullie huwelijksverjaardag vieren of er een paar dagen tussenuit.',
+        sv: 'Hos AMARA kan ni fira årsdagen av ert bröllop, åka på smekmånad eller ta några lediga dagar tillsammans.'
       },
       {
         en: 'The exception is Tarifa, where two adults with small children also fit.',

@@ -337,7 +337,7 @@ export const tarifaKitesurfWindContent: TarifaKitesurfWindContent = {
         id: 'hour',
         number: '1',
         title: l('Day and hour', 'Tag und Stunde', 'Día y hora', 'Dag en uur', 'Dag och timme'),
-        text: l('Each column is one hour of the model, **not a measurement**. Between two columns the wind can do whatever it likes.', 'Jede Spalte ist eine Stunde des Modells, **nicht eine Messung**. Zwischen zwei Spalten kann der Wind machen, was er will.', 'Cada columna es una hora del modelo, **no una medición**. Entre dos columnas el viento puede hacer lo que quiera.', 'Elke kolom is één uur van het model, **geen meting**. Tussen twee kolommen kan de wind doen wat hij wil.', 'Varje kolumn är en timme i modellen, **inte en mätning**. Mellan två kolumner kan vinden göra vad den vill.')
+        text: l('Each column shows the model forecast at the stated time. The example uses two-hour intervals.', 'Jede Spalte zeigt die Modellprognose für den angegebenen Zeitpunkt. Im Beispiel liegen zwei Stunden zwischen den Spalten.', 'Cada columna muestra la previsión del modelo para la hora indicada. En este ejemplo, las columnas están separadas por dos horas.', 'Elke kolom toont de modelverwachting op het aangegeven tijdstip. In dit voorbeeld zit er twee uur tussen de kolommen.', 'Varje kolumn visar modellens prognos för klockslaget överst. I exemplet är det två timmar mellan kolumnerna.')
       },
       {
         id: 'wind',

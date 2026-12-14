@@ -17,10 +17,11 @@ interface Props {
   body: string;
   reviewsHref: string;
   reviewsCtaLabel: string;
+  featuresLabel: string;
   features: Feature[];
 }
 
-const { eyebrow, headline, body, reviewsHref, reviewsCtaLabel, features } = Astro.props;
+const { eyebrow, headline, body, reviewsHref, reviewsCtaLabel, featuresLabel, features } = Astro.props;
 const featureIcons = {
   cleanliness: Sparkles,
   'quiet-nights': Moon,
@@ -43,7 +44,7 @@ const featureIcons = {
       </div>
     </div>
 
-    <ul class="am-guest-reviews-summary__features" aria-label="Highlighted guest features">
+    <ul class="am-guest-reviews-summary__features" aria-label={featuresLabel}>
       {
         features.map((feature) => {
           const Icon = feature.icon ? featureIcons[feature.icon] : undefined;

@@ -138,11 +138,11 @@ export const cinematicTrustQuoteAttribution: CopyRow = {
 };
 
 export const cinematicTrustCta: CopyRow = {
-  en: `Read all ${airbnbReviewEvidence.reviewCountLabel} reviews`,
-  de: `Alle ${airbnbReviewEvidence.reviewCountLabel} Bewertungen lesen`,
-  es: `Leer las ${airbnbReviewEvidence.reviewCountLabel} reseñas`,
-  nl: `Lees alle ${airbnbReviewEvidence.reviewCountLabel} beoordelingen`,
-  sv: `Läs alla ${airbnbReviewEvidence.reviewCountLabel} recensioner`
+  en: 'Read guest reviews',
+  de: 'Zu den Gästestimmen',
+  es: 'Leer las reseñas de huéspedes',
+  nl: 'Naar de gastbeoordelingen',
+  sv: 'Läs gästernas omdömen'
 };
 
 /** Primary action of the closing trust band — the site's strongest conversion moment. */
@@ -367,11 +367,11 @@ export const cinematicApartments: CinematicAptDef[] = [
       sv: 'Litet, mysigt och fullt av charm.'
     },
     desc: {
-      en: 'A cosy suite in the historic old town, with a separate bedroom, rain shower and underfloor heating in the bathroom. It’s a lovely base for a few days together in Frigiliana. The suite is entirely indoors, with a small tea and coffee area and a fridge. There’s one step at the entrance.',
-      de: 'Eine gemütliche Suite mitten in der historischen Altstadt, mit separatem Schlafzimmer, Regendusche und Fußbodenheizung im Bad. Ideal für ein paar schöne Tage zu zweit in Frigiliana. Zur Suite gehören ausschließlich Innenräume und eine kleine Teeküche mit Kühlschrank für Kaffee und Tee. Eine Stufe führt hinein.',
-      es: 'Una suite acogedora en pleno casco histórico, con dormitorio independiente, ducha de lluvia y suelo radiante en el baño. Ideal para pasar unos días agradables en pareja en Frigiliana. La suite ocupa solo espacios interiores y tiene un rincón para preparar café y té con nevera. Hay un escalón en la entrada.',
-      nl: 'Een knusse suite midden in de historische oude stad, met een aparte slaapkamer, regendouche en vloerverwarming in de badkamer. Ideaal voor een paar fijne dagen samen in Frigiliana. De suite bestaat uit binnenruimtes, met een koffie- en theehoek met koelkast. Bij de ingang is één trede.',
-      sv: 'En mysig svit mitt i den historiska gamla stan, med separat sovrum, regndusch och golvvärme i badrummet. Här har ni en fin plats för några dagar på tu man hand i Frigiliana. Sviten består av rum inomhus och har en liten hörna för kaffe och te med kylskåp. Vid entrén finns ett trappsteg.'
+      en: 'Farah is our small suite in Frigiliana’s old town, with a separate bedroom, a rain shower, a heated bathroom floor and a kitchenette with a fridge. There’s one step at the entrance. The suite has no private outdoor space.',
+      de: 'Farah ist unsere kleine Suite in Frigilianas Altstadt. Sie hat ein separates Schlafzimmer, eine Regendusche, Fußbodenheizung im Bad und eine Teeküche mit Kühlschrank. Am Eingang gibt es eine Stufe. Die Suite hat keinen privaten Außenbereich.',
+      es: 'Farah es nuestra suite en el casco antiguo de Frigiliana. Tiene dormitorio independiente, ducha de lluvia, suelo radiante en el baño y un rincón para café y té con nevera. Hay un escalón en la entrada. La suite no tiene espacio exterior privado.',
+      nl: 'Farah is onze kleine suite in het oude centrum van Frigiliana. Er zijn een aparte slaapkamer, een regendouche, vloerverwarming in de badkamer en een kitchenette met koelkast. Bij de ingang is één trede. De suite heeft geen eigen buitenruimte.',
+      sv: 'Farah är vår lilla svit i Frigilianas gamla stadskärna. Den har eget sovrum, regndusch, golvvärme i badrummet och pentry med kylskåp. Vid entrén finns ett trappsteg. Sviten har ingen egen uteplats.'
     },
     imageAlt: {
       en: 'Bright bedroom with a green wooden window and brick arches in AMARA Farah, Frigiliana',
@@ -638,11 +638,11 @@ export const cinematicPlaces: CinematicPlaceDef[] = [
       sv: 'Mitt i gamla stan · snett emot San Antonio-kyrkan'
     },
     ctaLabel: {
-      en: 'Frigiliana as a place to stay',
+      en: 'Explore Frigiliana',
       de: 'Frigiliana',
-      es: 'Frigiliana como lugar donde alojarse',
-      nl: 'Frigiliana als plek om te verblijven',
-      sv: 'Frigiliana som plats att bo på'
+      es: 'Descubrid Frigiliana',
+      nl: 'Ontdek Frigiliana',
+      sv: 'Upptäck Frigiliana'
     }
   },
   {
@@ -664,18 +664,18 @@ export const cinematicPlaces: CinematicPlaceDef[] = [
       sv: 'Sov ut, promenera till stranden, upptäck små badvikar och tillbringa kvällen på någon av stadens många restauranger. Vår lägenhet AMARA Playa ligger bara runt 200 meter från Torrecillastranden.'
     },
     travel: {
-      en: 'Around 500 metres to the Balcón de Europa · fifth floor with a lift',
-      de: 'Rund 500 Meter zum Balcón de Europa · fünfter Stock mit Aufzug',
-      es: 'Unos 500 metros hasta el Balcón de Europa · quinta planta con ascensor',
-      nl: 'Zo’n 500 meter naar het Balcón de Europa · vijfde verdieping met lift',
-      sv: 'Runt 500 meter till Balcón de Europa · femte våningen med hiss'
+      en: 'Around 500 m to the Balcón de Europa · ten steps to the lift, which goes to the fifth floor',
+      de: 'Rund 500 m zum Balcón de Europa · Aufzug ins fünfte Stockwerk, davor zehn Stufen',
+      es: 'A unos 500 m del Balcón de Europa · ascensor hasta la quinta planta, con diez escalones antes de llegar al ascensor',
+      nl: 'Circa 500 m naar het Balcón de Europa · tien treden tot de lift naar de vijfde verdieping',
+      sv: 'Cirka 500 m till Balcón de Europa · tio trappsteg fram till hissen som går till femte våningen'
     },
     ctaLabel: {
-      en: 'Nerja as a place to stay',
+      en: 'Explore Nerja',
       de: 'Nerja',
-      es: 'Nerja como lugar donde alojarse',
-      nl: 'Nerja als plek om te verblijven',
-      sv: 'Nerja som plats att bo på'
+      es: 'Descubrid Nerja',
+      nl: 'Ontdek Nerja',
+      sv: 'Upptäck Nerja'
     }
   },
   {
@@ -697,18 +697,18 @@ export const cinematicPlaces: CinematicPlaceDef[] = [
       sv: 'Kilometerlånga stränder, gemensamma äventyr på vattnet och vackra solnedgångar där Atlanten möter Medelhavet. Vår taklägenhet AMARA Family & Surf har två plan och är er utgångspunkt för aktiva dagar och mysiga kvällar vid Atlanten.'
     },
     travel: {
-      en: '10–15 minutes on foot to the old town · around 500 metres to Los Lances beach · great for kitesurfing in the low season',
-      de: '10–15 Gehminuten zur Altstadt · rund 500 Meter zum Strand Los Lances · ideal zum Kiten in der Nebensaison',
-      es: '10–15 minutos a pie al casco antiguo · unos 500 metros a la playa de Los Lances · ideal para el kitesurf en temporada baja',
-      nl: '10–15 minuten lopen naar de oude stad · zo’n 500 meter naar het strand van Los Lances · ideaal om te kitesurfen in het laagseizoen',
-      sv: '10–15 minuters promenad till gamla stan · cirka 500 meter till stranden Los Lances · perfekt för kitesurfing under lågsäsong'
+      en: 'A 10–15-minute walk to the old town · around 500 m to Los Lances beach',
+      de: '10–15 Gehminuten zur Altstadt · rund 500 m zum Strand Los Lances',
+      es: 'A 10–15 min a pie del casco antiguo · a unos 500 m de la playa de Los Lances',
+      nl: '10–15 minuten lopen naar het oude centrum · circa 500 m naar het strand van Los Lances',
+      sv: '10–15 minuters promenad till gamla stan · cirka 500 m till stranden Los Lances'
     },
     ctaLabel: {
-      en: 'Tarifa as a place to stay',
+      en: 'Explore Tarifa',
       de: 'Tarifa',
-      es: 'Tarifa como lugar donde alojarse',
-      nl: 'Tarifa als plek om te verblijven',
-      sv: 'Tarifa som plats att bo på'
+      es: 'Descubrid Tarifa',
+      nl: 'Ontdek Tarifa',
+      sv: 'Upptäck Tarifa'
     }
   }
 ];

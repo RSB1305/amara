@@ -262,7 +262,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       sv: 'Farah: kompakt svit i Frigiliana | AMARA'
     },
     seoDescription: {
-      en: 'AMARA Farah in Frigiliana for 2: a compact suite with separate bedroom, 160 × 200 cm bed, rain shower and tea kitchen. One step, then level throughout.',
+      en: 'AMARA Farah is a compact suite in Frigiliana for two, with a separate bedroom, a 160 × 200 cm bed, a rain shower and a tea and coffee area with a fridge. One step at the entrance, then all on one level.',
       de: 'AMARA Farah in Frigiliana für 2: kompakte Suite mit separatem Schlafzimmer, 160 × 200 cm großem Bett, Regendusche und Teeküche. Eine Stufe, danach ebenerdig.',
       es: 'AMARA Farah en Frigiliana para 2: suite compacta con dormitorio separado, cama de 160 × 200 cm, ducha de lluvia y zona de café y té. Un escalón y después todo al mismo nivel.',
       nl: 'AMARA Farah in Frigiliana voor 2: compacte suite met aparte slaapkamer, bed van 160 × 200 cm, regendouche en kitchenette. Eén trede, daarna alles gelijkvloers.',
@@ -290,11 +290,11 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       sv: 'Farah är perfekt om ni söker ett mysigt boende i Frigiliana och hellre äter ute än lagar mat själva. Sviten på 19 m² har separat sovrum, en säng på 160 × 200 cm, regndusch med golvvärme i badrummet och pentry med kylskåp. Fullt kök och privat uteplats saknas.'
     },
     description: {
-      en: 'Make coffee in the tea kitchen, then step straight into the old town for breakfast or dinner. The bedroom is separate, so bags and breakfast things do not have to share the same room as the bed. A stool at the worktop can also serve as a small desk.\n\nFarah works best for shorter stays and for guests who value easy access over a terrace or a full kitchen. There is one step at the main entrance; after that, the suite is on one level.',
-      de: 'Macht euch einen Kaffee in der Teeküche und geht zum Frühstück oder Abendessen direkt in die Altstadt. Das Schlafzimmer ist getrennt, sodass Gepäck und Frühstückssachen nicht im selben Raum wie das Bett stehen müssen. Ein Hocker an der Arbeitsplatte kann auch als kleiner Arbeitsplatz dienen.\n\nFarah passt am besten zu kürzeren Aufenthalten und zu Gästen, denen ein einfacher Zugang wichtiger ist als Terrasse oder vollwertige Küche. Am Haupteingang gibt es eine Stufe, danach liegt die Suite komplett auf einer Ebene.',
-      es: 'Preparaos un café en la pequeña zona de cocina y salid directamente al casco antiguo para desayunar o cenar. El dormitorio está separado, así que el equipaje y las cosas del desayuno no tienen que compartir espacio con la cama. Un taburete junto a la encimera también puede servir como pequeño escritorio.\n\nFarah funciona mejor para estancias cortas y para quien valora un acceso sencillo más que una terraza o una cocina completa. Hay un escalón en la entrada principal; después, toda la suite está en una sola planta.',
-      nl: 'Maak koffie in de kitchenette en stap daarna zo de oude stad in voor ontbijt of diner. De slaapkamer is apart, zodat bagage en ontbijtspullen niet in dezelfde ruimte als het bed hoeven te staan. Een kruk aan het werkblad kan ook als kleine werkplek dienen.\n\nFarah past het best bij kortere verblijven en bij gasten die gemakkelijke toegang belangrijker vinden dan een terras of volledige keuken. Bij de hoofdingang is één trede; daarna ligt de hele suite op één niveau.',
-      sv: 'Gör kaffe i pentryt och gå sedan rakt ut i gamla stan för frukost eller middag. Sovrummet är separat, så bagage och frukostsaker behöver inte dela rum med sängen. En pall vid bänkskivan kan också fungera som ett litet skrivbord.\n\nFarah passar bäst för kortare vistelser och för gäster som värdesätter enkel tillgång mer än terrass eller fullt kök. Vid huvudentrén finns ett trappsteg; därefter ligger hela sviten på samma plan.'
+      en: 'Make coffee in the kitchenette, then step out for breakfast in the old town. The suite has a separate bedroom and a stool at the worktop if you need a space to work.\n\nFarah works best for shorter stays and for guests who value easy access over a terrace or a full kitchen. There is one step at the main entrance; after that, the suite is on one level.',
+      de: 'Macht euch in der Teeküche einen Kaffee. Zum Frühstück oder Abendessen geht ihr zu Fuß durch die Altstadt. Die Suite hat ein separates Schlafzimmer. Wenn ihr kurz arbeiten möchtet, steht ein Hocker an der Arbeitsplatte bereit.\n\nFarah passt am besten zu kürzeren Aufenthalten und zu Gästen, denen ein einfacher Zugang wichtiger ist als Terrasse oder vollwertige Küche. Am Haupteingang gibt es eine Stufe, danach liegt die Suite komplett auf einer Ebene.',
+      es: 'Preparaos un café en el alojamiento y salid a desayunar al casco antiguo. La suite tiene un dormitorio independiente. Si necesitáis trabajar un rato, podéis sentaros en el taburete junto a la encimera.\n\nFarah funciona mejor para estancias cortas y para quien valora un acceso sencillo más que una terraza o una cocina completa. Hay un escalón en la entrada principal; después, toda la suite está en una sola planta.',
+      nl: 'Zet koffie in de kitchenette en wandel voor het ontbijt het dorp in. De suite heeft een aparte slaapkamer. Als jullie even willen werken, is er een kruk bij het werkblad.\n\nFarah past het best bij kortere verblijven en bij gasten die gemakkelijke toegang belangrijker vinden dan een terras of volledige keuken. Bij de hoofdingang is één trede; daarna ligt de hele suite op één niveau.',
+      sv: 'Börja med en kopp kaffe i pentryt och gå sedan ut i gamla stan för frukost. Sviten har ett separat sovrum. Vill ni jobba en stund finns en pall vid köksbänken.\n\nFarah passar bäst för kortare vistelser och för gäster som värdesätter enkel tillgång mer än terrass eller fullt kök. Vid huvudentrén finns ett trappsteg; därefter ligger hela sviten på samma plan.'
     },
     highlights: {
       en: ['Separate bedroom with 160 × 200 cm bed', 'Rain shower and warm bathroom floor', 'One step at the entrance, none after that'],
@@ -396,7 +396,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       'https://www.airbnb.com/rooms/632415709742535474'
     ],
     seoTitle: {
-      en: 'Lounis: historic terrace apartment in Frigiliana | AMARA',
+      en: 'Lounis: historic Frigiliana apartment with a terrace | AMARA',
       de: 'Lounis: historisches Terrassenapartment in Frigiliana | AMARA',
       es: 'Lounis: apartamento histórico con terraza en Frigiliana | AMARA',
       nl: 'Lounis: historisch terrasappartement in Frigiliana | AMARA',
@@ -572,18 +572,18 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       sv: 'Stor säng, dubbeldusch och vid utsikt'
     },
     lead: {
-      en: 'Zaid works well when a wide bed and your own outdoor space matter more than lots of room inside. You have 33 m² inside, a 20 m² private terrace, a 180 × 200 cm bed, double rain shower and full kitchen. Six steps lead up to the apartment.',
-      de: 'Bei Zaid bekommt ihr ein großes Bett und einen eigenen Außenbereich, dafür ist die Wohnung innen kompakter. Ihr habt 33 m² innen, 20 m² private Terrasse, ein 180 × 200 cm großes Bett, Doppeldusche und voll ausgestattete Küche. Zur Wohnung führen sechs Stufen.',
-      es: 'Zaid encaja bien cuando os importan más una cama grande y vuestro propio espacio exterior que muchos metros dentro. Tenéis 33 m² interiores, terraza privada de 20 m², cama de 180 × 200 cm, ducha doble y cocina completa. Seis escalones llevan hasta el apartamento.',
-      nl: 'Zaid past goed als een groot bed en een eigen buitenruimte belangrijker zijn dan veel ruimte binnen. Jullie hebben 33 m² binnen, een privéterras van 20 m², een bed van 180 × 200 cm, een dubbele regendouche en een volledige keuken. Zes treden leiden naar het appartement.',
-      sv: 'Zaid passar bra om en stor säng och en egen uteplats betyder mer än gott om plats inne. Ni har 33 m² inomhus, 20 m² privat terrass, en säng på 180 × 200 cm, dubbeldusch och fullt kök. Sex trappsteg leder upp till lägenheten.'
+      en: 'Zaid has 33 m² of indoor space and a private 20 m² terrace. It has a 180 × 200 cm bed, a double rain shower and a fully equipped kitchen. There’s one step at the main entrance and six more up to the apartment.',
+      de: 'Zaid hat 33 m² Innenfläche und eine private Terrasse von 20 m². Zur Ausstattung gehören ein Kingsize-Bett (180 × 200 cm), eine Doppeldusche und eine voll ausgestattete Küche. Nach der Stufe am Hauseingang führen sechs weitere Stufen zur Wohnung.',
+      es: 'Zaid tiene 33 m² de interior y una terraza privada de 20 m². Encontraréis una cama de 180 × 200 cm, una ducha doble y una cocina completa. Hay un escalón en la entrada principal y seis más hasta el apartamento.',
+      nl: 'Zaid heeft 33 m² binnenruimte en een privéterras van 20 m². Er is een bed van 180 × 200 cm, een dubbele regendouche en een volledig uitgeruste keuken. Na de trede bij de hoofdingang gaan jullie nog zes treden omhoog naar het appartement.',
+      sv: 'Zaid har 33 m² inomhus och en egen terrass på 20 m². Här finns en säng på 180 × 200 cm, dubbeldusch och ett fullt utrustat kök. Det är ett trappsteg vid huvudentrén och ytterligare sex upp till lägenheten.'
     },
     description: {
-      en: 'Have breakfast in the morning shade, then move to the hammock or one of the two loungers when the sun reaches the **private terrace** around midday. The view runs over the mango and avocado groves of Frigiliana Campo to the sea, and the outdoor shower is there for hot afternoons.\n\nZaid was built on top of Lounis centuries later. Part of that older structure still remains in its walls.',
-      de: 'Frühstückt morgens im Schatten und wechselt in die Hängematte oder auf eine der beiden Liegen, wenn die Sonne gegen Mittag die **private Terrasse** erreicht. Der Blick geht über die Mango- und Avocadoplantagen des Frigiliana Campo bis zum Meer; für heiße Nachmittage gibt es die Außendusche.\n\nZaid wurde Jahrhunderte später auf Lounis gesetzt. Ein Teil der älteren Bausubstanz steckt noch heute in seinen Mauern.',
-      es: 'Desayunad por la mañana a la sombra y pasad a la hamaca o a una de las dos tumbonas cuando el sol llega a la **terraza privada** hacia el mediodía. Las vistas recorren las plantaciones de mango y aguacate del campo de Frigiliana hasta el mar, y para las tardes calurosas tenéis la ducha exterior.\n\nZaid se construyó siglos después sobre Lounis. Parte de aquella estructura más antigua sigue todavía en sus muros.',
-      nl: 'Ontbijt ’s ochtends in de schaduw en verhuis naar de hangmat of een van de twee ligbedden wanneer de zon rond het middaguur het **privéterras** bereikt. Het uitzicht loopt over de mango- en avocadoplantages van het Frigiliana Campo naar zee; voor warme middagen is er de buitendouche.\n\nZaid werd eeuwen later boven op Lounis gebouwd. Een deel van die oudere constructie zit nog altijd in de muren.',
-      sv: 'Ät frukost i morgonskuggan och flytta sedan till hängmattan eller en av de två solsängarna när solen når den **privata terrassen** vid middagstid. Utsikten sträcker sig över mango- och avokadoodlingarna i Frigiliana Campo mot havet, och för varma eftermiddagar finns uteduschen.\n\nZaid byggdes ovanpå Lounis flera århundraden senare. En del av den äldre konstruktionen finns fortfarande kvar i väggarna.'
+      en: 'Have breakfast in the morning shade, then move to the hammock or one of the two loungers when the sun reaches the **private terrace** around midday. The view runs over the mango and avocado groves of Frigiliana Campo to the sea, and the outdoor shower is there for hot afternoons.\n\nZaid is on the floor that was added centuries after the older part of the house where Lounis is now. Some of the original structure still survives in its walls.',
+      de: 'Frühstückt morgens im Schatten und wechselt in die Hängematte oder auf eine der beiden Liegen, wenn die Sonne gegen Mittag die **private Terrasse** erreicht. Der Blick geht über die Mango- und Avocadoplantagen des Frigiliana Campo bis zum Meer; für heiße Nachmittage gibt es die Außendusche.\n\nZaid liegt in dem Geschoss, das Jahrhunderte nach dem älteren Hausteil von Lounis hinzukam. In den Wänden ist noch ältere Bausubstanz erhalten.',
+      es: 'Desayunad por la mañana a la sombra y pasad a la hamaca o a una de las dos tumbonas cuando el sol llega a la **terraza privada** hacia el mediodía. Las vistas recorren las plantaciones de mango y aguacate del campo de Frigiliana hasta el mar, y para las tardes calurosas tenéis la ducha exterior.\n\nZaid ocupa una planta que se añadió siglos después a la parte antigua de la casa, donde hoy está Lounis. En los muros aún se conserva parte de la estructura original.',
+      nl: 'Ontbijt ’s ochtends in de schaduw en verhuis naar de hangmat of een van de twee ligbedden wanneer de zon rond het middaguur het **privéterras** bereikt. Het uitzicht loopt over de mango- en avocadoplantages van het Frigiliana Campo naar zee; voor warme middagen is er de buitendouche.\n\nZaid ligt op de verdieping die eeuwen later werd gebouwd boven het oude deel van het huis, waar nu Lounis ligt. In de muren is nog een deel van de oudere constructie bewaard.',
+      sv: 'Ät frukost i morgonskuggan och flytta sedan till hängmattan eller en av de två solsängarna när solen når den **privata terrassen** vid middagstid. Utsikten sträcker sig över mango- och avokadoodlingarna i Frigiliana Campo mot havet, och för varma eftermiddagar finns uteduschen.\n\nZaid ligger på våningen som byggdes till flera hundra år efter den äldre delen av huset där Lounis ligger i dag. Delar av den äldre konstruktionen finns kvar i väggarna.'
     },
     highlights: {
       en: ['Widest bed in the house, 180 × 200 cm', '20 m² private terrace with hammock', 'Double rain shower and outdoor shower'],
@@ -606,7 +606,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       de: 'Eine Stufe am Haupteingang, sechs weitere bis zur Wohnung.',
       es: 'Un escalón en la entrada principal y seis más hasta el apartamento.',
       nl: 'Eén trede bij de hoofdingang, zes verder omhoog naar het appartement.',
-      sv: 'Ett trappsteg vid huvudentrén, sex till upp till lägenheten.'
+      sv: 'Ett trappsteg vid huvudentrén och sedan sex trappsteg upp till lägenheten.'
     },
     petsNote: {
       en: 'Pets are not allowed',
@@ -701,7 +701,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       en: 'Maha in Frigiliana for 2: a 64 m² private terrace with outdoor kitchen, hammock, outdoor shower and the widest view at Casa AMARA.',
       de: 'Maha in Frigiliana für 2: 64 m² private Terrasse mit Außenküche, Hängematte, Außendusche und der weitesten Aussicht in Casa AMARA.',
       es: 'Maha en Frigiliana para 2: terraza privada de 64 m² con cocina exterior, hamaca, ducha exterior y las vistas más amplias de Casa AMARA.',
-      nl: 'Maha in Frigiliana voor 2: privéterras van 64 m² met buitenkeuken, hangmat, buitendouche en het verste uitzicht van Casa AMARA.',
+      nl: 'Maha in Frigiliana voor twee. Een privéterras van 64 m² met buitenkeuken, hangmat, buitendouche en weids uitzicht over de plantages tot aan zee.',
       sv: 'Maha i Frigiliana för 2: 64 m² privat terrass med utekök, hängmatta, utedusch och Casa AMARAs vidaste utsikt.'
     },
     eyebrow: {
@@ -715,7 +715,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       en: 'Large terrace, outdoor kitchen and the widest view',
       de: 'Große Terrasse, Außenküche und der weiteste Blick',
       es: 'Gran terraza, cocina exterior y las vistas más amplias',
-      nl: 'Groot terras, buitenkeuken en het verste uitzicht',
+      nl: 'Groot terras, buitenkeuken en weids uitzicht',
       sv: 'Stor terrass, utekök och den vidaste utsikten'
     },
     lead: {
@@ -726,17 +726,17 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       sv: 'På Maha äter ni frukost, läser och tillbringar långa kvällar utomhus. På den 64 m² stora privata terrassen finns utekök, matplats, hängmatta, två solsängar och utedusch. Inne finns en säng på 150 × 200 cm, men ingen tvättmaskin.'
     },
     description: {
-      en: 'The terrace is the real living room here. Make coffee and cook outside, eat under the shaded area or move the loungers into the open part of the terrace. Maha sits highest at Casa AMARA, so the view over the groves towards the sea is the widest in the house.\n\nThe trade-off is indoors: at 35 m², Maha is much more compact than Lounis. Its 150 cm-wide bed is also narrower than the beds in Lounis or Zaid, and there is no washing machine.',
-      de: 'Die Terrasse ist hier das eigentliche Wohnzimmer. Kocht draußen, esst im geschützten Sitzbereich oder rückt die Liegen in den offenen Teil der Terrasse. Maha liegt ganz oben in Casa AMARA; deshalb ist der Blick über die Plantagen Richtung Meer hier am weitesten.\n\nDafür ist es drinnen kompakter: Maha hat 35 m² Innenfläche und ein 150 cm breites Bett – weniger Platz als bei Lounis und ein schmaleres Bett als bei Lounis oder Zaid. Eine Waschmaschine gibt es nicht.',
-      es: 'Aquí la terraza es el verdadero salón. Cocinad fuera, comed en la zona resguardada o moved las tumbonas a la parte abierta de la terraza. Maha está en lo más alto de Casa AMARA; por eso ofrece las vistas más amplias sobre el campo hacia el mar.\n\nA cambio, el interior es más compacto: Maha tiene 35 m² y una cama de 150 cm de ancho, menos espacio que Lounis y una cama más estrecha que la de Lounis o Zaid. No hay lavadora.',
-      nl: 'Hier is het terras de eigenlijke woonkamer. Kook buiten, eet in het beschutte zitgedeelte of zet de ligbedden in het open deel van het terras. Maha ligt boven in Casa AMARA en heeft daardoor het verste uitzicht over de plantages richting zee.\n\nBinnen is het compacter: Maha heeft 35 m² en een bed van 150 cm breed, dus minder ruimte dan Lounis en een smaller bed dan in Lounis of Zaid. Er is geen wasmachine.',
-      sv: 'Här är terrassen det egentliga vardagsrummet. Laga mat ute, ät i den skyddade delen eller flytta solsängarna till terrassens öppna yta. Maha ligger högst upp i Casa AMARA och har därför husets vidaste utsikt över odlingarna mot havet.\n\nInomhus är det mer kompakt: Maha har 35 m² och en 150 cm bred säng, alltså mindre plats än Lounis och en smalare säng än i Lounis eller Zaid. Det finns ingen tvättmaskin.'
+      en: 'The terrace is the real living room here. Make coffee and cook outside, eat under the shaded area or move the loungers into the open part of the terrace. Maha sits highest at Casa AMARA, so the view over the groves towards the sea is the widest in the house.\n\nThe apartment below the rooftop terrace has 35 m² of indoor space.',
+      de: 'Die Terrasse ist hier das eigentliche Wohnzimmer. Kocht draußen, esst im geschützten Sitzbereich oder rückt die Liegen in den offenen Teil der Terrasse. Maha liegt ganz oben in Casa AMARA; deshalb ist der Blick über die Plantagen Richtung Meer hier am weitesten.\n\nDie Wohnung unter der Dachterrasse hat 35 m² Innenfläche.',
+      es: 'Aquí la terraza es el verdadero salón. Cocinad fuera, comed en la zona resguardada o moved las tumbonas a la parte abierta de la terraza. Maha está en lo más alto de Casa AMARA; por eso ofrece las vistas más amplias sobre el campo hacia el mar.\n\nEl apartamento bajo la azotea tiene 35 m² de superficie interior.',
+      nl: 'Hier is het terras de eigenlijke woonkamer. Kook buiten, eet in het beschutte zitgedeelte of zet de ligbedden in het open deel van het terras. Maha ligt boven in Casa AMARA en heeft daardoor vrij uitzicht over de plantages tot aan zee.\n\nHet appartement onder het dakterras heeft 35 m² binnenruimte.',
+      sv: 'Här är terrassen det egentliga vardagsrummet. Laga mat ute, ät i den skyddade delen eller flytta solsängarna till terrassens öppna yta. Maha ligger högst upp i Casa AMARA och har därför husets vidaste utsikt över odlingarna mot havet.\n\nLägenheten under takterrassen är 35 m² stor.'
     },
     highlights: {
       en: ['64 m² private terrace with outdoor kitchen', 'Hammock, two loungers and outdoor shower', 'The widest view at Casa AMARA'],
       de: ['64 m² private Terrasse mit Außenküche', 'Hängematte, zwei Liegen und Außendusche', 'Der weiteste Blick in Casa AMARA'],
       es: ['Terraza privada de 64 m² con cocina exterior', 'Hamaca, dos tumbonas y ducha exterior', 'Las vistas más amplias de Casa AMARA'],
-      nl: ['Privéterras van 64 m² met buitenkeuken', 'Hangmat, twee ligbedden en buitendouche', 'Het verste uitzicht van Casa AMARA'],
+      nl: ['Privéterras van 64 m² met buitenkeuken', 'Hangmat, twee ligbedden en buitendouche', 'Vrij uitzicht over de plantages tot aan zee'],
       sv: ['64 m² privat terrass med utekök', 'Hängmatta, två solsängar och utedusch', 'Casa AMARAs vidaste utsikt']
     },
     accessFacts: {
@@ -823,11 +823,11 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     latitude: 36.743558,
     longitude: -3.88052,
     addressNote: {
-      en: 'AMARA Playa is around 200 metres from Torrecilla beach and around 500 metres from the Balcón de Europa. The sea, the heart of Nerja, restaurants and shops are all easy to reach on foot, while the apartment itself remains pleasantly quiet.',
-      de: 'AMARA Playa liegt rund 200 Meter vom Strand Torrecilla und etwa 500 Meter vom Balcón de Europa entfernt. Das Meer, das Herz von Nerja, Restaurants und Geschäfte sind bequem zu Fuß erreichbar – gleichzeitig wohnt ihr hier angenehm ruhig.',
-      es: 'AMARA Playa está a unos 200 metros de la playa de Torrecilla y a unos 500 metros del Balcón de Europa. El mar, el corazón de Nerja, los restaurantes y las tiendas quedan a un paseo cómodo, mientras el apartamento se mantiene agradablemente tranquilo.',
-      nl: 'AMARA Playa ligt op ongeveer 200 meter van het Torrecilla-strand en circa 500 meter van het Balcón de Europa. De zee, het hart van Nerja, restaurants en winkels zijn gemakkelijk te voet bereikbaar, terwijl het appartement zelf aangenaam rustig blijft.',
-      sv: 'AMARA Playa ligger cirka 200 meter från Torrecillastranden och omkring 500 meter från Balcón de Europa. Havet, Nerjas hjärta, restauranger och butiker nås enkelt till fots, samtidigt som lägenheten är behagligt lugn.'
+      en: 'AMARA Playa is on Calle Castilla Pérez. There are five steps outside the building and five inside before the lift to the fifth floor.',
+      de: 'AMARA Playa liegt an der Calle Castilla Pérez. Fünf Stufen vor dem Gebäude und fünf im Haus führen zum Aufzug. Die Wohnung liegt im fünften Stock.',
+      es: 'AMARA Playa está en la calle Castilla Pérez. Para llegar al ascensor hay cinco escalones fuera del edificio y otros cinco dentro. El apartamento está en la quinta planta.',
+      nl: 'AMARA Playa ligt aan de Calle Castilla Pérez. Voor de lift naar de vijfde verdieping zijn er vijf treden buiten het gebouw en vijf binnen.',
+      sv: 'AMARA Playa ligger på Calle Castilla Pérez. Ni går fem trappsteg utanför byggnaden och fem inne innan ni når hissen till femte våningen.'
     },
     bedrooms: 1,
     bathrooms: 1,
@@ -1046,11 +1046,11 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       sv: 'Family & Surf ger er mer utrymme i Tarifa och en reserverad garageplats, så ni slipper leta parkering varje dag. Lägenheten på 75 m² har privat balkong mot Atlanten, två sovrum, två badrum och gemensam pool. För två är den mycket rymlig; med barn passar planlösningen bäst för två vuxna och ett eller två yngre barn.'
     },
     description: {
-      en: 'Have breakfast on the private balcony facing the Atlantic, then walk around 500 metres to Los Lances or about 10–15 minutes to Tarifa’s Old Town. Back at the apartment, the shared pool and large kitchen make an unhurried day easy. The lift reaches the front door without outside or building steps.\n\nBoth bedrooms are upstairs. The main room has a 150 × 200 cm double bed; the second has a bunk bed with two single sleeping places. Internal stairs and that bunk-bed layout are why we recommend the apartment to couples or parents with younger children rather than four adults.',
-      de: 'Frühstückt auf dem privaten Balkon mit Blick zum Atlantik und geht danach rund 500 Meter zum Strand Los Lances oder etwa 10–15 Minuten in Tarifas Altstadt. Zurück in der Wohnung machen Gemeinschaftspool und große Küche auch einen ruhigen Tag unkompliziert. Der Aufzug fährt ohne Stufen draußen oder im Haus bis vor die Wohnungstür.\n\nBeide Schlafzimmer liegen oben. Im Hauptschlafzimmer steht ein 150 × 200 cm großes Doppelbett, im zweiten ein Hochbett mit zwei einzelnen Schlafplätzen. Wegen der Treppe in der Wohnung und dieser Aufteilung empfehlen wir das Apartment eher Paaren oder Eltern mit jüngeren Kindern als vier Erwachsenen.',
-      es: 'Desayunad en el balcón privado con vistas al Atlántico y caminad después unos 500 metros hasta Los Lances o alrededor de 10–15 minutos hasta el casco antiguo de Tarifa. Al volver, la piscina comunitaria y la cocina amplia facilitan también un día tranquilo. El ascensor llega hasta la puerta sin escalones fuera ni en el edificio.\n\nLos dos dormitorios están arriba. El principal tiene una cama doble de 150 × 200 cm y el segundo, una litera con dos camas individuales. Por la escalera interior y esta distribución, recomendamos el apartamento más para parejas o padres con niños pequeños que para cuatro adultos.',
-      nl: 'Ontbijt op het privébalkon met uitzicht op de Atlantische Oceaan en loop daarna ongeveer 500 meter naar Los Lances of circa 10–15 minuten naar de oude stad van Tarifa. Terug in het appartement maken het gedeelde zwembad en de ruime keuken ook een rustige dag eenvoudig. De lift komt zonder treden buiten of in het gebouw tot aan de voordeur.\n\nBeide slaapkamers liggen boven. De hoofdslaapkamer heeft een tweepersoonsbed van 150 × 200 cm; in de tweede staat een stapelbed met twee aparte slaapplaatsen. Vanwege de trap binnen en deze indeling raden we het appartement eerder aan stellen of ouders met jonge kinderen aan dan vier volwassenen.',
-      sv: 'Ät frukost på den privata balkongen med utsikt mot Atlanten och gå sedan cirka 500 meter till Los Lances eller omkring 10–15 minuter till Tarifas gamla stad. Tillbaka i lägenheten gör den gemensamma poolen och det stora köket även en lugn dag enkel. Hissen går utan trappsteg ute eller i huset ända fram till dörren.\n\nBåda sovrummen ligger på övervåningen. Huvudsovrummet har en dubbelsäng på 150 × 200 cm och det andra en våningssäng med två separata sovplatser. På grund av trappan inne och den här planlösningen rekommenderar vi lägenheten hellre för par eller föräldrar med yngre barn än för fyra vuxna.'
+      en: 'Have breakfast on the private balcony facing the Atlantic, then walk around 500 metres to Los Lances or about 10–15 minutes to Tarifa’s Old Town. Back at the apartment, the shared pool and large kitchen make an unhurried day easy. The lift reaches the front door without outside or building steps.\n\nBoth bedrooms are upstairs. The main bedroom has a 150 × 200 cm double bed, and the second bedroom has a bunk bed with two single beds.',
+      de: 'Frühstückt auf dem privaten Balkon mit Blick zum Atlantik und geht danach rund 500 Meter zum Strand Los Lances oder etwa 10–15 Minuten in Tarifas Altstadt. Zurück in der Wohnung machen Gemeinschaftspool und große Küche auch einen ruhigen Tag unkompliziert. Der Aufzug fährt ohne Stufen draußen oder im Haus bis vor die Wohnungstür.\n\nBeide Schlafzimmer liegen oben. Im Hauptschlafzimmer steht ein Doppelbett (150 × 200 cm), im zweiten ein Etagenbett mit zwei einzelnen Schlafplätzen.',
+      es: 'Desayunad en el balcón privado con vistas al Atlántico y caminad después unos 500 metros hasta Los Lances o alrededor de 10–15 minutos hasta el casco antiguo de Tarifa. Al volver, la piscina comunitaria y la cocina amplia facilitan también un día tranquilo. El ascensor llega hasta la puerta sin escalones fuera ni en el edificio.\n\nLos dos dormitorios están arriba. El principal tiene una cama doble de 150 × 200 cm. En el segundo hay una litera con dos camas individuales.',
+      nl: 'Ontbijt op het privébalkon met uitzicht op de Atlantische Oceaan en loop daarna ongeveer 500 meter naar Los Lances of circa 10–15 minuten naar de oude stad van Tarifa. Terug in het appartement maken het gedeelde zwembad en de ruime keuken ook een rustige dag eenvoudig. De lift komt zonder treden buiten of in het gebouw tot aan de voordeur.\n\nBeide slaapkamers liggen boven. In de hoofdslaapkamer staat een tweepersoonsbed van 150 × 200 cm. In de tweede kamer staat een stapelbed voor twee personen.',
+      sv: 'Ät frukost på den privata balkongen med utsikt mot Atlanten och gå sedan cirka 500 meter till Los Lances eller omkring 10–15 minuter till Tarifas gamla stad. Tillbaka i lägenheten gör den gemensamma poolen och det stora köket även en lugn dag enkel. Hissen går utan trappsteg ute eller i huset ända fram till dörren.\n\nBåda sovrummen ligger på övervåningen. I det ena finns en dubbelsäng på 150 × 200 cm och i det andra en våningssäng med två sovplatser.'
     },
     highlights: {
       en: ['Private Atlantic balcony, around 500 m to Los Lances', '75 m² with two bedrooms and two bathrooms', 'Shared pool and reserved underground parking'],
@@ -1245,19 +1245,19 @@ export const familySurfConversionContent: FamilySurfConversionContent = {
     },
     paragraphs: {
       en: [
-        'The second bedroom has a bunk bed with two single sleeping places. The apartment sleeps four, but the layout works better for two adults with one or two younger children than for four adults.'
+        'The apartment sleeps up to four. The stairs and bunk bed make this layout particularly suitable for two adults and one or two children. Get in touch before booking if you have questions about the stairs or the beds.'
       ],
       de: [
-        'Im zweiten Schlafzimmer steht ein Hochbett mit zwei einzelnen Schlafplätzen. Die Wohnung bietet Platz für vier, passt von der Aufteilung aber besser zu zwei Erwachsenen mit einem oder zwei jüngeren Kindern als zu vier Erwachsenen.'
+        'Das Apartment bietet Platz für bis zu vier Personen. Wegen der Treppe und des Etagenbetts passt die Aufteilung besonders gut für zwei Erwachsene mit einem oder zwei Kindern. Fragt uns gern vor der Buchung nach der Treppe und den Betten.'
       ],
       es: [
-        'El segundo dormitorio tiene una litera con dos camas individuales. El alojamiento admite a cuatro huéspedes, pero la distribución funciona mejor para dos adultos con uno o dos niños pequeños que para cuatro adultos.'
+        'El apartamento tiene capacidad para cuatro personas. Por la escalera y la litera, la distribución va especialmente bien para dos adultos con uno o dos niños. Si tenéis dudas sobre la escalera o las camas, preguntadnos antes de reservar.'
       ],
       nl: [
-        'De tweede slaapkamer heeft een stapelbed met twee aparte slaapplaatsen. De woning biedt plaats aan vier gasten, maar de indeling past beter bij twee volwassenen met een of twee jonge kinderen dan bij vier volwassenen.'
+        'Het appartement biedt plaats aan vier personen. Door de trap en het stapelbed past de indeling vooral goed bij twee volwassenen met een of twee kinderen. Hebben jullie vragen over de trap of de bedden, neem dan vóór het boeken contact met ons op.'
       ],
       sv: [
-        'Det andra sovrummet har en våningssäng med två separata sovplatser. Boendet rymmer fyra gäster, men planlösningen passar bättre för två vuxna med ett eller två yngre barn än för fyra vuxna.'
+        'Lägenheten har plats för fyra. Med trappan och våningssängen passar den särskilt bra för två vuxna med ett eller två barn. Hör av er före bokningen om ni undrar något om trappan eller sängarna.'
       ]
     }
   }

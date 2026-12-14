@@ -223,7 +223,7 @@ const tarifaFamilySurfHub: GuestGuideEntry = {
   },
   intro: {
     en: 'We’re glad you’re here. You can see the Atlantic from your balcony, and Los Lances is a lovely place for a sunset walk.',
-    de: 'Schön, dass ihr da seid. Von eurem Balkon seht ihr den Atlantik. Zum Sonnenuntergang lohnt sich ein Spaziergang an Los Lances.',
+    de: 'Schön, dass ihr da seid. Von eurem Balkon seht ihr den Atlantik. Zum Sonnenuntergang könnt ihr am Strand von Los Lances spazieren gehen.',
     es: 'Nos alegra que estéis aquí. Desde vuestro balcón se ve el Atlántico, y la playa de Los Lances invita a pasear al atardecer.',
     nl: 'Fijn dat jullie er zijn. Vanaf jullie balkon zien jullie de Atlantische Oceaan. Bij zonsondergang is Los Lances een fijne plek voor een wandeling.',
     sv: 'Vad roligt att ni är här. Från er balkong ser ni Atlanten, och på Los Lances är det fint att promenera i solnedgången.'
@@ -947,31 +947,31 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
           body: tarifaParagraphs({
             en: [
               `At AMARA, we believe comfort and responsibility belong together.`,
-              `The apartment is powered by <strong>100% renewable energy</strong> and equipped with carefully selected, energy-efficient appliances designed to reduce unnecessary consumption.`,
+              `Please turn off the lights and air conditioning when you leave the apartment.`,
               `You may notice that the dishwasher and waste bins are intentionally compact. This is a conscious design choice. Smaller systems naturally encourage mindful daily use of water and resources, helping reduce waste without compromising comfort.`,
               `Simple habits — turning off lights, closing windows during strong winds, and using resources thoughtfully — allow us to protect the environment that makes Tarifa so special.`
             ],
             de: [
               `Bei AMARA glauben wir, dass Komfort und Verantwortung zusammengehören.`,
-              `Das Apartment wird zu <strong>100 % mit erneuerbarer Energie</strong> versorgt und ist mit sorgfältig ausgewählten, energieeffizienten Geräten ausgestattet, die unnötigen Verbrauch reduzieren.`,
+              `Bitte schaltet Licht und Klimaanlage aus, wenn ihr das Apartment verlasst.`,
               `Ihr werdet vielleicht feststellen, dass die Spülmaschine und die Mülleimer bewusst kompakt gehalten sind. Das ist eine bewusste Designentscheidung. Kleinere Systeme fördern auf natürliche Weise einen achtsamen täglichen Umgang mit Wasser und Ressourcen und helfen, Abfall zu reduzieren, ohne den Komfort zu beeinträchtigen.`,
               `Einfache Gewohnheiten – Licht ausschalten, Fenster bei starkem Wind schließen und Ressourcen rücksichtsvoll nutzen – ermöglichen es uns, die Umwelt zu schützen, die Tarifa so besonders macht.`
             ],
             es: [
               `En AMARA creemos que el confort y la responsabilidad van de la mano.`,
-              `El apartamento funciona con <strong>energía 100% renovable</strong> y está equipado con electrodomésticos eficientes y cuidadosamente seleccionados, diseñados para reducir el consumo innecesario.`,
+              `Apagad las luces y el aire acondicionado cuando salgáis del apartamento.`,
               `Notaréis que el lavavajillas y los cubos de basura son intencionadamente compactos. Esta es una elección de diseño consciente. Los sistemas más pequeños fomentan de forma natural un uso diario y consciente del agua y los recursos, ayudando a reducir los residuos sin comprometer el confort.`,
               `Hábitos sencillos, como apagar las luces, cerrar las ventanas si hace mucho viento y usar los recursos de forma considerada, nos permiten proteger el entorno que hace que Tarifa sea tan especial.`
             ],
             nl: [
               `Bij AMARA geloven we dat comfort en verantwoordelijkheid samengaan.`,
-              `Het appartement wordt aangedreven door <strong>100% hernieuwbare energie</strong> en is uitgerust met zorgvuldig geselecteerde, energiezuinige apparaten die zijn ontworpen om onnodig verbruik te verminderen.`,
+              `Doe de lampen en de airco uit als jullie het appartement verlaten.`,
               `Het zal jullie misschien opvallen dat de vaatwasser en prullenbakken bewust compact zijn. Dit is een bewuste ontwerpkeuze. Kleinere systemen stimuleren van nature een bewust dagelijks gebruik van water en hulpbronnen, en helpen afval te verminderen zonder afbreuk te doen aan comfort.`,
               `Simpele gewoontes — lichten uitdoen, ramen sluiten bij harde wind en middelen bedachtzaam gebruiken — stellen ons in staat het milieu te beschermen dat Tarifa zo speciaal maakt.`
             ],
             sv: [
               `På AMARA anser vi att komfort och ansvar hör ihop.`,
-              `Lägenheten drivs av <strong>100 % förnybar energi</strong> och är utrustad med noggrant utvalda, energieffektiva apparater som är designade för att minska onödig förbrukning.`,
+              `Släck lamporna och stäng av luftkonditioneringen när ni lämnar lägenheten.`,
               `Ni kanske märker att diskmaskinen och papperskorgarna medvetet är kompakta. Detta är ett medvetet designval. Mindre system uppmuntrar naturligtvis till en medveten daglig användning av vatten och resurser, vilket hjälper till att minska svinn utan att kompromissa med komforten.`,
               `Enkla vanor — som att släcka lampor, stänga fönster vid hård vind och använda resurser eftertänksamt — gör att vi kan skydda den miljö som gör Tarifa så speciellt.`
             ]
@@ -1187,14 +1187,14 @@ const tarifaFamilySurfLocalEssentials: GuestGuideEntry = {
     'Tarifa Essentials',
     'Tarifa kompakt',
     'Lo esencial de Tarifa',
-    'Tarifa essentials',
+    'Handig om te weten in Tarifa',
     'Det viktigaste i Tarifa'
   ),
   intro: tarifaText(
     'A few local essentials to make your stay feel effortless — from fresh bread to practical services nearby.',
     'Ein paar lokale Essentials, die euren Aufenthalt unkompliziert machen – von frischem Brot bis hin zu praktischen Services in der Nähe.',
     'Algunos datos locales esenciales para que vuestra estancia sea más fácil: desde pan fresco hasta servicios prácticos cercanos.',
-    'Een paar lokale essentials om jullie verblijf moeiteloos te laten verlopen — van vers brood tot praktische diensten in de buurt.',
+    'Hier vinden jullie onze tips voor ontbijt, boodschappen en praktische zaken in de buurt.',
     'Några lokala tips som gör er vistelse smidigare — från färskt bröd till praktiska tjänster i närheten.'
   ),
   categories: [
@@ -1203,7 +1203,7 @@ const tarifaFamilySurfLocalEssentials: GuestGuideEntry = {
         'Everyday Essentials',
         'Alltags-Basics',
         'Lo esencial para el día a día',
-        'Dagelijkse basics',
+        'Bakkers, winkels en markt',
         'Det viktigaste i vardagen'
       ),
       items: [
@@ -1219,19 +1219,19 @@ const tarifaFamilySurfLocalEssentials: GuestGuideEntry = {
           ),
           body: tarifaParagraphs({
             en: [
-              `Sorted by distance — tap a name to open it in Maps. Pastelito is our usual morning pick for good bread; La Tarifeña is the handy neighbourhood pastry shop; Bernal is worth a stop in the Old Town for its famous Pan Macho.`
+              `We like Pastelito for fresh bread. La Tarifeña is the neighbourhood pastry shop, and Bernal in the old town is known for its Pan Macho. Tap a name for directions.`
             ],
             de: [
-              `Sortiert nach Entfernung — ein Tipp auf den Namen öffnet die Karte. Pastelito ist unsere übliche Wahl für gutes Brot am Morgen; La Tarifeña die praktische Konditorei im Viertel; Bernal lohnt einen Stopp in der Altstadt für das berühmte Pan Macho.`
+              `Für frisches Brot gehen wir gern zu Pastelito. La Tarifeña ist die Konditorei im Viertel. Bernal in der Altstadt ist für sein Pan Macho bekannt. Tippt auf einen Namen, um die Karte zu öffnen.`
             ],
             es: [
-              `Ordenados por distancia — tocad un nombre para abrirlo en el mapa. Pastelito es nuestra opción habitual para buen pan por la mañana; La Tarifeña, la pastelería práctica del barrio; Bernal merece una parada en el Casco Antiguo por su famoso Pan Macho.`
+              `Nos gusta el pan de Pastelito. La Tarifeña es la pastelería del barrio y Bernal, en el casco antiguo, es conocida por su Pan Macho. Tocad el nombre para abrir el mapa.`
             ],
             nl: [
-              `Gesorteerd op afstand — tik op een naam om hem in Maps te openen. Pastelito is onze vaste keuze voor goed brood in de ochtend; La Tarifeña de handige buurtbanketbakker; Bernal is een stop waard in de Oude Stad om het beroemde Pan Macho.`
+              `Voor vers brood gaan we graag naar Pastelito. La Tarifeña is de banketbakker in de buurt, en Bernal in het oude centrum staat bekend om het Pan Macho. Tik op een naam voor de route.`
             ],
             sv: [
-              `Sorterade efter avstånd — tryck på ett namn för att öppna det i kartan. Pastelito är vårt vanliga val för gott bröd på morgonen; La Tarifeña det smidiga konditoriet i kvarteret; Bernal är värt ett stopp i Gamla Stan för sitt berömda Pan Macho.`
+              `På Pastelito köper vi gärna färskt bröd. La Tarifeña är konditoriet i kvarteret, och Bernal i gamla stan är känt för sitt Pan Macho. Tryck på ett namn för att öppna kartan.`
             ]
           })
         },
@@ -1247,19 +1247,19 @@ const tarifaFamilySurfLocalEssentials: GuestGuideEntry = {
           ),
           body: tarifaParagraphs({
             en: [
-              `Sorted by distance — tap a name to open it in Maps. Mercadona across the street is easiest for daily groceries; Lidl and Supeco suit a bigger shop by car; DIA is a quick stop in the centre. Parking is easiest at the larger stores.`
+              `Mercadona is across the road for everyday groceries. Lidl and Supeco are useful for a bigger shop by car, and DIA is in the centre. Tap a name for directions.`
             ],
             de: [
-              `Sortiert nach Entfernung — ein Tipp auf den Namen öffnet die Karte. Mercadona gegenüber ist am einfachsten für den täglichen Einkauf; Lidl und Supeco eignen sich für den größeren Einkauf mit dem Auto; DIA ist der schnelle Stopp im Zentrum. Parken ist bei den größeren Märkten am einfachsten.`
+              `Mercadona gegenüber ist praktisch für den täglichen Einkauf. Für größere Einkäufe mit dem Auto bieten sich Lidl und Supeco an, im Zentrum findet ihr DIA. Tippt auf einen Namen, um die Karte zu öffnen.`
             ],
             es: [
-              `Ordenados por distancia — tocad un nombre para abrirlo en el mapa. Mercadona, enfrente, es lo más fácil para la compra diaria; Lidl y Supeco van bien para una compra grande en coche; DIA es la parada rápida del centro. Aparcar es más fácil en los supermercados grandes.`
+              `Mercadona queda enfrente del apartamento. Para una compra más grande en coche tenéis Lidl y Supeco, y para una parada en el centro, DIA. Tocad el nombre para abrir el mapa.`
             ],
             nl: [
-              `Gesorteerd op afstand — tik op een naam om hem in Maps te openen. Mercadona aan de overkant is het makkelijkst voor dagelijkse boodschappen; Lidl en Supeco zijn geschikt voor een grotere boodschap met de auto; DIA is de snelle stop in het centrum. Parkeren gaat het makkelijkst bij de grotere winkels.`
+              `Mercadona ligt aan de overkant. Voor grotere boodschappen met de auto zijn Lidl en Supeco handig. DIA ligt in het centrum. Tik op een naam voor de route.`
             ],
             sv: [
-              `Sorterade efter avstånd — tryck på ett namn för att öppna det i kartan. Mercadona mitt emot är enklast för dagliga inköp; Lidl och Supeco passar för en större handling med bil; DIA är det snabba stoppet i centrum. Parkering är enklast vid de större butikerna.`
+              `Mercadona ligger på andra sidan gatan. För storhandling med bil passar Lidl och Supeco bra. DIA ligger i centrum. Tryck på ett namn för att öppna kartan.`
             ]
           })
         },
@@ -1421,35 +1421,35 @@ const tarifaFamilySurfLocalEssentials: GuestGuideEntry = {
           ),
           body: tarifaParagraphs({
             en: [
-              `The best Levante days are usually the ones you do not try to fight. A simple, flexible plan often works best.`,
+              `When the Levante blows hard, explore the old town or drive to a viewpoint over the Strait.`,
               `<strong>Option 1 — Old Town day</strong><br>Start slowly with coffee, browse a few boutiques, enjoy a long lunch, and leave the rest of the day open.`,
               `<strong>Option 2 — Viewpoints & scenic drives</strong><br>On clear days, the views across the Strait can be spectacular. A short drive to a mirador can easily become one of the highlights of the day.`,
               `<strong>Option 3 — Beach walk instead of full beach setup</strong><br>On windier days, the beach often works better as a walk in the sun than as a full beach day with towels and umbrellas.`,
               `If you are unsure what makes the most sense on a particular day, feel free to message us. We are always happy to point you toward the most comfortable option.`
             ],
             de: [
-              `Die besten Levante-Tage sind meistens die, gegen die man nicht ankämpft. Ein einfacher, flexibler Plan ist oft die beste Wahl.`,
+              `Wenn starker Ostwind weht, bietet sich ein Spaziergang durch die Altstadt oder ein Ausflug zu einem Aussichtspunkt an der Meerenge an.`,
               `<strong>Option 1 — Altstadt-Tag</strong><br>Langsam starten mit einem Kaffee, durch ein paar Boutiquen bummeln, ein langes Mittagessen genießen und den Rest des Tages offen lassen.`,
               `<strong>Option 2 — Aussichtspunkte & Panorama-Fahrten</strong><br>An klaren Tagen kann der Blick über die Meerenge spektakulär sein. Eine kurze Fahrt zu einem „Mirador“ kann leicht zu einem Highlight des Tages werden.`,
               `<strong>Option 3 — Strandspaziergang statt Strandtag</strong><br>An windigeren Tagen eignet sich der Strand oft besser für einen Spaziergang in der Sonne als für einen kompletten Strandtag mit Handtüchern und Sonnenschirmen.`,
               `Wenn ihr unsicher seid, was an einem bestimmten Tag am meisten Sinn macht, schreibt uns gerne. Wir helfen euch immer gern dabei, die angenehmste Option zu finden.`
             ],
             es: [
-              `Los mejores días de Levante suelen ser aquellos con los que no intentáis pelear. Un plan sencillo y flexible suele funcionar mejor.`,
+              `Cuando sopla fuerte el levante, podéis pasear por el casco antiguo o acercaros a un mirador del Estrecho.`,
               `<strong>Opción 1 — Día en el Casco Antiguo</strong><br>Empezad poco a poco con un café, echad un vistazo a algunas tiendas, disfrutad de un almuerzo largo y dejad el resto del día libre.`,
               `<strong>Opción 2 — Miradores y paseos en coche</strong><br>En días claros, las vistas del Estrecho pueden ser espectaculares. Un corto trayecto hasta un mirador puede convertirse fácilmente en lo mejor del día.`,
               `<strong>Opción 3 — Paseo por la playa en lugar de un día de playa completo</strong><br>En los días de más viento, la playa a menudo funciona mejor para un paseo al sol que para un día completo con toallas y sombrillas.`,
               `Si no tenéis claro qué es lo que tiene más sentido en un día concreto, no dudéis en escribirnos. Siempre estamos encantados de recomendaros la opción más cómoda.`
             ],
             nl: [
-              `De beste Levantedagen zijn meestal de dagen waartegen jullie niet proberen te vechten. Een simpel, flexibel plan werkt dan vaak het best.`,
+              `Bij stevige oostenwind kunnen jullie door het oude centrum wandelen of naar een uitkijkpunt aan de Straat van Gibraltar rijden.`,
               `<strong>Optie 1 — Dag in de Oude Stad</strong><br>Begin rustig met koffie, snuffel rond in een paar boetiekjes, geniet van een uitgebreide lunch en laat de rest van de dag open.`,
               `<strong>Optie 2 — Uitkijkpunten & autoritten</strong><br>Op heldere dagen kunnen de uitzichten over de Straat van Gibraltar spectaculair zijn. Een korte rit naar een mirador kan zomaar het hoogtepunt van de dag worden.`,
               `<strong>Optie 3 — Strandwandeling in plaats van stranddag</strong><br>Op winderige dagen is het strand vaak beter geschikt voor een wandeling in de zon dan voor een complete stranddag met handdoeken en parasols.`,
               `Als jullie twijfelen wat op een bepaalde dag de beste keuze is, stuur ons dan gerust een bericht. We helpen jullie graag de meest comfortabele optie te vinden.`
             ],
             sv: [
-              `De bästa Levantedagarna är oftast de som man inte försöker kämpa emot. En enkel, flexibel plan fungerar ofta bäst.`,
+              `När ostvinden tar i kan ni promenera i gamla stan eller åka till en utsiktsplats vid Gibraltar sund.`,
               `<strong>Alternativ 1 — Dag i Gamla Stan</strong><br>Börja långsamt med en kaffe, titta i några butiker, njut av en lång lunch och lämna resten av dagen öppen.`,
               `<strong>Alternativ 2 — Utsiktsplatser & vackra körningar</strong><br>På klara dagar kan utsikten över sundet vara spektakulär. En kort bilresa till en mirador kan lätt bli en av dagens höjdpunkter.`,
               `<strong>Alternativ 3 — Strandpromenad i stället för heldag på stranden</strong><br>Under blåsigare dagar fungerar stranden ofta bättre för en promenad i solen än en heldag på stranden med handdukar och parasoll.`,
@@ -1481,31 +1481,31 @@ const tarifaFamilySurfLocalEssentials: GuestGuideEntry = {
             en: [
               `If you are staying in Tarifa with children, keeping the day simple usually works best. Short playground stops, an ice cream, and some flexible beach time often make for the easiest rhythm.`,
               `Around town, you will find a few small playground options that are perfect for a short break and usually feel very local and relaxed.`,
-              `For a bigger outing, <strong>Bahía Park in Algeciras</strong> is a fun option on warmer days when everyone simply wants to be in the water.`,
+              `Bahía Park in Algeciras says it is closed until June 2027. Check opening days and hours before travelling.`,
               `In general, Tarifa works very well with children when you do not overplan it and let the day unfold naturally.`
             ],
             de: [
               `Wenn ihr mit Kindern in Tarifa seid, funktioniert es meistens am besten, den Tag simpel zu halten. Kurze Stopps auf dem Spielplatz, ein Eis und etwas flexible Strandzeit sorgen oft für den entspanntesten Rhythmus.`,
               `In der Stadt findet ihr ein paar kleinere Spielplätze, die sich perfekt für eine kurze Pause eignen und oft sehr lokal und entspannt wirken.`,
-              `Für einen größeren Ausflug ist der <strong>Bahía Park in Algeciras</strong> an wärmeren Tagen eine tolle Option, wenn alle einfach nur ins Wasser wollen.`,
+              `Der Bahía Park in Algeciras bleibt laut Betreiber bis Juni 2027 geschlossen. Prüft vor der Fahrt die Öffnungstage und Zeiten.`,
               `Insgesamt funktioniert Tarifa mit Kindern sehr gut, wenn man nicht zu viel plant und den Tag einfach auf sich zukommen lässt.`
             ],
             es: [
               `Si venís a Tarifa con niños, mantener el día sencillo suele ser lo que mejor funciona. Paradas cortas en los parques, un helado y algo de tiempo flexible en la playa suelen marcar el ritmo más fácil.`,
               `Por el pueblo encontraréis algunos pequeños parques infantiles, perfectos para un pequeño descanso y que suelen tener un ambiente muy local y relajado.`,
-              `Para una excursión más grande, el <strong>Bahía Park en Algeciras</strong> es una opción divertida para los días más calurosos cuando a todos les apetece estar en el agua.`,
+              `Según el parque acuático Bahía Park de Algeciras, permanecerá cerrado hasta junio de 2027. Consultad los días y horarios de apertura antes de salir.`,
               `En general, Tarifa funciona muy bien con niños cuando no lo planeáis en exceso y dejáis que el día fluya de forma natural.`
             ],
             nl: [
               `Als jullie met kinderen in Tarifa verblijven, werkt het vaak het beste om de dag simpel te houden. Korte stops bij speeltuinen, een ijsje en wat flexibele tijd op het strand zorgen meestal voor het makkelijkste ritme.`,
               `In het stadje vinden jullie een paar kleine speeltuintjes die perfect zijn voor een korte pauze en meestal erg lokaal en ontspannen aanvoelen.`,
-              `Voor een groter uitje is <strong>Bahía Park in Algeciras</strong> een leuke optie voor warmere dagen wanneer iedereen gewoon in het water wil zijn.`,
+              `Bahía Park in Algeciras meldt dat het tot juni 2027 gesloten is. Op de website van het park staan de openingsdagen en -tijden.`,
               `Over het algemeen is Tarifa heel geschikt met kinderen, zolang jullie niet te veel plannen en de dag natuurlijk laten verlopen.`
             ],
             sv: [
               `Om ni vistas i Tarifa med barn brukar det fungera bäst att hålla dagen enkel. Korta lekplatsbesök, en glass och lite flexibel strandtid ger ofta den smidigaste rytmen.`,
               `I staden hittar ni några små lekplatser som är perfekta för en kort paus och som brukar kännas väldigt lokala och avkopplande.`,
-              `För en lite större utflykt är <strong>Bahía Park i Algeciras</strong> ett roligt alternativ under varmare dagar när alla bara vill vara i vattnet.`,
+              `Bahía Park i Algeciras uppger att parken är stängd till juni 2027. Kontrollera öppetdagar och tider före avfärd.`,
               `Generellt sett fungerar Tarifa väldigt bra med barn när man inte planerar för mycket utan låter dagen rulla på naturligt.`
             ]
           })
@@ -2051,11 +2051,11 @@ const tarifaFamilySurfFoodDrink: GuestGuideEntry = {
           name: "El Campero",
           id: 'tarifa.food-drink.el-campero',
           description: tarifaText(
-            "Renowned for its tuna specialities and also offers gluten-free options.",
-            "Bekannt für seine Thunfisch-Spezialitäten und mit glutenfreien Optionen.",
-            "Famoso por sus especialidades de atún y con opciones sin gluten.",
-            "Beroemd om zijn tonijnspecialiteiten en met glutenvrije opties.",
-            "Känt för sina tonfiskspecialiteter och med glutenfria alternativ."
+            "In Barbate, renowned for its tuna specialities and also offers gluten-free options.",
+            "In Barbate, bekannt für seine Thunfisch-Spezialitäten und mit glutenfreien Optionen.",
+            "En Barbate, famoso por sus especialidades de atún y con opciones sin gluten.",
+            "In Barbate, beroemd om zijn tonijnspecialiteiten en met glutenvrije opties.",
+            "I Barbate, känt för sina tonfiskspecialiteter och med glutenfria alternativ."
           )
         },
         {
@@ -3381,23 +3381,23 @@ const tarifaFamilySurfSightseeing: GuestGuideEntry = {
           body: tarifaParagraphs({
             en: [
               'Located in the heart of the old town, <strong>St. Matthew’s Church</strong>, dating from the 16th century, combines late-Gothic architecture with a neoclassical façade. Stained-glass windows and expressive statues create a powerful interior atmosphere.',
-              'After the Catholic Monarchs reclaimed Tarifa, the church offered forgiveness to anyone who settled here for one year and one day — a historic gesture intended to repopulate what had been a dangerous frontier town.'
+              'Sancho IV of Castile captured Tarifa in 1292. The Puerta del Perdón recalls the royal privileges offered to people who later settled in the frontier town.'
             ],
             de: [
               'Die <strong>Iglesia de San Mateo</strong> aus dem 16. Jahrhundert liegt im Herzen der Altstadt und verbindet spätgotische Architektur mit einer neoklassizistischen Fassade. Buntglasfenster und ausdrucksstarke Statuen schaffen eine besondere Atmosphäre im Inneren.',
-              'Nachdem die Katholischen Könige Tarifa zurückerobert hatten, bot die Kirche jedem Vergebung an, der sich für ein Jahr und einen Tag hier niederließ – eine historische Geste, um die einst gefährliche Grenzstadt wieder zu bevölkern.'
+              'Sancho IV. von Kastilien nahm Tarifa 1292 ein. Die Puerta del Perdón erinnert an königliche Vergünstigungen für Menschen, die sich anschließend in der Grenzstadt niederließen.'
             ],
             es: [
               'Situada en pleno casco antiguo, la <strong>Iglesia de San Mateo</strong>, del siglo XVI, combina la arquitectura del gótico tardío con una fachada neoclásica. Las vidrieras y las expresivas estatuas crean una atmósfera interior muy especial.',
-              'Tras la reconquista de Tarifa por los Reyes Católicos, la iglesia ofreció el perdón a quien se instalara aquí durante un año y un día, un gesto histórico para repoblar lo que había sido una peligrosa ciudad fronteriza.'
+              'Sancho IV de Castilla tomó Tarifa en 1292. La Puerta del Perdón recuerda los privilegios que concedió la Corona a quienes se instalaron después en la ciudad fronteriza.'
             ],
             nl: [
               'De 16e-eeuwse <strong>Sint-Mattheüskerk</strong> ligt in het hart van de oude stad en combineert laatgotische architectuur met een neoklassieke gevel. Glas-in-loodramen en expressieve beelden zorgen binnen voor een bijzondere sfeer.',
-              'Nadat de Katholieke Koningen Tarifa hadden heroverd, bood de kerk vergeving aan iedereen die zich hier een jaar en een dag vestigde — een historisch gebaar om de ooit gevaarlijke grensstad opnieuw te bevolken.'
+              'Sancho IV van Castilië nam Tarifa in 1292 in. De Puerta del Perdón herinnert aan de koninklijke privileges voor mensen die zich daarna in de grensstad vestigden.'
             ],
             sv: [
               '<strong>San Mateo-kyrkan</strong> från 1500-talet ligger i hjärtat av gamla stan och förenar sengotisk arkitektur med en neoklassisk fasad. Målade glasfönster och uttrycksfulla statyer skapar en stark atmosfär inuti.',
-              'Efter att de katolska monarkerna återerövrat Tarifa erbjöd kyrkan förlåtelse till den som bosatte sig här i ett år och en dag — en historisk gest för att återbefolka den tidigare farliga gränsstaden.'
+              'Sancho IV av Kastilien intog Tarifa 1292. Puerta del Perdón minner om de kungliga privilegier som erbjöds dem som sedan bosatte sig i gränsstaden.'
             ]
           }),
         },
@@ -3555,7 +3555,7 @@ const tarifaFamilySurfSightseeing: GuestGuideEntry = {
               'Sperm whales are more likely in spring and autumn; orcas appear in high summer, roughly July to August, and are never guaranteed. Operators quote sighting rates around 99%, but that means at least one species, not a promised one.',
               'firmm has space for a wheelchair on board. If you need help getting on or off the boat, contact firmm before booking to check whether the trip is suitable for you. Sea conditions can affect boarding.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
-              'Book with a spare morning and confirm on the day — strong wind can cancel several days in a row. Check the AEMET marine forecast for the Estrecho.',
+              'Confirm your trip on the day. Strong winds can keep boats in harbour for several days in a row. Check AEMET’s marine forecast for the Strait.',
               '<strong>Other operators from the harbour.</strong> If firmm is full or you would like a different kind of boat, four more sail from the harbour. The real choice is the boat: a small RIB (about ten guests) usually feels the waves more than a larger boat. Ask the operator about the gangway and facilities on the boat scheduled for your trip. Turmares (the widest fleet), Aventura Tarifa and TOP Tarifa (small RIBs, private charters too) and Marina Blue (a comfortable motor yacht).',
               '<strong>Good to know.</strong> Seasickness is the most common issue — if you are prone to it, take a remedy in good time (crews may not hand out medication) and choose a larger boat and the calmest slot. Bring a warm windproof layer and secure, non-slip shoes even on a hot day. Mid-strait your phone may pick up a Moroccan network outside EU roaming, so switch mobile data off; drones are not allowed on board. Park outside the harbour and arrive about an hour before departure. Children and babies are welcome on the large boats, at reduced fares.'
             ],
@@ -3564,7 +3564,7 @@ const tarifaFamilySurfSightseeing: GuestGuideEntry = {
               'Pottwale sind im Frühjahr und Herbst wahrscheinlicher; Orcas kommen im Hochsommer, etwa Juli bis August, und sind nie garantiert. Anbieter nennen Sichtungsquoten um 99 %, das meint aber mindestens eine Art, keine bestimmte.',
               'firmm bietet an Bord Platz für einen Rollstuhl. Wenn ihr beim Ein- oder Aussteigen Unterstützung braucht, klärt vor der Buchung mit firmm, ob die geplante Fahrt zu euch passt. Das hängt auch vom Seegang ab.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
-              'Bucht mit einem freien Morgen und bestätigt am Tag selbst — starker Wind kann mehrere Tage hintereinander ausfallen. Prüft die AEMET-Seewettervorhersage für den Estrecho.',
+              'Lasst euch die Ausfahrt am Morgen bestätigen. Bei starkem Wind können die Boote mehrere Tage hintereinander im Hafen bleiben. Die aktuelle Seewettervorhersage für die Meerenge findet ihr bei AEMET.',
               '<strong>Weitere Anbieter am Hafen.</strong> Falls firmm ausgebucht ist oder ihr eine andere Art Boot möchtet: Vier weitere fahren vom Hafen. Ein kleines Festrumpfschlauchboot für etwa zehn Gäste bewegt sich bei Wellen meist stärker als ein größeres Schiff. Erkundigt euch beim Anbieter nach dem Einstieg und der Ausstattung des Boots für eure Fahrt. Turmares (größte Flotte), Aventura Tarifa und TOP Tarifa (kleine RIBs, auch private Charter) und Marina Blue (komfortable Motoryacht).',
               '<strong>Gut zu wissen.</strong> Seekrankheit ist das häufigste Thema — wer anfällig ist, nimmt rechtzeitig ein Mittel (die Crew darf keine Medikamente ausgeben) und wählt ein größeres Boot und den ruhigsten Slot. Nehmt auch an heißen Tagen eine warme, winddichte Schicht und feste, rutschfeste Schuhe mit. Mitten in der Meerenge wählt das Handy vielleicht ein marokkanisches Netz außerhalb des EU-Roamings — mobile Daten aus; Drohnen sind an Bord nicht erlaubt. Parkt außerhalb des Hafens und seid etwa eine Stunde vor Abfahrt da. Kinder und Babys sind auf den großen Booten willkommen, zu ermäßigten Preisen.'
             ],
@@ -3573,7 +3573,7 @@ const tarifaFamilySurfSightseeing: GuestGuideEntry = {
               'Los cachalotes son más probables en primavera y otoño; las orcas aparecen en pleno verano, de julio a agosto aproximadamente, y nunca están garantizadas. Los operadores anuncian tasas de avistamiento cercanas al 99 %, pero eso significa al menos una especie, no una concreta.',
               'Los barcos de firmm cuentan con espacio para una silla de ruedas. Si necesitáis ayuda para embarcar o desembarcar, consultad antes de reservar si la salida es adecuada para vosotros. El estado del mar puede afectar al acceso.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
-              'Reservad dejando una mañana libre y confirmad el mismo día: el viento fuerte puede anular varios días seguidos. Consultad la predicción marítima de AEMET para el Estrecho.',
+              'Confirmad la salida el mismo día. Si sopla viento fuerte, pueden suspenderse las salidas durante varios días seguidos. Consultad la previsión marítima de AEMET para el Estrecho.',
               '<strong>Otros operadores del puerto.</strong> Si firmm está completo o queréis otro tipo de barco, cuatro más salen del puerto. La verdadera elección es el barco: una lancha pequeña para unas diez personas suele moverse más con el oleaje que un barco grande. Preguntad al operador por el embarque y las instalaciones del barco previsto para vuestra salida. Turmares (mayor variedad), Aventura Tarifa y TOP Tarifa (lanchas pequeñas, también chárter privado) y Marina Blue (un yate a motor cómodo).',
               '<strong>Conviene saber.</strong> El mareo es lo más habitual: si sois propensos, tomad un remedio con tiempo (la tripulación no puede daros medicación) y elegid un barco más grande y el horario más tranquilo. Llevad una capa cortavientos abrigada y calzado antideslizante aunque haga calor. En mitad del Estrecho el móvil puede coger una red marroquí fuera del roaming de la UE: apagad los datos; no se permiten drones a bordo. Aparcad fuera del puerto y llegad una hora antes. Los niños y bebés son bienvenidos en los barcos grandes, con tarifas reducidas.'
             ],
@@ -3582,7 +3582,7 @@ const tarifaFamilySurfSightseeing: GuestGuideEntry = {
               'Potvissen zijn waarschijnlijker in het voorjaar en de herfst; orka’s verschijnen in de hoogzomer, ruwweg juli tot augustus, en zijn nooit gegarandeerd. Aanbieders noemen spotkansen rond 99%, maar dat betekent minstens één soort, geen bepaalde.',
               'Op de boten van firmm is plaats voor een rolstoel. Hebben jullie hulp nodig bij het in- of uitstappen, bespreek dan vóór het boeken met firmm of de afvaart geschikt is. Dat hangt ook af van de deining.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
-              'Boek met een vrije ochtend en bevestig op de dag zelf — harde wind kan meerdere dagen achter elkaar schrappen. Bekijk de AEMET-zeeverwachting voor de Estrecho.',
+              'Bevestig de afvaart op de dag zelf. Bij harde wind kunnen de boten meerdere dagen achter elkaar in de haven blijven. Bekijk de zeeverwachting van AEMET voor de Straat van Gibraltar.',
               '<strong>Andere aanbieders in de haven.</strong> Als firmm vol is of je een ander soort boot wilt: vier andere vertrekken vanuit de haven. De echte keuze is de boot — een kleine RIB voor ongeveer tien gasten beweegt op de golven meestal meer dan een groter schip. Vraag de aanbieder hoe je aan boord komt en welke voorzieningen er zijn op de boot voor jullie afvaart. Turmares (grootste vloot), Aventura Tarifa en TOP Tarifa (kleine RIB’s, ook privécharters) en Marina Blue (een comfortabel motorjacht).',
               '<strong>Handig om te weten.</strong> Zeeziekte is het meest voorkomend — ben je er gevoelig voor, neem op tijd een middel (de bemanning mag geen medicijnen uitdelen) en kies een grotere boot en het rustigste tijdslot. Neem ook op een warme dag een warme, winddichte laag en stevige, antislip schoenen mee. Midden in de Straat pakt je telefoon soms een Marokkaans netwerk buiten EU-roaming — zet mobiele data uit; drones zijn niet toegestaan. Parkeer buiten de haven en wees een uur voor vertrek aanwezig. Kinderen en baby’s zijn welkom op de grote boten, tegen gereduceerd tarief.'
             ],
@@ -3591,7 +3591,7 @@ const tarifaFamilySurfSightseeing: GuestGuideEntry = {
               'Kaskeloter är mer troliga på våren och hösten; späckhuggare dyker upp på högsommaren, ungefär juli till augusti, och är aldrig garanterade. Arrangörer anger observationsfrekvenser kring 99 %, men det betyder minst en art, inte en bestämd.',
               'På firmms båtar finns plats för en rullstol. Om ni behöver hjälp att komma ombord eller i land, hör av er till firmm före bokning. Möjligheten att gå ombord beror också på sjön.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
-              'Boka med en ledig morgon och bekräfta samma dag — stark vind kan ställa in flera dagar i rad. Kolla AEMET:s sjöväderprognos för Estrecho.',
+              'Bekräfta avgången samma dag. Vid hård vind kan båtarna bli kvar i hamn flera dagar i rad. Kolla AEMET:s sjöväderprognos för Gibraltarsund.',
               '<strong>Andra aktörer i hamnen.</strong> Om firmm är fullbokat eller ni vill ha en annan sorts båt: fyra till avgår från hamnen. Det verkliga valet är båten — en liten RIB med plats för ett tiotal gäster rör sig oftast mer i vågorna än ett större fartyg. Fråga arrangören om ombordstigning och utrustning på den båt som ska gå er tur. Turmares (störst flotta), Aventura Tarifa och TOP Tarifa (små RIB:ar, även privata charter) och Marina Blue (en bekväm motoryacht).',
               '<strong>Bra att veta.</strong> Sjösjuka är vanligast — är ni känsliga, ta ett medel i god tid (besättningen får inte dela ut mediciner) och välj en större båt och det lugnaste tidsläget. Ta med ett varmt, vindtätt lager och halkfria skor även en varm dag. Mitt ute i sundet kan telefonen fånga ett marockanskt nät utanför EU-roaming — stäng av mobildata; drönare är inte tillåtna ombord. Parkera utanför hamnen och var på plats en timme före avgång. Barn och bebisar är välkomna på de stora båtarna, till reducerat pris.'
             ]
@@ -3617,11 +3617,11 @@ const tarifaFamilySurfNightlife: GuestGuideEntry = {
     'Nattliv | AMARA Tarifa'
   ),
   seoDescription: tarifaText(
-    "Discover Tarifa's infectious nightlife where good vibes meet good times.",
-    'Entdeckt Tarifas mitreißendes Nachtleben, wo gute Stimmung auf unvergessliche Nächte trifft.',
-    'Descubrid la contagiosa vida nocturna de Tarifa, donde las buenas vibraciones se unen a momentos inolvidables.',
-    'Ontdek het aanstekelijke nachtleven van Tarifa, waar een goede sfeer en geweldige momenten samenkomen.',
-    'Upptäck Tarifas smittande nattliv, där sköna vibbar möter oförglömliga stunder.'
+    "Where to go for a drink after dinner in Tarifa, with our suggestions for bars and evenings in the old town.",
+    'Wo ihr in Tarifa nach dem Abendessen noch etwas trinken könnt. Unsere Tipps für Bars und den Abend in der Altstadt.',
+    'Dónde tomar algo después de cenar en Tarifa. Nuestras recomendaciones de bares para salir por el casco antiguo.',
+    'Waar jullie in Tarifa na het eten nog iets kunnen drinken. Onze tips voor bars en een avond in de oude stad.',
+    'Var ni kan ta något att dricka efter middagen i Tarifa. Våra tips för barer och kvällar i gamla stan.'
   ),
   kicker: tarifaText(
     'TARIFA LOCAL GUIDE',
@@ -3655,23 +3655,23 @@ const tarifaFamilySurfNightlife: GuestGuideEntry = {
       ),
       intro: tarifaParagraphs({
         en: [
-          '<strong>Tarifa’s Infectious Nightlife: Where Good Vibes Meet Good Times</strong>',
+          'Start with tapas or a drink in the old town. If you feel like dancing later, there are bars and clubs nearby.',
           'Evenings begin slowly: sunset cocktails, tapas in the old town and long conversations. As the streets fill, the atmosphere becomes communal, lively and effortlessly social.'
         ],
         de: [
-          '<strong>Tarifas mitreißendes Nachtleben: Wo gute Stimmung auf unvergessliche Nächte trifft</strong>',
+          'Beginnt mit Tapas oder einem Drink in der Altstadt. Wer später tanzen möchte, findet dort auch Bars und Clubs.',
           'Die Abende beginnen entspannt: mit Cocktails zum Sonnenuntergang, Tapas in der Altstadt und langen Gesprächen. Wenn sich die Gassen füllen, wird die Atmosphäre gemeinschaftlich, lebendig und wunderbar ungezwungen.'
         ],
         es: [
-          '<strong>La contagiosa vida nocturna de Tarifa: Donde las buenas vibraciones se unen a momentos inolvidables</strong>',
+          'Podéis empezar con unas tapas o una copa en el casco antiguo. Si luego os apetece bailar, tenéis bares y locales cerca.',
           'Las noches empiezan sin prisas: cócteles al atardecer, tapas en el casco antiguo y largas conversaciones. A medida que se llenan las calles, el ambiente se vuelve cercano, animado y espontáneamente social.'
         ],
         nl: [
-          '<strong>Het aanstekelijke nachtleven van Tarifa: Waar een goede sfeer en geweldige momenten samenkomen</strong>',
+          'Begin met tapas of een drankje in de oude stad. Willen jullie later dansen, dan zijn er bars en clubs vlakbij.',
           'De avond komt rustig op gang met cocktails bij zonsondergang, tapas in de oude stad en lange gesprekken. Zodra de straten vollopen, wordt de sfeer levendig, verbonden en heerlijk ongedwongen.'
         ],
         sv: [
-          '<strong>Tarifas smittande nattliv: Där sköna vibbar möter oförglömliga stunder</strong>',
+          'Börja med tapas eller något att dricka i gamla stan. Vill ni dansa senare ligger barerna och klubbarna nära.',
           'Kvällarna börjar lugnt med drinkar i solnedgången, tapas i gamla stan och långa samtal. När gatorna fylls blir stämningen gemensam, livlig och härligt avslappnad.'
         ]
       }),

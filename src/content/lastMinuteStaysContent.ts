@@ -17,8 +17,8 @@ export const lastMinuteStaysSeo: AmaraAuthoringSeo = {
   entityKey: 'amara-brand',
   languages: {
     en: {
-      title: 'Free at short notice in Frigiliana, Nerja & Tarifa | AMARA',
-      description: 'Which AMARA apartment is still free in the next three weeks, with nights and total price straight from our calendar.',
+      title: 'Last-minute stays in Frigiliana, Nerja and Tarifa | AMARA',
+      description: 'See which AMARA apartments are available over the next three weeks and what each stay costs in total.',
       robots: 'index, follow',
       canonical: 'auto'
     },
@@ -84,13 +84,13 @@ export const lastMinuteStaysCopy = {
   },
   live: {
     eyebrow: l('Free right now', 'Gerade frei', 'Libre ahora', 'Nu vrij', 'Ledigt just nu'),
-    title: l('What works in the next three weeks', 'Was in den nächsten drei Wochen geht', 'Lo que es posible en las próximas tres semanas', 'Wat de komende drie weken kan', 'Vad som går de närmaste tre veckorna'),
+    title: l('Available stays over the next three weeks', 'Freie Aufenthalte in den nächsten drei Wochen', 'Estancias disponibles en las próximas tres semanas', 'Vrije verblijven in de komende drie weken', 'Lediga vistelser de närmaste tre veckorna'),
     intro: l(
-      'Up to four gaps from the next 21 days, one per apartment, with the total price for exactly these nights.',
-      'Bis zu vier Lücken aus den nächsten 21 Tagen, je Wohnung eine, mit dem Gesamtpreis für genau diese Nächte.',
-      'Hasta cuatro huecos de los próximos 21 días, uno por apartamento, con el precio total para exactamente esas noches.',
-      'Tot vier gaten uit de komende 21 dagen, één per appartement, met de totaalprijs voor precies deze nachten.',
-      'Upp till fyra luckor ur de närmaste 21 dagarna, en per lägenhet, med totalpriset för exakt dessa nätter.'
+      'See up to four stays you can book, one per apartment, with the total price for each.',
+      'Ihr seht bis zu vier buchbare Aufenthalte, höchstens einen pro Unterkunft, mit dem jeweiligen Gesamtpreis.',
+      'Veréis hasta cuatro estancias que podéis reservar, como máximo una por apartamento, con su precio total.',
+      'Jullie zien maximaal vier verblijven die jullie kunnen boeken, één per appartement, met de totaalprijs.',
+      'Här visas upp till fyra vistelser som ni kan boka, en per lägenhet, med totalpriset för varje vistelse.'
     ),
     guests: l('Guests', 'Gäste', 'Huéspedes', 'Gasten', 'Gäster'),
     guest: l('{count} guest', '{count} Gast', '{count} huésped', '{count} gast', '{count} gäst'),
@@ -107,7 +107,7 @@ export const lastMinuteStaysCopy = {
     viewStayDetails: l('View stay', 'Unterkunft ansehen', 'Ver alojamiento', 'Verblijf bekijken', 'Visa boendet'),
     night: l('{count} night', '{count} Nacht', '{count} noche', '{count} nacht', '{count} natt'),
     nights: l('{count} nights', '{count} Nächte', '{count} noches', '{count} nachten', '{count} nätter'),
-    priceNote: l('This is our normal direct price for exactly these nights. Coming at short notice gets you a gap in the calendar, not a discount campaign.', 'Das ist unser normaler Direktpreis für genau diese Nächte. Wer kurzfristig kommt, bekommt keine Rabattaktion, sondern eine Lücke im Kalender.', 'Este es nuestro precio directo normal para exactamente esas noches. Quien viene a corto plazo no recibe una oferta de descuento, sino un hueco en el calendario.', 'Dit is onze normale directe prijs voor precies deze nachten. Wie op korte termijn komt, krijgt geen kortingsactie maar een gat in de kalender.', 'Det här är vårt vanliga direktpris för exakt dessa nätter. Den som kommer med kort varsel får ingen rabattkampanj utan en lucka i kalendern.'),
+    priceNote: l('These nights are shown at our usual direct booking price, with all mandatory charges included.', 'Der angezeigte Gesamtpreis entspricht unserem regulären Direktpreis für diese Nächte und enthält alle Pflichtkosten.', 'El precio total incluye todos los gastos obligatorios y corresponde a nuestra tarifa habitual de reserva directa para esas noches.', 'De totaalprijs is ons gebruikelijke rechtstreekse tarief voor die nachten, inclusief verplichte kosten.', 'Totalpriset är vårt ordinarie direktpris för de här nätterna och inkluderar alla obligatoriska avgifter.'),
     noScript: l('Turn on JavaScript and reload the page to see available dates and total prices.', 'Aktiviert JavaScript und ladet die Seite neu, um freie Termine und Gesamtpreise zu sehen.', 'Activad JavaScript y recargad la página para ver las fechas disponibles y los precios totales.', 'Schakel JavaScript in en laad de pagina opnieuw om vrije data en totaalprijzen te zien.', 'Aktivera JavaScript och ladda om sidan för att se lediga datum och totalpriser.'),
     noScriptContact: l('Email AMARA', 'Schreibt uns per E-Mail', 'Escribidnos por correo', 'Mail ons', 'Mejla oss'),
     regularSearch: l('See all dates', 'Alle Termine ansehen', 'Ver todas las fechas', 'Alle data bekijken', 'Se alla datum')
@@ -118,7 +118,7 @@ export const lastMinuteStaysCopy = {
       id: 'frigiliana',
       token: 'location_frigiliana' as LinkToken,
       title: l('Frigiliana · a few nights in the mountain village', 'Frigiliana · ein paar Nächte im Bergdorf', 'Frigiliana · unas noches en el pueblo de montaña', 'Frigiliana · een paar nachten in het bergdorp', 'Frigiliana · några nätter i bergsbyn'),
-      body: l('White lanes, evenings that turn quiet once the day visitors have left, and four apartments in one house, so four chances of a gap.', 'Weiße Gassen, Abende, die ruhig werden, sobald die Tagesgäste weg sind, und vier Wohnungen in einem Haus, also vier Chancen auf eine Lücke.', 'Callejuelas blancas, noches que se calman en cuanto se van los visitantes de día, y cuatro apartamentos en una casa, o sea cuatro oportunidades de encontrar un hueco.', 'Witte steegjes, avonden die rustig worden zodra de dagjesmensen weg zijn, en vier appartementen in één huis, dus vier kansen op een gat.', 'Vita gränder, kvällar som blir stilla när dagsbesökarna åkt, och fyra lägenheter i ett hus, alltså fyra chanser till en lucka.'),
+      body: l('Once the day visitors leave, the whitewashed lanes quieten down. Our four apartments are in the same house in Frigiliana’s old town.', 'Wenn die Tagesgäste weitergezogen sind, wird es in den weißen Gassen ruhiger. Unsere vier Unterkünfte liegen im selben Haus mitten in Frigilianas Altstadt.', 'Cuando se marchan los visitantes de día, las callejuelas blancas se quedan más tranquilas. Nuestros cuatro alojamientos están en la misma casa, en el casco antiguo de Frigiliana.', 'Als de dagjesmensen weg zijn, wordt het rustiger in de witte straatjes. Onze vier appartementen liggen in hetzelfde huis in het oude centrum van Frigiliana.', 'När dagsbesökarna har åkt blir det lugnare i de vitkalkade gränderna. Våra fyra boenden ligger i samma hus i Frigilianas gamla stadskärna.'),
       linkLabel: l('Discover Frigiliana', 'Frigiliana entdecken', 'Descubrir Frigiliana', 'Ontdek Frigiliana', 'Upptäck Frigiliana')
     },
     {
@@ -132,7 +132,7 @@ export const lastMinuteStaysCopy = {
       id: 'tarifa',
       token: 'location_tarifa' as LinkToken,
       title: l('Tarifa · wind, Atlantic and room for four', 'Tarifa · Wind, Atlantik und Platz für vier', 'Tarifa · viento, Atlántico y sitio para cuatro', 'Tarifa · wind, Atlantische Oceaan en plek voor vier', 'Tarifa · vind, Atlanten och plats för fyra'),
-      body: l('Family & Surf: 75 m² over two floors, a west-facing balcony over the Atlantic, underground garage and the beach on foot. When the wind is up, you see it from the balcony.', 'Family & Surf: 75 m² auf zwei Etagen, Balkon nach Westen über den Atlantik, Tiefgarage und der Strand zu Fuß. Wenn der Wind steht, seht ihr es vom Balkon.', 'Family & Surf: 75 m² en dos plantas, balcón al oeste sobre el Atlántico, garaje subterráneo y la playa a pie. Cuando hay viento, lo veis desde el balcón.', 'Family & Surf: 75 m² over twee verdiepingen, balkon op het westen boven de Atlantische Oceaan, ondergrondse garage en het strand te voet. Als de wind staat, zien jullie het vanaf het balkon.', 'Family & Surf: 75 m² på två plan, balkong mot väster över Atlanten, garage under huset och stranden till fots. När vinden ligger på ser ni det från balkongen.'),
+      body: l('Family & Surf has 75 m² over two floors and an underground parking space. The west-facing balcony looks out over the Atlantic, and you can walk to the beach.', 'Family & Surf hat 75 m² auf zwei Etagen und einen Tiefgaragenplatz. Vom Westbalkon blickt ihr über den Atlantik, und den Strand erreicht ihr zu Fuß.', 'Family & Surf tiene 75 m² en dos plantas y una plaza de garaje. Desde el balcón orientado al oeste se ve el Atlántico, y podéis ir andando a la playa.', 'Family & Surf heeft 75 m² verdeeld over twee verdiepingen en een plek in de parkeergarage. Vanaf het balkon op het westen kijken jullie uit over de Atlantische Oceaan. Het strand ligt op loopafstand.', 'Family & Surf har 75 m² i två plan och en plats i garaget. Balkongen vetter mot väster med utsikt över Atlanten, och ni når stranden till fots.'),
       linkLabel: l('Discover Tarifa', 'Tarifa entdecken', 'Descubrir Tarifa', 'Ontdek Tarifa', 'Upptäck Tarifa')
     }
   ],
@@ -151,7 +151,7 @@ export const lastMinuteStaysCopy = {
     {
       id: 'confirmation',
       question: l('Is the gap reserved for me?', 'Ist die Lücke für mich reserviert?', '¿El hueco está reservado para mí?', 'Is het gat voor mij gereserveerd?', 'Är luckan reserverad för mig?'),
-      answer: l('Only once you book. Until then anyone who sees it first can take it.', 'Erst mit der Buchung. Bis dahin kann sie jeder nehmen, der sie zuerst sieht.', 'Solo al reservar. Hasta entonces puede cogerlo quien lo vea primero.', 'Pas met de boeking. Tot dan kan iedereen die het eerst ziet het nemen.', 'Först när ni bokar. Fram till dess kan vem som helst som ser den först ta den.')
+      answer: l('Your stay is held for you once your booking is confirmed. Until then, availability can change.', 'Die Unterkunft ist für euch reserviert, sobald eure Buchung bestätigt ist. Bis dahin kann sich die Verfügbarkeit ändern.', 'El alojamiento queda reservado para vosotros cuando se confirma la reserva. Hasta entonces, la disponibilidad puede cambiar.', 'De accommodatie is voor jullie gereserveerd zodra jullie boeking is bevestigd. Tot die tijd kan de beschikbaarheid veranderen.', 'Boendet är reserverat för er så snart er bokning har bekräftats. Fram till dess kan tillgängligheten ändras.')
     }
   ]
 } as const;

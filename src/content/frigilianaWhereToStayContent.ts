@@ -211,7 +211,7 @@ const es: WhereToStayCopy = {
   factor: {
     title: 'Todo es cuestión de altura',
     intro: 'El verdadero emblema de Frigiliana no son las flores en las paredes, sino las escaleras. El pueblo sube empinado por la ladera — y no lo recorréis una vez, sino todo el día.',
-    copy: 'Dos direcciones a apenas cien metros pueden estar separadas por treinta metros de desnivel y varios tramos de escaleras. En el mapa todo está cerca — en las piernas no. Por eso en Frigiliana no decide la distancia, sino la **altura**, vuestro día.',
+    copy: 'En Frigiliana, dos casas separadas por apenas cien metros pueden tener treinta metros de desnivel y varios tramos de escaleras. Para organizaros el día, fijaos también en la pendiente del camino.',
     note: 'Un día normal es: subir, bajar — y volver a subir.',
     day: ['Subir a por el café de la mañana', 'Volver cuesta arriba con la compra', 'Bajar a la playa — y subir de nuevo', 'Salir a cenar al pueblo', 'La vuelta a casa cuesta arriba de noche']
   },

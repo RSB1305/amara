@@ -242,7 +242,7 @@ const es: WhereToStayCopy = {
     eyebrow: 'Dónde alojarse · Tarifa',
     title: 'Dónde alojarse en Tarifa',
     lede: 'Un extremo ventoso entre dos mares — un llano barrio de playa junto al agua, un casco amurallado y laderas que ascienden con vistas.',
-    body: 'Donde el Atlántico y el Mediterráneo se encuentran: un casco antiguo de aire árabe tras murallas centenarias, la playa kilométrica de Los Lances y viento todo el año. Dos cosas deciden dónde os conviene alojaros — cuánto viento queréis en la puerta y cómo es el terreno: suelo llano y a ras del agua o laderas que suben con vistas al estrecho. Nosotros vivimos en el llano La Marina, justo detrás de la playa.',
+    body: 'Donde el Atlántico y el Mediterráneo se encuentran: un casco antiguo de aire árabe tras murallas centenarias, la playa kilométrica de Los Lances y viento todo el año. Dos cosas deciden dónde os conviene alojaros — cuánto viento queréis en la puerta y cómo es el terreno: suelo llano y a ras del agua o laderas que suben con vistas al estrecho. Nosotros vivimos en La Marina, un barrio llano junto a la playa, justo detrás de la playa.',
     traits: ['**Levante y Poniente**', 'Llano junto al agua', 'Casco amurallado', 'Zona de kite', 'Todo el año'],
     stats: [
       { id: 'winds', k: '2', l: 'vientos que marcan el día: Levante del este, Poniente del oeste' },
@@ -331,7 +331,7 @@ const es: WhereToStayCopy = {
   whoIntro: 'Tarifa encaja con quienes quieren viento, agua y un casco animado entre dos mares — con la zona de kite en la puerta. Quien busca sobre todo playa tranquila sin viento está mejor en la costa más resguardada de Nerja.',
   who: [
     { id: 'families', title: 'Familias', text: 'Playa llana y amplia para corretear, caminos a nivel junto al agua para carritos y bártulos de playa, y además el casco para pasear — Tarifa es cómoda para los niños.' },
-    { id: 'kite', title: 'Kite y windsurfistas', text: 'Los Lances y Valdevaqueros en la puerta, Levante y Poniente casi todo el año.' },
+    { id: 'kite', title: 'Kitesurfistas y windsurfistas', text: 'Los Lances y Valdevaqueros en la puerta, Levante y Poniente casi todo el año.' },
     { id: 'active', title: 'Activos y amantes de la naturaleza', text: 'Senderismo en el cabo, avistamiento de cetáceos en el estrecho, excursiones a Bolonia — entre dos mares.' },
     { id: 'longstay', title: 'Quienes buscan calma', text: 'Quien quiere desconectar encuentra amplitud y calma en las afueras — y en el pueblo, aun así, vida diaria y ambiente.' }
   ],
@@ -447,7 +447,7 @@ const nl: WhereToStayCopy = {
     { id: 'families', title: 'Gezinnen', text: 'Een vlak, weids strand om op te ravotten, vlakke wegen aan het water voor kinderwagens en strandspullen, plus de oude stad om te slenteren — Tarifa is ontspannen voor kinderen.' },
     { id: 'kite', title: 'Kite- & windsurfers', text: 'Los Lances en Valdevaqueros voor de deur, Levante en Poniente bijna het hele jaar.' },
     { id: 'active', title: 'Actievelingen & natuurliefhebbers', text: 'Wandelen op de kaap, walvissen spotten in de zeestraat, uitstapjes naar Bolonia — tussen twee zeeën.' },
-    { id: 'longstay', title: 'Rustzoekers', text: 'Wie wil ontschakelen vindt in het buitengebied ruimte en rust — en in het dorp toch dagelijks leven en drukte.' }
+    { id: 'longstay', title: 'Rustzoekers', text: 'Zoeken jullie rust en ruimte? Kijk dan naar een verblijf buiten Tarifa. In de stad liggen winkels en restaurants op loopafstand.' }
   ],
   pointer: {
     text: '**Nog niet zeker hoeveel wind je wilt?** De wind is hét kenmerk van Tarifa — de ene dag zacht, de andere krachtig. Een blik op de winden en de spots helpt bij de keuze.',

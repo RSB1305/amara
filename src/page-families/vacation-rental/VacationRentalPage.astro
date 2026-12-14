@@ -465,6 +465,8 @@ const preferredSecondaryPhoto = routeImage(rental.slug, editorial.secondaryPhoto
 const preferredSecondaryIndex = visibleImages.findIndex((src) => src === preferredSecondaryPhoto?.src);
 const secondaryImageIndex = preferredSecondaryIndex > 0 ? preferredSecondaryIndex : 1;
 const imageAlts = routeImages(rental.slug, 'gallery', currentLang).map((image) => image.alt);
+const secondaryImageAlt = imageAlts[secondaryImageIndex] ?? t(rental.imageAlt);
+const secondaryImageDescription = secondaryImageAlt.replace(`${rental.name}: `, '');
 // The live booking module owns the conversion path. Page-level calls to action
 // hand over to it in place; the external booking site stays available as the
 // resilience fallback when the gateway cannot answer.
@@ -524,7 +526,8 @@ const contextDestination: DestinationId | undefined =
         imageSrc={heroImage}
         imageAlt={imageAlts[0] ?? t(rental.imageAlt)}
         secondaryImageSrc={visibleImages[secondaryImageIndex]}
-        secondaryImageAlt={imageAlts[secondaryImageIndex] ?? t(rental.imageAlt)}
+        secondaryImageAlt={secondaryImageAlt}
+        secondaryImageLabel={`${t(ui.openPhotoLabel)}: ${secondaryImageDescription}`}
         secondaryImageIndex={secondaryImageIndex}
         imageCount={rental.images.length}
         galleryLabel={`${t(ui.galleryTitle as LocalizedText)}: ${rental.name}`}

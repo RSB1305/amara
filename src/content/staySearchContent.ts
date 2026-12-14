@@ -37,14 +37,14 @@ export const staySearchCopy = {
   calendarHelp: localized({ en: 'Choose arrival and departure — up to 45 nights.', de: 'Wählt An- und Abreise – für bis zu 45 Nächte.', es: 'Elegid la llegada y la salida, para un máximo de 45 noches.', nl: 'Kies aankomst en vertrek — voor maximaal 45 nachten.', sv: 'Välj ankomst och avresa — för högst 45 nätter.' }),
   selectionCompleteHelp: localized({ en: 'Your dates are set. Check availability or choose a new arrival.', de: 'Eure Reisedaten stehen. Prüft jetzt die Verfügbarkeit oder wählt eine neue Anreise.', es: 'Ya tenéis las fechas. Consultad la disponibilidad o elegid otra llegada.', nl: 'Jullie data staan vast. Bekijk de beschikbaarheid of kies een nieuwe aankomst.', sv: 'Era datum är valda. Se tillgängligheten eller välj en ny ankomst.' }),
   loadingCalendar: localized({ en: 'Loading live availability for your destination…', de: 'Live-Verfügbarkeit für euer Reiseziel wird geladen…', es: 'Cargando la disponibilidad actual para vuestro destino…', nl: 'Live beschikbaarheid voor jullie bestemming wordt geladen…', sv: 'Aktuell tillgänglighet för ert resmål hämtas…' }),
-  calendarError: localized({ en: 'We cannot load live availability right now, so dates are temporarily locked. Please reload the page and try again.', de: 'Wir können die Live-Verfügbarkeit gerade nicht laden. Deshalb ist die Datumsauswahl vorübergehend gesperrt. Bitte ladet die Seite neu und versucht es noch einmal.', es: 'Ahora mismo no podemos cargar la disponibilidad. Por eso, las fechas están bloqueadas temporalmente. Recargad la página e intentadlo de nuevo.', nl: 'We kunnen de live beschikbaarheid nu niet laden. Daarom kun je tijdelijk geen data kiezen. Laad de pagina opnieuw en probeer het nog eens.', sv: 'Vi kan inte hämta aktuell tillgänglighet just nu. Därför går det tillfälligt inte att välja datum. Ladda om sidan och försök igen.' }),
+  calendarError: localized({ en: 'We cannot load live availability right now, so dates are temporarily locked. Please reload the page and try again.', de: 'Wir können die Live-Verfügbarkeit gerade nicht laden. Deshalb ist die Datumsauswahl vorübergehend gesperrt. Bitte ladet die Seite neu und versucht es noch einmal.', es: 'Ahora mismo no podemos cargar la disponibilidad. Por eso, las fechas están bloqueadas temporalmente. Recargad la página e intentadlo de nuevo.', nl: 'We kunnen op dit moment niet zien welke data vrij zijn. Laad de pagina opnieuw en probeer het nog eens.', sv: 'Vi kan inte hämta aktuell tillgänglighet just nu. Därför går det tillfälligt inte att välja datum. Ladda om sidan och försök igen.' }),
   chooseDepartureHelp: localized({ en: 'Now choose a departure, up to 45 nights after arrival.', de: 'Wählt jetzt eine Abreise, höchstens 45 Nächte nach der Anreise.', es: 'Ahora elegid una salida, hasta 45 noches después de la llegada.', nl: 'Kies nu een vertrek, maximaal 45 nachten na aankomst.', sv: 'Välj nu avresa, högst 45 nätter efter ankomst.' }),
   minimumStayHelp: localized({
     en: 'Minimum stay from this arrival: {count} nights. Earliest possible departure: {departure}.',
     de: 'Mindestaufenthalt ab dieser Anreise: {count} Nächte. Früheste mögliche Abreise: {departure}.',
     es: 'Estancia mínima desde esta llegada: {count} noches. Primera salida posible: {departure}.',
     nl: 'Minimumverblijf vanaf deze aankomst: {count} nachten. Vroegst mogelijke vertrekdatum: {departure}.',
-    sv: 'Minsta vistelse från denna ankomst: {count} nätter. Tidigaste möjliga avresa: {departure}.'
+    sv: 'Om ni anländer den här dagen behöver ni boka minst {count} nätter. Tidigaste möjliga avresa är den {departure}.'
   }),
   minimumStayViolation: localized({
     en: 'A minimum stay of {count} nights applies for arrival on {arrival}. Please choose a departure on or after {departure}.',
@@ -146,7 +146,7 @@ export const staySearchCopy = {
     en: 'There are no stays you can book for your chosen dates. Could a few days earlier or later work for you?',
     de: 'Für eure gewählten Reisedaten ist gerade keine passende Unterkunft buchbar. Vielleicht passen auch ein paar Tage davor oder danach?',
     es: 'Ahora mismo no hay ningún alojamiento que podáis reservar para las fechas elegidas. ¿Os vendrían bien unos días antes o después?',
-    nl: 'Voor jullie gekozen reisdata is er op dit moment geen passend verblijf te boeken. Komen een paar dagen eerder of later ook uit?',
+    nl: 'Op de gekozen reisdata is er op dit moment geen passend verblijf te boeken. Schikt het jullie om een paar dagen eerder of later te komen?',
     sv: 'Just nu finns det inget boende att boka för de datum ni har valt. Skulle några dagar tidigare eller senare passa?'
   }),
   allDestinationsCta: localized({ en: 'Show all destinations', de: 'Alle Reiseziele anzeigen', es: 'Ver todos los destinos', nl: 'Alle bestemmingen tonen', sv: 'Visa alla resmål' }),

@@ -100,13 +100,6 @@ export const guestReviewsCopy = {
       nl: `Bron: openbaar Airbnb-hostprofiel · geraadpleegd op ${airbnbCheckedAtLabel.nl}`,
       sv: `Källa: offentlig värdprofil på Airbnb · kontrollerad ${airbnbCheckedAtLabel.sv}`
     },
-    summaryBodyOne: {
-      en: 'The figures give a quick overview. The individual guest experiences tell you more.',
-      de: 'Die Zahlen geben einen schnellen Überblick. Mehr erzählen die persönlichen Erfahrungen der einzelnen Gäste.',
-      es: 'Las cifras ofrecen una visión rápida. Las experiencias personales de cada huésped cuentan el resto.',
-      nl: 'De cijfers geven een snel overzicht. De persoonlijke ervaringen van gasten vertellen meer.',
-      sv: 'Siffrorna ger en snabb överblick. Gästernas personliga upplevelser berättar mer.'
-    },
     reviewsTitle: {
       en: 'Three guests, in their own words',
       de: 'Drei Stimmen von Gästen',
@@ -143,11 +136,11 @@ export const guestReviewsCopy = {
       sv: 'År 2026 fick fem AMARA-boenden en Booking.com Traveller Review Award. Utmärkelsen bygger på de erfarenheter ni delade efter er vistelse. Tack för att ni delar dem med andra par och med oss.'
     },
     awardsSource: {
-      en: 'Evidence: official Booking.com Traveller Review Awards 2026 certificates for five AMARA stays.',
-      de: 'Nachweis: offizielle Booking.com-Zertifikate der Traveller Review Awards 2026 für fünf AMARA-Unterkünfte.',
-      es: 'Prueba: certificados oficiales de los Traveller Review Awards 2026 de Booking.com para cinco alojamientos AMARA.',
-      nl: 'Bewijs: officiële Booking.com-certificaten van de Traveller Review Awards 2026 voor vijf AMARA-verblijven.',
-      sv: 'Underlag: officiella Booking.com-certifikat för Traveller Review Awards 2026 för fem AMARA-boenden.'
+      en: 'Here are the five awards and the rating each apartment received.',
+      de: 'Hier seht ihr die fünf Auszeichnungen mit der Bewertung der jeweiligen Unterkunft.',
+      es: 'Aquí podéis ver los cinco premios y la puntuación de cada alojamiento.',
+      nl: 'Hier zien jullie de vijf awards met de score per accommodatie.',
+      sv: 'Här ser ni de fem utmärkelserna och betyget för varje boende.'
     },
     awardImageAlt: {
       en: 'Booking.com Traveller Review Award 2026 for {stay}, rated {score} out of 10',
@@ -171,11 +164,11 @@ export const guestReviewsCopy = {
       sv: 'Boenden och tillgänglighet'
     },
     nextLead: {
-      en: 'Six stays in Frigiliana, Nerja and Tarifa, with current prices for your dates.',
-      de: 'Sechs Unterkünfte in Frigiliana, Nerja und Tarifa – mit aktuellen Preisen für eure Reisedaten.',
-      es: 'Seis alojamientos en Frigiliana, Nerja y Tarifa, con precios actuales para vuestras fechas.',
-      nl: 'Zes verblijven in Frigiliana, Nerja en Tarifa, met actuele prijzen voor jullie reisdata.',
-      sv: 'Sex boenden i Frigiliana, Nerja och Tarifa, med aktuella priser för era datum.'
+      en: 'Compare our six places to stay in Frigiliana, Nerja and Tarifa. Choose your dates to see what’s available and the total price.',
+      de: 'Vergleicht unsere sechs Unterkünfte in Frigiliana, Nerja und Tarifa. Wenn ihr Reisedaten auswählt, seht ihr verfügbare Unterkünfte und den Gesamtpreis.',
+      es: 'Comparad nuestros seis alojamientos en Frigiliana, Nerja y Tarifa. Elegid las fechas para ver cuáles están disponibles y cuánto cuesta la estancia.',
+      nl: 'Vergelijk onze zes accommodaties in Frigiliana, Nerja en Tarifa. Kies jullie reisdata om te zien wat er vrij is en wat het verblijf in totaal kost.',
+      sv: 'Jämför våra sex boenden i Frigiliana, Nerja och Tarifa. Välj era resdatum för att se vilka boenden som är lediga och vad vistelsen kostar.'
     },
     ctaBook: trustLabels.book,
     ctaExplore: trustLabels.romantic_hideaways,

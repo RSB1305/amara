@@ -19,18 +19,18 @@ export const guestGuideBridgeContent = {
     sv: 'Er fördel när ni bokar direkt'
   } satisfies LocalizedText,
   title: {
-    en: 'What we recommend to friends is in the Guest Guide.',
-    de: 'Was wir Freunden empfehlen, steht im Gästeguide.',
-    es: 'Lo que recomendamos a los amigos está en la Guía de huéspedes.',
-    nl: 'Wat we vrienden aanraden, staat in de gastengids.',
-    sv: 'Det vi rekommenderar våra vänner står i gästguiden.'
+    en: 'Local tips for your stay',
+    de: 'Persönliche Tipps für euren Aufenthalt',
+    es: 'Nuestras recomendaciones para vuestra estancia',
+    nl: 'Onze tips voor jullie verblijf',
+    sv: 'Våra tips för er vistelse'
   } satisfies LocalizedText,
   lead: {
-    en: 'Book directly with us and the AMARA Guest Guide for {destination} comes with your stay: the addresses we give our friends, and the details that make the day easier.',
-    de: 'Wer direkt bei uns bucht, bekommt den AMARA Gästeguide für {destination} dazu: die Adressen, die wir Freunden geben, und die Details, die den Tag leichter machen.',
-    es: 'Quien reserva directamente con nosotros recibe además la Guía de huéspedes AMARA para {destination}: las direcciones que damos a nuestros amigos y los detalles que hacen el día más fácil.',
-    nl: 'Wie rechtstreeks bij ons boekt, krijgt de AMARA gastengids voor {destination} erbij: de adressen die we onze vrienden geven, en de details die de dag makkelijker maken.',
-    sv: 'Den som bokar direkt hos oss får AMARA gästguide för {destination} på köpet: adresserna vi ger våra vänner och detaljerna som gör dagen enklare.'
+    en: 'When you book directly with us, you get access to our Guest Guide for {destination}.',
+    de: 'Wenn ihr direkt bei uns bucht, bekommt ihr unseren Gästeguide für {destination}.',
+    es: 'Si reserváis directamente con nosotros, tendréis acceso a nuestra guía de {destination}.',
+    nl: 'Boeken jullie rechtstreeks bij ons, dan krijgen jullie onze gastengids voor {destination}.',
+    sv: 'När ni bokar direkt hos oss får ni vår gästguide för {destination}.'
   } satisfies LocalizedText,
   landingLabel: {
     en: 'Discover the Guest Guide',
@@ -41,18 +41,18 @@ export const guestGuideBridgeContent = {
   } satisfies LocalizedText,
   lines: {
     places: {
-      en: 'Our addresses in {destination}: restaurants, beaches, walks{x}',
-      de: 'Unsere Adressen in {destination}: Restaurants, Strände, Wege{x}',
-      es: 'Nuestras direcciones en {destination}: restaurantes, playas, caminos{x}',
-      nl: 'Onze adressen in {destination}: restaurants, stranden, wandelingen{x}',
-      sv: 'Våra adresser i {destination}: restauranger, stränder, promenader{x}'
+      en: 'Restaurants, beaches and walks around {destination}{x}',
+      de: 'Restaurants, Strände und Spaziergänge rund um {destination}{x}',
+      es: 'Restaurantes, playas y paseos por {destination} y alrededores{x}',
+      nl: 'Restaurants, stranden en wandelingen rond {destination}{x}',
+      sv: 'Restauranger, stränder och promenader runt {destination}{x}'
     } satisfies LocalizedText,
     exclusive: {
-      en: ', some of them only there',
-      de: ', ein Teil davon steht nur dort',
-      es: ', algunas solo están ahí',
-      nl: ', een deel staat alleen daar',
-      sv: ', en del av dem bara där'
+      en: ', with more places we recommend',
+      de: ', mit weiteren Adressen für euren Aufenthalt',
+      es: ', con otros lugares que os recomendamos',
+      nl: ', met extra adressen voor jullie verblijf',
+      sv: ', med fler tips för er vistelse'
     } satisfies LocalizedText,
     contacts: {
       en: 'Phone or WhatsApp for reservations',

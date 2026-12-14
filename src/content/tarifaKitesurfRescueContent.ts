@@ -35,7 +35,7 @@ export interface TarifaKitesurfRescueContent {
     eyebrow: LocalizedText;
     title: LocalizedText;
     text: LocalizedText;
-    numbers: Array<{ id: string; label: LocalizedText; value: string }>;
+    numbers: Array<{ id: string; label: LocalizedText; value: string | LocalizedText }>;
   };
   related: {
     eyebrow: LocalizedText;
@@ -121,7 +121,7 @@ export const tarifaKitesurfRescueContent: TarifaKitesurfRescueContent = {
     numbers: [
       { id: 'emergency-112', label: l('Europe-wide emergency number', 'Europaweiter Notruf', 'Emergencias en toda Europa', 'Europees noodnummer', 'Europeiskt nödnummer'), value: '112' },
       { id: 'salvamento', label: l('Salvamento Marítimo', 'Salvamento Marítimo', 'Salvamento Marítimo', 'Salvamento Marítimo', 'Salvamento Marítimo'), value: '900 202 202' },
-      { id: 'vhf-16', label: l('Marine radio (VHF)', 'Seefunk (VHF)', 'Radio marítima (VHF)', 'Marifoon (VHF)', 'Sjöradio (VHF)'), value: 'Channel 16' }
+      { id: 'vhf-16', label: l('Marine radio (VHF)', 'Seefunk (VHF)', 'Radio marítima (VHF)', 'Marifoon (VHF)', 'Sjöradio (VHF)'), value: l('Channel 16', 'Kanal 16', 'Canal 16', 'Kanaal 16', 'Kanal 16') }
     ]
   },
   related: {

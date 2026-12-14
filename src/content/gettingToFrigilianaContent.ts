@@ -132,11 +132,11 @@ export const gettingToFrigilianaCopy = {
       sv: 'Från Málagas flygplats är det en dryg timme: först längs kusten, från Nerja serpentinerna upp till byn. Utan bil tar ni bussen till Nerja och fortsätter därifrån.'
     } satisfies LocalizedText,
     body: {
-      en: 'The drive is part of arriving: the sea on your left, then the mountains, finally the white village above you.',
-      de: 'Die Fahrt ist Teil der Ankunft: links das Meer, dann die Berge, zuletzt das weiße Dorf über euch.',
-      es: 'El trayecto forma parte de la llegada: el mar a la izquierda, luego las montañas, al final el pueblo blanco sobre vosotros.',
-      nl: 'De rit is deel van het aankomen: links de zee, dan de bergen, ten slotte het witte dorp boven jullie.',
-      sv: 'Resan är en del av ankomsten: havet till vänster, sedan bergen, till sist den vita byn ovanför er.'
+      en: 'From the airport, head east along the coast. At Nerja, the road turns inland and climbs to Frigiliana.',
+      de: 'Vom Flughafen fahrt ihr entlang der Küste nach Osten. Bei Nerja zweigt die Straße hinauf nach Frigiliana ab.',
+      es: 'Desde el aeropuerto vais hacia el este por la costa. A la altura de Nerja, la carretera gira hacia el interior y sube a Frigiliana.',
+      nl: 'Vanaf de luchthaven rijden jullie oostwaarts langs de kust. Bij Nerja draait de weg landinwaarts en klimt naar Frigiliana.',
+      sv: 'Från flygplatsen kör ni österut längs kusten. Vid Nerja svänger vägen inåt landet och stiger upp mot Frigiliana.'
     } satisfies LocalizedText,
     primaryCta: {
       en: 'The three ways',

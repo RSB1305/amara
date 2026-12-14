@@ -158,6 +158,13 @@ export const ui = {
     nl: 'Bedden, uitzicht en meer',
     sv: 'Sängar, utsikt med mera'
   },
+  openPhotoLabel: {
+    en: 'Enlarge photo',
+    de: 'Foto vergrößern',
+    es: 'Ampliar foto',
+    nl: 'Foto vergroten',
+    sv: 'Förstora bild'
+  },
   galleryTitle: {
     en: 'Photos of the accommodation',
     de: 'Bilder der Unterkunft',

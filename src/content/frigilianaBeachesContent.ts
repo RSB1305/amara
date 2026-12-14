@@ -592,14 +592,14 @@ const frigilianaBeachesContentCopy = {
       "before": {
         en: 'In summer, access to Cantarriján is regulated; here are the ',
         de: 'Im Sommer ist die Zufahrt nach Cantarriján geregelt; hier stehen die ',
-        es: 'En verano el acceso a Cantarriján está regulado; aquí están las ',
-        nl: 'In de zomer is de toegang tot Cantarriján geregeld; hier staan de ',
+        es: 'En verano el acceso a Cantarriján está regulado. Consultad la ',
+        nl: 'In de zomer gelden toegangsregels voor Cantarriján. Bekijk de ',
         sv: 'På sommaren är tillfarten till Cantarriján reglerad; här finns '
       } satisfies LocalizedText,
       "label": {
         en: 'current visitor information from the Junta de Andalucía',
         de: 'aktuellen Besucherhinweise der Junta de Andalucía',
-        es: 'información actual para visitantes de la Junta de Andalucía',
+        es: 'información actualizada para visitantes de la Junta de Andalucía',
         nl: 'actuele bezoekersinformatie van de Junta de Andalucía',
         sv: 'aktuella besöksinformationen från Junta de Andalucía'
       } satisfies LocalizedText,

@@ -166,7 +166,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Arrival & mobility',
         title: 'The bus goes direct, then the car stays parked',
         paragraphs: [
-          'From Málaga airport the ALSA bus runs to Nerja without changes, a good hour. It ends at the bus station; with suitcases you take a taxi from there to Calle Castilla Pérez 60.',
+          'Some ALSA services run direct from Málaga Airport to Nerja. If none suits your arrival, change in central Málaga. From the Nerja bus station, a taxi can take you to Calle Castilla Pérez 60.',
           'In town you need no car most days. For Maro, Frigiliana and the Axarquía one or two rental days are enough; you park in the Balcón de Europa or Verano Azul car park, a space of its own does not come with the apartment.',
           'The address for taxi and sat-nav: Calle Castilla Pérez 60.'
         ],
@@ -215,7 +215,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'On your doorstep', nerja: 'Torrecilla beach 200 metres away, the Balcón 500, the promenade for the evening', frigiliana: 'White lanes, Calle Real with its restaurants, the village to yourselves from the evening' },
           { id: 'sea', title: 'Getting to the sea', nerja: 'Into the water before breakfast, on foot', frigiliana: 'Ten minutes down, by car, bus or taxi' },
           { id: 'steps', title: 'Steps and slopes', nerja: 'Level in the centre; uphill only towards Burriana and the upper districts', frigiliana: 'A hillside village with cobbles and steps; level along the lower main axis' },
-          { id: 'car', title: 'Car', nerja: 'Unnecessary; the bus runs straight from the airport, one or two rental days for Maro and the Axarquía', frigiliana: 'Unnecessary in the village, useful for beaches and day trips' }
+          { id: 'car', title: 'Car', nerja: 'Walk around the centre. A car is useful for Maro and the Axarquía. From the airport, the bus may involve a change in Málaga.', frigiliana: 'Unnecessary in the village, useful for beaches and day trips' }
         ],
         link: { label: 'Compare everyday life in Nerja and Frigiliana', token: 'nerja_vs_frigiliana' }
       },
@@ -301,7 +301,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Anreise & Mobilität',
         title: 'Der Bus fährt direkt, das Auto bleibt dann stehen',
         paragraphs: [
-          'Vom Flughafen Málaga fährt der ALSA-Bus ohne Umstieg nach Nerja, gut eine Stunde. Er endet am Busbahnhof; mit Koffern nehmt ihr von dort ein Taxi.',
+          'Einige ALSA-Busse fahren direkt vom Flughafen Málaga nach Nerja. Passt keine Direktverbindung, könnt ihr in Málaga umsteigen. Vom Busbahnhof in Nerja kommt ihr mit dem Taxi zur Calle Castilla Pérez 60.',
           'Im Ort braucht ihr an den meisten Tagen kein Auto. Für Maro, Frigiliana und die Axarquía reichen ein oder zwei Miettage; geparkt wird im Parkhaus Balcón de Europa oder Verano Azul, ein eigener Platz gehört nicht zur Wohnung.',
           'Die Adresse für Taxi und Navi: Calle Castilla Pérez 60.'
         ],
@@ -350,7 +350,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'Vor der Tür', nerja: 'Strand Torrecilla 200 Meter, Balcón 500, die Promenade für den Abend', frigiliana: 'Weiße Gassen, die Calle Real mit Restaurants, ab dem Abend das Dorf für euch' },
           { id: 'sea', title: 'Der Weg zum Meer', nerja: 'Vor dem Frühstück ins Wasser, zu Fuß', frigiliana: 'Zehn Minuten hinunter, mit Auto, Bus oder Taxi' },
           { id: 'steps', title: 'Stufen und Steigungen', nerja: 'Im Zentrum eben; bergauf nur Richtung Burriana und in die oberen Viertel', frigiliana: 'Hangdorf mit Pflaster und Stufen; unten an der Hauptachse eben' },
-          { id: 'car', title: 'Auto', nerja: 'Verzichtbar; Bus direkt vom Flughafen, für Maro und die Axarquía ein, zwei Miettage', frigiliana: 'Im Dorf verzichtbar, für Strand und Ausflüge hilfreich' }
+          { id: 'car', title: 'Auto', nerja: 'Im Zentrum seid ihr zu Fuß unterwegs. Für Maro und die Axarquía ist ein Auto hilfreich. Vom Flughafen geht es je nach Abfahrt direkt oder mit Umstieg per Bus.', frigiliana: 'Im Dorf verzichtbar, für Strand und Ausflüge hilfreich' }
         ],
         link: { label: 'Nerja und Frigiliana im Alltag vergleichen', token: 'nerja_vs_frigiliana' }
       },
@@ -436,7 +436,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Llegada y movilidad',
         title: 'El autobús va directo, y luego el coche se queda aparcado',
         paragraphs: [
-          'Desde el aeropuerto de Málaga el autobús de ALSA va a Nerja sin cambios, una hora larga. Termina en la estación; con maletas cogéis desde allí un taxi hasta la calle Castilla Pérez 60.',
+          'Algunas salidas de Alsa enlazan el aeropuerto de Málaga con Nerja sin transbordo. Si no os encaja ninguna, podéis hacer transbordo en Málaga capital. Desde la estación de Nerja podéis coger un taxi hasta la calle Castilla Pérez 60.',
           'En el pueblo no necesitáis coche la mayoría de los días. Para Maro, Frigiliana y la Axarquía bastan uno o dos días de alquiler; se aparca en el parking Balcón de Europa o Verano Azul, el apartamento no incluye plaza propia.',
           'La dirección para el taxi y el navegador: calle Castilla Pérez 60.'
         ],
@@ -485,7 +485,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'En la puerta', nerja: 'La playa de Torrecilla a 200 metros, el Balcón a 500, el paseo para la noche', frigiliana: 'Calles blancas, la calle Real con sus restaurantes, el pueblo para vosotros desde la tarde' },
           { id: 'sea', title: 'Llegar al mar', nerja: 'Al agua antes de desayunar, a pie', frigiliana: 'Diez minutos bajando, en coche, autobús o taxi' },
           { id: 'steps', title: 'Escalones y cuestas', nerja: 'Llano en el centro; cuesta arriba solo hacia Burriana y los barrios altos', frigiliana: 'Pueblo en ladera con empedrado y escalones; llano en el eje principal de abajo' },
-          { id: 'car', title: 'Coche', nerja: 'Innecesario; el autobús llega directo desde el aeropuerto, uno o dos días de alquiler para Maro y la Axarquía', frigiliana: 'Innecesario en el pueblo, útil para playas y excursiones' }
+          { id: 'car', title: 'Coche', nerja: 'Podéis recorrer el centro a pie. El coche es práctico para Maro y la Axarquía. Desde el aeropuerto hay autobuses directos y opciones con transbordo.', frigiliana: 'Innecesario en el pueblo, útil para playas y excursiones' }
         ],
         link: { label: 'Comparar el día a día en Nerja y Frigiliana', token: 'nerja_vs_frigiliana' }
       },
@@ -571,7 +571,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Aankomst & mobiliteit',
         title: 'De bus rijdt rechtstreeks, daarna blijft de auto staan',
         paragraphs: [
-          'Vanaf de luchthaven Málaga rijdt de ALSA-bus zonder overstap naar Nerja, ruim een uur. Hij eindigt bij het busstation; met koffers neem je van daar een taxi naar Calle Castilla Pérez 60.',
+          'Sommige ALSA-bussen rijden rechtstreeks vanaf de luchthaven van Málaga naar Nerja. Is er geen passende rechtstreekse bus, stap dan over in het centrum van Málaga. Vanaf het busstation in Nerja kunnen jullie een taxi nemen naar Calle Castilla Pérez 60.',
           'In de stad heb je de meeste dagen geen auto nodig. Voor Maro, Frigiliana en de Axarquía volstaan een of twee huurdagen; parkeren doe je in de parkeergarage Balcón de Europa of Verano Azul, een eigen plek hoort niet bij het appartement.',
           'Het adres voor taxi en navigatie: Calle Castilla Pérez 60.'
         ],
@@ -620,7 +620,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'Voor de deur', nerja: 'Het strand Torrecilla op 200 meter, de Balcón op 500, de boulevard voor de avond', frigiliana: 'Witte straatjes, de Calle Real met restaurants, vanaf de avond het dorp voor jullie' },
           { id: 'sea', title: 'Naar zee', nerja: 'Vóór het ontbijt het water in, te voet', frigiliana: 'Tien minuten naar beneden, met auto, bus of taxi' },
           { id: 'steps', title: 'Treden en hellingen', nerja: 'Vlak in het centrum; omhoog alleen richting Burriana en de hogere wijken', frigiliana: 'Hellingdorp met kasseien en treden; vlak langs de lagere hoofdas' },
-          { id: 'car', title: 'Auto', nerja: 'Overbodig; de bus rijdt rechtstreeks vanaf de luchthaven, een of twee huurdagen voor Maro en de Axarquía', frigiliana: 'In het dorp overbodig, handig voor stranden en uitstapjes' }
+          { id: 'car', title: 'Auto', nerja: 'In het centrum kunnen jullie lopen. Een auto is handig voor Maro en de Axarquía. Vanaf de luchthaven rijdt de bus afhankelijk van de vertrektijd rechtstreeks of via Málaga.', frigiliana: 'In het dorp overbodig, handig voor stranden en uitstapjes' }
         ],
         link: { label: 'Het dagelijks leven in Nerja en Frigiliana vergelijken', token: 'nerja_vs_frigiliana' }
       },
@@ -706,7 +706,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Ankomst & mobilitet',
         title: 'Bussen går direkt, sedan står bilen kvar',
         paragraphs: [
-          'Från Málagas flygplats går ALSA-bussen utan byte till Nerja, en dryg timme. Den slutar vid busstationen; med resväskor tar ni taxi därifrån till Calle Castilla Pérez 60.',
+          'Vissa av ALSA:s bussar går direkt från Málagas flygplats till Nerja. Om ingen direktbuss passar kan ni byta inne i Málaga. Från busstationen i Nerja går det att ta taxi till Calle Castilla Pérez 60.',
           'I stan behöver ni ingen bil de flesta dagar. För Maro, Frigiliana och Axarquía räcker en eller två hyrdagar; ni parkerar i parkeringshuset Balcón de Europa eller Verano Azul, en egen plats hör inte till lägenheten.',
           'Adressen för taxi och GPS: Calle Castilla Pérez 60.'
         ],
@@ -755,7 +755,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'Utanför dörren', nerja: 'Stranden Torrecilla 200 meter bort, Balcón 500, promenaden för kvällen', frigiliana: 'Vita gränder, Calle Real med restauranger, från kvällen byn för er' },
           { id: 'sea', title: 'Vägen till havet', nerja: 'I vattnet före frukost, till fots', frigiliana: 'Tio minuter nedför, med bil, buss eller taxi' },
           { id: 'steps', title: 'Trappor och backar', nerja: 'Plant i centrum; uppför bara mot Burriana och de övre kvarteren', frigiliana: 'Sluttningsby med kullersten och trappor; plant längs det nedre huvudstråket' },
-          { id: 'car', title: 'Bil', nerja: 'Onödig; bussen går direkt från flygplatsen, en eller två hyrdagar för Maro och Axarquía', frigiliana: 'Onödig i byn, användbar för stränder och utflykter' }
+          { id: 'car', title: 'Bil', nerja: 'I centrum tar ni er fram till fots. En bil är praktisk för Maro och Axarquía. Från flygplatsen går bussen direkt eller med byte, beroende på avgång.', frigiliana: 'Onödig i byn, användbar för stränder och utflykter' }
         ],
         link: { label: 'Jämför vardagen i Nerja och Frigiliana', token: 'nerja_vs_frigiliana' }
       },
@@ -810,7 +810,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · place & stay',
       title: 'Nerja as a place to stay',
       subtitle: 'Into the sea in the morning, tapas in the evening, and a town that is open all year',
-      standfirst: 'Nerja is a coastal town with small coves, a broad beach to the east and the Balcón de Europa in the middle. From Málaga airport the bus runs straight here, and in town almost everything is on foot. Our apartment is in Torrecilla: 200 metres to the beach, 500 to the Balcón, fifth floor with a view of the sea.',
+      standfirst: 'Nerja is a coastal town with small coves, a broad beach to the east and the Balcón de Europa in the middle. Some buses from Málaga Airport run directly to Nerja. You can also change in central Málaga and explore Nerja on foot once you arrive. Our apartment is in Torrecilla: 200 metres to the beach, 500 to the Balcón, fifth floor with a view of the sea.',
       note: '',
       updated: 'As of October 2026'
     },
@@ -855,7 +855,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · Ort & Aufenthalt',
       title: 'Nerja als Urlaubsort',
       subtitle: 'Morgens ins Meer, abends Tapas, und das ganze Jahr eine Stadt, die geöffnet hat',
-      standfirst: 'Nerja ist eine Küstenstadt mit kleinen Buchten, einem breiten Strand im Osten und dem Balcón de Europa in der Mitte. Vom Flughafen Málaga fährt der Bus direkt hierher, im Ort geht fast alles zu Fuß. Unsere Wohnung liegt in Torrecilla: 200 Meter zum Strand, 500 zum Balcón, fünfter Stock mit Blick aufs Meer.',
+      standfirst: 'Nerja ist eine Küstenstadt mit kleinen Buchten, einem breiten Strand im Osten und dem Balcón de Europa in der Mitte. Vom Flughafen Málaga kommt ihr je nach Abfahrt direkt oder mit Umstieg nach Nerja. Im Ort ist vieles zu Fuß erreichbar. Unsere Wohnung liegt in Torrecilla: 200 Meter zum Strand, 500 zum Balcón, fünfter Stock mit Blick aufs Meer.',
       note: '',
       updated: 'Stand Oktober 2026'
     },
@@ -900,7 +900,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · lugar y estancia',
       title: 'Nerja como base de vacaciones',
       subtitle: 'Al mar por la mañana, tapas por la noche, y todo el año una ciudad abierta',
-      standfirst: 'Nerja es una ciudad costera con calas pequeñas, una playa ancha al este y el Balcón de Europa en el centro. Desde el aeropuerto de Málaga el autobús llega directo, y en el pueblo casi todo se hace a pie. Nuestro apartamento está en Torrecilla: 200 metros a la playa, 500 al Balcón, un quinto con vistas al mar.',
+      standfirst: 'Nerja es una ciudad costera con calas pequeñas, una playa ancha al este y el Balcón de Europa en el centro. Según la salida, podéis llegar en autobús desde el aeropuerto de Málaga con o sin transbordo. Una vez en Nerja, muchos sitios quedan a pie. Nuestro apartamento está en Torrecilla: 200 metros a la playa, 500 al Balcón, un quinto con vistas al mar.',
       note: '',
       updated: 'Actualizado en octubre de 2026'
     },
@@ -945,7 +945,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · plek & verblijf',
       title: 'Nerja als vakantiebasis',
       subtitle: '’s Ochtends de zee in, ’s avonds tapas, en het hele jaar een stad die open is',
-      standfirst: 'Nerja is een kustplaats met kleine baaien, een breed strand in het oosten en de Balcón de Europa in het midden. Vanaf de luchthaven Málaga rijdt de bus rechtstreeks hierheen, in de stad gaat bijna alles te voet. Ons appartement ligt in Torrecilla: 200 meter naar het strand, 500 naar de Balcón, vijfde verdieping met zeezicht.',
+      standfirst: 'Nerja is een kustplaats met kleine baaien, een breed strand in het oosten en de Balcón de Europa in het midden. Vanaf de luchthaven van Málaga reizen jullie rechtstreeks of met een overstap, afhankelijk van de vertrektijd. In Nerja is veel op loopafstand. Ons appartement ligt in Torrecilla: 200 meter naar het strand, 500 naar de Balcón, vijfde verdieping met zeezicht.',
       note: '',
       updated: 'Stand oktober 2026'
     },
@@ -990,7 +990,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · plats & vistelse',
       title: 'Nerja som semesterbas',
       subtitle: 'Ut i havet på morgonen, tapas på kvällen, och året runt en stad som är öppen',
-      standfirst: 'Nerja är en kuststad med små vikar, en bred strand i öster och Balcón de Europa i mitten. Från Málagas flygplats går bussen direkt hit, och i stan går nästan allt till fots. Vår lägenhet ligger i Torrecilla: 200 meter till stranden, 500 till Balcón, femte våningen med havsutsikt.',
+      standfirst: 'Nerja är en kuststad med små vikar, en bred strand i öster och Balcón de Europa i mitten. Beroende på avgång kan ni åka direkt från Málagas flygplats eller byta inne i Málaga. I Nerja når ni det mesta till fots. Vår lägenhet ligger i Torrecilla: 200 meter till stranden, 500 till Balcón, femte våningen med havsutsikt.',
       note: '',
       updated: 'Uppdaterad oktober 2026'
     },

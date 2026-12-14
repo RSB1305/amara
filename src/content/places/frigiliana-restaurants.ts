@@ -269,11 +269,11 @@ export const frigilianaRestaurantPlaceCopy = definePlaceCopy({
         sv: "Boka i förväg och fråga samtidigt om aktuella öppettider."
       },
       onTheDay: {
-        en: "Only reachable by car.",
-        de: "Nur mit dem Auto zu erreichen.",
-        es: "Solo se llega en coche.",
-        nl: "Alleen met de auto bereikbaar.",
-        sv: "Nås bara med bil."
+        en: "A short drive by car. On foot, you can combine lunch with the walk to El Acebuchal. Allow time for the return as well.",
+        de: "Mit dem Auto ist es ein kurzer Ausflug. Zu Fuß könnt ihr den Besuch mit der Wanderung nach El Acebuchal verbinden. Plant Zeit für Hin- und Rückweg ein.",
+        es: "En coche es una excursión corta. A pie podéis combinar la comida con la caminata hasta El Acebuchal. Contad con tiempo para la ida y la vuelta.",
+        nl: "Met de auto is het een kort uitstapje. Te voet kunnen jullie het bezoek combineren met de wandeling naar El Acebuchal. Reken tijd voor de heen- en terugweg.",
+        sv: "Med bil är det en kort utflykt. Till fots kan ni kombinera lunchen med vandringen till El Acebuchal. Räkna med tid för både dit- och hemvägen."
       },
       hostNote: {
         text: {

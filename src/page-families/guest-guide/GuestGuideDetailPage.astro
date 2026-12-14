@@ -20,6 +20,14 @@ interface Props {
 
 const { entry, lang } = Astro.props;
 
+const backLabel = {
+  en: 'Back',
+  de: 'Zurück',
+  es: 'Volver',
+  nl: 'Terug',
+  sv: 'Tillbaka'
+};
+
 const loadingLabel: Record<AmaraLanguage, string> = {
   en: 'Loading live conditions…',
   de: 'Live-Daten werden geladen…',
@@ -53,7 +61,7 @@ const seo: AmaraAuthoringSeo = {
 <GuestGuideLayout seo={seo} pageLang={lang} supportHref={entry.supportHref} supportLabel={entry.supportLabel[lang]} currentSlug={entry.slug}>
   <main class="am-main">
     <div class="am-ios-back am-ios-back--row">
-      <SmartBackButton fallbackHref={guideHref(entry.backSlug, lang)} lang={lang} label="Back" variant="icon" />
+      <SmartBackButton fallbackHref={guideHref(entry.backSlug, lang)} lang={lang} label={backLabel[lang]} variant="icon" />
       <GuestGuideLanguageSwitcher slug={entry.slug} currentLang={lang} />
     </div>
 

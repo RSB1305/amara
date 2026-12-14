@@ -80,14 +80,14 @@ export const tarifaKitesurfBeginnerGuide: TarifaKitesurfGuideContent = {
       'The wind first, then the board',
       'Der Wind zuerst, dann das Board',
       'Primero el viento, luego la tabla',
-      'Eerst de wind, dan de board',
+      'Eerst de wind, dan het board',
       'Vinden först, sedan brädan'
     ),
     standfirst: l(
       'Honestly, kitesurfing does not start on the board, it starts with the wind — reading a kite and taming it. It sounds like theory at first, but it is exactly the part that gets you hooked later. We go through it with you calmly here, so your first hours on the water in Tarifa run more relaxed — and safer.',
       'Ehrlich: Kitesurfen fängt nicht auf dem Board an, sondern beim Wind — einen Schirm lesen und bändigen. Klingt erst mal nach Theorie, ist aber genau der Teil, der später süchtig macht. Wir gehen ihn hier in Ruhe mit euch durch, damit eure ersten Stunden am Wasser in Tarifa entspannter laufen — und sicherer.',
       'Con sinceridad: el kitesurf no empieza en la tabla, sino en el viento: leer una cometa y domarla. Al principio suena a teoría, pero es justo la parte que luego engancha. Aquí lo vemos contigo con calma, para que tus primeras horas en el agua en Tarifa vayan más relajadas — y más seguras.',
-      'Eerlijk: kitesurfen begint niet op de board, maar bij de wind — een kite lezen en temmen. Het klinkt eerst als theorie, maar het is juist het deel dat je later verslaafd maakt. We nemen het hier rustig met je door, zodat je eerste uren op het water in Tarifa ontspannener verlopen — en veiliger.',
+      'De eerste les begint met de wind en de bediening van de kite. Als jullie de kite onder controle hebben, komt het board aan bod.',
       'Ärligt talat: kitesurfing börjar inte på brädan, utan med vinden — att läsa en kite och tämja den. Det låter som teori i början, men det är just den del som gör dig fast sedan. Vi går igenom den lugnt med dig här, så att dina första timmar på vattnet i Tarifa blir mer avslappnade — och säkrare.'
     ),
     note: l(
@@ -100,7 +100,7 @@ export const tarifaKitesurfBeginnerGuide: TarifaKitesurfGuideContent = {
     updated: l('As of October 2026', 'Stand Oktober 2026', 'Actualizado en octubre de 2026', 'Stand oktober 2026', 'Uppdaterad oktober 2026')
   },
   facts: [
-    { label: l('The order', 'Die Reihenfolge', 'El orden', 'De volgorde', 'Ordningen'), value: l('Kite control before the board', 'Kitekontrolle vor dem Board', 'Control de la cometa antes que la tabla', 'Kitecontrole vóór de board', 'Kitekontroll före brädan') },
+    { label: l('The order', 'Die Reihenfolge', 'El orden', 'De volgorde', 'Ordningen'), value: l('Kite control before the board', 'Kitekontrolle vor dem Board', 'Control de la cometa antes que la tabla', 'Kitecontrole vóór het board', 'Kitekontroll före brädan') },
     { label: l('Safety cascade', 'Safety-Kaskade', 'Cascada de seguridad', 'Veiligheidscascade', 'Säkerhetskaskad'), value: l('Sheet out → chicken-loop release → leash release', 'Auspowern → Chicken-Loop-Release → Leash-Release', 'Despotenciar → soltar chicken loop → soltar leash', 'Uitsheeten → chicken loop los → leash los', 'Släpp trycket → chicken loop-release → leash-release') },
     { label: l('Golden rule', 'Goldene Regel', 'Regla de oro', 'Gouden regel', 'Gyllene regel'), value: l('Control over power, not power', 'Kontrolle über die Power, nicht Power', 'Control de la potencia, no potencia', 'Controle over de kracht, niet kracht', 'Kontroll över kraften, inte kraft') }
   ],
@@ -121,7 +121,7 @@ export const tarifaKitesurfBeginnerGuide: TarifaKitesurfGuideContent = {
           'The most useful habit from day one: the harness carries the pull, your hands only steer. Clinging to the bar with both arms means the system is fighting you. Hands light, kite calm.',
           'Die nützlichste Gewohnheit ab dem ersten Tag: Das Trapez trägt den Zug, eure Hände steuern nur. Wer sich mit beiden Armen an die Bar klammert, arbeitet gegen das System. Hände locker, Kite ruhig.',
           'El hábito más útil desde el primer día: el arnés soporta la tracción, tus manos solo dirigen. Aferrarse a la barra con los dos brazos es luchar contra el sistema. Manos sueltas, cometa tranquila.',
-          'De nuttigste gewoonte vanaf dag één: het trapeze draagt de kracht, je handen sturen alleen. Je met beide armen vastklampen aan de bar betekent tegen het systeem werken. Handen los, kite rustig.',
+          'Tijdens de les merken jullie hoe de trapeze de trekkracht opvangt. Met de bar sturen jullie de kite. Oefen de bediening en het loslaten samen met de instructeur.',
           'Den nyttigaste vanan från dag ett: selen bär draget, dina händer styr bara. Att klamra sig fast vid baren med båda armarna är att jobba mot systemet. Lösa händer, lugn kite.'
         )
       ]
@@ -178,7 +178,7 @@ export const tarifaKitesurfBeginnerGuide: TarifaKitesurfGuideContent = {
     {
       id: 'learning-path',
       eyebrow: l('04 · The learning path', '04 · Der Lernweg', '04 · El aprendizaje', '04 · Het leerpad', '04 · Inlärningsvägen'),
-      title: l('You earn the board by making kite control boring', 'Ihr verdient das Board, indem Kitekontrolle langweilig wird', 'Te ganas la tabla cuando el control de la cometa aburre', 'Je verdient de board als kitecontrole saai wordt', 'Du förtjänar brädan när kitekontrollen blir tråkig'),
+      title: l('Kite control comes before the board', 'Im Kurs kommt die Kitekontrolle vor dem Board', 'Primero aprendéis a controlar la cometa', 'Eerst leren jullie de kite te besturen', 'Först lär ni er att styra kiten'),
       paragraphs: [
         l(
           'The order that saves the most frustration is the one schools use: theory and the wind window, dry safety practice, a trainer kite to program your hands, calm control with a full kite, power and directional body-drag, relaunch, then the water-start and first rides, and finally holding and running upwind. Progress is measured in skills reliably done, not in hours logged.',
@@ -191,7 +191,7 @@ export const tarifaKitesurfBeginnerGuide: TarifaKitesurfGuideContent = {
           'Body-drag deserves patience even though the board looks more exciting: it is how you recover a board after a fall, and it is a core safety skill, not a chore to skip. When the water-start comes, let the kite lift your hips over the board rather than pulling yourself up against it.',
           'Bodydrag verdient Geduld, auch wenn das Board spannender aussieht: So bergt ihr nach einem Sturz euer Board, und es ist eine zentrale Sicherheitsfertigkeit, keine überspringbare Pflicht. Beim Wasserstart lasst den Kite eure Hüfte über das Board heben, statt euch dagegen hochzuziehen.',
           'El bodydrag merece paciencia aunque la tabla parezca más emocionante: así recuperas la tabla tras una caída y es una destreza de seguridad clave, no un trámite que saltarse. Cuando llegue el waterstart, deja que la cometa levante tus caderas sobre la tabla en vez de tirar de ti contra ella.',
-          'Bodydrag verdient geduld, ook al lijkt de board spannender: zo haal je na een val je board terug en het is een kernveiligheidsvaardigheid, geen klus om over te slaan. Als de waterstart komt, laat de kite je heupen over de board tillen in plaats van jezelf ertegen op te trekken.',
+          'Met de bodydrag leren jullie hoe je na een val bij het board terugkomt. Bij de waterstart helpt de kite jullie heupen boven het board te brengen. Die oefeningen krijgen allebei tijd tijdens de les.',
           'Bodydrag förtjänar tålamod även om brädan ser mer spännande ut: så hämtar du brädan efter ett fall och det är en central säkerhetsfärdighet, inte något att hoppa över. När vattenstarten kommer, låt kiten lyfta höften över brädan i stället för att dra dig upp mot den.'
         )
       ]

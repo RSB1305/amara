@@ -100,7 +100,7 @@ export const directBookingBenefitsSeo: AmaraAuthoringSeo = {
 
     nl: {
 
-      title: 'Direct boeken: voordelen voor je verblijf',
+      title: 'De voordelen van rechtstreeks boeken bij AMARA',
 
       description: 'Boek AMARA direct: privé AMARA Gastengids, laagste beschikbare prijs, Robert vanaf het begin persoonlijk betrokken en schoonmaak vanaf 8 nachten.',
 
@@ -458,15 +458,15 @@ export const directBookingBenefitsCopy = {
 
     promiseP1: {
 
-      en: 'Our **price promise protects your direct-booking advantage**: for the same stay, dates and conditions, we match a lower price elsewhere where possible.',
+      en: 'If you find the same apartment for the same dates and terms at a lower price, get in touch. We’ll match it where we can.',
 
-      de: 'Unser **Preisversprechen sichert euren Direktbuchervorteil**: Bei identischer Unterkunft, identischen Daten und Bedingungen gleichen wir einen günstigeren Preis nach Möglichkeit an.',
+      de: 'Wenn ihr dieselbe Unterkunft für dieselben Daten und zu denselben Bedingungen günstiger findet, schreibt uns. Wenn möglich, gleichen wir den Preis an.',
 
       es: 'Nuestro **compromiso de precio protege vuestra ventaja de reserva directa**: para el mismo alojamiento, fechas y condiciones, igualamos un precio inferior cuando es posible.',
 
-      nl: 'Onze **prijsbelofte beschermt jullie directe boekingsvoordeel**: bij hetzelfde verblijf, dezelfde data en voorwaarden passen we een lagere prijs elders waar mogelijk aan.',
+      nl: 'Vinden jullie hetzelfde appartement voor dezelfde data en onder dezelfde voorwaarden ergens voordeliger? Stuur ons dan een bericht. Waar mogelijk passen we onze prijs aan.',
 
-      sv: 'Vårt **prislöfte skyddar er direktbokningsfördel**: för samma boende, datum och villkor matchar vi ett lägre pris på annat håll när det är möjligt.'
+      sv: 'Hör av er om ni hittar samma lägenhet till ett lägre pris för samma datum och på samma villkor. Vi matchar priset när det är möjligt.'
 
     },
 

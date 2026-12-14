@@ -424,7 +424,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'What we enjoy ourselves',
-      title: 'Five ways to spend a day in Frigiliana',
+      title: 'What to do in and around Frigiliana',
       intro:
         'Stay in the village, walk up into the hills, drive down to the sea, cross Andalusia for a day or leave the day open. Each fills a whole day, and all of them end back in the lanes.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -484,9 +484,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'When you feel like the sea',
-        title: 'Six beaches, all by car',
+        title: 'Six beaches around Nerja and Maro',
         text:
-          'From Frigiliana you drive down for every beach: the town beaches in Nerja are close, the coves near Maro a little further east. Sand or pebbles, chiringuito or quiet, a car park on the beach or a path down, that is what sets the six apart. In the evening you are back in the village and the car stays put.',
+          'Take the bus to Nerja and continue to the town beaches on foot or by taxi. A car is useful for the coves near Maro. Check seasonal access before setting off.',
         linkLabel: 'See which beach has sand, a chiringuito and a car park',
         imageAlt: 'Palm trees and the Mediterranean on Nerja’s coast'
       },
@@ -602,7 +602,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'Was wir selbst gerne machen',
-      title: 'Fünf Arten, einen Tag in Frigiliana zu verbringen',
+      title: 'Was ihr in und um Frigiliana unternehmen könnt',
       intro:
         'Im Dorf bleiben, hinauf in die Berge, hinunter ans Meer, einmal quer durch Andalusien oder ein Tag ohne Ziel. Jede Art füllt einen ganzen Tag, und alle enden abends wieder in den Gassen.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -661,9 +661,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'Wenn euch nach Meer ist',
-        title: 'Sechs Strände, alle mit dem Auto',
+        title: 'Sechs Strände rund um Nerja und Maro',
         text:
-          'Von Frigiliana fahrt ihr für jeden Strand hinunter: In Nerja liegen die Stadtstrände nah, zu den Buchten bei Maro geht es ein Stück weiter nach Osten. Sand oder Kies, Chiringuito oder Stille, Parkplatz am Strand oder ein Pfad hinunter, das unterscheidet die sechs. Abends seid ihr zurück im Dorf und lasst das Auto stehen.',
+          'Zu den Stadtstränden in Nerja kommt ihr mit dem Bus, danach geht ihr zu Fuß oder nehmt ein Taxi. Für die Buchten bei Maro ist ein Auto praktisch. Prüft die saisonale Zufahrt vor der Fahrt.',
         linkLabel: 'Sehen, welcher Strand Sand, Chiringuito und Parkplatz hat',
         imageAlt: 'Palmen und Mittelmeer an der Küste von Nerja'
       },
@@ -779,7 +779,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'Lo que también nos gusta hacer',
-      title: 'Cinco maneras de pasar un día en Frigiliana',
+      title: 'Qué hacer en Frigiliana y sus alrededores',
       intro:
         'Quedarse en el pueblo, subir a la montaña, bajar al mar, cruzar Andalucía por un día o dejar el día sin plan. Cada una llena un día entero, y todas terminan de noche en las calles.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -838,9 +838,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'Cuando apetece el mar',
-        title: 'Seis playas, todas en coche',
+        title: 'Seis playas entre Nerja y Maro',
         text:
-          'Desde Frigiliana bajáis en coche a cualquier playa: las de Nerja quedan cerca, las calas de Maro un poco más al este. Arena o grava, chiringuito o silencio, aparcamiento en la playa o un sendero de bajada: eso distingue a las seis. Por la noche estáis de vuelta en el pueblo y el coche se queda aparcado.',
+          'Para las playas urbanas, podéis ir en autobús hasta Nerja y seguir a pie o en taxi. Para las calas de Maro resulta práctico ir en coche. Consultad antes las normas de acceso de la temporada.',
         linkLabel: 'Ver qué playa tiene arena, chiringuito y aparcamiento',
         imageAlt: 'Palmeras y mar Mediterráneo en la costa de Nerja'
       },
@@ -956,7 +956,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'Wat wij zelf graag doen',
-      title: 'Vijf manieren om een dag in Frigiliana door te brengen',
+      title: 'Wat jullie in en rond Frigiliana kunnen doen',
       intro:
         'In het dorp blijven, de bergen in, naar zee, één dag dwars door Andalusië of een dag zonder plan. Elke manier vult een hele dag, en allemaal eindigen ze ’s avonds weer in de straatjes.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -1015,9 +1015,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'Als jullie zin hebben in zee',
-        title: 'Zes stranden, allemaal met de auto',
+        title: 'Zes stranden rond Nerja en Maro',
         text:
-          'Vanuit Frigiliana rijden jullie voor elk strand naar beneden: de stadsstranden van Nerja liggen dichtbij, de baaien bij Maro een stukje verder naar het oosten. Zand of kiezels, chiringuito of stilte, parkeren op het strand of een pad naar beneden, dat maakt het verschil tussen de zes. ’s Avonds zijn jullie terug in het dorp en blijft de auto staan.',
+          'Neem voor de stadsstranden de bus naar Nerja en ga verder te voet of met een taxi. Voor de baaien bij Maro is een auto handig. Controleer vooraf de toegangsregels voor het seizoen.',
         linkLabel: 'Zie welk strand zand, een chiringuito en een parkeerplaats heeft',
         imageAlt: 'Palmbomen en de Middellandse Zee aan de kust van Nerja'
       },
@@ -1133,7 +1133,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'Det vi själva gärna gör',
-      title: 'Fem sätt att tillbringa en dag i Frigiliana',
+      title: 'Att göra i och omkring Frigiliana',
       intro:
         'Stanna i byn, gå upp i bergen, åk ner till havet, korsa Andalusien för en dag eller lämna dagen öppen. Varje sätt fyller en hel dag, och alla slutar på kvällen i gränderna igen.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -1192,9 +1192,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'När ni längtar efter havet',
-        title: 'Sex stränder, alla med bil',
+        title: 'Sex stränder kring Nerja och Maro',
         text:
-          'Från Frigiliana kör ni ner till varje strand: stadsstränderna i Nerja ligger nära, vikarna vid Maro en bit längre österut. Sand eller grus, chiringuito eller stillhet, parkering vid stranden eller en stig ner, det skiljer de sex åt. På kvällen är ni tillbaka i byn och bilen får stå.',
+          'Till stadsstränderna tar ni bussen till Nerja och fortsätter till fots eller med taxi. Till vikarna vid Maro är bil praktiskt. Kolla vilka tillträdesregler som gäller för säsongen.',
         linkLabel: 'Se vilken strand som har sand, chiringuito och parkering',
         imageAlt: 'Palmer och Medelhavet vid Nerjas kust'
       },

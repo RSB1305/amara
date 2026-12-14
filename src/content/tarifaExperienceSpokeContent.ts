@@ -830,7 +830,7 @@ const yoga: TarifaExperienceSpokeContent = {
     {
       id: 'ocean-yoga',
       eyebrow: l('02 · Yoga by the sea', '02 · Yoga am Meer', '02 · Yoga junto al mar', '02 · Yoga aan zee', '02 · Yoga vid havet'),
-      title: l('Beach and ocean classes read the day’s conditions', 'Beach- und Ocean-Kurse lesen die Bedingungen des Tages', 'Las clases junto al mar leen las condiciones del día', 'Lessen aan zee lezen de omstandigheden van de dag', 'Klasser vid havet läser dagens förhållanden'),
+      title: l('Beach and ocean classes read the day’s conditions', 'Beach- und Ocean-Kurse lesen die Bedingungen des Tages', 'Clases en la playa según el viento y el tiempo', 'Lessen aan zee lezen de omstandigheden van de dag', 'Vid blåsigt väder kan strandpasset flyttas till en annan plats eller tid. Bekräfta med läraren innan ni ger er av.'),
       paragraphs: [
         l(
           'Several teachers move their practice to the sand or the water’s edge, which gives a Tarifa morning a strong coastal character. Places such as Mandalablue run ocean and beach sessions with mats provided, and a session outdoors depends on wind, light and comfort as much as on the schedule.',
@@ -878,7 +878,7 @@ const yoga: TarifaExperienceSpokeContent = {
           'Tarifa is a strong kitesurfing and watersports base, and yoga fits naturally around an active day. A slow morning session or an evening stretch supports mobility and recovery after time on the water, which is why several local providers pair yoga with surf and kite.',
           'Tarifa ist eine starke Basis für Kitesurfen und Wassersport, und Yoga fügt sich natürlich um einen aktiven Tag. Eine ruhige Morgensession oder ein Abend-Stretch unterstützt Mobilität und Erholung nach der Zeit auf dem Wasser – deshalb verbinden mehrere lokale Anbieter Yoga mit Surf und Kite.',
           'Tarifa es una base fuerte de kitesurf y deportes de agua, y el yoga encaja de forma natural alrededor de un día activo. Una sesión tranquila por la mañana o un estiramiento al atardecer apoyan la movilidad y la recuperación tras el mar, y por eso varios proveedores locales combinan yoga con surf y kite.',
-          'Tarifa is een sterke basis voor kitesurfen en watersport, en yoga past er natuurlijk omheen een actieve dag. Een rustige ochtendsessie of een avondstretch ondersteunt mobiliteit en herstel na tijd op het water, en daarom combineren verschillende lokale aanbieders yoga met surf en kite.',
+          'Begin de dag met een rustige yogales of sluit na het kitesurfen af met wat rek- en strekoefeningen.',
           'Tarifa är en stark bas för kitesurfing och vattensport, och yoga passar naturligt kring en aktiv dag. Ett lugnt morgonpass eller en kvällsstretch stödjer rörlighet och återhämtning efter tid på vattnet, och därför kombinerar flera lokala aktörer yoga med surf och kite.'
         ),
         l(
@@ -950,9 +950,9 @@ const yoga: TarifaExperienceSpokeContent = {
     intro: l(
       'Yoga is a big thing in Tarifa — a lot of studios and teachers for a small town. A few to start with; times and prices you check directly with them.',
       'Yoga ist in Tarifa ein großes Thema — für einen kleinen Ort viele Studios und Lehrer. Ein paar zum Anfangen; Zeiten und Preise erfragt ihr direkt bei ihnen.',
-      'El yoga es un gran tema en Tarifa: muchos estudios y profesores para un pueblo pequeño. Algunos para empezar; horarios y precios los consultáis directamente con ellos.',
-      'Yoga is groot in Tarifa — veel studio’s en docenten voor een klein dorp. Een paar om mee te beginnen; tijden en prijzen check je rechtstreeks bij hen.',
-      'Yoga är stort i Tarifa — många studior och lärare för en liten stad. Några att börja med; tider och priser kollar ni direkt hos dem.'
+      'En Tarifa podéis hacer yoga en estudios y al aire libre. También hay yoga aéreo, clases para familias y retiros de varios días.',
+      'In Tarifa vinden jullie yogastudio’s, lessen aan zee en meerdaagse retraites. Er zijn ook lessen voor gezinnen en kinderen.',
+      'I Tarifa finns yogastudior, pass vid havet och flerdagarsretreater. Det erbjuds också familjepass och aerialyoga.'
     ),
     items: [
       { name: 'Mama Tierra', href: 'https://www.mamatierratarifa.com', note: l('On our own street, Calle Mar Adriático — a few steps from Family & Surf.', 'In unserer Straße, Calle Mar Adriático — wenige Schritte von Family & Surf.', 'En nuestra propia calle, Mar Adriático, a pocos pasos de Family & Surf.', 'In onze eigen straat, Calle Mar Adriático — een paar stappen van Family & Surf.', 'På vår egen gata, Calle Mar Adriático — några steg från Family & Surf.') },
@@ -996,11 +996,11 @@ const whaleWatching: TarifaExperienceSpokeContent = {
   hero: {
     eyebrow: l('Tarifa experience guide', 'Tarifa erleben', 'Experiencias en Tarifa', 'Tarifa beleven', 'Upplev Tarifa'),
     title: l(
-      'Whales beneath the Strait, ten minutes from our door',
-      'Wale unter der Meerenge, zehn Minuten von unserer Tür',
-      'Ballenas bajo el Estrecho, a diez minutos de nuestra puerta',
-      'Walvissen onder de Straat, tien minuten van onze deur',
-      'Valar under sundet, tio minuter från vår dörr'
+      'Whale watching from Tarifa harbour',
+      'Walbeobachtung ab dem Hafen von Tarifa',
+      'Avistamiento de cetáceos desde el puerto de Tarifa',
+      'Walvissen spotten vanuit de haven van Tarifa',
+      'Valskådning från hamnen i Tarifa'
     ),
     standfirst: l(
       'Between Tarifa and Africa lie fourteen kilometres of water where the Atlantic meets the Mediterranean. Pilot whales and three kinds of dolphin live here all year; sperm whales pass in spring and autumn, orcas in high summer. The boats leave the harbour a short walk from our apartment — when the sea allows.',
@@ -1058,11 +1058,11 @@ const whaleWatching: TarifaExperienceSpokeContent = {
           'Den pålitliga kärnan är grindvalar samt öresvin, vanliga och strimmiga delfiner, närvarande hela säsongen. Kaskeloter är mer troliga på våren och hösten; späckhuggare dyker upp på högsommaren, ungefär tidig juli till sen augusti, när de följer tonfisken. Sillvalar passerar förbi och är minst förutsägbara.'
         ),
         l(
-          'The operators quote sighting rates around 99 per cent, but that means at least one kind of cetacean, not a promised species. A trip can be wonderful with pilot whales and three sorts of dolphin and still no orcas. We tell families that plainly, because it is the honest way to look forward to the day.',
-          'Die Anbieter nennen Sichtungsquoten um 99 Prozent, aber das meint mindestens eine Art, keine bestimmte. Eine Fahrt kann mit Grindwalen und drei Delfinarten großartig sein und trotzdem ohne Orcas bleiben. Das sagen wir Familien offen, weil man sich so ehrlich auf den Tag freut.',
-          'Los operadores anuncian tasas de avistamiento cercanas al 99 por ciento, pero eso significa al menos un cetáceo, no una especie garantizada. Una salida puede ser estupenda con calderones y tres tipos de delfín y aun así no traer orcas. Se lo decimos claramente a las familias, porque así se espera el día con honestidad.',
-          'De aanbieders noemen spotkansen rond 99 procent, maar dat betekent minstens één soort walvisachtige, geen beloofde soort. Een tocht kan geweldig zijn met grienden en drie soorten dolfijn en tóch zonder orka’s. Dat vertellen we gezinnen eerlijk, want zo kijk je oprecht uit naar de dag.',
-          'Operatörerna anger observationsfrekvenser kring 99 procent, men det betyder minst en valart, inte en utlovad art. En tur kan vara underbar med grindvalar och tre delfinsorter och ändå sakna späckhuggare. Det säger vi familjer rakt ut, för så ser man ärligt fram emot dagen.'
+          'Firmm reports seeing whales or dolphins on about 99% of its trips. Whether you see animals and which species turn up varies from trip to trip.',
+          'firmm meldet Wal- oder Delfinsichtungen auf rund 99 Prozent seiner bisherigen Fahrten. Ob ihr auf eurer Fahrt Tiere seht und welche Arten auftauchen, hängt vom jeweiligen Tag ab.',
+          'Según firmm, en alrededor del 99 % de sus salidas se han visto ballenas o delfines. En cada excursión puede variar tanto la posibilidad de ver animales como las especies que aparezcan.',
+          'Firmm meldt dat er op ongeveer 99% van de eigen tochten walvissen of dolfijnen zijn gezien. Of jullie dieren zien en welke soorten zich laten zien, verschilt per tocht.',
+          'Enligt firmm har valar eller delfiner setts på omkring 99 procent av stiftelsens egna turer. Om ni får se några djur, och i så fall vilka, varierar från tur till tur.'
         )
       ]
     },
@@ -1236,11 +1236,11 @@ const family: TarifaExperienceSpokeContent = {
       'Tarifa med barn, i er egen takt 🏖️'
     ),
     standfirst: l(
-      'At Bolonia you can walk the open, marked paths along the beach. The dune viewpoint is temporarily closed for construction.',
-      'In Bolonia könnt ihr auf den geöffneten, markierten Wegen am Strand spazieren. Der Dünen-Aussichtspunkt ist wegen Bauarbeiten vorübergehend geschlossen.',
-      'En Bolonia podéis pasear por los caminos abiertos y señalizados junto a la playa. El mirador de la duna está cerrado temporalmente por obras.',
-      'In Bolonia wandelen jullie over de geopende, bewegwijzerde paden langs het strand. Het uitzichtpunt bij het duin is tijdelijk gesloten vanwege werkzaamheden.',
-      'I Bolonia kan ni promenera längs de öppna, skyltade gångvägarna vid stranden. Utsiktsplatsen vid dynen är tillfälligt stängd på grund av byggarbete.'
+      'With children you can stop at the playground by Playa Chica, watch the boats in the harbour or have an ice cream in the old town. At Bolonia you can walk the open, marked paths along the beach. The dune viewpoint is temporarily closed for construction.',
+      'Mit Kindern könnt ihr zum Spielplatz an der Playa Chica, im Hafen Boote schauen oder zusammen ein Eis in der Altstadt holen. In Bolonia könnt ihr auf den geöffneten, markierten Wegen am Strand spazieren. Der Dünen-Aussichtspunkt ist wegen Bauarbeiten vorübergehend geschlossen.',
+      'Con niños podéis ir a la zona de juegos de Playa Chica, ver los barcos en el puerto o tomar un helado en el casco antiguo. En Bolonia podéis pasear por los caminos abiertos y señalizados junto a la playa. El mirador de la duna está cerrado temporalmente por obras.',
+      'Met kinderen kunnen jullie naar de speelplek bij Playa Chica, boten kijken in de haven of samen een ijsje halen in de oude stad. In Bolonia wandelen jullie over de geopende, bewegwijzerde paden langs het strand. Het uitzichtpunt bij het duin is tijdelijk gesloten vanwege werkzaamheden.',
+      'Med barn kan ni gå till lekplatsen vid Playa Chica, titta på båtarna i hamnen eller ta en glass i gamla stan. I Bolonia kan ni promenera längs de öppna, skyltade gångvägarna vid stranden. Utsiktsplatsen vid dynen är tillfälligt stängd på grund av byggarbete.'
     ),
     note: l(
       'The wind can turn a beach day into a hill walk — we keep a plan B for every day.',
@@ -1260,14 +1260,14 @@ const family: TarifaExperienceSpokeContent = {
     {
       id: 'relaxed-base',
       eyebrow: l('01 · A relaxed base', '01 · Entspannte Basis', '01 · Una base tranquila', '01 · Een ontspannen basis', '01 · En avslappnad bas'),
-      title: l('More than the wind it is famous for', 'Mehr als der Wind, für den es bekannt ist', 'Más que el viento por el que es famosa', 'Meer dan de wind waarom het bekendstaat', 'Mer än vinden det är känt för'),
+      title: l('From the apartment to the harbour', 'Von der Wohnung zum Hafen', 'Del apartamento al puerto', 'Van het appartement naar de haven', 'Från lägenheten till hamnen'),
       paragraphs: [
         l(
-          'Tarifa’s name comes from kitesurfing, but a family week here runs on sand, animals and time outdoors. The strength of the place is the mix: a morning at Playa Chica 🏖️, watching whales and birds, watching the fishing boats ⛵ in the harbour, an ice cream 🍦 in the car-free old town in the evening — and a Roman town by the sea for the big day. Almost all of it is **within walking distance or a short drive**.',
-          'Tarifas Name kommt vom Kitesurfen, doch eine Familienwoche hier lebt von Sand, Tieren und Zeit draußen. Die Stärke des Ortes ist die Mischung: vormittags an die Playa Chica 🏖️, Wale und Vögel beobachten, im Hafen den Fischerbooten ⛵ zusehen, abends ein Eis 🍦 in der autofreien Altstadt — und für den großen Tag eine Römerstadt am Meer. Fast alles liegt **zu Fuß oder eine kurze Fahrt entfernt**.',
-          'El nombre de Tarifa viene del kitesurf, pero una semana en familia aquí se sostiene en arena, animales y tiempo al aire libre. La fuerza del lugar es la mezcla: pasar la mañana en Playa Chica 🏖️, observar ballenas y aves, ver los barcos de pesca ⛵ en el puerto, un helado 🍦 al atardecer en el casco antiguo peatonal — y para el día grande una ciudad romana junto al mar. Casi todo queda **a pie o a poca distancia en coche**.',
-          'De naam Tarifa komt van het kitesurfen, maar een gezinsweek hier draait op zand, dieren en tijd buiten. De kracht van de plek is de mix: een ochtend bij Playa Chica 🏖️, walvissen en vogels spotten, in de haven naar de vissersboten ⛵ kijken, ’s avonds een ijsje 🍦 in de autovrije oude stad — en voor de grote dag een Romeinse stad aan zee. Bijna alles ligt **op loopafstand of een korte rit weg**.',
-          'Namnet Tarifa kommer från kitesurfing, men en familjevecka här bygger på sand, djur och tid utomhus. Platsens styrka är blandningen: en förmiddag vid Playa Chica 🏖️, titta på valar och fåglar, se fiskebåtarna ⛵ i hamnen, en glass 🍦 på kvällen i den bilfria gamla stan — och en romersk stad vid havet för den stora dagen. Nästan allt ligger **på gångavstånd eller en kort bilfärd bort**.'
+          'Walk from Family & Surf to the harbour, where the boat trips for whale and dolphin watching leave. For a day out, take the car to the Roman ruins at Baelo Claudia in Bolonia.',
+          'Von Family & Surf geht ihr zu Fuß zum Hafen. Dort starten die Bootstouren zur Wal- und Delfinbeobachtung. Für einen Ausflug zur Römerstadt Baelo Claudia in Bolonia nehmt ihr das Auto.',
+          'Desde Family & Surf podéis ir andando al puerto, donde salen las excursiones para ver ballenas y delfines. Para visitar la ciudad romana de Baelo Claudia, en Bolonia, podéis ir en coche.',
+          'Vanaf Family & Surf lopen jullie naar de haven, waar de boten voor walvissen en dolfijnen vertrekken. Voor een dagje naar de Romeinse stad Baelo Claudia in Bolonia nemen jullie de auto.',
+          'Från Family & Surf kan ni gå till hamnen där båtturerna för att se valar och delfiner avgår. En dagstur till den romerska staden Baelo Claudia i Bolonia gör ni med bil.'
         ),
         l(
           'The one thing to plan around is the wind 🌬️. It can turn a beach afternoon into a hill walk within hours, so we do not fix every day in advance. We keep the whale trip and the water day flexible and always keep **something quieter up our sleeve** for windy days — the play area at Playa Chica, the old town, an outing into the countryside. That way the wind shapes the holiday instead of spoiling it.',
@@ -1298,11 +1298,11 @@ const family: TarifaExperienceSpokeContent = {
           'För en hel strandag är den södra delen av Los Lances en bred familjestrand 🏖️ med spänger och ställen att äta. Den är mer utsatt, så **vid stark Levante** blir det en promenad snarare än ett bad — då kan ni också välja lekplatsen vid Playa Chica eller en promenad i kullarna.'
         ),
         l(
-          'Between two beach days it takes little to keep children happy: watching the fishing and excursion boats ⛵ in the harbour, wandering the car-free lanes of the old town, an ice cream 🍦 in hand. Most of it is **on foot from Family & Surf**.',
-          'Zwischen zwei Strandtagen braucht es nicht viel: im Hafen den Fischer- und Ausflugsbooten ⛵ zusehen, durch die autofreien Gassen der Altstadt bummeln, ein Eis 🍦 in der Hand — und die Kinder sind zufrieden. Das meiste davon liegt **vom Family & Surf aus zu Fuß**.',
-          'Entre dos días de playa hace falta poco para tener contentos a los niños: ver los barcos de pesca y de excursión ⛵ en el puerto, pasear por las calles peatonales del casco antiguo, un helado 🍦 en la mano. Casi todo queda **a pie desde Family & Surf**.',
-          'Tussen twee stranddagen is er weinig nodig om kinderen tevreden te houden: in de haven naar de vissers- en excursieboten ⛵ kijken, door de autovrije straatjes van de oude stad slenteren, een ijsje 🍦 in de hand. Het meeste ligt **op loopafstand van Family & Surf**.',
-          'Mellan två strandagar krävs det inte mycket för att hålla barnen nöjda: titta på fiske- och utflyktsbåtarna ⛵ i hamnen, strosa genom gamla stans bilfria gränder, en glass 🍦 i handen. Det mesta ligger **på gångavstånd från Family & Surf**.'
+          'Between two beach days it takes little to keep children happy: watching the fishing and excursion boats ⛵ in the harbour, walking through the old town, an ice cream 🍦 in hand. Most of it is **on foot from Family & Surf**.',
+          'Zwischen zwei Strandtagen braucht es nicht viel: im Hafen den Fischer- und Ausflugsbooten ⛵ zusehen, durch die Gassen der Altstadt bummeln, ein Eis 🍦 in der Hand — und die Kinder sind zufrieden. Das meiste davon liegt **vom Family & Surf aus zu Fuß**.',
+          'Entre dos días de playa hace falta poco para tener contentos a los niños: ver los barcos de pesca y de excursión ⛵ en el puerto, pasear por las calles del casco antiguo, un helado 🍦 en la mano. Casi todo queda **a pie desde Family & Surf**.',
+          'Tussen twee stranddagen is er weinig nodig om kinderen tevreden te houden: in de haven naar de vissers- en excursieboten ⛵ kijken, door de straatjes van de oude stad slenteren, een ijsje 🍦 in de hand. Het meeste ligt **op loopafstand van Family & Surf**.',
+          'Mellan två strandagar krävs det inte mycket för att hålla barnen nöjda: titta på fiske- och utflyktsbåtarna ⛵ i hamnen, strosa genom gränderna i gamla stan, en glass 🍦 i handen. Det mesta ligger **på gångavstånd från Family & Surf**.'
         )
       ]
     },
@@ -1343,7 +1343,7 @@ const family: TarifaExperienceSpokeContent = {
           'Older children can try a kite taster 🪁 with a proper school from around **age eight**, a first riding lesson 🐴 or a guided e-bike route 🚲 with us — we point you to the right people and help you book.',
           'Ältere Kinder können ab etwa **acht Jahren** einen Kite-Schnupperkurs 🪁 bei einer echten Schule machen, eine erste Reitstunde 🐴 nehmen oder mit uns eine E-Bike-Runde 🚲 drehen — wir verweisen euch auf die richtigen Leute und helfen beim Buchen.',
           'Los niños mayores pueden probar el kitesurf 🪁 con una escuela de verdad a partir de unos **ocho años**, una primera clase de equitación 🐴 o una ruta guiada en bici eléctrica 🚲 con nosotros — os remitimos a la gente adecuada y os ayudamos a reservar.',
-          'Oudere kinderen kunnen vanaf een jaar of **acht** een kite-proefles 🪁 bij een echte school proberen, een eerste rijles 🐴 of een begeleide e-biketocht 🚲 met ons — we verwijzen je naar de juiste mensen en helpen met boeken.',
+          'Oudere kinderen kunnen vanaf een jaar of **acht** een proefles kitesurfen 🪁 bij een echte school proberen, een eerste paardrijles 🐴 of een begeleide e-biketocht 🚲 met ons — we verwijzen jullie naar de juiste mensen en helpen met boeken.',
           'Äldre barn kan prova på kitesurfing 🪁 med en riktig skola från omkring **åtta års ålder**, en första ridlektion 🐴 eller en guidad elcykeltur 🚲 med oss — vi hänvisar er till rätt personer och hjälper till att boka.'
         ),
         l(

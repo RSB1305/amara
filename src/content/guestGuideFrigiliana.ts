@@ -2,6 +2,7 @@ import type { GuestGuideAccordionItem, GuestGuideArrivalItem, GuestGuideDetailEn
 import { staySearchHref, type StaySearchDestination } from '../lib/staySearchHref';
 import { guidePlaceItem } from '../lib/placeProjection';
 import { routeImageAltText, routeImageFigure, routeImageFigures, routeImageSrc } from '../lib/images/routeImages';
+import { ceramicPanelTwelveContext } from './frigilianaCeramicPanelsContent';
 import ceramicPanelsAudio from './frigilianaCeramicPanelsAudio.json' with { type: 'json' };
 
 const FRIGILIANA_SUPPORT_WHATSAPP = 'https://wa.me/34604440964';
@@ -758,8 +759,8 @@ const sharedAmaraLuggageAtAirportItem: GuestGuideAccordionItem = {
     {
       en: 'If a late check-out is not possible and there is still time between check-out and your flight, the question often comes up: where to leave the luggage? Here is our personal recommendation, one we have done ourselves.',
       de: 'Wenn ein Late Check-out einmal nicht möglich ist und zwischen Abreise und Flug noch Zeit bleibt, stellt sich oft die Frage: wohin mit dem Gepäck? Hier unsere persönliche Empfehlung, die wir selbst so gemacht haben.',
-      es: 'Si un late check-out no es posible y aún queda tiempo entre la salida y vuestro vuelo, suele surgir la pregunta: ¿dónde dejar el equipaje? Esta es nuestra recomendación personal, una que nosotros mismos hemos hecho.',
-      nl: 'Als een late check-out niet mogelijk is en er nog tijd is tussen het uitchecken en jullie vlucht, komt vaak de vraag op: waar laat je de bagage? Dit is onze persoonlijke aanbeveling, een die we zelf hebben gedaan.',
+      es: 'Si vuestro vuelo sale varias horas después de dejar el apartamento, podéis usar la consigna del aeropuerto de Málaga.',
+      nl: 'Vertrekt jullie vlucht pas uren nadat jullie zijn uitgecheckt? Op de luchthaven van Málaga is een bagagedepot.',
       sv: 'Om en sen utcheckning inte är möjlig och det ändå finns tid mellan utcheckningen och ert flyg dyker ofta frågan upp: var lämnar man bagaget? Här är vår personliga rekommendation, en som vi själva har gjort.'
     },
     {
@@ -1560,11 +1561,11 @@ const nerjaGuestBreakfast: GuestGuideEntry = {
           recommendationId: 'nerja.breakfast.good-stuff-cafe',
           title: { en: 'Good Stuff Café', de: 'Good Stuff Café', es: 'Good Stuff Café', nl: 'Good Stuff Café', sv: 'Good Stuff Café' },
           subtitle: {
-            en: 'Nerja · Healthy & specialty · approx. 850 m',
-            de: 'Nerja · Gesund & specialty · ca. 850 m',
-            es: 'Nerja · Saludable y specialty · aprox. 850 m',
-            nl: 'Nerja · Gezond & specialty · ca. 850 m',
-            sv: 'Nerja · Hälsosamt & specialty · ca 850 m'
+            en: 'Breakfast and coffee',
+            de: 'Frühstück und Kaffee',
+            es: 'Desayuno y café',
+            nl: 'Ontbijt en koffie',
+            sv: 'Frukost och kaffe'
           },
           body: [
             {
@@ -1843,11 +1844,11 @@ const nerjaGuestRestaurants: GuestGuideEntry = {
     sv: 'Våra restaurangrekommendationer i Nerja | AMARA Guest Guide'
   },
   seoDescription: {
-    en: 'Curated restaurant picks in Nerja for AMARA guests — seafood, paella (lunch), beachfront, trendy spots, locals’ favorites, and fine dining.',
-    de: 'Kuratierte Restaurant-Tipps in Nerja für AMARA Gäste — Seafood, Paella (mittags), Beachfront, Trendy, Locals-Favoriten und Fine Dining.',
-    es: 'Selección de restaurantes en Nerja para huéspedes de AMARA — mariscos, paella (a mediodía), frente al mar, lugares trendy, favoritos de locales y alta cocina.',
-    nl: 'Geselecteerde restaurants in Nerja voor AMARA-gasten — seafood, paella (lunch), aan zee, trendy plekken, lokale favorieten en fine dining.',
-    sv: 'Utvalda restauranger i Nerja för AMARA-gäster — seafood, paella (lunch), vid stranden, trendigt, lokalfavoriter och fine dining.'
+    en: 'Our favourite places to eat in Nerja, from seafood and lunchtime paella by the beach to restaurants for a special evening.',
+    de: 'Unsere Restauranttipps für Nerja. Findet Fisch und Meeresfrüchte, Paella zum Mittagessen, Strandlokale und Adressen für einen besonderen Abend.',
+    es: 'Nuestros restaurantes recomendados en Nerja. Hay sitios para tomar pescado y marisco, comer paella al mediodía junto al mar o reservar una cena especial.',
+    nl: 'Onze restauranttips voor Nerja, van vis en paella voor de lunch aan het strand tot een tafel voor een bijzondere avond.',
+    sv: 'Våra restaurangtips för Nerja, från fisk och paella till lunch vid stranden till restauranger för en speciell kväll.'
   },
   kicker: {
     en: 'AMARA LOCAL GUIDE',
@@ -1911,7 +1912,7 @@ const nerjaGuestRestaurants: GuestGuideEntry = {
       ]
     },
     {
-      heading: { en: 'Locals Preferred', de: 'Lokale Favoriten', es: 'Favoritos locales', nl: 'Lokale favorieten', sv: 'Lokala favoriter' },
+      heading: { en: 'Local favourites', de: 'Lokale Favoriten', es: 'Favoritos locales', nl: 'Lokale favorieten', sv: 'Lokala favoriter' },
       items: [
         guidePlaceItem('nerja.restaurants.bar-redondo', 'tumbler'),
         guidePlaceItem('nerja.restaurants.el-refugio', 'dish'),
@@ -2527,21 +2528,21 @@ const frigilianaGuestSightseeing: GuestGuideEntry = {
         {
           icon: 'info',
           recommendationId: 'nerja.sightseeing.museo-de-nerja',
-          title: { en: 'Cave Museum', de: 'Höhlenmuseum', es: 'Museo de la Cueva', nl: 'Grottenmuseum', sv: 'Grottmuseum' },
+          title: { en: 'Museo de Nerja', de: 'Museo de Nerja', es: 'Museo de Nerja', nl: 'Museo de Nerja', sv: 'Museo de Nerja' },
           subtitle: {
-            en: 'Next to caves · Quick context',
-            de: 'Nahe der Höhlen · Historischer Kontext',
-            es: 'Junto a las cuevas · Contexto rápido',
-            nl: 'Naast de grotten · Korte context',
-            sv: 'Bredvid grottorna · Snabb kontext'
+            en: 'Old town · Plaza de España 4',
+            de: 'Altstadt · Plaza de España 4',
+            es: 'Casco antiguo · plaza de España, 4',
+            nl: 'Oude stad · Plaza de España 4',
+            sv: 'Gamla stan · Plaza de España 4'
           },
           body: [
             {
-              en: 'A small museum that adds context to the area\'s natural and cultural heritage. A smart add-on if you\'re already doing the caves. Rhythm: museum + cave, then a slow lunch (Maro is a calm reset nearby).',
-              de: 'Ein kleines Museum, das spannendes Hintergrundwissen zum Natur- und Kulturerbe der Region bietet. Eine clevere Ergänzung, wenn ihr euch ohnehin die Höhlen anseht. Perfekter Ablauf: Museum + Höhle, gefolgt von einem entspannten Mittagessen (Maro ist ein herrlich ruhiger Ort ganz in der Nähe).',
-              es: 'Un pequeño museo que aporta contexto al patrimonio natural y cultural de la zona. Un gran complemento si ya vais a ver las cuevas. Buen ritmo de visita: museo + cueva, y luego un almuerzo tranquilo (Maro es un lugar ideal para desconectar justo al lado).',
-              nl: 'Een klein museum dat context geeft aan het natuurlijke en culturele erfgoed van de regio. Een slimme toevoeging als jullie toch al naar de grotten gaan. Perfecte planning: museum + grot, en daarna een ontspannen lunch (Maro is een heerlijk rustig plekje vlakbij).',
-              sv: 'Ett litet museum som ger en bra inblick i områdets natur- och kulturarv. Ett smart tillägg om ni ändå ska besöka grottorna. Ett bra upplägg: museum + grotta, och därefter en långsam lunch (Maro är en lugn plats i närheten för att varva ner).'
+              en: 'The museum is in central Nerja. The exhibits tell the story of the town and explain how the nearby caves were discovered.',
+              de: 'Das Museum liegt mitten in Nerja. Ihr erfahrt dort mehr über die Stadt und die Entdeckung der Höhlen.',
+              es: 'El museo está en el centro de Nerja. Las salas recorren la historia de la localidad y cuentan cómo se descubrieron las cuevas.',
+              nl: 'Het museum ligt in het centrum van Nerja. De tentoonstelling vertelt over de geschiedenis van de stad en de ontdekking van de grotten.',
+              sv: 'Museet ligger i centrala Nerja. Utställningen berättar om stadens historia och hur grottorna upptäcktes.'
             }
           ]
         },
@@ -3103,11 +3104,11 @@ const nerjaGuestNightlife: GuestGuideEntry = {
     "sv": "Nattliv i Nerja | AMARA"
   },
   "seoDescription": {
-    "en": "Nerja is lively in the evenings, but it is not a full party town. That is exactly what many guests like about it. You can choose between sunset drinks with sea views, relaxed beach bars, a more social bar-hopping area, or a cultural evening with flamenco.",
-    "de": "Nerja ist abends lebendig, aber kein reiner Partyort. Genau das gefällt vielen Gästen daran. Ihr könnt zwischen Sunset-Drinks mit Meerblick, entspannten Strandbars, einer geselligeren Bar-Hopping-Zone oder einem kulturellen Abend mit Flamenco wählen.",
-    "es": "Nerja tiene ambiente por la noche, pero no es un destino puramente de fiesta. Precisamente eso es lo que muchos huéspedes valoran. Podéis elegir entre copas al atardecer con vistas al mar, beach bars relajados, una zona más social para ir de bar en bar o una noche cultural con flamenco.",
-    "nl": "Nerja is ’s avonds levendig, maar geen pure feestbestemming. Juist dat waarderen veel gasten. Jullie kunnen kiezen tussen sunset-drankjes met zeezicht, ontspannen beachbars, een socialere bar-hopping-zone of een culturele avond met flamenco.",
-    "sv": "Nerja är livligt på kvällarna, men ingen renodlad partyort. Det är just det många gäster uppskattar. Ni kan välja mellan drinkar i solnedgången med havsutsikt, avslappnade strandbarer, ett mer socialt område för bar-hopping eller en kulturell kväll med flamenco."
+    "en": "Drinks with a sea view at the Balcón, beach bars in Burriana, a late night around Plaza Tutti Frutti or an evening of flamenco. Here’s where we’d go in Nerja.",
+    "de": "Ein Getränk mit Meerblick am Balcón, Strandlokale bei Burriana, Bars an der Plaza Tutti Frutti und Flamenco. Das sind unsere Ideen für euren Abend in Nerja.",
+    "es": "Una copa con vistas en el Balcón, chiringuitos en Burriana, bares en la plaza Tutti Frutti o una noche de flamenco. Estas son nuestras ideas para salir por Nerja.",
+    "nl": "Een drankje met zeezicht bij de Balcón, strandbars in Burriana, bars rond Plaza Tutti Frutti of een avond flamenco. Dit zijn onze tips voor een avond in Nerja.",
+    "sv": "Något att dricka med havsutsikt vid Balcón, strandbarer i Burriana, barer vid Plaza Tutti Frutti eller en kväll med flamenco. Här är våra tips för kvällen i Nerja."
   },
   "kicker": RECOMMENDATIONS_KICKER,
   "title": {
@@ -3118,11 +3119,11 @@ const nerjaGuestNightlife: GuestGuideEntry = {
     "sv": "Nattliv i Nerja"
   },
   "intro": {
-    "en": "Nerja is lively in the evenings, but it is not a full party town. That is exactly what many guests like about it. You can choose between sunset drinks with sea views, relaxed beach bars, a more social bar-hopping area, or a cultural evening with flamenco. The easiest way to think about nightlife here is by area: the Balcón and old town are best for a beautiful early evening, Plaza Tutti Frutti is the liveliest zone later on, and Burriana works well for a softer beachside night in summer.",
-    "de": "Nerja ist abends lebendig, aber kein reiner Partyort. Genau das gefällt vielen Gästen daran. Ihr könnt zwischen Sunset-Drinks mit Meerblick, entspannten Strandbars, einer geselligeren Bar-Hopping-Zone oder einem kulturellen Abend mit Flamenco wählen. Am einfachsten lässt sich das Nachtleben hier nach Zonen verstehen: Balcón und Altstadt eignen sich am besten für einen schönen frühen Abend, Plaza Tutti Frutti ist später die lebhafteste Zone, und Burriana funktioniert im Sommer besonders gut für einen ruhigeren Strandabend.",
-    "es": "Nerja tiene ambiente por la noche, pero no es un destino puramente de fiesta. Precisamente eso es lo que muchos huéspedes valoran. Podéis elegir entre copas al atardecer con vistas al mar, beach bars relajados, una zona más social para ir de bar en bar o una noche cultural con flamenco. La forma más sencilla de entender la vida nocturna aquí es por zonas: el Balcón y el casco antiguo son ideales para una primera parte de la tarde-noche bonita, Plaza Tutti Frutti es la zona más animada más tarde, y Burriana funciona muy bien en verano para una noche más tranquila junto al mar.",
-    "nl": "Nerja is ’s avonds levendig, maar geen pure feestbestemming. Juist dat waarderen veel gasten. Jullie kunnen kiezen tussen sunset-drankjes met zeezicht, ontspannen beachbars, een socialere bar-hopping-zone of een culturele avond met flamenco. De makkelijkste manier om het nachtleven hier te begrijpen is per zone: de Balcón en de oude stad zijn het best voor een mooie vroege avond, Plaza Tutti Frutti is later de levendigste zone, en Burriana werkt in de zomer heel goed voor een zachtere avond aan zee.",
-    "sv": "Nerja är livligt på kvällarna, men ingen renodlad partyort. Det är just det många gäster uppskattar. Ni kan välja mellan drinkar i solnedgången med havsutsikt, avslappnade strandbarer, ett mer socialt område för bar-hopping eller en kulturell kväll med flamenco. Det enklaste sättet att förstå nattlivet här är att tänka i områden: Balcón och gamla stan passar bäst för en vacker tidig kväll, Plaza Tutti Frutti är det livligaste området senare på kvällen, och Burriana fungerar särskilt bra på sommaren för en lugnare kväll vid havet."
+    "en": "Start with a drink overlooking the sea near the Balcón de Europa. Later, the bars around Plaza Tutti Frutti stay lively. In summer, head to Burriana for a quieter evening by the beach. You’ll also find our flamenco tips below.",
+    "de": "Rund um den Balcón de Europa beginnt der Abend mit Blick aufs Meer. Später wird es an der Plaza Tutti Frutti lebhafter. Für einen ruhigeren Sommerabend am Strand empfehlen wir Burriana. Weiter unten findet ihr auch unsere Flamenco-Tipps.",
+    "es": "Para empezar la noche, podéis tomar algo con vistas al mar cerca del Balcón de Europa. Más tarde hay más ambiente en los bares de la plaza Tutti Frutti. En verano, Burriana es una buena opción para una noche tranquila junto a la playa. Más abajo tenéis también nuestras sugerencias para ver flamenco.",
+    "nl": "Begin de avond met een drankje en uitzicht op zee bij de Balcón de Europa. Later op de avond is het levendiger rond Plaza Tutti Frutti. In de zomer kunnen jullie bij Burriana rustig iets drinken aan het strand. Hieronder staan ook onze flamencotips.",
+    "sv": "Börja kvällen med något att dricka med havsutsikt vid Balcón de Europa. Senare är det livligare på barerna runt Plaza Tutti Frutti. På sommaren tipsar vi om Burriana för en lugnare kväll vid stranden. Längre ner finns våra flamencotips."
   },
   "categories": [
     {
@@ -5158,11 +5159,11 @@ const ceramicPanelsAudioEntry: GuestGuideDetailEntry = {
     sv: 'De tolv panelerna — ljudguide'
   },
   intro: {
-    en: 'Put in your headphones and follow the route from panel 1 by the Plaza del Ingenio down to the church. Open a stop when you reach it, press play, and let the story of 1569 unfold where it happened. Each clip is about half a minute; the text is below it to read along.',
-    de: 'Setzt die Kopfhörer auf und folgt der Route von Tafel 1 an der Plaza del Ingenio hinab bis zur Kirche. Öffnet eine Station, wenn ihr sie erreicht, drückt auf Play und lasst die Geschichte von 1569 dort entstehen, wo sie geschah. Jeder Clip dauert etwa eine halbe Minute; der Text steht zum Mitlesen darunter.',
-    es: 'Poneos los auriculares y seguid la ruta desde el azulejo 1, junto a la Plaza del Ingenio, hasta la iglesia. Abrid una parada al llegar, dadle al play y dejad que la historia de 1569 cobre vida donde ocurrió. Cada clip dura alrededor de medio minuto; el texto está debajo para leerlo a la vez.',
-    nl: 'Zet je koptelefoon op en volg de route vanaf paneel 1 bij de Plaza del Ingenio omlaag naar de kerk. Open een halte zodra je er bent, druk op play en laat het verhaal van 1569 tot leven komen waar het gebeurde. Elke clip duurt ongeveer een halve minuut; de tekst staat eronder om mee te lezen.',
-    sv: 'Sätt på er hörlurarna och följ rutten från panel 1 vid Plaza del Ingenio ner till kyrkan. Öppna ett stopp när ni är framme, tryck på play och låt berättelsen från 1569 väckas till liv där den hände. Varje klipp är ungefär en halv minut; texten står under för att läsa med.'
+    en: 'Start at panel 1 near Plaza del Ingenio and follow the twelve stops to the church. Open the stop you’re standing at to hear the story. You’ll find reading material beneath each recording.',
+    de: 'Startet an Tafel 1 in der Nähe der Plaza del Ingenio und folgt den zwölf Stationen bis zur Kirche. Öffnet unterwegs die passende Station. Unter jeder Aufnahme steht ein Text zur Tafel.',
+    es: 'Empezad en el azulejo 1, cerca de la plaza del Ingenio, y seguid las doce paradas hasta la iglesia. Abrid cada parada al llegar. Debajo de cada audio tenéis un texto sobre el azulejo.',
+    nl: 'Begin bij paneel 1, vlak bij de Plaza del Ingenio, en volg de twaalf haltes tot aan de kerk. Open onderweg het paneel waar jullie voor staan. Onder elke opname staat tekst over het paneel.',
+    sv: 'Börja vid tavla 1 nära Plaza del Ingenio och följ de tolv stoppen till kyrkan. Öppna varje stopp när ni kommer fram. Under varje inspelning finns en text om tavlan.'
   },
   authorityLink: {
     targetRoute: 'frigiliana.experience.old-town.ceramic-panels',
@@ -5189,7 +5190,7 @@ const ceramicPanelsAudioEntry: GuestGuideDetailEntry = {
         return {
           icon: 'landmark',
           title: { en: label, de: label, es: label, nl: label, sv: label },
-          body: [p.narration],
+          body: p.n === 12 ? [ceramicPanelTwelveContext] : [p.narration],
           audio: {
             srcBase: `${ceramicPanelsAudio.audioBase}/panel-${nn}`,
             title: {

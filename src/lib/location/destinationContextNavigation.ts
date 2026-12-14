@@ -27,7 +27,7 @@ const experienceClusterLabels: Record<DestinationId, Record<AmaraLanguage, strin
     de: ['Meer & Küste', 'Genuss & Abendleben', 'Kultur & Wahrzeichen', 'Ausflüge & Umgebung'],
     es: ['Mar & costa', 'Gastronomía & vida nocturna', 'Cultura & lugares emblemáticos', 'Excursiones & alrededores'],
     nl: ['Zee & kust', 'Eten & avondleven', 'Cultuur & bezienswaardigheden', 'Dagtochten & omgeving'],
-    sv: ['Hav & kust', 'Mat & kvällliv', 'Kultur & sevärdheter', 'Utflykter & omgivningar']
+    sv: ['Hav & kust', 'Mat & kvällsliv', 'Kultur & sevärdheter', 'Utflykter & omgivningar']
   },
   tarifa: {
     en: ['Sea & Wind', 'Nature & Heritage', 'Old Town & History', 'Food & Evenings', 'Wellness & Calm', 'With kids'],

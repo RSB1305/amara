@@ -209,7 +209,7 @@ export const globalNavLabels = {
     de: 'Kompakte Suite · 2 Gäste',
     es: 'Suite compacta · 2 huéspedes',
     nl: 'Compacte suite · 2 gasten',
-    sv: 'Kompakt suite · 2 gäster'
+    sv: 'Kompakt svit · 2 gäster'
   },
   lounisMeta: {
     en: 'Historic apartment · 2 guests',

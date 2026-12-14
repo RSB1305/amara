@@ -147,7 +147,7 @@ export const tarifaWinterStaysContent = {
       title: l(
         "Levante or Poniente — decided on the day",
         "Levante oder Poniente — entschieden wird am Tag",
-        "Levante o Poniente: se decide en el día",
+        "Levante o poniente: consultad el viento del día",
         "Levante of Poniente — bepaald op de dag zelf",
         "Levante eller Poniente — avgörs på dagen"
       ),
@@ -155,7 +155,7 @@ export const tarifaWinterStaysContent = {
         l(
           "Levante is the easterly and Poniente the westerly. Official information names them as the wind regimes that define the Strait, but neither name fixes a strength, a temperature or a season.",
           "Levante ist der Ostwind, Poniente der Westwind. Offizielle Informationen nennen sie als die prägenden Windlagen der Meerenge — festgelegt ist damit aber weder Stärke noch Temperatur noch Jahreszeit.",
-          "Levante es el viento de levante y Poniente el de poniente. La información oficial los identifica como los regímenes que definen el Estrecho, pero ningún nombre fija fuerza, temperatura ni estación.",
+          "El levante sopla del este y el poniente, del oeste. La fuerza y la temperatura del viento cambian según el día.",
           "Levante is de oostenwind en Poniente de westenwind. Officiële informatie noemt ze als de windregimes die de Straat bepalen, maar geen van beide namen legt kracht, temperatuur of seizoen vast.",
           "Levante är östanvinden och Poniente västanvinden. Officiell information pekar ut dem som de vindregimer som präglar sundet, men inget av namnen låser fast styrka, temperatur eller årstid."
         ),
@@ -250,7 +250,7 @@ export const tarifaWinterStaysContent = {
           "The kitchen is complete, and there is a washing machine and fast fibre Wi-Fi with a place to work and power sockets within reach. Everyday shopping is directly opposite the building, Los Lances beach is about 500 metres away and the old town is a walk, not a drive.",
           "Die Küche ist vollständig, dazu Waschmaschine und schnelles Glasfaser-WLAN mit einem Platz zum Arbeiten und Steckdosen in Reichweite. Der tägliche Einkauf liegt direkt gegenüber, zum Strand Los Lances sind es rund 500 Meter, und in die Altstadt geht ihr zu Fuß statt zu fahren.",
           "La cocina está completa, y hay lavadora y wifi de fibra rápida con un sitio para trabajar y enchufes a mano. La compra diaria está justo enfrente del edificio, la playa de Los Lances a unos 500 metros y al casco antiguo se va andando, no en coche.",
-          "De keuken is compleet, met een wasmachine en snelle glasvezel-wifi met een plek om te werken en stopcontacten binnen handbereik. De dagelijkse boodschappen liggen recht tegenover het gebouw, het strand Los Lances op ongeveer 500 meter, en naar de oude stad loop je in plaats van rijdt je.",
+          'Het appartement heeft een complete keuken, een wasmachine en snelle wifi via glasvezel. Er is een werkplek met stopcontacten binnen handbereik. De supermarkt ligt tegenover het gebouw, Los Lances op ongeveer 500 meter. Jullie lopen in tien tot vijftien minuten naar de oude stad.',
           "Köket är komplett, med tvättmaskin och snabbt fiber-wifi med en plats att arbeta på och eluttag inom räckhåll. Vardagshandeln ligger mitt emot huset, stranden Los Lances cirka 500 meter bort och till gamla stan går man i stället för att köra."
         ),
         l(
@@ -276,7 +276,7 @@ export const tarifaWinterStaysContent = {
         l(
           "Tarifa most recently published a municipal Christmas programme running from late November to 5 January. Whether and how it happens again is decided each year.",
           "Tarifa hat zuletzt ein städtisches Weihnachtsprogramm von Ende November bis zum 5. Januar veröffentlicht. Ob und wie es wiederkommt, wird jedes Jahr neu entschieden.",
-          "Tarifa publicó por última vez un programa municipal de Navidad de finales de noviembre al 5 de enero. Si se repite y cómo se decide cada año.",
+          "El Ayuntamiento anuncia el programa de Navidad de cada año. Consultad allí las fechas y actividades.",
           "Tarifa publiceerde het laatst een gemeentelijk kerstprogramma van eind november tot 5 januari. Of en hoe het terugkomt, wordt elk jaar opnieuw bepaald.",
           "Tarifa publicerade senast ett kommunalt julprogram från slutet av november till 5 januari. Om och hur det återkommer avgörs varje år."
         ),

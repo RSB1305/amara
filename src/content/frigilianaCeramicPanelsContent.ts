@@ -9,6 +9,14 @@ const l = (en: string, de: string, es: string, nl: string, sv: string): Localize
   sv
 });
 
+export const ceramicPanelTwelveContext: LocalizedText = {
+  en: 'The panel was made in 1982. Its title and imagery reflect how the violence and expulsion of 1569 were remembered at that time.',
+  de: 'Die Tafel entstand 1982. Ihr Titel und ihre Bildsprache zeigen, wie man damals an Gewalt und Vertreibung von 1569 erinnerte.',
+  es: 'Este azulejo se creó en 1982. Su título y sus imágenes muestran cómo se recordaban entonces la violencia y la expulsión de 1569.',
+  nl: 'Dit paneel werd in 1982 gemaakt. De titel en de afbeeldingen laten zien hoe men toen het geweld en de verdrijving van 1569 herdacht.',
+  sv: 'Tavlan gjordes 1982. Titeln och bilderna visar hur våldet och fördrivningen 1569 uppmärksammades då.'
+};
+
 export const frigilianaCeramicPanelsSeo: AmaraAuthoringSeo = {
   version: '2026-09-11-frigiliana-ceramic-panels-v1',
   pageType: 'B',
@@ -498,7 +506,7 @@ export const frigilianaCeramicPanelsCopy = {
         'The old banner with green crescents reappears; the noble Martín Alguacil is raised on a white mule as a leader.',
         'Das alte Banner mit grünen Halbmonden taucht wieder auf; der edle Martín Alguacil wird auf einem weißen Maultier zum Anführer erhoben.',
         'Reaparece la vieja bandera de lunas verdes; el noble Martín Alguacil es alzado sobre una mula blanca como caudillo.',
-        'De oude banier met groene halvemanen duikt weer op; de edele Martín Alguacil wordt op een witte muildier tot leider verheven.',
+        'De oude banier met groene halvemanen duikt weer op; de edele Martín Alguacil wordt op een wit muildier tot leider verheven.',
         'Den gamla fanan med gröna halvmånar dyker upp igen; den ädle Martín Alguacil lyfts upp på en vit mulåsna till ledare.'
       ),
       transcription:
@@ -507,7 +515,7 @@ export const frigilianaCeramicPanelsCopy = {
         'The village had scarcely risen when there appeared in the square a banner of red taffeta, already faded with age, bearing very large green crescents — kept until then by Francisco de Rojas, a Morisco of that place, to whom it had come from his forebears in the time of the Moors. With the people of Canillas de Aceituno risen, those of Cómpeta, moved by Martín Alguacil, a noble man of great authority, took up arms; and dressing him in rich sashes of silk and gold, they set him on a white mule, and all came to kiss his hand and his robe.',
         'Kaum hatte sich der Ort erhoben, als auf dem Platz ein Banner aus rotem Taft erschien, vom Alter schon verblichen, mit sehr großen grünen Halbmonden — bis dahin verwahrt von Francisco de Rojas, einem Morisken jenes Ortes, dem es von seinen Vorfahren aus der Maurenzeit geblieben war. Als sich die Bewohner von Canillas de Aceituno erhoben hatten, ergriffen die von Cómpeta, angeführt von Martín Alguacil, einem edlen Mann von großem Ansehen, die Waffen; und sie schmückten ihn mit reichen Schärpen aus Seide und Gold, setzten ihn auf ein weißes Maultier, und alle kamen, ihm Hand und Gewand zu küssen.',
         'Apenas se había alzado el pueblo cuando apareció en la plaza una bandera de tafetán rojo, ya deslucida por el tiempo, con unas lunas verdes muy grandes, que había guardado Francisco de Rojas, morisco de aquel lugar, y que le venía de sus antepasados del tiempo de los moros. Alzados los vecinos de Canillas de Aceituno, los de Cómpeta, movidos por Martín Alguacil, hombre noble y de mucha autoridad, tomaron las armas; y ataviándolo con ricos almaizares de seda y oro, lo pusieron sobre una mula blanca, y todos llegaron a besarle la mano y la ropa.',
-        'Nauwelijks was het dorp in opstand of op het plein verscheen een vaandel van rood taf, al verbleekt van ouderdom, met zeer grote groene halvemanen — tot dan bewaard door Francisco de Rojas, een Morisk van die plaats, aan wie het van zijn voorouders uit de Moorse tijd was toegekomen. Nu de inwoners van Canillas de Aceituno in opstand waren, grepen die van Cómpeta, aangevoerd door Martín Alguacil, een edel man van groot gezag, naar de wapens; en ze tooiden hem met rijke sjerpen van zijde en goud, zetten hem op een witte muildier, en allen kwamen zijn hand en zijn gewaad kussen.',
+        'Nauwelijks was het dorp in opstand of op het plein verscheen een vaandel van rood taf, al verbleekt van ouderdom, met zeer grote groene halvemanen — tot dan bewaard door Francisco de Rojas, een Morisk van die plaats, aan wie het van zijn voorouders uit de Moorse tijd was toegekomen. Nu de inwoners van Canillas de Aceituno in opstand waren, grepen die van Cómpeta, aangevoerd door Martín Alguacil, een edel man van groot gezag, naar de wapens; en ze tooiden hem met rijke sjerpen van zijde en goud, zetten hem op een wit muildier, en allen kwamen zijn hand en zijn gewaad kussen.',
         'Byn hade knappt rest sig när det på torget dök upp en fana av rött taft, redan blekt av ålder, med mycket stora gröna halvmånar — dittills förvarad av Francisco de Rojas, en morisk från den orten, till vilken den kommit från hans förfäder i morernas tid. När invånarna i Canillas de Aceituno hade rest sig grep de i Cómpeta, ledda av Martín Alguacil, en ädel man med stor auktoritet, till vapen; och de smyckade honom med rika sjalar av siden och guld, satte honom på en vit mulåsna, och alla kom fram för att kyssa hans hand och hans dräkt.'
       )
     },
@@ -615,11 +623,11 @@ export const frigilianaCeramicPanelsCopy = {
       n: 11,
       titleEs: 'La Diáspora',
       scene: l(
-        'The toll: around 1,800 dead and some 3,000 taken as slaves — “all paid for in Christian blood”.',
-        'Die Bilanz: rund 1.800 Tote und etwa 3.000 in die Sklaverei geführt — „alles bezahlt mit christlichem Blut".',
-        'El balance: unos 1.800 muertos y cerca de 3.000 tomados como esclavos: «todo cobrado a precio de christiana sangre».',
-        'De tol: zo’n 1.800 doden en ongeveer 3.000 tot slaaf gemaakt — „alles betaald met christelijk bloed".',
-        'Facit: omkring 1 800 döda och cirka 3 000 tagna som slavar — ”allt betalt med kristet blod”.'
+        'The panel records about 1,800 deaths and more than 3,000 people taken prisoner. It also says that many women and boys were enslaved.',
+        'Die Tafel nennt etwa 1.800 Tote und mehr als 3.000 Gefangene. Sie berichtet außerdem, dass viele Frauen und Jungen versklavt wurden.',
+        'El azulejo recoge alrededor de 1.800 muertos y más de 3.000 personas cautivas. También relata que muchas mujeres y muchachos fueron esclavizados.',
+        'Volgens het paneel kwamen ongeveer 1.800 mensen om en werden er meer dan 3.000 gevangengenomen. Het vermeldt ook dat veel vrouwen en jongens tot slaaf werden gemaakt.',
+        'Enligt tavlan dog omkring 1 800 människor och fler än 3 000 togs till fånga. Tavlan berättar också att många kvinnor och pojkar förslavades.'
       ),
       transcription:
         '«Ganado y saqueado el fuerte fueron captivas más de tres mil almas. Dentro del fuerte murieron quinientos hombres, la mayor parte viejos; mujeres y niños casi mil y trescientos. Cristianos fueron heridos más de seiscientos, muriendo en pelea pasados de trescientos soldados. El saco fué grande y se tomaron esclavos muchas moras y muchachos, aunque todo fué cobrado a precio de christiana sangre».',
@@ -638,7 +646,7 @@ export const frigilianaCeramicPanelsCopy = {
         'Silence over the village, and Martín Alguacil’s words on dying for the homeland. The title itself is a deliberate modern choice.',
         'Stille über dem Dorf und Martín Alguacils Worte über den Tod für die Heimat. Schon der Titel ist eine bewusste moderne Setzung.',
         'Silencio sobre el pueblo y las palabras de Martín Alguacil sobre morir por la patria. El propio título es una elección moderna deliberada.',
-        'Stilte over het dorp en de woorden van Martín Alguacil over sterven voor het vaderland. Al de titel is een bewuste moderne keuze.',
+        'Stilte over het dorp en de woorden van Martín Alguacil over sterven voor het vaderland. Alleen al de titel is een bewuste moderne keuze.',
         'Tystnad över byn och Martín Alguacils ord om att dö för fäderneslandet. Redan titeln är ett medvetet modernt val.'
       ),
       transcription:
@@ -686,18 +694,18 @@ export const frigilianaCeramicPanelsCopy = {
       },
       {
         title: l(
-          '“Holocausto” and “patria” are modern words',
-          '„Holocausto" und „patria" sind moderne Wörter',
-          '«Holocausto» y «patria» son palabras modernas',
-          '„Holocausto" en „patria" zijn moderne woorden',
-          '”Holocausto” och ”patria” är moderna ord'
+          'Remembering 1569 in 1982',
+          'Wie die Tafel 1982 an 1569 erinnert',
+          'Cómo se recordó 1569 en 1982',
+          'Hoe in 1982 werd teruggekeken op 1569',
+          'Så skildrades 1569 på tavlan från 1982'
         ),
         text: l(
-          'The twelfth panel is titled “El Holocausto” and has Martín Alguacil die for the “patria”. Both are twentieth-century terms, foreign to the sixteenth-century actors, who thought in rebellion, punishment and pacification. The choice marks the panels as a 1982 memorial, made as Andalusia distanced itself from centralist history.',
-          'Die zwölfte Tafel heißt „El Holocausto" und lässt Martín Alguacil für die „patria" sterben. Beides sind Begriffe des 20. Jahrhunderts, den Akteuren des 16. fremd, die in Rebellion, Strafe und Befriedung dachten. Die Wahl weist die Tafeln als Mahnmal von 1982 aus, entstanden, als sich Andalusien von der zentralistischen Geschichtsschreibung abwandte.',
-          'El duodécimo azulejo se titula «El Holocausto» y hace morir a Martín Alguacil por la «patria». Ambos son términos del siglo XX, ajenos a los actores del XVI, que pensaban en rebelión, castigo y pacificación. La elección señala los azulejos como un memorial de 1982, hecho cuando Andalucía se distanciaba de la historia centralista.',
-          'Het twaalfde paneel heet „El Holocausto" en laat Martín Alguacil sterven voor de „patria". Beide zijn twintigste-eeuwse termen, vreemd aan de zestiende-eeuwse actoren, die in opstand, straf en pacificatie dachten. De keuze markeert de panelen als een monument uit 1982, gemaakt toen Andalusië afstand nam van de centralistische geschiedenis.',
-          'Den tolfte panelen heter ”El Holocausto” och låter Martín Alguacil dö för ”patria”. Båda är 1900-talstermer, främmande för 1500-talets aktörer, som tänkte i uppror, straff och pacificering. Valet märker panelerna som ett minnesmärke från 1982, gjort när Andalusien tog avstånd från den centralistiska historien.'
+          ceramicPanelTwelveContext.en,
+          ceramicPanelTwelveContext.de,
+          ceramicPanelTwelveContext.es,
+          ceramicPanelTwelveContext.nl,
+          ceramicPanelTwelveContext.sv
         )
       },
       {
@@ -769,17 +777,17 @@ export const frigilianaCeramicPanelsCopy = {
     lead: l(
       'Book with us directly and the AMARA Guest Guide gives you a spoken story for each of the twelve panels: stand in front of a panel, press play, and hear what happened here instead of reading a few lines — with the exact walking route from your front door.',
       'Wer direkt bei uns bucht, bekommt im AMARA Gästeguide zu jeder der zwölf Tafeln eine gesprochene Erzählung: Ihr steht vor der Tafel, drückt auf Play und hört, was hier geschah, statt nur ein paar Zeilen zu lesen — dazu die genaue Geh-Route ab eurer Haustür.',
-      'Si reserváis directamente con nosotros, el AMARA Gästeguide os ofrece una narración hablada para cada uno de los doce azulejos: os plantáis ante el azulejo, le dais al play y escucháis lo que aquí ocurrió, en vez de leer solo unas líneas, con la ruta a pie exacta desde vuestra puerta.',
-      'Wie rechtstreeks bij ons boekt, krijgt in de AMARA Gästeguide bij elk van de twaalf panelen een gesproken verhaal: je staat voor het paneel, drukt op play en hoort wat hier gebeurde, in plaats van slechts een paar regels te lezen — met de precieze wandelroute vanaf je voordeur.',
-      'Bokar ni direkt hos oss ger AMARA Gästeguide er en talad berättelse till var och en av de tolv panelerna: ni står framför panelen, trycker på play och hör vad som hände här, i stället för att bara läsa några rader — med den exakta promenadrutten från er dörr.'
+      'Si reserváis directamente con nosotros, la Guía para huéspedes de AMARA incluye un audio para cada azulejo y la ruta a pie desde vuestro alojamiento.',
+      'Als jullie rechtstreeks bij ons boeken, staan in de AMARA Gastengids bij elk van de twaalf panelen een audiofragment en de wandelroute vanaf jullie verblijf.',
+      'När ni bokar direkt hos oss får ni tillgång till AMARAs gästguide med ett ljudspår för varje panel och en promenadrutt från boendet.'
     ),
     lines: [
       l(
-        'A listening piece of about a minute and a half for each of the twelve panels, in your language',
-        'Zu jeder der zwölf Tafeln ein Hörstück von etwa anderthalb Minuten, in eurer Sprache',
-        'Un audio de un minuto y medio aproximadamente para cada uno de los doce azulejos, en vuestro idioma',
-        'Bij elk van de twaalf panelen een luisterfragment van ongeveer anderhalve minuut, in jullie taal',
-        'Ett lyssningsstycke på ungefär en och en halv minut till var och en av de tolv panelerna, på ert språk'
+        'One recording for each panel, in your language',
+        'Zu jeder Tafel gibt es ein Hörstück in eurer Sprache',
+        'Un audio en vuestro idioma para cada azulejo',
+        'Een opname in jullie taal bij elk paneel',
+        'En inspelning på ert språk till varje tavla'
       ),
       l(
         'Playable right there on the spot, with the text to read along',
@@ -811,17 +819,17 @@ export const frigilianaCeramicPanelsCopy = {
       {
         icon: '▶',
         title: l('1 · La Tierra', '1 · La Tierra', '1 · La Tierra', '1 · La Tierra', '1 · La Tierra'),
-        meta: l('Listen · ~1½ min', 'Anhören · ~1½ Min', 'Escuchar · ~1½ min', 'Luisteren · ~1½ min', 'Lyssna · ~1½ min')
+        meta: l('Listen', 'Anhören', 'Escuchar', 'Luisteren', 'Lyssna')
       },
       {
         icon: '▶',
         title: l('5 · La Identidad', '5 · La Identidad', '5 · La Identidad', '5 · La Identidad', '5 · La Identidad'),
-        meta: l('Listen · ~1½ min', 'Anhören · ~1½ Min', 'Escuchar · ~1½ min', 'Luisteren · ~1½ min', 'Lyssna · ~1½ min')
+        meta: l('Listen', 'Anhören', 'Escuchar', 'Luisteren', 'Lyssna')
       },
       {
         icon: '▶',
         title: l('9 · El Asedio', '9 · El Asedio', '9 · El Asedio', '9 · El Asedio', '9 · El Asedio'),
-        meta: l('Listen · ~1½ min', 'Anhören · ~1½ Min', 'Escuchar · ~1½ min', 'Luisteren · ~1½ min', 'Lyssna · ~1½ min')
+        meta: l('Listen', 'Anhören', 'Escuchar', 'Luisteren', 'Lyssna')
       }
     ]
   }
