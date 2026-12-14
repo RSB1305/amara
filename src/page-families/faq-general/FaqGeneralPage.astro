@@ -101,13 +101,6 @@ const copy = {
     ctaAmenities: trustLabels.amenities
   },
   shared: {
-    supportText: {
-      en: 'What is shown at booking applies: price, payment schedule, cancellation terms.',
-      de: 'Was bei der Buchung angezeigt wird, gilt: Preis, Zahlungsplan, Stornobedingungen.',
-      es: 'Lo que se muestra al reservar es lo que rige: precio, plan de pago, condiciones de cancelación.',
-      nl: 'Wat bij het boeken wordt getoond, geldt: prijs, betaalschema, annuleringsvoorwaarden.',
-      sv: 'Det som visas vid bokningen gäller: pris, betalningsplan, avbokningsvillkor.'
-    },
     ctaAbout: trustLabels.about,
     ctaReviews: trustLabels.reviews_hub,
     ctaDirectBenefits: trustLabels.direct_booking_benefits,
@@ -331,7 +324,6 @@ const sections = faqSections.map((section, index) => ({
     subtitle: hero.kicker,
     title: hero.title,
     lead: hero.lead,
-    supportText: copy.shared.supportText[currentLang],
     ctaLinks: heroCtaLinks,
     ctaVariant: 'conversion'
   }}
