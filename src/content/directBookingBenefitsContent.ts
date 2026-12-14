@@ -35,38 +35,22 @@ export const directBookingTrustSignals = {
   Record<AmaraLanguage, string>
 >;
 
-/**
- * Refund tiers of the AMARA direct-booking rate, as configured in Lodgify.
- * Held here so the conversion copy and the terms page state one policy.
- * Lodgify stays authoritative for the individual booking; if the rate is
- * reconfigured there, these values move with it.
- */
-export const cancellationRefundTiers = {
-  fullRefundDaysBeforeArrival: 14,
-  halfRefundDaysBeforeArrival: 7
-} as const;
-
-const fullDays = cancellationRefundTiers.fullRefundDaysBeforeArrival;
-const halfDays = cancellationRefundTiers.halfRefundDaysBeforeArrival;
-
-/** Short assurance badge shown beside a booking CTA. */
+/** The applicable terms are shown for the selected rate before booking. */
 export const cancellationAssuranceBadge = {
-  en: `Free cancellation up to ${fullDays} days before arrival`,
-  de: `Bis ${fullDays} Tage vor Anreise kostenlos stornieren`,
-  es: `Cancelación gratuita hasta ${fullDays} días antes de la llegada`,
-  nl: `Gratis annuleren tot ${fullDays} dagen voor aankomst`,
-  sv: `Avboka utan kostnad fram till ${fullDays} dagar före ankomst`
+  en: 'Cancellation terms for your booking',
+  de: 'Stornierungsbedingungen für eure Buchung',
+  es: 'Condiciones de cancelación de vuestra reserva',
+  nl: 'Annuleringsvoorwaarden voor jullie boeking',
+  sv: 'Avbokningsvillkor för er bokning'
 } satisfies Record<AmaraLanguage, string>;
 
-/** The same policy stated in full, including the partial-refund window. */
 export const cancellationAssuranceDetail = {
-  en: `Cancel at least ${fullDays} days before arrival and we refund the prepayment in full. For cancellations ${halfDays} to ${fullDays - 1} days before arrival, we refund half.`,
-  de: `Storniert ihr mindestens ${fullDays} Tage vor Anreise, erstatten wir die Anzahlung vollständig. Bei ${halfDays} bis ${fullDays - 1} Tagen vorher erstatten wir die Hälfte.`,
-  es: `Si canceláis al menos ${fullDays} días antes de la llegada, os devolvemos todo el anticipo. Si faltan entre ${halfDays} y ${fullDays - 1} días, os devolvemos la mitad.`,
-  nl: `Annuleren jullie minstens ${fullDays} dagen voor aankomst, dan betalen we de aanbetaling volledig terug. Bij ${halfDays} tot ${fullDays - 1} dagen vooraf betalen we de helft terug.`,
-  sv: `Avbokar ni minst ${fullDays} dagar före ankomst betalar vi tillbaka hela handpenningen. Vid ${halfDays} till ${fullDays - 1} dagar före ankomst betalar vi tillbaka hälften.`
+  en: 'You’ll see the cancellation terms for your selected rate before you confirm the booking.',
+  de: 'Vor dem Buchungsabschluss seht ihr die Stornierungsbedingungen für den Tarif, den ihr gewählt habt.',
+  es: 'Antes de confirmar la reserva veréis las condiciones de cancelación de la tarifa elegida.',
+  nl: 'Voordat jullie de boeking afronden, zien jullie de annuleringsvoorwaarden van het gekozen tarief.',
+  sv: 'Innan ni slutför bokningen ser ni vilka avbokningsvillkor som gäller för prisalternativet ni har valt.'
 } satisfies Record<AmaraLanguage, string>;
-
 
 export const directBookingBenefitsSeo: AmaraAuthoringSeo = {
 

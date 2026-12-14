@@ -12,6 +12,10 @@ export interface GettingToFrigilianaOption {
   consideration: LocalizedText;
 }
 
+// Road journey from Málaga Airport (AGP) to Frigiliana via the A-7. The source
+// and rounding boundary are recorded in frigiliana.arrival.airport-road-distance.
+export const frigilianaAirportDrive = { distanceKm: 65, durationMinutes: 60 } as const;
+
 export const gettingToFrigilianaSeo: AmaraAuthoringSeo = {
   version: '2026-09-10-getting-to-frigiliana-v1.2-A',
   pageType: 'A',
@@ -181,11 +185,11 @@ export const gettingToFrigilianaCopy = {
           sv: 'Málaga · AGP'
         } satisfies LocalizedText,
         note: {
-          en: 'A good 65 kilometres, along the coast.',
-          de: 'Gut 65 Kilometer, die Küste entlang.',
-          es: 'Unos 65 kilómetros largos, por la costa.',
-          nl: 'Ruim 65 kilometer, langs de kust.',
-          sv: 'Drygt 65 kilometer, längs kusten.'
+          en: `About ${frigilianaAirportDrive.distanceKm} km by road along the coast.`,
+          de: `Rund ${frigilianaAirportDrive.distanceKm} km über die Küstenautobahn.`,
+          es: `Unos ${frigilianaAirportDrive.distanceKm} km por la autovía de la costa.`,
+          nl: `Ongeveer ${frigilianaAirportDrive.distanceKm} km over de kustsnelweg.`,
+          sv: `Omkring ${frigilianaAirportDrive.distanceKm} km längs kustvägen.`
         } satisfies LocalizedText
       },
       {
@@ -197,11 +201,11 @@ export const gettingToFrigilianaCopy = {
           sv: 'Restid med bil'
         } satisfies LocalizedText,
         value: {
-          en: 'About 1 hour',
-          de: 'Etwa 1 Stunde',
-          es: 'Aproximadamente 1 hora',
-          nl: 'Ongeveer 1 uur',
-          sv: 'Cirka 1 timme'
+          en: `Around ${frigilianaAirportDrive.durationMinutes} minutes by car`,
+          de: `Rund ${frigilianaAirportDrive.durationMinutes} Minuten mit dem Auto`,
+          es: `Unos ${frigilianaAirportDrive.durationMinutes} minutos en coche`,
+          nl: `Ongeveer ${frigilianaAirportDrive.durationMinutes} minuten met de auto`,
+          sv: `Omkring ${frigilianaAirportDrive.durationMinutes} minuter med bil`
         } satisfies LocalizedText,
         note: {
           en: 'In summer, late in the afternoon, an hour and a half.',
