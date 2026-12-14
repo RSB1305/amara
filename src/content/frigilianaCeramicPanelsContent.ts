@@ -756,9 +756,8 @@ export const frigilianaCeramicPanelsCopy = {
       'Se tillgänglighet'
     )
   },
-  /* Page-specific guest-guide bridge: this page's concrete perk is the audio guide,
-     not the generic recommendations. Overrides the generic bridge copy and shows the
-     audio-guide screen in the phone mockup. */
+  /* The twelve-stop route includes eleven recordings and a written final stop.
+     Show that mix in the existing Guest Guide phone preview. */
   bridge: {
     eyebrow: l(
       'Your guest extra',
@@ -768,33 +767,33 @@ export const frigilianaCeramicPanelsCopy = {
       'Ert gästextra'
     ),
     title: l(
-      'The twelve panels as an audio guide — for our guests',
-      'Die zwölf Tafeln als Audioguide — für unsere Gäste',
-      'Los doce azulejos como audioguía, para nuestros huéspedes',
-      'De twaalf panelen als audiogids — voor onze gasten',
-      'De tolv panelerna som ljudguide — för våra gäster'
+      'The twelve panels in your Guest Guide',
+      'Die zwölf Tafeln im Gästeguide',
+      'Los doce azulejos en vuestra guía',
+      'De twaalf panelen in jullie Gastengids',
+      'De tolv tavlorna i er gästguide'
     ),
     lead: l(
-      'Book with us directly and the AMARA Guest Guide gives you a spoken story for each of the twelve panels: stand in front of a panel, press play, and hear what happened here instead of reading a few lines — with the exact walking route from your front door.',
-      'Wer direkt bei uns bucht, bekommt im AMARA Gästeguide zu jeder der zwölf Tafeln eine gesprochene Erzählung: Ihr steht vor der Tafel, drückt auf Play und hört, was hier geschah, statt nur ein paar Zeilen zu lesen — dazu die genaue Geh-Route ab eurer Haustür.',
-      'Si reserváis directamente con nosotros, la Guía para huéspedes de AMARA incluye un audio para cada azulejo y la ruta a pie desde vuestro alojamiento.',
-      'Als jullie rechtstreeks bij ons boeken, staan in de AMARA Gastengids bij elk van de twaalf panelen een audiofragment en de wandelroute vanaf jullie verblijf.',
-      'När ni bokar direkt hos oss får ni tillgång till AMARAs gästguide med ett ljudspår för varje panel och en promenadrutt från boendet.'
+      'When you book directly with us, the AMARA Guest Guide is included. At eleven of the twelve panels, you can listen to the story in your language. At the final stop, you can read the story. The guide also shows you how to walk from your accommodation to the panels.',
+      'Wenn ihr direkt bei uns bucht, habt ihr Zugang zum AMARA Gästeguide. Bei elf der zwölf Tafeln könnt ihr euch die Geschichte in eurer Sprache anhören. An der letzten Tafel findet ihr die Geschichte zum Nachlesen. Dazu zeigen wir euch den Fußweg von eurer Unterkunft zu den Tafeln.',
+      'Si reserváis directamente con nosotros, tenéis acceso a la Guía para huéspedes de AMARA. En once de los doce azulejos podéis escuchar la historia en vuestro idioma. En la última parada la encontraréis por escrito. La guía también os indica cómo llegar a pie desde vuestro alojamiento hasta los azulejos.',
+      'De AMARA Gastengids hoort bij jullie rechtstreekse boeking. Bij elf van de twaalf panelen is het verhaal in jullie taal te beluisteren. Bij het laatste paneel kunnen jullie het verhaal lezen. In de gids staat ook de wandelroute vanaf jullie verblijf naar de panelen.',
+      'När ni bokar direkt hos oss får ni tillgång till AMARAs gästguide. Vid elva av de tolv tavlorna kan ni lyssna på berättelsen på ert språk. Vid den sista finns berättelsen att läsa. Guiden visar också vägen till fots från ert boende till tavlorna.'
     ),
     lines: [
       l(
-        'One recording for each panel, in your language',
-        'Zu jeder Tafel gibt es ein Hörstück in eurer Sprache',
-        'Un audio en vuestro idioma para cada azulejo',
-        'Een opname in jullie taal bij elk paneel',
-        'En inspelning på ert språk till varje tavla'
+        'Eleven recordings in your language, with text to read along',
+        'Elf Hörstücke in eurer Sprache mit Text zum Mitlesen',
+        'Once audios en vuestro idioma con texto para seguirlos',
+        'Elf opnames in jullie taal, met tekst om mee te lezen',
+        'Elva inspelningar på ert språk med text att läsa medan ni lyssnar'
       ),
       l(
-        'Playable right there on the spot, with the text to read along',
-        'Direkt vor Ort abspielbar, mit Text zum Mitlesen',
-        'Reproducible allí mismo, con el texto para seguir la lectura',
-        'Ter plekke af te spelen, met de tekst om mee te lezen',
-        'Spelas upp direkt på plats, med texten att läsa med'
+        'Read the story at panel 12',
+        'Tafel 12 zum Nachlesen',
+        'El relato del azulejo 12 por escrito',
+        'Een leestekst bij paneel 12',
+        'Berättelsen vid tavla 12 som text'
       ),
       l(
         'The exact walking route from Casa AMARA, a few minutes to the start',
@@ -806,14 +805,20 @@ export const frigilianaCeramicPanelsCopy = {
     ]
   },
   phonePreview: {
-    eyebrow: l('AMARA audio guide', 'AMARA Audioguide', 'Audioguía AMARA', 'AMARA audiogids', 'AMARA ljudguide'),
+    eyebrow: l(
+      'AMARA Guest Guide',
+      'AMARA Gästeguide',
+      'Guía para huéspedes de AMARA',
+      'AMARA Gastengids',
+      'AMARA Gästguide'
+    ),
     title: l('The twelve panels', 'Die zwölf Tafeln', 'Los doce azulejos', 'De twaalf panelen', 'De tolv panelerna'),
     subtitle: l(
-      '12 stops · listen as you walk',
-      '12 Stationen · unterwegs anhören',
-      '12 paradas · escuchad al caminar',
-      '12 haltes · luister onderweg',
-      '12 stopp · lyssna medan ni går'
+      '12 stops · 11 recordings',
+      '12 Stationen · 11 Hörstücke',
+      '12 paradas · 11 audios',
+      '12 haltes · 11 opnames',
+      '12 stopp · 11 inspelningar'
     ),
     cards: [
       {
@@ -827,9 +832,9 @@ export const frigilianaCeramicPanelsCopy = {
         meta: l('Listen', 'Anhören', 'Escuchar', 'Luisteren', 'Lyssna')
       },
       {
-        icon: '▶',
-        title: l('9 · El Asedio', '9 · El Asedio', '9 · El Asedio', '9 · El Asedio', '9 · El Asedio'),
-        meta: l('Listen', 'Anhören', 'Escuchar', 'Luisteren', 'Lyssna')
+        icon: '📖',
+        title: l('12 · El Holocausto', '12 · El Holocausto', '12 · El Holocausto', '12 · El Holocausto', '12 · El Holocausto'),
+        meta: l('Read', 'Lesen', 'Leer', 'Lezen', 'Läs')
       }
     ]
   }
