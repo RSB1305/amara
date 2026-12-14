@@ -22,13 +22,17 @@ type SchemaNode = Record<string, unknown>;
 interface BrandEntity {
   name: 'AMARA';
   email: string;
-  instagramProfile?: string;
+  /** Brand-level profiles only; per-stay listings belong to each VacationRental. */
+  sameAs: string[];
 }
 
 const BRAND_ENTITY: BrandEntity = {
   name: 'AMARA',
   email: 'hola@amara-lodging.es',
-  instagramProfile: 'https://www.instagram.com/amaralodging/'
+  sameAs: [
+    'https://www.instagram.com/amaralodging/',
+    'https://www.airbnb.com/users/profile/1462887322087352320'
+  ]
 };
 
 const PUBLIC_ROUTE_LABELS: Partial<Record<string, Record<AmaraLanguage, string>>> = {
@@ -827,7 +831,7 @@ function buildLandmarkNode(
 
 // The publisher represents the portfolio; physical location and pricing belong to each rental.
 function buildBrandNode(entity: BrandEntity, origin: string) {
-  const sameAs = [entity.instagramProfile].filter(Boolean);
+  const sameAs = [...entity.sameAs];
   const base = getBase(origin);
 
   return {
