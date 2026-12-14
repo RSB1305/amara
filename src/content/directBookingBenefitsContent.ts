@@ -35,21 +35,20 @@ export const directBookingTrustSignals = {
   Record<AmaraLanguage, string>
 >;
 
-/** The applicable terms are shown for the selected rate before booking. */
-export const cancellationAssuranceBadge = {
-  en: 'Cancellation terms for your booking',
-  de: 'Stornierungsbedingungen für eure Buchung',
-  es: 'Condiciones de cancelación de vuestra reserva',
-  nl: 'Annuleringsvoorwaarden voor jullie boeking',
-  sv: 'Avbokningsvillkor för er bokning'
+export const bookingConditionsTitle = {
+  en: 'Payment and cancellation',
+  de: 'Zahlung und Stornierung',
+  es: 'Pago y cancelación',
+  nl: 'Betaling en annulering',
+  sv: 'Betalning och avbokning'
 } satisfies Record<AmaraLanguage, string>;
 
-export const cancellationAssuranceDetail = {
-  en: 'You’ll see the cancellation terms for your selected rate before you confirm the booking.',
-  de: 'Vor dem Buchungsabschluss seht ihr die Stornierungsbedingungen für den Tarif, den ihr gewählt habt.',
-  es: 'Antes de confirmar la reserva veréis las condiciones de cancelación de la tarifa elegida.',
-  nl: 'Voordat jullie de boeking afronden, zien jullie de annuleringsvoorwaarden van het gekozen tarief.',
-  sv: 'Innan ni slutför bokningen ser ni vilka avbokningsvillkor som gäller för prisalternativet ni har valt.'
+export const bookingConditionsDetail = {
+  en: 'Before you confirm your booking, you’ll see the payment and cancellation terms that apply.',
+  de: 'Die für eure Buchung geltenden Zahlungs- und Stornierungsbedingungen werden euch vor Abschluss der Buchung angezeigt.',
+  es: 'Antes de confirmar vuestra reserva, veréis qué condiciones de pago y cancelación se aplican.',
+  nl: 'Voordat jullie de boeking afronden, zien jullie welke betaal- en annuleringsvoorwaarden gelden.',
+  sv: 'Ni ser betalnings- och avbokningsvillkoren för er bokning innan ni slutför den.'
 } satisfies Record<AmaraLanguage, string>;
 
 export const directBookingBenefitsSeo: AmaraAuthoringSeo = {
@@ -184,15 +183,11 @@ export const directBookingBenefitsCopy = {
 
     supportText: {
 
-      en: 'Before you book, you’ll see the total price including all mandatory charges, along with the cancellation terms. Optional extras are charged only if you choose them or agree to them later.',
-
-      de: 'Vor dem Buchen seht ihr den Gesamtpreis mit allen Pflichtkosten und die Stornierungsbedingungen. Optionale Zusatzleistungen berechnen wir nur, wenn ihr sie auswählt oder sie später mit uns vereinbart.',
-
-      es: 'Antes de reservar veréis el precio total con todos los cargos obligatorios y las condiciones de cancelación. Los extras opcionales solo se cobran si los elegís o si los acordáis después con nosotros.',
-
-      nl: 'Voor jullie boeken zien jullie de totaalprijs inclusief alle verplichte kosten en de annuleringsvoorwaarden. Optionele extra’s brengen we alleen in rekening als jullie ervoor kiezen of ze later met ons afspreken.',
-
-      sv: 'Innan ni bokar ser ni totalpriset inklusive alla obligatoriska avgifter och villkoren för avbokning. Valfria tillägg kostar extra om ni väljer dem vid bokningen eller kommer överens med oss om dem senare.'
+      en: 'Before you book, you’ll see the total price, including all mandatory charges, and the payment and cancellation terms for your booking. Optional extras are charged only if you choose them or agree to them later.',
+      de: 'Vor dem Buchen seht ihr den Gesamtpreis mit allen Pflichtkosten und die Zahlungs- und Stornierungsbedingungen für eure Buchung. Optionale Zusatzleistungen berechnen wir nur, wenn ihr sie auswählt oder sie später mit uns vereinbart.',
+      es: 'Antes de reservar veréis el precio total, con todos los cargos obligatorios, y las condiciones de pago y cancelación de vuestra reserva. Los extras opcionales solo se cobran si los elegís o si los acordáis después con nosotros.',
+      nl: 'Voordat jullie boeken, zien jullie de totaalprijs inclusief alle verplichte kosten en de voorwaarden voor betaling en annulering. Optionele extra’s brengen we alleen in rekening als jullie ervoor kiezen of ze later met ons afspreken.',
+      sv: 'Innan ni bokar får ni se totalpriset inklusive alla obligatoriska avgifter och vilka betalnings- och avbokningsvillkor som gäller. Valfria tillägg kostar extra om ni väljer dem vid bokningen eller kommer överens med oss om dem senare.'
 
     },
 
@@ -500,15 +495,15 @@ export const directBookingBenefitsCopy = {
 
     ctaLead: {
 
-      en: 'Choose your dates to see available stays, the total price and the booking conditions.',
+      en: 'Choose your dates to see what’s available and what your stay will cost.',
 
-      de: 'Wählt eure Reisedaten. Danach seht ihr freie Unterkünfte, den Gesamtpreis und die Buchungsbedingungen.',
+      de: 'Wählt eure Reisedaten, um freie Unterkünfte und den Gesamtpreis zu sehen.',
 
-      es: 'Elegid las fechas. Después veréis los alojamientos disponibles, el precio total y las condiciones de la reserva.',
+      es: 'Elegid las fechas para ver qué alojamientos están disponibles y cuánto cuesta la estancia.',
 
-      nl: 'Kies jullie reisdata. Daarna zien jullie beschikbare verblijven, de totaalprijs en de boekingsvoorwaarden.',
+      nl: 'Kies jullie reisdata om te zien welke verblijven vrij zijn en wat jullie in totaal betalen.',
 
-      sv: 'Välj era resedatum. Därefter ser ni lediga boenden, totalpriset och bokningsvillkoren.'
+      sv: 'Välj era resedatum för att se vilka boenden som är lediga och vad vistelsen kostar.'
 
     },
 

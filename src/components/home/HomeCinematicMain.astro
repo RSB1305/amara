@@ -130,8 +130,8 @@ interface Props {
   directEyebrow: string;
   directTitle: string;
   directBenefits: string[];
-  cancellationBadge: string;
-  cancellationDetail: string;
+  bookingConditionsTitle: string;
+  bookingConditionsDetail: string;
   directHref: string | null;
   directCtaLabel: string;
   honeymoonTitle: string;
@@ -179,8 +179,8 @@ const {
   directEyebrow,
   directTitle,
   directBenefits,
-  cancellationBadge,
-  cancellationDetail,
+  bookingConditionsTitle,
+  bookingConditionsDetail,
   directHref,
   directCtaLabel,
   honeymoonTitle,
@@ -520,8 +520,8 @@ const hasPlaces = places.length > 0;
       </div>
 
       <div class="border border-outline-variant/40 p-8 md:p-10">
-        <p class="mb-3 am-text-subtitle text-on-surface">{cancellationBadge}</p>
-        <p class="mb-8 am-text-body text-on-surface-variant">{cancellationDetail}</p>
+        <p class="mb-3 am-text-subtitle text-on-surface">{bookingConditionsTitle}</p>
+        <p class="mb-8 am-text-body text-on-surface-variant">{bookingConditionsDetail}</p>
 
         <div class="flex flex-wrap gap-4">
           {
