@@ -609,7 +609,7 @@ export const tarifaKitesurfWindContent: TarifaKitesurfWindContent = {
         id: 'beginner-guide',
         token: 'tarifa_kitesurf_beginner_guide',
         title: l('Learning to kite in Tarifa', 'Kiten lernen in Tarifa', 'Aprender a hacer kite en Tarifa', 'Leren kiten in Tarifa', 'Lära sig kita i Tarifa'),
-        text: l('The first steps, from the flat learning lagoon to your first sessions on the water.', 'Die ersten Schritte, vom flachen Lernrevier bis zu den ersten Sessions auf dem Wasser.', 'Los primeros pasos, de la laguna llana de aprendizaje a las primeras sesiones en el agua.', 'De eerste stappen, van het vlakke leerwater tot je eerste sessies op het water.', 'De första stegen, från det platta lärvattnet till dina första pass på vattnet.')
+        text: l('What to expect from your first lessons at an authorised spot chosen by your school.', 'Die ersten Schritte, vom flachen Lernrevier bis zu den ersten Sessions auf dem Wasser.', 'Cómo serán vuestras primeras clases en una zona autorizada que elija la escuela.', 'De eerste stappen, van het vlakke leerwater tot je eerste sessies op het water.', 'De första stegen, från det platta lärvattnet till dina första pass på vattnet.')
       },
       {
         id: 'hub',

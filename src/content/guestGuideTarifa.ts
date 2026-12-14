@@ -737,7 +737,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `The gas barbecue is available for your enjoyment on the balcony.`,
               `The barbecue uses a standard Spanish gas bottle. The regulator is usually already attached to the bottle.`,
               `To turn the gas on, move the black switch on the regulator upwards into the vertical position.`,
-              `If the gas does not flow, the regulator may not be fully clipped onto the bottle. In that case, keep the black switch in the horizontal position, press the whole regulator firmly down onto the bottle until you hear or feel a click, and then move the black switch upwards into the vertical position.`,
+              `If there is no gas flow, turn the barbecue off and contact us. Please leave it off until we’ve checked it.`,
               `Please ignite the barbecue with the lid open. Allow 10–15 minutes for preheating before cooking.`,
               `After use, kindly switch off all burners and move the black switch back to the horizontal position to close the gas.`,
               `We appreciate a quick clean after grilling.`,
@@ -747,7 +747,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Der Gasgrill auf dem Balkon steht euch zur Verfügung.`,
               `Der Grill verwendet eine normale spanische Gasflasche. Der Regler ist in der Regel bereits an der Flasche befestigt.`,
               `Um das Gas einzuschalten, bewegt bitte den schwarzen Schalter am Regler nach oben in die vertikale Position.`,
-              `Wenn kein Gas fließt, ist der Regler möglicherweise nicht vollständig auf der Flasche eingerastet. In diesem Fall lasst den schwarzen Schalter in der horizontalen Position, drückt den gesamten Regler fest nach unten auf die Flasche, bis ihr ein Klicken hört oder spürt, und bewegt den schwarzen Schalter danach nach oben in die vertikale Position.`,
+              `Wenn kein Gas fließt, schaltet den Grill aus und meldet euch bei uns. Der Grill bleibt bis zur Prüfung durch unser Team außer Betrieb.`,
               `Bitte zündet den Grill bei geöffnetem Deckel. Lasst ihn vor dem Grillen 10–15 Minuten vorheizen.`,
               `Bitte schaltet nach Gebrauch alle Brenner aus und bewegt den schwarzen Schalter wieder zurück in die horizontale Position, um das Gas zu schließen.`,
               `Wir freuen uns über eine kurze Reinigung nach dem Grillen.`,
@@ -757,7 +757,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `La barbacoa de gas está disponible para vuestro disfrute en el balcón.`,
               `La barbacoa utiliza una bombona de gas española estándar. Normalmente, el regulador ya está colocado en la bombona.`,
               `Para abrir el gas, moved el interruptor negro del regulador hacia arriba, en posición vertical.`,
-              `Si el gas no fluye, puede que el regulador no esté completamente encajado en la bombona. En ese caso, mantened el interruptor negro en posición horizontal, presionad firmemente todo el regulador hacia abajo sobre la bombona hasta que oigáis o notéis un “clic”, y después moved el interruptor negro hacia arriba, en posición vertical.`,
+              `Si no sale gas, apagad la barbacoa y avisadnos. Dejadla apagada hasta que nuestro equipo la revise.`,
               `Encended la barbacoa con la tapa abierta. Dejad que se precaliente durante 10–15 minutos antes de cocinar.`,
               `Después de usarla, apagad todos los quemadores y moved el interruptor negro de nuevo a la posición horizontal para cerrar el gas.`,
               `Agradecemos una limpieza rápida después de usarla.`,
@@ -767,7 +767,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `De gasbarbecue is beschikbaar voor jullie gebruik op het balkon.`,
               `De barbecue gebruikt een standaard Spaanse gasfles. De regelaar is normaal gesproken al op de gasfles bevestigd.`,
               `Om het gas aan te zetten, beweeg je de zwarte schakelaar op de regelaar omhoog naar de verticale positie.`,
-              `Als er geen gas stroomt, zit de regelaar mogelijk niet volledig vastgeklikt op de gasfles. Houd in dat geval de zwarte schakelaar in de horizontale positie, druk de hele regelaar stevig naar beneden op de gasfles totdat je een klik hoort of voelt, en beweeg daarna de zwarte schakelaar omhoog naar de verticale positie.`,
+              `Komt er geen gas, zet de barbecue dan uit en neem contact met ons op. Laat hem uit totdat we hem hebben nagekeken.`,
               `Steek de barbecue aan met het deksel open. Laat de barbecue 10–15 minuten voorverwarmen voordat je gaat koken.`,
               `Schakel na gebruik alle branders uit en beweeg de zwarte schakelaar terug naar de horizontale positie om het gas af te sluiten.`,
               `We waarderen een snelle schoonmaakbeurt na het grillen.`,
@@ -777,7 +777,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Gasolgrillen är tillgänglig för er att använda på balkongen.`,
               `Grillen använder en vanlig spansk gasolflaska. Regulatorn sitter vanligtvis redan på flaskan.`,
               `För att slå på gasolen, flytta den svarta brytaren på regulatorn uppåt till vertikalt läge.`,
-              `Om gasolen inte flödar kan regulatorn eventuellt inte vara helt fastklickad på flaskan. Håll i så fall den svarta brytaren i horisontellt läge, tryck hela regulatorn ordentligt nedåt på flaskan tills ni hör eller känner ett klick, och flytta sedan den svarta brytaren uppåt till vertikalt läge.`,
+              `Om gasen inte kommer fram, stäng av grillen och kontakta oss. Låt grillen vara avstängd tills vi har kontrollerat den.`,
               `Tänd grillen med locket öppet. Låt grillen förvärmas i 10–15 minuter innan ni börjar laga mat.`,
               `Efter användning, stäng av alla brännare och flytta den svarta brytaren tillbaka till horisontellt läge för att stänga gasolen.`,
               `Vi uppskattar en snabb rengöring efter grillningen.`,
@@ -801,8 +801,8 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
           title: tarifaText('Pool', 'Pool', 'Piscina', 'Zwembad', 'Pool'),
           body: tarifaParagraphs({
             en: [
-              `The communal pool may only be used during the officially authorised season. It closes on 30 September.`,
-              `Opening hours are from 10:00 AM to 9:00 PM. Remaining in the pool area outside these hours is prohibited.`,
+              `The communal pool is open during the season announced by the residents’ association. Ask AMARA which dates apply to your stay.`,
+              `Follow the opening hours posted at the pool. Stay out of the pool area outside those hours.`,
               `Children under 12 may enter only when accompanied and supervised by a responsible adult.`,
               `A maximum of four external visitors per apartment is permitted. They must always be accompanied by a person authorised to use the pool.`,
               `Entry is prohibited while intoxicated or under the influence of drugs or other substances. When no lifeguard is present, use of the pool is at your own responsibility.`,
@@ -812,8 +812,8 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Please remove all rubbish. Do not leave rubbish bags or organic waste such as food or nappies in the communal bins.`
             ],
             de: [
-              `Der Gemeinschaftspool darf nur während der offiziell freigegebenen Saison genutzt werden. Er schließt am 30. September.`,
-              `Die Öffnungszeiten sind von 10:00 bis 21:00 Uhr. Außerhalb dieser Zeiten ist der Aufenthalt im Poolbereich nicht gestattet.`,
+              `Der Gemeinschaftspool öffnet in der von der Hausgemeinschaft freigegebenen Saison. Fragt AMARA nach den Terminen für euren Aufenthalt.`,
+              `Haltet euch an die Öffnungszeiten am Pool. Außerhalb dieser Zeiten bleibt der Poolbereich geschlossen.`,
               `Kinder unter 12 Jahren dürfen den Poolbereich nur in Begleitung und unter Aufsicht eines verantwortlichen Erwachsenen betreten.`,
               `Pro Apartment sind höchstens vier externe Besucher erlaubt. Sie müssen jederzeit von einer zur Poolnutzung berechtigten Person begleitet werden.`,
               `Der Zutritt in alkoholisiertem Zustand oder unter dem Einfluss von Drogen oder anderen Substanzen ist verboten. Wenn kein Rettungsschwimmer anwesend ist, erfolgt die Nutzung auf eigene Verantwortung.`,
@@ -823,8 +823,8 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Bitte entsorgt sämtlichen Abfall. Müllbeutel und organische Abfälle wie Lebensmittel oder Windeln dürfen nicht in den Gemeinschaftspapierkörben zurückgelassen werden.`
             ],
             es: [
-              `La piscina comunitaria solo puede utilizarse durante la temporada oficialmente autorizada. Cierra el 30 de septiembre.`,
-              `El horario es de 10:00 a 21:00. Está prohibido permanecer en el recinto de la piscina fuera de este horario.`,
+              `La piscina comunitaria abre en la temporada autorizada por la comunidad de propietarios. Preguntad a AMARA qué fechas se aplican a vuestra estancia.`,
+              `Respetad el horario indicado en la piscina. Fuera de ese horario no se puede permanecer en el recinto.`,
               `Los menores de 12 años solo pueden acceder acompañados y supervisados por un adulto responsable.`,
               `Se permite un máximo de cuatro visitantes externos por apartamento. Siempre deberán estar acompañados por una persona autorizada para utilizar la piscina.`,
               `Está prohibido acceder en estado de embriaguez o bajo la influencia de drogas u otras sustancias. Cuando no haya socorrista, el uso de la piscina será bajo la responsabilidad del usuario.`,
@@ -834,8 +834,8 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Retirad toda la basura. No dejéis bolsas de basura ni residuos orgánicos, como comida o pañales, en las papeleras comunitarias.`
             ],
             nl: [
-              `Het gemeenschappelijke zwembad mag alleen tijdens het officieel toegestane seizoen worden gebruikt. Het sluit op 30 september.`,
-              `De openingstijden zijn van 10.00 tot 21.00 uur. Buiten deze tijden is verblijf in het zwembadgedeelte niet toegestaan.`,
+              `Het gemeenschappelijke zwembad is open tijdens het door de vereniging van eigenaren vastgestelde seizoen. Vraag AMARA naar de data van je verblijf.`,
+              `Volg de openingstijden op het bord bij het zwembad. Buiten die tijden mag je niet in het zwembadgedeelte blijven.`,
               `Kinderen jonger dan 12 jaar mogen het zwembadgedeelte alleen betreden onder begeleiding en toezicht van een verantwoordelijke volwassene.`,
               `Per appartement zijn maximaal vier externe bezoekers toegestaan. Zij moeten altijd worden begeleid door iemand die bevoegd is om het zwembad te gebruiken.`,
               `Toegang onder invloed van alcohol, drugs of andere middelen is verboden. Wanneer er geen badmeester aanwezig is, wordt het zwembad op eigen verantwoordelijkheid gebruikt.`,
@@ -845,8 +845,8 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Verwijder al het afval. Laat geen vuilniszakken of organisch afval, zoals etensresten of luiers, achter in de gemeenschappelijke afvalbakken.`
             ],
             sv: [
-              `Den gemensamma poolen får endast användas under den officiellt godkända säsongen. Den stänger den 30 september.`,
-              `Öppettiderna är 10.00–21.00. Det är förbjudet att vistas i poolområdet utanför dessa tider.`,
+              `Den gemensamma poolen är öppen under den säsong som ägarföreningen har godkänt. Fråga AMARA vilka datum som gäller för er vistelse.`,
+              `Följ öppettiderna som är anslagna vid poolen. Utanför de tiderna får ni inte vistas i poolområdet.`,
               `Barn under 12 år får endast vistas i poolområdet tillsammans med och under uppsikt av en ansvarig vuxen.`,
               `Högst fyra externa besökare per lägenhet är tillåtna. De måste alltid vara tillsammans med en person som har rätt att använda poolen.`,
               `Tillträde är förbjudet för personer som är berusade eller påverkade av droger eller andra substanser. När ingen badvakt finns på plats sker användningen på eget ansvar.`,
@@ -1131,7 +1131,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Antes de salir, aseguraos de cerrar la sesión de cualquier cuenta privada de televisión o streaming.`,
               `<strong>También os pediríamos amablemente que, antes de marcharos, echéis un último vistazo tranquilo al apartamento.</strong>`,
               `Comprobad con cuidado que os lleváis todas vuestras pertenencias personales. Entre las cosas que más se olvidan están cargadores de móvil, rizadores, chaquetas, EarPods o AirPods, joyas, ropa y cables de carga.`,
-              `Al salir, cerrad la puerta y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva.`
+              `Al salir, cerrad la puerta con llave y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva.`
             ],
             nl: [
               `De check-out tijd is <strong>11:00 uur</strong>.`,
@@ -1692,27 +1692,27 @@ const tarifaFamilySurfLocalEssentials: GuestGuideEntry = {
           icon: 'medical',
           recommendationIds: ['tarifa.essentials.centro-de-salud-tarifa'],
           title: tarifaText(
-            '24-Hour Medical Assistance',
-            '24-Stunden medizinische Versorgung',
-            'Asistencia médica 24 horas',
-            '24-uurs medische hulp',
-            'Medicinsk hjälp dygnet runt'
+            'Health centre in Tarifa',
+            'Gesundheitszentrum in Tarifa',
+            'Centro de Salud de Tarifa',
+            'Gezondheidscentrum in Tarifa',
+            'Vårdcentral i Tarifa'
           ),
           body: tarifaParagraphs({
             en: [
-              `For non-emergency medical care, the nearest public health centre is Centro de Salud Tarifa — open around the clock.`
+              `For non-emergency care, contact Centro de Salud Tarifa. Call ahead to check current clinic hours before you go.`
             ],
             de: [
-              `Für nicht akute medizinische Anliegen ist das nächste öffentliche Gesundheitszentrum das Centro de Salud Tarifa — rund um die Uhr geöffnet.`
+              `Für medizinische Fragen ohne akuten Notfall könnt ihr euch an das Centro de Salud Tarifa wenden. Erkundigt euch vor dem Besuch nach den aktuellen Sprechzeiten.`
             ],
             es: [
-              `Para asuntos médicos que no sean una emergencia, el centro de salud público más cercano es el Centro de Salud Tarifa — abierto las 24 horas.`
+              `Si necesitáis atención médica y no es una emergencia, contactad con el Centro de Salud de Tarifa. Llamad antes de ir para comprobar el horario de consulta.`
             ],
             nl: [
-              `Voor niet-spoedeisende medische zorg is het dichtstbijzijnde openbare gezondheidscentrum Centro de Salud Tarifa — dag en nacht geopend.`
+              `Voor medische zorg zonder spoed kunnen jullie contact opnemen met het Centro de Salud Tarifa. Bel vooraf om de actuele spreekuren te controleren.`
             ],
             sv: [
-              `För icke-akut medicinsk vård är närmaste offentliga vårdcentral Centro de Salud Tarifa — öppen dygnet runt.`
+              `Kontakta Centro de Salud Tarifa om ni behöver vård som inte är akut. Ring före besöket för att kontrollera mottagningens öppettider.`
             ]
           })
         },
@@ -3006,11 +3006,11 @@ const tarifaFamilySurfActivities: GuestGuideEntry = {
                 '<strong>Gibraltar:</strong> Klättra på 200 miljoner år gammal jurakalksten med varierade stilar och leder av hög kvalitet.'
               ),
               tarifaText(
-                '<strong>St. Michael’s Cave:</strong> Experienced adventurers can tackle routes inside the cave, which includes a unique underground lake.',
-                '<strong>St. Michael’s Cave:</strong> Erfahrene Abenteurer können Routen in der Höhle mit ihrem einzigartigen unterirdischen See bezwingen.',
-                '<strong>Cueva de San Miguel:</strong> Los más aventureros pueden afrontar vías en el interior de la cueva, que cuenta con un singular lago subterráneo.',
-                '<strong>St. Michael’s Cave:</strong> Ervaren avonturiers kunnen routes in de grot met het unieke ondergrondse meer bedwingen.',
-                '<strong>St. Michael’s Cave:</strong> Erfarna äventyrare kan ta sig an leder inne i grottan, där det finns en unik underjordisk sjö.'
+                '<strong>Lower St Michael’s Cave:</strong> The lower cave and its lake can only be visited with a qualified guide and by prior arrangement. Check availability and entry requirements before you go.',
+                '<strong>Lower St Michael’s Cave:</strong> Die untere Höhle mit ihrem See ist nur mit qualifizierter Führung nach Voranmeldung zugänglich. Erkundigt euch vorher nach verfügbaren Terminen und Teilnahmebedingungen.',
+                '<strong>Cueva inferior de San Miguel:</strong> La cueva inferior y su lago solo se visitan con un guía cualificado y con reserva previa. Consultad antes la disponibilidad y los requisitos de acceso.',
+                '<strong>Lower St Michael’s Cave:</strong> De onderste grot en het ondergrondse meer zijn alleen op afspraak met een gekwalificeerde gids te bezoeken. Controleer vooraf de beschikbaarheid en de toegangsvoorwaarden.',
+                '<strong>Lower St Michael’s Cave:</strong> Den nedre grottan och sjön kan bara besökas med en kvalificerad guide efter förbokning. Kontrollera tillgänglighet och villkor innan ni åker.'
               )
             ]),
             tarifaText(
@@ -3300,28 +3300,28 @@ const tarifaFamilySurfSightseeing: GuestGuideEntry = {
           body: tarifaParagraphs({
             en: [
               "At <strong><strong>Isla de Las Palomas</strong></strong>, also known as Punta Marroquí, the Mediterranean and Atlantic meet. It marks the southernmost point of mainland Spain and continental Europe.",
-              'A beautiful walk leads between the two seas toward the island, where a 43-metre lighthouse rises above the Strait of Gibraltar. On clear days, Africa feels astonishingly close.',
-              'Just beside it lies <strong>Balneario Beach</strong>, a favourite surf spot with powerful waves. Tarifa is the only place where you can swim in both the Atlantic and the Mediterranean on the same day.'
+              'The causeway to Isla de las Palomas runs between the Atlantic and the Mediterranean as far as the entrance gate. The island and lighthouse are closed to visitors. Check with the tourist office for reopening updates.',
+              'From the causeway you can look out towards both coasts. On clear days you can see Morocco across the strait.'
             ],
             de: [
               "An der <strong><strong>Isla de Las Palomas</strong></strong>, auch Punta Marroquí genannt, treffen Mittelmeer und Atlantik aufeinander. Sie markiert den südlichsten Punkt des spanischen Festlands und des europäischen Kontinents.",
-              'Ein wunderschöner Spaziergang führt zwischen den beiden Meeren zur Insel, wo sich ein 43 Meter hoher Leuchtturm über der Straße von Gibraltar erhebt. An klaren Tagen wirkt Afrika erstaunlich nah.',
-              'Direkt daneben liegt der <strong>Balneario Beach</strong>, ein beliebter Surfspot mit kraftvollen Wellen. Tarifa ist der einzige Ort, an dem ihr am selben Tag sowohl im Atlantik als auch im Mittelmeer baden könnt.'
+              'Der Damm zur Isla de las Palomas führt zwischen dem Atlantik und dem Mittelmeer bis zum Eingangstor. Der Zugang zur Insel und zum Leuchtturm ist gesperrt. Das Tourismusbüro informiert über eine mögliche Wiedereröffnung.',
+              'Vom Damm blickt ihr auf beide Küsten. An klaren Tagen seht ihr hinüber nach Marokko.'
             ],
             es: [
               "En la <strong><strong>Isla de Las Palomas</strong></strong>, también conocida como Punta Marroquí, se unen el Mediterráneo y el Atlántico. Marca el punto más meridional de la España peninsular y de Europa continental.",
-              'Un precioso paseo conduce entre los dos mares hacia la isla, donde un faro de 43 metros se alza sobre el Estrecho de Gibraltar. En días claros, África parece increíblemente cerca.',
-              'Justo al lado está la <strong>Playa del Balneario</strong>, un popular spot de surf con olas potentes. Tarifa es el único lugar donde podéis bañaros en el Atlántico y el Mediterráneo el mismo día.'
+              'El paseo hacia la Isla de las Palomas discurre entre el Atlántico y el Mediterráneo hasta la verja. La isla y el faro están cerrados a las visitas. La oficina de turismo informa sobre una posible reapertura.',
+              'Desde el paseo se ven ambas costas. En días despejados se distingue Marruecos al otro lado del estrecho.'
             ],
             nl: [
               "Bij <strong><strong>Isla de Las Palomas</strong></strong>, ook bekend als Punta Marroquí, komen de Middellandse Zee en de Atlantische Oceaan samen. Het is het zuidelijkste punt van het Spaanse vasteland en continentaal Europa.",
-              'Een prachtige wandeling voert tussen de twee zeeën naar het eiland, waar een 43 meter hoge vuurtoren boven de Straat van Gibraltar uitsteekt. Op heldere dagen voelt Afrika verrassend dichtbij.',
-              'Vlak ernaast ligt <strong>Balneario Beach</strong>, een populaire surfspot met krachtige golven. Tarifa is de enige plek waar jullie op dezelfde dag in zowel de Atlantische Oceaan als de Middellandse Zee kunnen zwemmen.'
+              'De dam naar Isla de las Palomas loopt tussen de Atlantische Oceaan en de Middellandse Zee tot aan het toegangshek. Het eiland en de vuurtoren zijn gesloten voor bezoekers. Vraag het toeristenbureau naar de laatste stand van zaken.',
+              'Vanaf de dam zien jullie beide kusten. Bij helder weer ligt Marokko aan de overkant in het zicht.'
             ],
             sv: [
               "Vid <strong><strong>Isla de Las Palomas</strong></strong>, även känd som Punta Marroquí, möts Medelhavet och Atlanten. Här ligger den sydligaste punkten på Spaniens fastland och på den europeiska kontinenten.",
-              'En vacker promenad leder mellan de två haven mot ön, där en 43 meter hög fyr reser sig över Gibraltarsund. Under klara dagar känns Afrika förvånansvärt nära.',
-              'Alldeles intill ligger <strong>Balneario Beach</strong>, en populär surfspot med kraftfulla vågor. Tarifa är den enda platsen där ni kan bada i både Atlanten och Medelhavet under samma dag.'
+              'Vägen ut mot Isla de las Palomas går mellan Atlanten och Medelhavet fram till grinden. Ön och fyren är stängda för besökare. Fråga turistbyrån om en eventuell återöppning.',
+              'Från vägen ser ni båda kusterna. Klara dagar syns Marocko på andra sidan sundet.'
             ]
           }),
         },
@@ -3553,46 +3553,46 @@ const tarifaFamilySurfSightseeing: GuestGuideEntry = {
             en: [
               'The Strait of Gibraltar is one of Europe’s best places to see whales and dolphins in the wild. Pilot whales and three kinds of dolphin live here all year.',
               'Sperm whales are more likely in spring and autumn; orcas appear in high summer, roughly July to August, and are never guaranteed. Operators quote sighting rates around 99%, but that means at least one species, not a promised one.',
-              'Our own recommendation is firmm, the research foundation — we have made this trip ourselves and it was a wonderful morning, which is why we send our guests there, families with children in particular. That does not make the other operators worse; firmm is simply the one we know first-hand. Briefings in German, English and Spanish, large stable boats with a toilet and a wheelchair space, life jackets for everyone including babies, reduced fares for children, and a free repeat ticket if no cetacean is seen. Trips last about 2–3 hours from Tarifa harbour.',
+              'firmm has space for a wheelchair on board. If you need help getting on or off the boat, contact firmm before booking to check whether the trip is suitable for you. Sea conditions can affect boarding.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
               'Book with a spare morning and confirm on the day — strong wind can cancel several days in a row. Check the AEMET marine forecast for the Estrecho.',
-              '<strong>Other operators from the harbour.</strong> If firmm is full or you would like a different kind of boat, four more sail from the harbour. The real choice is the boat: a large ship is stable, with a toilet and the best wheelchair access; a small RIB (about ten guests) is more intimate but takes the waves harder. Turmares (the widest fleet), Aventura Tarifa and TOP Tarifa (small RIBs, private charters too) and Marina Blue (a comfortable motor yacht).',
+              '<strong>Other operators from the harbour.</strong> If firmm is full or you would like a different kind of boat, four more sail from the harbour. The real choice is the boat: a small RIB (about ten guests) usually feels the waves more than a larger boat. Ask the operator about the gangway and facilities on the boat scheduled for your trip. Turmares (the widest fleet), Aventura Tarifa and TOP Tarifa (small RIBs, private charters too) and Marina Blue (a comfortable motor yacht).',
               '<strong>Good to know.</strong> Seasickness is the most common issue — if you are prone to it, take a remedy in good time (crews may not hand out medication) and choose a larger boat and the calmest slot. Bring a warm windproof layer and secure, non-slip shoes even on a hot day. Mid-strait your phone may pick up a Moroccan network outside EU roaming, so switch mobile data off; drones are not allowed on board. Park outside the harbour and arrive about an hour before departure. Children and babies are welcome on the large boats, at reduced fares.'
             ],
             de: [
               'Die Straße von Gibraltar ist einer der besten Orte Europas, um Wale und Delfine in freier Wildbahn zu sehen. Grindwale und drei Delfinarten leben hier das ganze Jahr.',
               'Pottwale sind im Frühjahr und Herbst wahrscheinlicher; Orcas kommen im Hochsommer, etwa Juli bis August, und sind nie garantiert. Anbieter nennen Sichtungsquoten um 99 %, das meint aber mindestens eine Art, keine bestimmte.',
-              'Unsere eigene Empfehlung ist firmm, die Forschungsstiftung — wir waren selbst mit ihnen draußen, es war ein wunderbarer Morgen, und deshalb schicken wir unsere Gäste dorthin, besonders Familien mit Kindern. Das heißt nicht, dass die anderen Anbieter schlechter sind; firmm ist einfach der, den wir aus eigener Erfahrung kennen. Einführung auf Deutsch, Englisch und Spanisch, große stabile Boote mit Toilette und Rollstuhlplatz, Rettungswesten für alle inklusive Babys, ermäßigte Preise für Kinder, und ein kostenloses Wiederholungsticket, falls kein Meeressäuger gesichtet wird. Die Fahrten dauern rund 2–3 Stunden ab dem Hafen Tarifa.',
+              'firmm bietet an Bord Platz für einen Rollstuhl. Wenn ihr beim Ein- oder Aussteigen Unterstützung braucht, klärt vor der Buchung mit firmm, ob die geplante Fahrt zu euch passt. Das hängt auch vom Seegang ab.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
               'Bucht mit einem freien Morgen und bestätigt am Tag selbst — starker Wind kann mehrere Tage hintereinander ausfallen. Prüft die AEMET-Seewettervorhersage für den Estrecho.',
-              '<strong>Weitere Anbieter am Hafen.</strong> Falls firmm ausgebucht ist oder ihr eine andere Art Boot möchtet: Vier weitere fahren vom Hafen. Die eigentliche Wahl ist das Boot — ein großes Schiff ist stabil, mit Toilette und bestem Rollstuhlzugang; ein kleines RIB (etwa zehn Gäste) ist intimer, nimmt die Wellen aber härter. Turmares (größte Flotte), Aventura Tarifa und TOP Tarifa (kleine RIBs, auch private Charter) und Marina Blue (komfortable Motoryacht).',
+              '<strong>Weitere Anbieter am Hafen.</strong> Falls firmm ausgebucht ist oder ihr eine andere Art Boot möchtet: Vier weitere fahren vom Hafen. Ein kleines Festrumpfschlauchboot für etwa zehn Gäste bewegt sich bei Wellen meist stärker als ein größeres Schiff. Erkundigt euch beim Anbieter nach dem Einstieg und der Ausstattung des Boots für eure Fahrt. Turmares (größte Flotte), Aventura Tarifa und TOP Tarifa (kleine RIBs, auch private Charter) und Marina Blue (komfortable Motoryacht).',
               '<strong>Gut zu wissen.</strong> Seekrankheit ist das häufigste Thema — wer anfällig ist, nimmt rechtzeitig ein Mittel (die Crew darf keine Medikamente ausgeben) und wählt ein größeres Boot und den ruhigsten Slot. Nehmt auch an heißen Tagen eine warme, winddichte Schicht und feste, rutschfeste Schuhe mit. Mitten in der Meerenge wählt das Handy vielleicht ein marokkanisches Netz außerhalb des EU-Roamings — mobile Daten aus; Drohnen sind an Bord nicht erlaubt. Parkt außerhalb des Hafens und seid etwa eine Stunde vor Abfahrt da. Kinder und Babys sind auf den großen Booten willkommen, zu ermäßigten Preisen.'
             ],
             es: [
               'El Estrecho de Gibraltar es uno de los mejores lugares de Europa para ver ballenas y delfines en libertad. Calderones y tres especies de delfín viven aquí todo el año.',
               'Los cachalotes son más probables en primavera y otoño; las orcas aparecen en pleno verano, de julio a agosto aproximadamente, y nunca están garantizadas. Los operadores anuncian tasas de avistamiento cercanas al 99 %, pero eso significa al menos una especie, no una concreta.',
-              'Nuestra propia recomendación es firmm, la fundación de investigación: nosotros mismos hicimos esta salida y fue una mañana maravillosa, y por eso enviamos allí a nuestros huéspedes, sobre todo a las familias con niños. Eso no significa que los demás operadores sean peores; firmm es simplemente el que conocemos de primera mano. Charlas en alemán, inglés y español, barcos grandes y estables con aseo y plaza para silla de ruedas, chalecos para todos incluidos los bebés, tarifas reducidas para niños, y un billete de repetición gratuito si no se ve ningún cetáceo. Las salidas duran unas 2–3 horas desde el puerto de Tarifa.',
+              'Los barcos de firmm cuentan con espacio para una silla de ruedas. Si necesitáis ayuda para embarcar o desembarcar, consultad antes de reservar si la salida es adecuada para vosotros. El estado del mar puede afectar al acceso.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
               'Reservad dejando una mañana libre y confirmad el mismo día: el viento fuerte puede anular varios días seguidos. Consultad la predicción marítima de AEMET para el Estrecho.',
-              '<strong>Otros operadores del puerto.</strong> Si firmm está completo o queréis otro tipo de barco, cuatro más salen del puerto. La verdadera elección es el barco: uno grande es estable, con aseo y el mejor acceso para sillas de ruedas; una lancha pequeña (unos diez pasajeros) es más íntima pero acusa más el oleaje. Turmares (mayor variedad), Aventura Tarifa y TOP Tarifa (lanchas pequeñas, también chárter privado) y Marina Blue (un yate a motor cómodo).',
+              '<strong>Otros operadores del puerto.</strong> Si firmm está completo o queréis otro tipo de barco, cuatro más salen del puerto. La verdadera elección es el barco: una lancha pequeña para unas diez personas suele moverse más con el oleaje que un barco grande. Preguntad al operador por el embarque y las instalaciones del barco previsto para vuestra salida. Turmares (mayor variedad), Aventura Tarifa y TOP Tarifa (lanchas pequeñas, también chárter privado) y Marina Blue (un yate a motor cómodo).',
               '<strong>Conviene saber.</strong> El mareo es lo más habitual: si sois propensos, tomad un remedio con tiempo (la tripulación no puede daros medicación) y elegid un barco más grande y el horario más tranquilo. Llevad una capa cortavientos abrigada y calzado antideslizante aunque haga calor. En mitad del Estrecho el móvil puede coger una red marroquí fuera del roaming de la UE: apagad los datos; no se permiten drones a bordo. Aparcad fuera del puerto y llegad una hora antes. Los niños y bebés son bienvenidos en los barcos grandes, con tarifas reducidas.'
             ],
             nl: [
               'De Straat van Gibraltar is een van de beste plekken in Europa om walvissen en dolfijnen in het wild te zien. Grienden en drie soorten dolfijn leven hier het hele jaar.',
               'Potvissen zijn waarschijnlijker in het voorjaar en de herfst; orka’s verschijnen in de hoogzomer, ruwweg juli tot augustus, en zijn nooit gegarandeerd. Aanbieders noemen spotkansen rond 99%, maar dat betekent minstens één soort, geen bepaalde.',
-              'Onze eigen aanbeveling is firmm, de onderzoeksstichting — we hebben deze tocht zelf gemaakt en het was een prachtige ochtend, en daarom sturen we onze gasten daarheen, vooral gezinnen met kinderen. Dat betekent niet dat de andere aanbieders slechter zijn; firmm is gewoon degene die we uit eigen ervaring kennen. Uitleg in het Duits, Engels en Spaans, grote stabiele boten met toilet en een rolstoelplek, reddingsvesten voor iedereen inclusief baby’s, gereduceerde tarieven voor kinderen, en een gratis herhalingsticket als er geen walvisachtige wordt gezien. Tochten duren ongeveer 2–3 uur vanuit de haven van Tarifa.',
+              'Op de boten van firmm is plaats voor een rolstoel. Hebben jullie hulp nodig bij het in- of uitstappen, bespreek dan vóór het boeken met firmm of de afvaart geschikt is. Dat hangt ook af van de deining.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
               'Boek met een vrije ochtend en bevestig op de dag zelf — harde wind kan meerdere dagen achter elkaar schrappen. Bekijk de AEMET-zeeverwachting voor de Estrecho.',
-              '<strong>Andere aanbieders in de haven.</strong> Als firmm vol is of je een ander soort boot wilt: vier andere vertrekken vanuit de haven. De echte keuze is de boot — een groot schip is stabiel, met toilet en de beste rolstoeltoegang; een kleine RIB (ongeveer tien gasten) is intiemer maar vangt de golven harder op. Turmares (grootste vloot), Aventura Tarifa en TOP Tarifa (kleine RIB’s, ook privécharters) en Marina Blue (een comfortabel motorjacht).',
+              '<strong>Andere aanbieders in de haven.</strong> Als firmm vol is of je een ander soort boot wilt: vier andere vertrekken vanuit de haven. De echte keuze is de boot — een kleine RIB voor ongeveer tien gasten beweegt op de golven meestal meer dan een groter schip. Vraag de aanbieder hoe je aan boord komt en welke voorzieningen er zijn op de boot voor jullie afvaart. Turmares (grootste vloot), Aventura Tarifa en TOP Tarifa (kleine RIB’s, ook privécharters) en Marina Blue (een comfortabel motorjacht).',
               '<strong>Handig om te weten.</strong> Zeeziekte is het meest voorkomend — ben je er gevoelig voor, neem op tijd een middel (de bemanning mag geen medicijnen uitdelen) en kies een grotere boot en het rustigste tijdslot. Neem ook op een warme dag een warme, winddichte laag en stevige, antislip schoenen mee. Midden in de Straat pakt je telefoon soms een Marokkaans netwerk buiten EU-roaming — zet mobiele data uit; drones zijn niet toegestaan. Parkeer buiten de haven en wees een uur voor vertrek aanwezig. Kinderen en baby’s zijn welkom op de grote boten, tegen gereduceerd tarief.'
             ],
             sv: [
               'Gibraltarsund är en av Europas bästa platser för att se valar och delfiner i det fria. Grindvalar och tre delfinarter lever här året runt.',
               'Kaskeloter är mer troliga på våren och hösten; späckhuggare dyker upp på högsommaren, ungefär juli till augusti, och är aldrig garanterade. Arrangörer anger observationsfrekvenser kring 99 %, men det betyder minst en art, inte en bestämd.',
-              'Vår egen rekommendation är firmm, forskningsstiftelsen — vi har gjort turen själva och det var en underbar morgon, och därför skickar vi våra gäster dit, särskilt familjer med barn. Det betyder inte att de andra aktörerna är sämre; firmm är helt enkelt den vi känner av egen erfarenhet. Genomgång på tyska, engelska och spanska, stora stabila båtar med toalett och rullstolsplats, flytvästar för alla inklusive bebisar, reducerade priser för barn, och en gratis ombokningsbiljett om ingen val ses. Turerna tar cirka 2–3 timmar från Tarifas hamn.',
+              'På firmms båtar finns plats för en rullstol. Om ni behöver hjälp att komma ombord eller i land, hör av er till firmm före bokning. Möjligheten att gå ombord beror också på sjön.',
               '<strong>firmm España</strong><br>Calle Alcalde Juan Núñez 10, L-1<br>+34 956 627 008<br>firmm.org',
               'Boka med en ledig morgon och bekräfta samma dag — stark vind kan ställa in flera dagar i rad. Kolla AEMET:s sjöväderprognos för Estrecho.',
-              '<strong>Andra aktörer i hamnen.</strong> Om firmm är fullbokat eller ni vill ha en annan sorts båt: fyra till avgår från hamnen. Det verkliga valet är båten — ett stort fartyg är stabilt, med toalett och bäst rullstolstillgång; en liten RIB (ett tiotal gäster) är mer intim men tar vågorna hårdare. Turmares (störst flotta), Aventura Tarifa och TOP Tarifa (små RIB:ar, även privata charter) och Marina Blue (en bekväm motoryacht).',
+              '<strong>Andra aktörer i hamnen.</strong> Om firmm är fullbokat eller ni vill ha en annan sorts båt: fyra till avgår från hamnen. Det verkliga valet är båten — en liten RIB med plats för ett tiotal gäster rör sig oftast mer i vågorna än ett större fartyg. Fråga arrangören om ombordstigning och utrustning på den båt som ska gå er tur. Turmares (störst flotta), Aventura Tarifa och TOP Tarifa (små RIB:ar, även privata charter) och Marina Blue (en bekväm motoryacht).',
               '<strong>Bra att veta.</strong> Sjösjuka är vanligast — är ni känsliga, ta ett medel i god tid (besättningen får inte dela ut mediciner) och välj en större båt och det lugnaste tidsläget. Ta med ett varmt, vindtätt lager och halkfria skor även en varm dag. Mitt ute i sundet kan telefonen fånga ett marockanskt nät utanför EU-roaming — stäng av mobildata; drönare är inte tillåtna ombord. Parkera utanför hamnen och var på plats en timme före avgång. Barn och bebisar är välkomna på de stora båtarna, till reducerat pris.'
             ]
           })
@@ -3936,18 +3936,18 @@ const tarifaFamilySurfKitesurfing: GuestGuideEntry = {
             "<strong>Typisk vindhastighet:</strong> runt <strong>20–40 knop</strong>. På mycket starka dagar över <strong>35 knop</strong> byter många till vindsurf för en lugnare session."
           ),
           tarifaText(
-            "<strong>Good spot for Levante:</strong> <strong>Los Lances Beach</strong>.",
-            "<strong>Guter Spot bei Levante:</strong> <strong>Los Lances Strand</strong>.",
-            "<strong>Buen spot con Levante:</strong> <strong>Playa de Los Lances</strong>.",
-            "<strong>Goede spot met Levante:</strong> <strong>Los Lances Strand</strong>.",
-            "<strong>Bra plats vid Levante:</strong> <strong>Los Lances Strand</strong>."
+            "An offshore Levante can carry riders out to sea at Los Lances.",
+            "Ablandiger Levante kann euch in Los Lances aufs offene Meer treiben.",
+            "Con levante de tierra, el viento puede arrastraros mar adentro en Los Lances.",
+            "Bij aflandige levante kunnen kiters bij Los Lances de open zee op worden geblazen.",
+            "Vid frånlandsvind kan levanten föra kitesurfare ut på öppet vatten vid Los Lances."
           ),
           tarifaText(
-            "Strong offshore Levante is not a beginner condition. If you’re not fully confident, choose a lesson day, go with a friend, or stay on land and enjoy the atmosphere.",
-            "Starker, ablandiger Levante ist keine Bedingung für Anfänger. Wenn ihr euch nicht absolut sicher fühlt, bucht lieber eine Stunde bei einer Schule, geht mit Freunden aufs Wasser oder bleibt entspannt am Strand und genießt die Stimmung.",
-            "El Levante fuerte y \"offshore\" no es para principiantes. Si no estáis completamente seguros, escoged un día de clases, id con un amigo o quedaos en tierra disfrutando del ambiente.",
-            "Sterke aflandige Levante is geen conditie voor beginners. Als jullie niet volledig zelfverzekerd zijn, kies dan voor een lesdag, ga samen met een vriend of blijf lekker aan wal en geniet van de sfeer.",
-            "Stark frånlandsvind (Levante) är inget för nybörjare. Om ni inte känner er helt säkra, boka en lektion, ge er ut med en vän, eller stanna på land och njut av atmosfären."
+            "Ask a local kite school which conditions and authorised zones suit your level. Stay ashore when the conditions are unsuitable.",
+            "Fragt vor Ort eine Kiteschule, welche Bedingungen und freigegebenen Zonen zu eurem Niveau passen. Bei ungeeigneten Bedingungen bleibt an Land.",
+            "Preguntad a una escuela local qué condiciones y qué zonas autorizadas son adecuadas para vuestro nivel. Si las condiciones no acompañan, quedaos en tierra.",
+            "Vraag een plaatselijke kiteschool welke omstandigheden en toegestane zones bij jullie niveau passen. Blijf aan wal als de omstandigheden ongeschikt zijn.",
+            "Fråga en lokal kiteskola vilka förhållanden och tillåtna områden som passar er nivå. Stanna på land om förhållandena är olämpliga."
           )
           ]
         },

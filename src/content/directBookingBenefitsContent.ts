@@ -184,15 +184,15 @@ export const directBookingBenefitsCopy = {
 
     supportText: {
 
-      en: 'Your direct rate includes every stay-specific extra, alongside clear pricing and cancellation terms.',
+      en: 'Before you book, you’ll see the total price including all mandatory charges, along with the cancellation terms. Optional extras are charged only if you choose them or agree to them later.',
 
-      de: 'Euer Direktpreis enthält alle Extras für euren Aufenthalt und verbindet sie mit klaren Preis- und Stornierungsbedingungen.',
+      de: 'Vor dem Buchen seht ihr den Gesamtpreis mit allen Pflichtkosten und die Stornierungsbedingungen. Optionale Zusatzleistungen berechnen wir nur, wenn ihr sie auswählt oder sie später mit uns vereinbart.',
 
-      es: 'Vuestra tarifa directa incluye todas las ventajas de la estancia, junto con un precio y unas condiciones de cancelación claros.',
+      es: 'Antes de reservar veréis el precio total con todos los cargos obligatorios y las condiciones de cancelación. Los extras opcionales solo se cobran si los elegís o si los acordáis después con nosotros.',
 
-      nl: 'Jullie directe tarief omvat alle extra’s voor het verblijf, met duidelijke prijzen en annuleringsvoorwaarden.',
+      nl: 'Voor jullie boeken zien jullie de totaalprijs inclusief alle verplichte kosten en de annuleringsvoorwaarden. Optionele extra’s brengen we alleen in rekening als jullie ervoor kiezen of ze later met ons afspreken.',
 
-      sv: 'Ert direktpris omfattar alla fördelar för vistelsen, med tydlig prissättning och tydliga avbokningsvillkor.'
+      sv: 'Innan ni bokar ser ni totalpriset inklusive alla obligatoriska avgifter och villkoren för avbokning. Valfria tillägg kostar extra om ni väljer dem vid bokningen eller kommer överens med oss om dem senare.'
 
     },
 
@@ -302,29 +302,29 @@ export const directBookingBenefitsCopy = {
 
       title: {
 
-        en: 'Complimentary early check-in or late check-out',
+        en: 'Early check-in and late check-out',
 
-        de: 'Kostenloser Early Check-in oder Late Check-out',
+        de: 'Früher anreisen oder später abreisen',
 
-        es: 'Early check-in o late check-out gratuitos',
+        es: 'Entrada antes de hora y salida más tarde',
 
-        nl: 'Gratis early check-in of late check-out',
+        nl: 'Eerder inchecken of later uitchecken',
 
-        sv: 'Kostnadsfri tidig incheckning eller sen utcheckning'
+        sv: 'Tidig incheckning och sen utcheckning'
 
       },
 
       copy: {
 
-        en: 'When occupancy allows, your **early check-in or late check-out is complimentary** — giving you more time at AMARA.',
+        en: 'Message us if you’d like to arrive early or check out later. We’ll confirm the available time and any charge in advance. Staying until 6 pm is subject to the terms for your apartment.',
 
-        de: 'Wenn es die Belegung zulässt, sind **Early Check-in oder Late Check-out kostenlos** – für mehr gemeinsame Zeit bei AMARA.',
+        de: 'Schreibt uns, wenn ihr früher anreisen oder später abreisen möchtet. Wir bestätigen euch vorab die mögliche Uhrzeit und gegebenenfalls den Preis. Für die Nutzung bis 18 Uhr gelten die Konditionen eurer Unterkunft.',
 
-        es: 'Cuando la ocupación lo permite, tenéis **early check-in o late check-out sin coste** para disfrutar de más tiempo en AMARA.',
+        es: 'Escribidnos si os gustaría entrar antes o salir más tarde. Os confirmaremos la hora posible y, si corresponde, el precio. Para quedaros hasta las 18:00 se aplican las condiciones de vuestro alojamiento.',
 
-        nl: 'Als de bezetting het toelaat, zijn **early check-in of late check-out gratis** – voor meer tijd bij AMARA.',
+        nl: 'Stuur ons een bericht als jullie eerder willen inchecken of later willen uitchecken. We bevestigen vooraf welke tijd mogelijk is en of daar kosten aan verbonden zijn. Voor een verblijf tot 18.00 uur gelden de voorwaarden van jullie accommodatie.',
 
-        sv: 'När beläggningen tillåter det är **tidig incheckning eller sen utcheckning kostnadsfri** – för mer tid hos AMARA.'
+        sv: 'Skriv till oss om ni vill checka in tidigare eller checka ut senare. Vi bekräftar tid och eventuell avgift i förväg. Om ni vill stanna till kl. 18 gäller villkoren för ert boende.'
 
       }
 

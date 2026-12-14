@@ -714,7 +714,7 @@ const sharedAmaraDepartureInfoItem: GuestGuideAccordionItem = {
     {
       en: 'When leaving, lock the door and follow the key-return instructions in the communication channel connected to your booking. Before heading out, please take your rubbish to the designated containers. Thank you very much for your help.',
       de: 'Schließt beim Verlassen die Tür ab und folgt den Hinweisen zur Schlüsselrückgabe im Kommunikationskanal eurer Buchung. Bitte bringt vor der Abreise den Müll zu den vorgesehenen Containern. Vielen Dank für eure Hilfe.',
-      es: 'Al salir, cerrad la puerta y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva. Antes de marcharos, llevad la basura a los contenedores indicados. Muchas gracias por vuestra ayuda.',
+      es: 'Al salir, cerrad la puerta con llave y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva. Antes de marcharos, llevad la basura a los contenedores indicados. Muchas gracias por vuestra ayuda.',
       nl: 'Sluit bij vertrek de deur af en volg de instructies voor het terugbrengen van de sleutels in het communicatiekanaal van jullie boeking. Breng voor vertrek het afval naar de daarvoor bestemde containers. Hartelijk dank voor jullie hulp.',
       sv: 'Lås dörren när ni lämnar boendet och följ instruktionerna för nyckelåterlämning i kommunikationskanalen för er bokning. Ta med soporna till de avsedda behållarna före avresan. Tack så mycket för hjälpen.'
     }
@@ -834,11 +834,11 @@ const sharedAmaraOutdoorGasStoveItem: GuestGuideAccordionItem = {
       sv: 'För att tända spisen trycker ni ner vredet och vrider det långsamt — då aktiveras den elektriska gnistan och gasen börjar flöda. Håll det nedtryckt några sekunder tills lågan tänds, släpp sedan och justera värmen.'
     },
     {
-      en: 'If the electric spark does not ignite the gas, you may carefully use a long lighter while pressing and turning the knob.',
-      de: 'Falls der elektrische Funke das Gas nicht entzündet, könnt ihr vorsichtig ein langes Stabfeuerzeug verwenden, während ihr den Drehknopf gedrückt haltet und dreht.',
-      es: 'Si la chispa eléctrica no enciende el gas, podéis utilizar con cuidado un encendedor largo mientras presionáis y giráis el mando.',
-      nl: 'Als de elektrische vonk het gas niet ontsteekt, kunnen jullie voorzichtig een lange aansteker gebruiken terwijl jullie de knop ingedrukt houden en draaien.',
-      sv: 'Om den elektriska gnistan inte tänder gasen kan ni försiktigt använda en lång tändare samtidigt som ni håller vredet nedtryckt och vrider det.'
+      en: 'If the stove fails to light, turn it off and contact us. If you smell gas, keep ignition sources away, leave the area and call for help from a safe place.',
+      de: 'Wenn der Herd nicht zündet, dreht ihn aus und meldet euch bei uns. Bei Gasgeruch vermeidet jede Zündquelle, verlasst den Bereich und ruft von einem sicheren Ort Hilfe.',
+      es: 'Si el fogón no enciende, cerrad el mando y avisadnos. Si huele a gas, evitad cualquier fuente de ignición, alejaos y pedid ayuda desde un lugar seguro.',
+      nl: 'Slaat het gasfornuis niet aan, draai het dan uit en neem contact met ons op. Ruiken jullie gas, vermijd dan ontstekingsbronnen, ga weg en bel vanaf een veilige plek om hulp.',
+      sv: 'Om spisen inte tänds, stäng av den och kontakta oss. Om det luktar gas, undvik tändkällor, lämna området och ring efter hjälp från en säker plats.'
     },
     {
       en: 'After cooking, turn the stove knob fully off, then lift the black lever on the gas regulator fully up to close the gas supply.',
@@ -1224,11 +1224,11 @@ const frigilianaEssentials: GuestGuideEntry = {
           title: { en: 'Laundry', de: 'Wäsche', es: 'Lavandería', nl: 'Wasgoed', sv: 'Tvätt' },
           body: [
             {
-              en: 'For a normal stay, the washing machine at home is easiest. For a drop-off service, Lavandería El Acebuchal is a few minutes from the house; for a self-service launderette, the practical option is down in Nerja (Moeve AXARQUIA, formerly Cepsa).',
-              de: 'Für einen normalen Aufenthalt ist die Waschmaschine im Haus am einfachsten. Für einen Abgabe-Service liegt die Lavandería El Acebuchal ein paar Minuten vom Haus; einen Self-Service-Waschsalon findet ihr unten in Nerja (Moeve AXARQUIA, ehemals Cepsa).',
-              es: 'Para una estancia normal, lo más fácil es la lavadora de la casa. Para un servicio de recogida, la Lavandería El Acebuchal está a unos minutos de la casa; para autoservicio, la opción práctica está abajo, en Nerja (Moeve AXARQUIA, antes Cepsa).',
-              nl: 'Voor een normaal verblijf is de wasmachine in huis het makkelijkst. Voor een drop-off-service ligt Lavandería El Acebuchal een paar minuten van het huis; voor een self-service wasserette is de praktische optie beneden in Nerja (Moeve AXARQUIA, voorheen Cepsa).',
-              sv: 'För en vanlig vistelse är tvättmaskinen hemma enklast. För en inlämningstjänst ligger Lavandería El Acebuchal några minuter från huset; för en självservicetvätt finns det praktiska alternativet nere i Nerja (Moeve AXARQUIA, tidigare Cepsa).'
+              en: 'Lounis and Zaid have their own washing machines. If you’re staying in Farah or Maha, you can drop off laundry at Lavandería El Acebuchal or use the self-service launderette at Moeve AXARQUÍA in Nerja.',
+              de: 'In Lounis und Zaid gibt es eine Waschmaschine im Apartment. Wenn ihr in Farah oder Maha wohnt, könnt ihr eure Wäsche bei Lavandería El Acebuchal abgeben. Einen Waschsalon zur Selbstbedienung findet ihr bei Moeve AXARQUÍA in Nerja.',
+              es: 'Lounis y Zaid tienen lavadora en el apartamento. Si os alojáis en Farah o Maha, podéis dejar la ropa en Lavandería El Acebuchal o usar la lavandería de autoservicio de Moeve AXARQUÍA en Nerja.',
+              nl: 'Lounis en Zaid hebben een eigen wasmachine. Verblijven jullie in Farah of Maha, dan kunnen jullie de was afgeven bij Lavandería El Acebuchal of zelf wassen bij Moeve AXARQUÍA in Nerja.',
+              sv: 'Lounis och Zaid har tvättmaskin i lägenheten. Om ni bor i Farah eller Maha kan ni lämna in tvätten hos Lavandería El Acebuchal eller tvätta själva hos Moeve AXARQUÍA i Nerja.'
             }
           ]
         },
@@ -1431,28 +1431,27 @@ const frigilianaEssentials: GuestGuideEntry = {
         },
         {
           icon: 'medical',
-          recommendationIds: ['nerja.essentials.centro-de-salud-nerja'],
           title: {
-            en: 'Centro de Salud Nerja',
-            de: 'Centro de Salud Nerja',
-            es: 'Centro de Salud Nerja',
-            nl: 'Centro de Salud Nerja',
-            sv: 'Centro de Salud Nerja'
+            en: 'Local health centre in Frigiliana',
+            de: 'Öffentliche Arztpraxis in Frigiliana',
+            es: 'Consultorio de Frigiliana',
+            nl: 'Openbare huisartsenpraktijk in Frigiliana',
+            sv: 'Offentlig läkarmottagning i Frigiliana'
           },
           body: [
             {
-              en: 'For non-emergency public medical care, the nearest public health centre is <strong>Centro de Salud Nerja</strong>, about 10–15 minutes by car.',
-              de: 'Für öffentliche medizinische Hilfe ohne Notfall ist das nächste Gesundheitszentrum das <strong>Centro de Salud Nerja</strong>, etwa 10–15 Autominuten entfernt.',
-              es: 'Para atención médica pública sin emergencia, el centro de salud más cercano es el <strong>Centro de Salud Nerja</strong>, a unos 10–15 minutos en coche.',
-              nl: 'Voor openbare medische zorg zonder noodgeval is het dichtstbijzijnde gezondheidscentrum <strong>Centro de Salud Nerja</strong>, op ongeveer 10–15 minuten rijden.',
-              sv: 'För offentlig vård utan nödläge är närmaste vårdcentral <strong>Centro de Salud Nerja</strong>, cirka 10–15 minuter med bil.'
+              en: 'For public medical care that can wait, Frigiliana has a local health centre on Avenida Príncipe de Asturias 11. The Centro de Salud in Nerja is another option.',
+              de: 'Für ärztliche Hilfe ohne akuten Notfall gibt es in Frigiliana eine öffentliche Praxis in der Avenida Príncipe de Asturias 11. Eine weitere Anlaufstelle ist das Centro de Salud in Nerja.',
+              es: 'Para atención médica pública que pueda esperar, tenéis el consultorio de Frigiliana en la avenida Príncipe de Asturias, 11. Otra opción es el Centro de Salud de Nerja.',
+              nl: 'Voor openbare medische zorg zonder acute nood kunnen jullie terecht bij de openbare huisartsenpraktijk in Frigiliana, aan de Avenida Príncipe de Asturias 11. Een andere mogelijkheid is het Centro de Salud in Nerja.',
+              sv: 'När ni behöver vård som kan vänta finns en offentlig läkarmottagning i Frigiliana på Avenida Príncipe de Asturias 11. Centro de Salud i Nerja är ett annat alternativ.'
             },
             {
-              en: 'For appointments, call <strong>Salud Responde</strong>: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. The centre is listed as open Monday to Friday; services and hours can change, so call before travelling outside normal daytime hours or at a weekend.',
-              de: 'Für Termine ruft ihr <strong>Salud Responde</strong> an: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. Das Zentrum ist montags bis freitags geöffnet; Servicezeiten können sich ändern, ruft deshalb vor einem Weg außerhalb der üblichen Tageszeiten oder am Wochenende an.',
-              es: 'Para pedir cita, llamad a <strong>Salud Responde</strong>: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. El centro figura abierto de lunes a viernes; los servicios y horarios pueden cambiar, así que llamad antes de desplazaros fuera del horario diurno habitual o durante el fin de semana.',
-              nl: 'Voor afspraken bellen jullie <strong>Salud Responde</strong>: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. Het centrum staat van maandag tot en met vrijdag als geopend vermeld; diensten en openingstijden kunnen veranderen, dus bel vóór een bezoek buiten normale uren overdag of in het weekend.',
-              sv: 'För tidsbokning ringer ni <strong>Salud Responde</strong>: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. Vårdcentralen anges som öppen måndag till fredag; tjänster och öppettider kan ändras, så ring före ett besök utanför normala dagtider eller på helgen.'
+              en: 'Call Salud Responde on <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> for current opening times and the right service before setting off.',
+              de: 'Unter <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> erfahrt ihr bei Salud Responde vor dem Besuch die Sprechzeiten und die passende Anlaufstelle.',
+              es: 'Antes de desplazaros, llamad a Salud Responde al <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> para consultar el horario y qué centro os corresponde.',
+              nl: 'Bel vóór jullie vertrek Salud Responde op <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> voor de openingstijden en het juiste zorgadres.',
+              sv: 'Ring Salud Responde på <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> innan ni åker dit för att få aktuella öppettider och veta vart ni ska vända er.'
             }
           ]
         },
@@ -2747,11 +2746,11 @@ const nerjaGuestAdventure: GuestGuideEntry = {
               sv: '<strong>Vattenskoter — Upptäck kusten i snabbt tempo</strong>'
             },
             {
-              en: 'If you prefer something more dynamic, guided jet ski tours allow you to explore the same coastline in less time. For most guided tours no boating license is required — you simply follow an instructor in a small group.',
-              de: 'Wenn ihr es lieber dynamischer mögt, könnt ihr auf geführten Jetski-Touren dieselbe Küstenlinie in kürzerer Zeit erkunden. Für die meisten geführten Touren ist kein Bootsführerschein erforderlich – ihr fahrt einfach in einer kleinen Gruppe einem Guide hinterher.',
-              es: 'Si preferís algo más dinámico, las rutas guiadas en moto de agua os permiten explorar la misma costa en menos tiempo. Para la mayoría de las excursiones guiadas no se necesita titulación: simplemente seguís a un monitor en un grupo pequeño.',
-              nl: 'Als jullie de voorkeur geven aan iets meer dynamiek, bieden begeleide jetski-tours de kans om dezelfde kustlijn in kortere tijd te verkennen. Voor de meeste tours is geen vaarbewijs nodig — jullie volgen simpelweg de instructeur in een klein groepje.',
-              sv: 'Om ni föredrar något mer fartfyllt ger guidade turer på vattenskoter er möjligheten att utforska samma kustlinje på mycket kortare tid. För de flesta turer krävs inget förarbevis – ni följer helt enkelt efter en instruktör i en liten grupp.'
+              en: 'Jet skis are prohibited in the Maro–Cerro Gordo protected area. Before booking, ask the operator which routes are permitted and what you need to take part.',
+              de: 'Jetskis sind im Schutzgebiet Maro–Cerro Gordo verboten. Fragt den Anbieter vor der Buchung nach der erlaubten Route und den Teilnahmebedingungen.',
+              es: 'Las motos de agua están prohibidas en el Paraje Natural de Maro–Cerro Gordo. Antes de reservar, consultad con la empresa qué recorrido está permitido y cuáles son los requisitos.',
+              nl: 'Jetski’s zijn verboden in het beschermde natuurgebied Maro–Cerro Gordo. Vraag de aanbieder vóór het boeken welke route is toegestaan en wat de voorwaarden zijn.',
+              sv: 'Vattenskotrar är förbjudna i det skyddade området Maro–Cerro Gordo. Fråga arrangören före bokning vilken rutt som är tillåten och vilka villkor som gäller.'
             },
             {
               en: '<ul><li><strong>Typical options:</strong> 30 or 60 minutes</li><li><strong>Up to 2 persons per jet ski</strong></li><li><strong>Condition:</strong> tours depend on sea state and weather</li></ul>',
@@ -4698,7 +4697,7 @@ const nerjaPlayaAccommodation: GuestGuideEntry = {
             {
               en: 'When leaving, lock the door and follow the key-return instructions in the communication channel connected to your booking. Before heading out, please take your rubbish to the designated containers. Thank you very much for your help.',
               de: 'Schließt beim Verlassen die Tür ab und folgt den Hinweisen zur Schlüsselrückgabe im Kommunikationskanal eurer Buchung. Bitte bringt vor der Abreise den Müll zu den vorgesehenen Containern. Vielen Dank für eure Hilfe.',
-              es: 'Al salir, cerrad la puerta y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva. Antes de marcharos, llevad la basura a los contenedores indicados. Muchas gracias por vuestra ayuda.',
+              es: 'Al salir, cerrad la puerta con llave y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva. Antes de marcharos, llevad la basura a los contenedores indicados. Muchas gracias por vuestra ayuda.',
               nl: 'Sluit bij vertrek de deur af en volg de instructies voor het terugbrengen van de sleutels in het communicatiekanaal van jullie boeking. Breng voor vertrek het afval naar de daarvoor bestemde containers. Hartelijk dank voor jullie hulp.',
               sv: 'Lås dörren när ni lämnar boendet och följ instruktionerna för nyckelåterlämning i kommunikationskanalen för er bokning. Ta med soporna till de avsedda behållarna före avresan. Tack så mycket för hjälpen.'
             }

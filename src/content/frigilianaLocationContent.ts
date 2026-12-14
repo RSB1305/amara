@@ -612,7 +612,7 @@ export const frigilianaLocationCopy = {
     links: [
       {
         id: 'old-town',
-        label: text('The twelve ceramic panels of 1569', 'Die zwölf Keramiktafeln von 1569', 'Los doce paneles de cerámica de 1569', 'De twaalf keramische panelen van 1569', 'De tolv keramikplattorna från 1569'),
+        label: text('Twelve ceramic panels tell the story of 1569', 'Zwölf Keramiktafeln über die Ereignisse von 1569', 'Doce azulejos que cuentan lo ocurrido en 1569', 'Twaalf keramische panelen over de gebeurtenissen van 1569', 'Tolv keramiktavlor berättar om händelserna 1569'),
         text: text('A walk through the Barribarto, an unhurried hour, and you know what happened here in 1569.', 'Ein Rundgang durch das Barribarto, eine geruhsame Stunde, und ihr wisst, was hier 1569 geschah.', 'Un recorrido por el Barribarto, una hora sin prisa, y sabréis lo que pasó aquí en 1569.', 'Een rondje door het Barribarto, een rustig uur, en jullie weten wat hier in 1569 gebeurde.', 'En runda genom Barribarto, en lugn timme, och ni vet vad som hände här 1569.')
       },
       {

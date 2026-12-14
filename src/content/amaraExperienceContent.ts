@@ -306,11 +306,11 @@ const content = {
     "Från första hand",
   ),
   hostTitle: text(
-    "We live here, and every recommendation in the guide has been approved by Robert himself.",
-    "Wir wohnen hier, und jede Empfehlung im Guide hat Robert selbst freigegeben.",
-    "Vivimos aquí, y cada recomendación de la guía la ha aprobado el propio Robert.",
-    "We wonen hier, en elke aanbeveling in de gids heeft Robert zelf goedgekeurd.",
-    "Vi bor här, och varje rekommendation i guiden har Robert själv godkänt.",
+    "What we’ve found on our stays in Andalusia",
+    "Was wir in Andalusien selbst erleben",
+    "Lo que hemos descubierto en nuestras estancias en Andalucía",
+    "Wat we tijdens onze verblijven in Andalusië ontdekken",
+    "Det vi själva har upptäckt i Andalusien",
   ),
   hostParagraphs: {
     en: [
@@ -385,7 +385,7 @@ const content = {
   accessInstructions: text(
     "Use your guide before and during your stay. Enter the first name on your reservation and your arrival date.",
     "Für den Zugang gebt einfach den Vornamen aus eurer Reservierung und euer Anreisedatum ein.",
-    "Usad vuestra guía antes y durante la estancia. Introducid el nombre de la reserva y vuestra fecha de llegada.",
+    "Podéis usar la guía antes y durante vuestra estancia. Introducid el nombre de pila que figura en la reserva y vuestra fecha de llegada.",
     "Gebruik jullie gids vóór en tijdens het verblijf. Vul de voornaam op de reservering en jullie aankomstdatum in.",
     "Använd er guide före och under vistelsen. Ange förnamnet i bokningen och ert ankomstdatum.",
   ),
@@ -406,7 +406,7 @@ const content = {
   firstNameLabel: text(
     "First name on reservation",
     "Vorname in der Reservierung",
-    "Nombre de la reserva",
+    "Nombre de pila que figura en la reserva",
     "Voornaam op de reservering",
     "Förnamn i bokningen",
   ),

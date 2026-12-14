@@ -1,5 +1,6 @@
 import type { LocalizedText } from '../types/content';
 import type { AmaraAuthoringSeo } from '../types/seo';
+import { tarifaGarageAccessOnArrival } from './tarifaArrivalGuideContent';
 
 /** One authored string in the five AMARA locales, in EN, DE, ES, NL, SV order. */
 const l = (en: string, de: string, es: string, nl: string, sv: string): LocalizedText => ({ en, de, es, nl, sv });
@@ -140,7 +141,7 @@ export const gettingToTarifaContent = {
     {
       id: "by-car",
       eyebrow: l("By car", "Mit dem Auto", "En coche", "Met de auto", "Med bil"),
-      title: l("The N-340, then straight into the garage", "Die N-340 — und dann direkt in die Garage", "La N-340 y directos al garaje", "De N-340 en dan zo de garage in", "N-340 och sedan rakt in i garaget"),
+      title: l('Arrival via the N-340 and access to the garage', 'Anreise über die N-340 und Zugang zur Tiefgarage', 'Llegada por la N-340 y acceso al garaje', 'Aankomst via de N-340 en toegang tot de garage', 'Ankomst via N-340 och tillgång till garaget'),
       paragraphs: [
         l(
           "From Málaga the route runs along the western Costa del Sol and through Algeciras; from Cádiz you come down the Atlantic coastal corridor. Traffic can change the last stretch of either. From Málaga you have a choice: the AP-7 is the fast toll motorway, the A-7/N-340 along the coast the free alternative.",
@@ -156,13 +157,7 @@ export const gettingToTarifaContent = {
           "Voer Mar Adriático 29 in vóór je de stad binnenrijdt, niet alleen \"Tarifa\". Dat telt vooral met bagage of na zonsondergang.",
           "Ange Mar Adriático 29 innan ni kör in i orten, inte bara \"Tarifa\". Det spelar mest roll med bagage eller efter mörkrets inbrott."
         ),
-        l(
-          "The reserved underground space means you drive in and stop looking — which matters most in July and August. You get the exact garage entrance with your arrival information.",
-          "Der reservierte Tiefgaragenplatz bedeutet: hineinfahren und aufhören zu suchen — das zählt vor allem im Juli und August. Die genaue Garagenzufahrt bekommt ihr mit euren Ankunftsinformationen.",
-          "La plaza reservada significa entrar y dejar de buscar, algo que importa sobre todo en julio y agosto. La entrada exacta al garaje os llega con la información de llegada.",
-          "De gereserveerde garageplaats betekent: naar binnen rijden en stoppen met zoeken — dat telt vooral in juli en augustus. De precieze garage-ingang krijgen jullie bij de aankomstinformatie.",
-          "Den reserverade garageplatsen betyder att ni kör in och slutar leta — vilket betyder mest i juli och augusti. Den exakta garageinfarten får ni med er ankomstinformation."
-        ),
+        tarifaGarageAccessOnArrival,
         l(
           "Driving an electric car? Plan your charging ahead; the map shows the nearest public charging points around Tarifa.",
           "Ihr kommt mit einem Elektroauto? Plant das Laden im Voraus; die Karte zeigt die nächsten öffentlichen Ladepunkte rund um Tarifa.",

@@ -431,11 +431,11 @@ export const frigilianaIngenioCopy = {
     ),
     paragraphs: [
       l(
-        'If you see two slim silhouettes on the ridge of El Ingenio, look twice: they are wild Iberian ibex (cabra montés), not goats. They come down from the Sierras de Tejeda, Almijara y Alhama, the natural park at the edge of the village, where the once-threatened herd has recovered to around 1,500 animals on the Málaga side.',
-        'Wenn ihr zwei schlanke Silhouetten auf dem First von El Ingenio seht, schaut zweimal hin: Das sind wilde Iberiensteinböcke (cabra montés), keine Ziegen. Sie kommen aus den Sierras de Tejeda, Almijara y Alhama herab, dem Naturpark am Ortsrand, wo sich der einst bedrohte Bestand auf rund 1.500 Tiere auf der Málaga-Seite erholt hat.',
+        'With luck you might spot Iberian ibex on the roof of El Ingenio. These wild goats, known as cabra montés in Spanish, live in the nearby Sierras de Tejeda, Almijara y Alhama natural park.',
+        'Mit etwas Glück seht ihr auf dem Dach von El Ingenio Iberiensteinböcke. Diese Wildziegenart heißt auf Spanisch cabra montés und lebt im benachbarten Naturpark Sierras de Tejeda, Almijara y Alhama.',
         'Si veis dos siluetas esbeltas en la cumbrera de El Ingenio, mirad dos veces: son cabras monteses salvajes, no cabras domésticas. Bajan de las Sierras de Tejeda, Almijara y Alhama, el parque natural al borde del pueblo, donde la población, antes amenazada, se ha recuperado hasta unas 1.500 cabezas en la vertiente malagueña.',
-        'Zie je twee slanke silhouetten op de nok van El Ingenio, kijk dan twee keer: het zijn wilde Iberische steenbokken (cabra montés), geen geiten. Ze komen omlaag uit de Sierras de Tejeda, Almijara y Alhama, het natuurpark aan de rand van het dorp, waar de ooit bedreigde populatie is hersteld tot zo’n 1.500 dieren aan de Málaga-kant.',
-        'Ser ni två smala silhuetter på nocken av El Ingenio, titta en gång till: det är vilda iberiska stenbockar (cabra montés), inte getter. De kommer ner från Sierras de Tejeda, Almijara y Alhama, naturparken i byns utkant, där den en gång hotade stammen har återhämtat sig till omkring 1 500 djur på Málaga-sidan.'
+        'Met wat geluk zien jullie Iberische steenbokken op het dak van El Ingenio. Deze wilde geitensoort heet in het Spaans cabra montés en leeft in het nabijgelegen natuurpark Sierras de Tejeda, Almijara y Alhama.',
+        'Med lite tur får ni syn på iberiska stenbockar på taket till El Ingenio. Den vilda getarten kallas cabra montés på spanska och lever i den närliggande naturparken Sierras de Tejeda, Almijara y Alhama.'
       ),
       l(
         'They wander the lanes and rooftops as they please, so a sighting is a gift rather than something we can promise. If it happens, you will have caught the sierra and the village in the same frame.',

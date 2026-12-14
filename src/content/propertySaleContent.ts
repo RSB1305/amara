@@ -127,35 +127,35 @@ export const propertySaleSeo: AmaraAuthoringSeo = {
     en: {
       title: 'Historic Boutique Property for Sale in Frigiliana | AMARA',
       description:
-        'Casa AMARA: a complete historic property in Frigiliana, carefully restored and renovated in 2020–2022, with three terraces, direct car access, open views and a high-quality present-day finish.',
+        'Historic house in Frigiliana’s old town with three terraces and open views. Restored in 2020–2022 and currently run as boutique accommodation.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     de: {
       title: 'Historische Immobilie in Frigiliana zu verkaufen | AMARA',
       description:
-        'Casa AMARA: vollständige historische Immobilie in Frigiliana, 2020–2022 aufwendig restauriert und renoviert, mit drei Terrassen, direkter Autozufahrt, freiem Blick und hochwertiger heutiger Ausstattung.',
+        'Historisches Haus in Frigilianas Altstadt mit drei Terrassen und weitem Ausblick. 2020–2022 restauriert und heute als Boutique-Unterkunft genutzt.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     es: {
       title: 'Propiedad boutique histórica en venta en Frigiliana | AMARA',
       description:
-        'Casa AMARA: propiedad histórica completa en Frigiliana, restaurada y renovada con cuidado entre 2020 y 2022, con tres terrazas, acceso directo en coche, vistas abiertas y un acabado actual de alta calidad.',
+        'Casa histórica en Frigiliana, restaurada entre 2020 y 2022, con tres terrazas y vistas despejadas. Actualmente funciona como alojamiento boutique.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     nl: {
       title: 'Historisch boutiquepand te koop in Frigiliana | AMARA',
       description:
-        'Casa AMARA: compleet historisch pand in Frigiliana, in 2020–2022 zorgvuldig gerestaureerd en gerenoveerd, met drie terrassen, directe auto-toegang, vrij uitzicht en een hoogwaardige actuele afwerking.',
+        'Historisch huis in Frigiliana met drie terrassen en vrij uitzicht. Gerestaureerd in 2020–2022 en in gebruik als kleinschalige gastenaccommodatie.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     sv: {
       title: 'Historisk boutiquefastighet till salu i Frigiliana | AMARA',
       description:
-        'Casa AMARA: komplett historisk fastighet i Frigiliana, varsamt restaurerad och renoverad 2020–2022, med tre terrasser, direkt bilaccess, fri utsikt och en högklassig nutida standard.',
+        'Historiskt hus i Frigiliana med tre terrasser och fri utsikt. Restaurerat 2020–2022 och i dag i bruk som boutiqueboende.',
       robots: 'index, follow',
       canonical: 'auto'
     }
@@ -170,7 +170,7 @@ export const propertySaleContent = {
   hero: {
     kicker: l("Private Sale · Frigiliana Old Town", "Privatverkauf · Altstadt von Frigiliana", "Venta privada · Casco histórico de Frigiliana", "Particuliere verkoop · Historisch centrum van Frigiliana", "Privat försäljning · Frigilianas historiska stadskärna"),
     title: l("Historic Boutique Property for Sale in Frigiliana", "Historische Boutique-Immobilie in Frigiliana zu verkaufen", "Propiedad boutique histórica en venta en Frigiliana", "Historisch boutiquepand te koop in Frigiliana", "Historisk fastighet i boutiquestil till salu i Frigiliana"),
-    lead: l("A historic house in Frigiliana’s old town, carefully restored and renovated in 2020–2022, with a high-quality present-day finish, three terraces, direct car access and open views — today run as a boutique accommodation.", "Ein historisches Haus in der Altstadt von Frigiliana, in den Jahren 2020 bis 2022 aufwendig restauriert und renoviert, mit hochwertiger heutiger Ausstattung, drei Terrassen, direkter Autozufahrt und freiem Blick – heute als Boutique-Unterkunft betrieben.", "Una casa histórica en el casco antiguo de Frigiliana, restaurada y renovada con esmero entre 2020 y 2022, con un acabado actual de alta calidad, tres terrazas, acceso directo en coche y vistas abiertas; hoy en funcionamiento como alojamiento boutique.", "Een historisch huis in het oude centrum van Frigiliana, in 2020–2022 zorgvuldig gerestaureerd en gerenoveerd, met een hoogwaardige actuele afwerking, drie terrassen, directe auto-toegang en vrij uitzicht — vandaag in bedrijf als boutique-accommodatie.", "Ett historiskt hus i Frigilianas gamla stad, varsamt restaurerat och renoverat 2020–2022, med en högklassig nutida standard, tre terrasser, direkt bilaccess och fri utsikt – i dag i drift som ett boutiqueboende."),
+    lead: l("Casa AMARA is a historic house in Frigiliana’s old town. Restored and renovated between 2020 and 2022, it has three terraces and open views. It currently operates as boutique accommodation.", "Casa AMARA liegt in der Altstadt von Frigiliana. Das historische Haus wurde von 2020 bis 2022 restauriert und renoviert. Es hat drei Terrassen und freien Ausblick und wird heute als Boutique-Unterkunft betrieben.", "Casa AMARA es una casa histórica del casco antiguo de Frigiliana. Se restauró y renovó entre 2020 y 2022. Tiene tres terrazas, vistas despejadas y actualmente funciona como alojamiento boutique.", "Casa AMARA is een historisch huis in het oude centrum van Frigiliana. Het is in 2020–2022 gerestaureerd en gerenoveerd. Het huis heeft drie terrassen en vrij uitzicht en is nu in gebruik als kleinschalige gastenaccommodatie.", "Casa AMARA är ett historiskt hus i Frigilianas gamla stadskärna. Huset restaurerades och renoverades 2020–2022. Här finns tre terrasser och fri utsikt. Huset används i dag som boutiqueboende."),
     saleScope: l("Casa AMARA is offered **only as one complete freehold property**. The apartments and room are not available for individual purchase.", "Casa AMARA wird **ausschließlich als eine vollständige Immobilie in Alleineigentum** angeboten. Die Apartments und das Zimmer stehen nicht einzeln zum Verkauf.", "Casa AMARA se ofrece **únicamente como una propiedad completa en pleno dominio**. Los apartamentos y la habitación no se venden por separado.", "Casa AMARA wordt **uitsluitend als één complete onroerende zaak in volle eigendom** aangeboden. De appartementen en de kamer zijn niet afzonderlijk te koop.", "Casa AMARA erbjuds **endast som en komplett friköpt fastighet**. Lägenheterna och rummet säljs inte separat."),
     price: l("Price on request.", "Preis auf Anfrage.", "Precio a consultar.", "Prijs op aanvraag.", "Pris på begäran."),
     imageAlt: l("Terrace at Casa AMARA overlooking the countryside and the Mediterranean landscape near Frigiliana", "Terrasse der Casa AMARA mit Blick über die Landschaft und auf die mediterrane Umgebung bei Frigiliana", "Terraza de Casa AMARA con vistas al campo y al paisaje mediterráneo próximo a Frigiliana", "Terras van Casa AMARA met uitzicht over het landschap en de mediterrane omgeving bij Frigiliana", "Terrass på Casa AMARA med utsikt över landskapet och medelhavsmiljön nära Frigiliana")
@@ -202,7 +202,7 @@ export const propertySaleContent = {
       },
       {
         label: l("Access", "Zufahrt", "Acceso", "Bereikbaarheid", "Tillgänglighet"),
-        value: l("Direct car access within the historic old town", "Direkte Autozufahrt innerhalb der historischen Altstadt", "Acceso directo en coche dentro del casco histórico", "Direct bereikbaar met de auto in het historische centrum", "Direkt tillgänglig med bil i den historiska stadskärnan")
+        value: l("Vehicle access subject to old-town traffic rules", "Zufahrt nach den geltenden Altstadtregeln", "Acceso en coche sujeto a las normas del casco antiguo", "Toegang met de auto volgens de verkeersregels voor het oude centrum", "Biltrafik enligt reglerna för gamla stadskärnan")
       },
       {
         label: l("Views", "Ausblick", "Vistas", "Uitzicht", "Utsikt"),
@@ -234,7 +234,7 @@ export const propertySaleContent = {
     kicker: l("Setting and outdoor space", "Lage und Außenbereiche", "Entorno y exteriores", "Ligging en buitenruimte", "Läge och utomhusytor"),
     title: l("Setting, views and outdoor space", "Lage, Aussicht und Außenbereiche", "Entorno, vistas y exteriores", "Ligging, uitzicht en buitenruimte", "Läge, utsikt och utomhusytor"),
     paragraphs: [
-      l("Casa AMARA sits in a quiet spot within Frigiliana’s historic old town, with direct car access — a combination of historic setting, easy access, generous outdoor space and open views that gives the property its character.", "Casa AMARA liegt ruhig in der historischen Altstadt von Frigiliana und ist zugleich direkt mit dem Auto erreichbar – eine Verbindung aus historischem Umfeld, bequemem Zugang, großzügigen Außenflächen und freiem Ausblick, die den Charakter der Immobilie prägt.", "Casa AMARA se ubica en un punto tranquilo del casco histórico de Frigiliana, con acceso directo en coche: una combinación de entorno histórico, acceso cómodo, amplios espacios exteriores y vistas abiertas que define el carácter de la propiedad.", "Casa AMARA ligt rustig in het historische centrum van Frigiliana en is tegelijk direct met de auto bereikbaar — een combinatie van historische omgeving, gemakkelijke toegang, royale buitenruimte en vrij uitzicht die het karakter van het pand bepaalt.", "Casa AMARA ligger lugnt i Frigilianas historiska stadskärna och är samtidigt direkt tillgänglig med bil – en kombination av historisk miljö, bekväm access, generösa utomhusytor och fri utsikt som ger fastigheten dess karaktär."),
+      l("Casa AMARA sits in a quiet part of Frigiliana’s old town. Its three terraces have open views.", "Casa AMARA liegt in einer ruhigen Ecke der Altstadt von Frigiliana. Die drei Terrassen bieten freien Ausblick.", "Casa AMARA está en un rincón tranquilo del casco antiguo de Frigiliana. Sus tres terrazas tienen vistas despejadas.", "Casa AMARA ligt op een rustige plek in het oude centrum van Frigiliana. Vanaf de drie terrassen is er vrij uitzicht.", "Casa AMARA ligger i en lugn del av Frigilianas gamla stadskärna. De tre terrasserna har fri utsikt."),
       l("Approximately 170 m² of interior space and roughly 130 m² of terraces and outdoor areas make up around 300 m² of combined indoor and outdoor space. The three usable terraces support outdoor living and an outdoor kitchen, with open countryside views and a lateral view towards the sea.", "Rund 170 m² Innenfläche und etwa 130 m² Terrassen und Außenflächen ergeben zusammen rund 300 m² kombinierte Innen- und Außenflächen. Die drei nutzbaren Terrassen ermöglichen das Leben im Freien und eine Außenküche – mit freiem Landschaftsblick und seitlichem Blick zum Meer.", "Aproximadamente 170 m² de superficie interior y unos 130 m² de terrazas y zonas exteriores conforman en total unos 300 m² de espacio interior y exterior combinado. Las tres terrazas utilizables permiten la vida al aire libre y una cocina exterior, con vistas abiertas al campo y una vista lateral hacia el mar.", "Circa 170 m² binnenruimte en ongeveer 130 m² aan terrassen en buitenruimte vormen samen zo’n 300 m² gecombineerde binnen- en buitenruimte. De drie bruikbare terrassen bieden ruimte voor buitenleven en een buitenkeuken, met vrij uitzicht over het landschap en zijdelings zicht op zee.", "Cirka 170 m² invändig yta och omkring 130 m² terrasser och utomhusytor utgör tillsammans runt 300 m² kombinerad inne- och uteyta. De tre användbara terrasserna ger plats för utomhusliv och ett utomhuskök, med fri utsikt över landskapet och havsutsikt åt sidan.")
     ],
     imageAlt: l("Outdoor kitchen and terrace at Casa AMARA with open countryside views near Frigiliana", "Außenküche und Terrasse der Casa AMARA mit freiem Landschaftsblick bei Frigiliana", "Cocina exterior y terraza de Casa AMARA con vistas abiertas al campo cerca de Frigiliana", "Buitenkeuken en terras van Casa AMARA met vrij uitzicht over het landschap bij Frigiliana", "Utomhuskök och terrass på Casa AMARA med fri utsikt över landskapet nära Frigiliana"),
@@ -245,7 +245,7 @@ export const propertySaleContent = {
       },
       {
         title: l("Practical access", "Praktische Zufahrt", "Acceso práctico", "Praktische toegang", "Praktisk tillgänglighet"),
-        copy: l("The property can be reached directly by car.", "Die Immobilie ist direkt mit dem Auto erreichbar.", "La propiedad es accesible directamente en coche.", "Het pand is rechtstreeks met de auto bereikbaar.", "Fastigheten kan nås direkt med bil.")
+        copy: l("The road reaches the house. Vehicle access is subject to the old-town traffic rules.", "Eine Straße führt bis zum Haus. Für die Zufahrt gelten die Verkehrsregeln der Altstadt.", "La calle llega hasta la casa. El acceso en coche está sujeto a las normas de circulación del casco antiguo.", "De straat loopt tot aan het huis. Voor toegang met de auto gelden de verkeersregels van het oude centrum.", "Gatan går fram till huset. För biltrafik gäller reglerna i den gamla stadskärnan.")
       },
       {
         title: l("Outdoor living", "Leben im Freien", "Vida al aire libre", "Buitenleven", "Utomhusliv"),

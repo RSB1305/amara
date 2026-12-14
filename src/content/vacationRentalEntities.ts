@@ -311,7 +311,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       lift: 'none',
       routeToVillageCore: 'step-free',
       parkingToUnit: 'not-provided',
-      vehicleAccessHours: { until: '11:00', from: '17:00' }
     },
     accessNote: {
       en: 'One step at the main entrance. After that, all rooms are on one level — the only one of the four Casa AMARA stays with no further steps.',
@@ -453,7 +452,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       lift: 'none',
       routeToVillageCore: 'step-free',
       parkingToUnit: 'not-provided',
-      vehicleAccessHours: { until: '11:00', from: '17:00' }
     },
     accessNote: {
       en: 'One step at the main entrance, then a few down inside the apartment.',
@@ -602,7 +600,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       lift: 'none',
       routeToVillageCore: 'step-free',
       parkingToUnit: 'not-provided',
-      vehicleAccessHours: { until: '11:00', from: '17:00' }
     },
     accessNote: {
       en: 'One step at the main entrance, six more up to the apartment.',
@@ -750,7 +747,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       lift: 'none',
       routeToVillageCore: 'step-free',
       parkingToUnit: 'not-provided',
-      vehicleAccessHours: { until: '11:00', from: '17:00' }
     },
     accessNote: {
       en: 'One step at the main entrance, six up to the apartment, a few more inside.',
@@ -1108,11 +1104,11 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       sv: 'Direkt utsikt över Atlanten'
     },
     poolSeasonNote: {
-      en: 'Mid-May to mid-September, weather permitting',
-      de: 'Mitte Mai bis Mitte September, je nach Wetter',
-      es: 'De mediados de mayo a mediados de septiembre, según el tiempo',
-      nl: 'Half mei tot half september, afhankelijk van het weer',
-      sv: 'Mitten av maj till mitten av september, beroende på väder'
+      en: 'Open during the authorised season. Ask us about your dates.',
+      de: 'Während der freigegebenen Saison geöffnet. Fragt uns nach eurem Reisezeitraum.',
+      es: 'Abierta durante la temporada autorizada. Consultadnos las fechas de vuestra estancia.',
+      nl: 'Open tijdens het toegestane seizoen. Vraag ons naar de data van je verblijf.',
+      sv: 'Öppen under den godkända säsongen. Fråga oss vad som gäller för era resedatum.'
     },
     images: routeImageSources('la-amara-family-and-surf', 'gallery'),
     imageAlt: routeImageAltText('la-amara-family-and-surf', 'card'),

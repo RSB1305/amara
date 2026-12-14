@@ -1,17 +1,15 @@
 import type { LinkToken } from '../lib/linkResolver';
-import type { LocalizedText, LocalizedTextList } from '../types/content';
+import type { LocalizedText } from '../types/content';
 import type { AmaraAuthoringSeo } from '../types/seo';
 import { routeOgImage } from '../lib/images/routeImages';
 
 const l = (en: string, de: string, es: string, nl: string, sv: string): LocalizedText => ({ en, de, es, nl, sv });
-const ll = (en: string[], de: string[], es: string[], nl: string[], sv: string[]): LocalizedTextList => ({ en, de, es, nl, sv });
 
 /**
  * Rescue and emergency page of the Tarifa kitesurf cluster. It carries what
  * the wind page used to hold as its last chapter (operator decision of
  * 11 September 2026): the two private rescue-boat providers with their own
- * terms, Mark's word on them, and the state sea rescue with its numbers —
- * kept visibly apart, because a voucher is not the emergency service. The
+ * terms and the emergency contacts of the state sea rescue. The
  * page is linked from the wind page and the site map, not from the cluster
  * band or the global navigation.
  */
@@ -30,8 +28,6 @@ export interface TarifaKitesurfRescueContent {
     title: LocalizedText;
     subtitle: LocalizedText;
     items: Array<{ id: string; name: string; text: LocalizedText; href: string; label: LocalizedText }>;
-    mark: { name: string; role: LocalizedText };
-    quote: { id: string; lead: LocalizedText; paragraphs: LocalizedTextList };
     context: LocalizedText;
     planB: LocalizedText;
   };
@@ -57,11 +53,11 @@ const title = l(
 );
 
 const description = l(
-  'The two private rescue boats at Los Lances Norte and Valdevaqueros, what their vouchers cover, and the state sea rescue: 112, Salvamento Marítimo 900 202 202, VHF channel 16. From AMARA, with Mark of Tarifa Surf Club.',
-  'Die zwei privaten Rescue-Boote an Los Lances Norte und Valdevaqueros, was ihre Voucher decken, und die staatliche Seenotrettung: 112, Salvamento Marítimo 900 202 202, Seefunk Kanal 16. Von AMARA, mit Mark vom Tarifa Surf Club.',
-  'Las dos lanchas de rescate privadas en Los Lances Norte y Valdevaqueros, qué cubren sus bonos, y el salvamento marítimo estatal: 112, Salvamento Marítimo 900 202 202, canal 16 de VHF. De AMARA, con Mark del Tarifa Surf Club.',
-  'De twee private reddingsboten bij Los Lances Norte en Valdevaqueros, wat hun vouchers dekken, en de staatsredding op zee: 112, Salvamento Marítimo 900 202 202, marifoonkanaal 16. Van AMARA, met Mark van Tarifa Surf Club.',
-  'De två privata räddningsbåtarna vid Los Lances Norte och Valdevaqueros, vad deras vouchrar täcker, och den statliga sjöräddningen: 112, Salvamento Marítimo 900 202 202, VHF-kanal 16. Från AMARA, med Mark från Tarifa Surf Club.'
+  'The two private rescue boats at Los Lances Norte and Valdevaqueros, what their vouchers cover, and the state sea rescue: 112, Salvamento Marítimo 900 202 202, VHF channel 16.',
+  'Die zwei privaten Rescue-Boote an Los Lances Norte und Valdevaqueros, was ihre Voucher decken, und die staatliche Seenotrettung: 112, Salvamento Marítimo 900 202 202, Seefunk Kanal 16.',
+  'Las dos lanchas de rescate privadas en Los Lances Norte y Valdevaqueros, qué cubren sus bonos, y el salvamento marítimo estatal: 112, Salvamento Marítimo 900 202 202, canal 16 de VHF.',
+  'De twee private reddingsboten bij Los Lances Norte en Valdevaqueros, wat hun vouchers dekken, en de staatsredding op zee: 112, Salvamento Marítimo 900 202 202, marifoonkanaal 16.',
+  'De två privata räddningsbåtarna vid Los Lances Norte och Valdevaqueros, vad deras vouchrar täcker, och den statliga sjöräddningen: 112, Salvamento Marítimo 900 202 202, VHF-kanal 16.'
 );
 
 export const tarifaKitesurfRescueSeo: AmaraAuthoringSeo = {
@@ -91,7 +87,7 @@ export const tarifaKitesurfRescueContent: TarifaKitesurfRescueContent = {
     eyebrow: l('Kitesurfing in Tarifa', 'Kitesurfen in Tarifa', 'Kitesurf en Tarifa', 'Kitesurfen in Tarifa', 'Kitesurfing i Tarifa'),
     title: l('In an emergency', 'Im Ernstfall', 'En caso de emergencia', 'In noodgevallen', 'I ett nödläge'),
     subtitle: l('Private rescue boats and the state sea rescue are two different things', 'Private Rescue-Boote und die Seenotrettung sind zwei verschiedene Dinge', 'Las lanchas de rescate privadas y el salvamento marítimo son dos cosas distintas', 'Private reddingsboten en de staatsredding op zee zijn twee verschillende dingen', 'Privata räddningsbåtar och den statliga sjöräddningen är två olika saker'),
-    lead: l('Two companies run boats at Los Lances Norte and Valdevaqueros, against a voucher; each provider sets its own zones, hours and terms. The state sea rescue is separate from that: **112, Salvamento Marítimo 900 202 202, VHF channel 16**. In an emergency it picks up you; the kite stays in the water. Here is what the two providers promise, what Mark says about them, and whom you call when something really happens.', 'Zwei Firmen fahren mit Booten an Los Lances Norte und Valdevaqueros, gegen Voucher; Zonen, Zeiten und Bedingungen legt jeder Anbieter selbst fest. Die staatliche Seenotrettung ist davon unabhängig: **112, Salvamento Marítimo 900 202 202, Seefunk Kanal 16**. Sie holt im Ernstfall euch, der Kite bleibt im Wasser. Hier steht, was die zwei Anbieter zusagen, was Mark dazu sagt, und wen ihr ruft, wenn wirklich etwas passiert.', 'Dos empresas sacan lanchas en Los Lances Norte y Valdevaqueros, con bono; cada proveedor fija sus propias zonas, horarios y condiciones. El salvamento marítimo estatal es independiente de eso: **112, Salvamento Marítimo 900 202 202, canal 16 de VHF**. En una emergencia os recoge a vosotros; la cometa se queda en el agua. Aquí está lo que prometen los dos proveedores, lo que dice Mark de ellos y a quién llamáis cuando pasa algo de verdad.', 'Twee bedrijven varen met boten bij Los Lances Norte en Valdevaqueros, op voucher; elke aanbieder bepaalt zelf zones, tijden en voorwaarden. De staatsredding op zee staat daar los van: **112, Salvamento Marítimo 900 202 202, marifoonkanaal 16**. In een noodgeval haalt die jullie op; het materiaal blijft in het water. Hier staat wat de twee aanbieders toezeggen, wat Mark erover zegt en wie jullie bellen als er echt iets gebeurt.', 'Två företag kör båtar vid Los Lances Norte och Valdevaqueros, mot voucher; zoner, tider och villkor sätter varje aktör själv. Den statliga sjöräddningen är oberoende av det: **112, Salvamento Marítimo 900 202 202, VHF-kanal 16**. I ett nödläge hämtar den er; kiten blir kvar i vattnet. Här står vad de två aktörerna lovar, vad Mark säger om dem, och vem ni ringer när något verkligen händer.'),
+    lead: l('When anyone is in danger, call **112**. At sea you can also reach Salvamento Marítimo on **900 202 202** or **VHF channel 16**. Their priority is people in distress. Two private operators offer a voucher service around Los Lances Norte and Valdevaqueros.', 'Wenn Menschen in Gefahr sind, ruft **112**. Auf See erreicht ihr Salvamento Marítimo auch unter **900 202 202** oder per **Seefunk auf Kanal 16**. Für die Seenotrettung haben Menschen in Not Vorrang. Rund um Los Lances Norte und Valdevaqueros gibt es zwei private Anbieter mit Voucher.', 'Si hay personas en peligro, llamad al **112**. En el mar también podéis contactar con Salvamento Marítimo en el **900 202 202** o por el **canal 16 de VHF**. Su prioridad son las personas en peligro. En Los Lances Norte y Valdevaqueros operan dos empresas privadas que ofrecen bonos.', 'Bel **112** als er iemand in gevaar is. Op zee bereik je Salvamento Marítimo ook via **900 202 202** of op **marifoonkanaal 16**. De reddingsdienst helpt eerst mensen in nood. Rond Los Lances Norte en Valdevaqueros werken twee particuliere aanbieders met vouchers.', 'Ring **112** om någon är i fara. Till sjöss kan ni också nå Salvamento Marítimo på **900 202 202** eller **VHF-kanal 16**. Sjöräddningen prioriterar människor i nöd. Runt Los Lances Norte och Valdevaqueros finns två privata aktörer som säljer räddningskort.'),
     updated: l('As of October 2026', 'Stand Oktober 2026', 'Actualizado en octubre de 2026', 'Stand oktober 2026', 'Uppdaterad oktober 2026'),
     note: l('We live and kite here ourselves.', 'Wir wohnen und kiten hier selbst.', 'Vivimos y hacemos kite aquí.', 'We wonen en kiten hier zelf.', 'Vi bor och kitar här själva.')
   },
@@ -110,24 +106,12 @@ export const tarifaKitesurfRescueContent: TarifaKitesurfRescueContent = {
       {
         id: 'sea-rescue',
         name: 'Sea Rescue',
-        text: l('The operator describes its service as year-round, with stations at Los Lances Norte and Valdevaqueros and a stated zone of **up to one kilometre from the beach**. For June to September it names 11:00 to 20:00. The provider runs its own radio channel for its system. As of 3 September 2026.', 'Sea Rescue beschreibt seinen Dienst als ganzjährig, mit Stationen an Los Lances Norte und Valdevaqueros und einer Zone **bis einen Kilometer vom Strand**; von Juni bis September nennt er 11 bis 20 Uhr. Der Anbieter hat einen eigenen Funkkanal für sein System. Stand: 3. September 2026.', 'El operador describe su servicio como de todo el año, con puestos en Los Lances Norte y Valdevaqueros y una zona declarada de **hasta un kilómetro desde la playa**. De junio a septiembre indica de 11:00 a 20:00. El proveedor opera un canal de radio propio para su sistema. Fecha: 3 de septiembre de 2026.', 'De aanbieder beschrijft zijn dienst als het hele jaar door, met posten bij Los Lances Norte en Valdevaqueros en een opgegeven zone **tot een kilometer van het strand**. Voor juni tot september noemt hij 11:00 tot 20:00 uur. De aanbieder gebruikt een eigen radiokanaal voor zijn systeem. Stand: 3 september 2026.', 'Operatören beskriver sin tjänst som åretrunt, med stationer vid Los Lances Norte och Valdevaqueros och en angiven zon på **upp till en kilometer från stranden**. För juni till september anger den 11:00 till 20:00. Leverantören har en egen radiokanal för sitt system. Läge: 3 september 2026.'),
+        text: l('The operator describes its service as year-round, with stations at Los Lances Norte and Valdevaqueros and a stated zone of **up to one kilometre from the beach**. For June to September it gives 11:00 to 20:00 as the hours it is stationed on the beach. Confirm availability outside these hours with the operator. The provider runs its own radio channel for its system. As of 3 September 2026.', 'Sea Rescue beschreibt seinen Dienst als ganzjährig, mit Stationen an Los Lances Norte und Valdevaqueros und einer Zone **bis einen Kilometer vom Strand**; von Juni bis September nennt er 11 bis 20 Uhr als Präsenzzeit am Strand. Klärt Einsätze außerhalb dieser Zeiten mit dem Anbieter. Der Anbieter hat einen eigenen Funkkanal für sein System. Stand: 3. September 2026.', 'El operador describe su servicio como de todo el año, con puestos en Los Lances Norte y Valdevaqueros y una zona declarada de **hasta un kilómetro desde la playa**. De junio a septiembre indica presencia en la playa de 11:00 a 20:00. Consultad con el proveedor la disponibilidad fuera de ese horario. El proveedor opera un canal de radio propio para su sistema. Fecha: 3 de septiembre de 2026.', 'De aanbieder beschrijft zijn dienst als het hele jaar door, met posten bij Los Lances Norte en Valdevaqueros en een opgegeven zone **tot een kilometer van het strand**. Van juni tot en met september noemt de aanbieder 11.00 tot 20.00 uur als tijden waarop hij op het strand aanwezig is. Vraag naar de beschikbaarheid buiten deze tijden. De aanbieder gebruikt een eigen radiokanaal voor zijn systeem. Stand: 3 september 2026.', 'Operatören beskriver sin tjänst som åretrunt, med stationer vid Los Lances Norte och Valdevaqueros och en angiven zon på **upp till en kilometer från stranden**. Från juni till september uppger den att den finns på stranden mellan klockan 11 och 20. Fråga aktören om beredskapen utanför de tiderna. Leverantören har en egen radiokanal för sitt system. Läge: 3 september 2026.'),
         href: 'https://es.searescue.es/',
         label: l('Check Sea Rescue details', 'Details bei Sea Rescue', 'Consultar los detalles de Sea Rescue', 'Bekijk de details van Sea Rescue', 'Kontrollera Sea Rescue-information')
       }
     ],
-    mark: { name: 'Mark', role: l('Tarifa Surf Club', 'Tarifa Surf Club', 'Tarifa Surf Club', 'Tarifa Surf Club', 'Tarifa Surf Club') },
-    quote: {
-      id: 'rescue',
-      lead: l('What Mark says about it, and you will not find this on any website:', 'Was Mark dazu sagt, und das steht so auf keiner Website:', 'Lo que dice Mark al respecto, y esto no está en ninguna web:', 'Wat Mark erover zegt, en dat staat zo op geen enkele website:', 'Vad Mark säger om det, och det står inte på någon webbplats:'),
-      paragraphs: ll(
-        ['The hours you see online are shop opening hours. The boats go out when the Levante is blowing. And they take you along with your gear — that is the difference from the state rescue service.'],
-        ['Die Zeiten, die ihr online seht, sind Ladenöffnungszeiten. Die Boote fahren raus, wenn Levante steht. Und sie nehmen euch mitsamt Material mit — das ist der Unterschied zur staatlichen Rettung.'],
-        ['Los horarios que veis online son los horarios de la tienda. Las lanchas salen cuando hay levante. Y os recogen con el material: esa es la diferencia con el rescate estatal.'],
-        ['De tijden die jullie online zien, zijn winkelopeningstijden. De boten gaan het water op als er levante staat. En ze nemen jullie mét materiaal mee — dat is het verschil met de staatsredding.'],
-        ['Tiderna ni ser online är butikens öppettider. Båtarna går ut när levanten står på. Och de tar med er tillsammans med utrustningen – det är skillnaden mot den statliga räddningen.']
-      )
-    },
-    context: l('That is the practical reason these providers exist at all: in an emergency, the state sea rescue picks up the person. **The gear stays in the water**.', 'Genau deshalb gibt es diese Anbieter: Die staatliche Seenotrettung holt im Ernstfall euch. **Der Kite bleibt im Wasser**.', 'Esa es la razón práctica de que existan estos servicios: en una emergencia, el salvamento marítimo estatal recoge a la persona. **El material se queda en el agua**.', 'Dat is de praktische reden dat deze aanbieders überhaupt bestaan: bij een noodgeval haalt de staatsredding de persoon op. **Het materiaal blijft in het water**.', 'Det är det praktiska skälet till att de här aktörerna över huvud taget finns: i ett nödläge hämtar den statliga sjöräddningen personen. **Utrustningen blir kvar i vattnet**.'),
+    context: l('Before you head out, check directly with the operator for that day’s availability, coverage area and what your voucher covers for recovering equipment.', 'Fragt vor dem Start direkt beim Anbieter nach, ob er an diesem Tag einsatzbereit ist, welches Gebiet er abdeckt und welche Materialbergung euer Voucher einschließt.', 'Antes de salir al agua, confirmad con el proveedor si está operativo ese día, en qué zona trabaja y qué recuperación de material cubre vuestro bono.', 'Vraag de aanbieder voordat je het water op gaat of hij die dag beschikbaar is, in welk gebied hij vaart en welke berging van materiaal onder je voucher valt.', 'Fråga den privata aktören innan ni ger er ut om den är i beredskap den dagen, vilket område den täcker och vilken utrustning som kan bärgas med ert räddningskort.'),
     planB: l('A rescue card is plan B. It does not change the conditions on the water.', 'Eine Rescue-Card ist Plan B. Den Wind macht sie nicht kleiner.', 'Una tarjeta de rescate es el plan B. No cambia las condiciones en el agua.', 'Een rescuekaart is plan B. Hij verandert niets aan de omstandigheden op het water.', 'Ett räddningskort är plan B. Det ändrar inte förhållandena på vattnet.')
   },
   state: {

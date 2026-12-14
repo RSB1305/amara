@@ -189,9 +189,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Beaches',
-        title: 'Level town beaches in the centre, chiringuitos to the east, clear water at Maro',
+        title: 'From the steps at Calahonda to the Torrecilla promenade',
         paragraphs: [
-          'Below the Balcón and to its west lie the town beaches, level and reached on foot; to the east follows Burriana with chiringuitos and paella at lunchtime, and the way back to the centre climbs. For clear water you drive to Maro and Cantarriján.'
+          'Steps lead down to Calahonda below the Balcón. To the west, you can walk to the Torrecilla promenade. Burriana lies to the east, with an uphill walk back into town.'
         ],
         link: { label: 'See which beach you reach on the level and which has the clearest water', token: 'nerja_beaches_authority' }
       },
@@ -224,7 +224,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Staying longer', text: 'Quiet from October, the centre largely car-free; heating, air conditioning, a full kitchen and a washing machine carry ordinary weeks.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Parking', text: 'In the centre the car stays put: Balcón de Europa or Verano Azul car park; the apartment has no space of its own.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Everyday life and shopping', text: 'Supermarket and pharmacy in the same street; one or two rental days cover Maro, Frigiliana and the Axarquía.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Beaches', text: 'Level town beaches below the Balcón, Burriana with chiringuitos to the east, clear water at Maro and Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Beaches', text: 'Nerja’s beaches and their access routes: steps at Calahonda, the promenade at Torrecilla and Burriana to the east.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Food', text: 'Fish or paella by the sea at lunchtime, tapas in the lanes in the evening; at weekends a reservation is worth it.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Nerja Caves', text: 'At Maro, half a day; timed admission and steps inside, so check tickets beforehand.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'All experiences', text: 'The Balcón, Verano Azul, evening life and day trips: Málaga, Granada, Ronda and the Caminito each deserve a day.', token: 'nerja_experience_hub' }
@@ -324,9 +324,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Strände',
-        title: 'Ebene Stadtstrände im Zentrum, Chiringuitos im Osten, klares Wasser bei Maro',
+        title: 'Von der Treppe zur Calahonda bis zur Promenade an der Torrecilla',
         paragraphs: [
-          'Unter dem Balcón und westlich davon liegen die Stadtstrände, eben und zu Fuß erreichbar; nach Osten folgt Burriana mit Chiringuitos und Paella am Mittag, zurück ins Zentrum geht es bergauf. Für klares Wasser fahrt ihr nach Maro und Cantarriján.'
+          'Zur Calahonda direkt unter dem Balcón führt eine Treppe. Westlich davon erreicht ihr die Promenade an der Torrecilla zu Fuß. Östlich liegt Burriana, von dort geht es bergauf zurück ins Zentrum.'
         ],
         link: { label: 'Sehen, welcher Strand eben erreichbar ist und welcher das klarste Wasser hat', token: 'nerja_beaches_authority' }
       },
@@ -359,7 +359,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Länger bleiben', text: 'Ab Oktober ruhig, das Zentrum weitgehend autofrei; Heizung, Klimaanlage, Küche und Waschmaschine tragen normale Wochen.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Parken', text: 'Im Zentrum bleibt das Auto stehen: Parkhaus Balcón de Europa oder Verano Azul, ein eigener Platz gehört nicht zur Wohnung.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Alltag und Einkauf', text: 'Supermarkt und Apotheke in derselben Straße; für Maro, Frigiliana und die Axarquía reichen ein, zwei Miettage.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Strände', text: 'Stadtstrände eben unter dem Balcón, Burriana mit Chiringuitos im Osten, klares Wasser bei Maro und Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Strände', text: 'Nerjas Strände und ihre Zugänge: Calahonda über Stufen, Torrecilla an der Promenade, Burriana im Osten.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Essen', text: 'Mittags Fisch oder Paella am Meer, abends Tapas in den Gassen; am Wochenende lohnt sich eine Reservierung.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Höhle von Nerja', text: 'Bei Maro, ein halber Tag; feste Einlasszeiten und Stufen im Inneren, Tickets vorher prüfen.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'Alle Erlebnisse', text: 'Balcón, Verano Azul, Abendleben und Tagesausflüge: Málaga, Granada, Ronda und der Caminito verdienen je einen Tag.', token: 'nerja_experience_hub' }
@@ -459,9 +459,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Playas',
-        title: 'Playas urbanas llanas en el centro, chiringuitos al este, agua clara en Maro',
+        title: 'De las escaleras de Calahonda al paseo de la Torrecilla',
         paragraphs: [
-          'Bajo el Balcón y hacia el oeste están las playas urbanas, llanas y a pie; hacia el este sigue Burriana con chiringuitos y paella a mediodía, y la vuelta al centro es cuesta arriba. Para agua clara vais en coche a Maro y Cantarriján.'
+          'A Calahonda, justo debajo del Balcón, se baja por unas escaleras. Hacia el oeste podéis llegar a pie al paseo de la Torrecilla. Burriana queda al este y la vuelta al centro es cuesta arriba.'
         ],
         link: { label: 'Ver a qué playa se llega en llano y cuál tiene el agua más clara', token: 'nerja_beaches_authority' }
       },
@@ -494,7 +494,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Quedarse más tiempo', text: 'Tranquilo desde octubre, el centro casi sin coche; calefacción, aire acondicionado, cocina completa y lavadora sostienen las semanas normales.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Aparcar', text: 'En el centro el coche se queda aparcado: parking Balcón de Europa o Verano Azul; el apartamento no tiene plaza propia.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Día a día y compras', text: 'Supermercado y farmacia en la misma calle; uno o dos días de alquiler bastan para Maro, Frigiliana y la Axarquía.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Playas', text: 'Playas urbanas llanas bajo el Balcón, Burriana con chiringuitos al este, agua clara en Maro y Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Playas', text: 'Playas de Nerja y sus accesos: escaleras en Calahonda, paseo en la Torrecilla y Burriana al este.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Comer', text: 'A mediodía pescado o paella junto al mar, de noche tapas por las calles; los fines de semana conviene reservar.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Cueva de Nerja', text: 'En Maro, medio día; entradas con horario y escalones dentro, comprobad los tickets antes.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'Todas las experiencias', text: 'El Balcón, Verano Azul, la noche y las excursiones: Málaga, Granada, Ronda y el Caminito merecen un día cada uno.', token: 'nerja_experience_hub' }
@@ -594,9 +594,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Stranden',
-        title: 'Vlakke stadsstranden in het centrum, chiringuito’s in het oosten, helder water bij Maro',
+        title: 'Van de trap naar Calahonda tot de boulevard van Torrecilla',
         paragraphs: [
-          'Onder de Balcón en ten westen ervan liggen de stadsstranden, vlak en te voet bereikbaar; naar het oosten volgt Burriana met chiringuito’s en paella rond het middaguur, terug naar het centrum gaat het omhoog. Voor helder water rijd je naar Maro en Cantarriján.'
+          'Via een trap komen jullie bij Calahonda onder het Balcón. Naar het westen kunnen jullie te voet naar de boulevard van Torrecilla. Burriana ligt ten oosten en op de terugweg naar het centrum lopen jullie bergop.'
         ],
         link: { label: 'Zie welk strand je vlak bereikt en welk het helderste water heeft', token: 'nerja_beaches_authority' }
       },
@@ -629,7 +629,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Langer blijven', text: 'Rustig vanaf oktober, het centrum grotendeels autovrij; verwarming, airco, een volledige keuken en een wasmachine dragen gewone weken.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Parkeren', text: 'In het centrum blijft de auto staan: parkeergarage Balcón de Europa of Verano Azul; het appartement heeft geen eigen plek.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Dagelijks leven en boodschappen', text: 'Supermarkt en apotheek in dezelfde straat; een of twee huurdagen volstaan voor Maro, Frigiliana en de Axarquía.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Stranden', text: 'Vlakke stadsstranden onder de Balcón, Burriana met chiringuito’s in het oosten, helder water bij Maro en Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Stranden', text: 'Stranden en toegang in Nerja: trappen bij Calahonda, de boulevard bij Torrecilla en Burriana in het oosten.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Eten', text: '’s Middags vis of paella aan zee, ’s avonds tapas in de straatjes; in het weekend loont reserveren.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Grotten van Nerja', text: 'Bij Maro, een halve dag; vaste toegangstijden en trappen binnen, dus tickets vooraf checken.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'Alle ervaringen', text: 'De Balcón, Verano Azul, het avondleven en dagtochten: Málaga, Granada, Ronda en de Caminito verdienen elk een dag.', token: 'nerja_experience_hub' }
@@ -729,9 +729,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Stränder',
-        title: 'Plana stadsstränder i centrum, chiringuitos i öster, klart vatten vid Maro',
+        title: 'Från trappan till Calahonda till strandpromenaden vid Torrecilla',
         paragraphs: [
-          'Nedanför Balcón och västerut ligger stadsstränderna, plana och nåbara till fots; österut följer Burriana med chiringuitos och paella till lunch, och vägen tillbaka till centrum går uppför. För klart vatten kör ni till Maro och Cantarriján.'
+          'Nedanför Balcón leder en trappa ner till Calahonda. Västerut går ni till strandpromenaden vid Torrecilla. Burriana ligger i öster, och därifrån går vägen uppför tillbaka till centrum.'
         ],
         link: { label: 'Se vilken strand ni når på plan mark och vilken som har klarast vatten', token: 'nerja_beaches_authority' }
       },
@@ -764,7 +764,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Stanna längre', text: 'Lugnt från oktober, centrum till stor del bilfritt; värme, luftkonditionering, fullt kök och tvättmaskin bär vanliga veckor.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Parkering', text: 'I centrum får bilen stå: parkeringshuset Balcón de Europa eller Verano Azul; lägenheten har ingen egen plats.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Vardag och inköp', text: 'Mataffär och apotek på samma gata; en eller två hyrdagar räcker för Maro, Frigiliana och Axarquía.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Stränder', text: 'Plana stadsstränder nedanför Balcón, Burriana med chiringuitos i öster, klart vatten vid Maro och Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Stränder', text: 'Nerjas stränder och vägarna dit: trappa till Calahonda, strandpromenad vid Torrecilla och Burriana i öster.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Mat', text: 'Fisk eller paella vid havet till lunch, tapas i gränderna på kvällen; på helger lönar det sig att boka.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Nerjagrottan', text: 'Vid Maro, en halv dag; fasta insläppstider och trappor inne, kontrollera biljetter i förväg.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'Alla upplevelser', text: 'Balcón, Verano Azul, kvällslivet och dagsutflykter: Málaga, Granada, Ronda och Caminito förtjänar en dag var.', token: 'nerja_experience_hub' }

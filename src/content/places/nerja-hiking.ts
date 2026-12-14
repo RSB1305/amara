@@ -4,11 +4,11 @@ export const nerjaHikingPlaceCopy = definePlaceCopy({
   'nerja.hiking.rio-chillar': {
     guide: {
       subtitle: {
-        en: "4–5 h · Access currently restricted",
-        de: "4–5 Std. · Zugang derzeit eingeschränkt",
-        es: "4–5 h · Acceso restringido actualmente",
-        nl: "4–5 uur · Toegang momenteel beperkt",
-        sv: "4–5 tim · Tillträde för närvarande begränsat"
+        en: "Access closed",
+        de: "Zugang gesperrt",
+        es: "Acceso cerrado",
+        nl: "Toegang afgesloten",
+        sv: "Tillträde avstängt"
       },
       why: [
         {
@@ -19,11 +19,11 @@ export const nerjaHikingPlaceCopy = definePlaceCopy({
           sv: "Den berömda \"flodvandringen\" – vacker, svalkande och mycket välbesökt under högsäsong."
         },
         {
-          en: "Set off early, around eight, and preferably on a weekday. The river has been closed along long stretches since summer 2025 and controlled access is being worked on; we will tell you what currently applies.",
-          de: "Früh los, gegen acht, und am besten unter der Woche. Der Fluss ist seit Sommer 2025 über lange Strecken gesperrt, ein kontrollierter Zugang ist in Arbeit; wir sagen euch, was gerade gilt.",
-          es: "Salid temprano, hacia las ocho, y mejor entre semana. El río está cerrado en largos tramos desde el verano de 2025 y se está preparando un acceso controlado; os decimos qué está en vigor ahora.",
-          nl: "Vroeg op pad, rond acht uur, en het liefst op een weekdag. De rivier is sinds de zomer van 2025 over lange stukken gesloten en er wordt aan gecontroleerde toegang gewerkt; wij vertellen jullie wat er nu geldt.",
-          sv: "Ge er iväg tidigt, runt åtta, och helst på en vardag. Floden är avspärrad på långa sträckor sedan sommaren 2025 och en kontrollerad tillgång är på gång; vi berättar vad som gäller just nu."
+          en: "Nerja town council has closed access to the Río Chíllar river walk. Until it officially reopens, choose an open route, such as a walk through Nerja’s old town.",
+          de: "Die Gemeinde Nerja hat den Zugang zur Flusswanderung am Río Chíllar gesperrt. Wählt bis zur offiziellen Freigabe eine offene Route, etwa einen Spaziergang durch die Altstadt.",
+          es: "El Ayuntamiento de Nerja mantiene cerrado el acceso a la ruta del río Chíllar. Hasta que se anuncie su reapertura, elegid otro recorrido, como un paseo por el casco antiguo.",
+          nl: "De gemeente Nerja heeft de toegang tot de rivierwandeling door de Río Chíllar afgesloten. Kies tot de officiële heropening een route die open is, bijvoorbeeld een rondje door de oude stad van Nerja.",
+          sv: "Nerjas kommun har stängt av tillträdet till vandringen i Río Chíllar. Välj en öppen led tills kommunen meddelar att den öppnar igen, till exempel en promenad genom Nerjas gamla stadskärna."
         }
       ]
     }

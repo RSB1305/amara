@@ -415,10 +415,10 @@ export const weatherConnections: Partial<Record<WeatherConnectionDestination, We
         sv: 'Knappt något tidvatten'
       },
       body: {
-        de: 'Anders als an der Atlantikküste gibt es im Alborán-Meer **kaum spürbaren Tidenhub**. Für Familien ist das eine beruhigende Sache: Das Wasser zieht sich nachmittags nicht plötzlich hunderte Meter zurück, und tückische Gezeitenströmungen gibt es hier nicht. Die Sandburg vom Vormittag steht am Nachmittag noch.',
-        en: 'Unlike the Atlantic coast, the Alborán Sea has **hardly any noticeable tide**. For families that is reassuring: the water does not suddenly retreat hundreds of metres in the afternoon, and there are no treacherous tidal currents here. The sandcastle from the morning is still there in the afternoon.',
-        nl: 'Anders dan aan de Atlantische kust heeft de Alboránzee **nauwelijks merkbaar getij**. Voor gezinnen is dat geruststellend: het water trekt zich ’s middags niet plotseling honderden meters terug, en verraderlijke getijstromingen zijn er niet. Het zandkasteel van ’s ochtends staat er ’s middags nog.',
-        sv: 'Till skillnad från Atlantkusten har Alboránsjön **knappt något märkbart tidvatten**. För familjer är det lugnande: vattnet drar sig inte plötsligt tillbaka hundratals meter på eftermiddagen, och några lömska tidvattenströmmar finns inte här. Sandslottet från morgonen står kvar på eftermiddagen.'
+        de: 'Der Tidenhub an Nerjas Küste ist meist gering. Wind, Wellen und Rückströmungen können das Baden trotzdem gefährlich machen. Wählt einen überwachten Strandabschnitt und richtet euch nach den Flaggen und den Hinweisen der Strandwache.',
+        en: 'The tidal range along the Nerja coast is usually small. Wind, waves and rip currents can still make swimming dangerous. Choose a lifeguarded area and follow the beach flags and the lifeguards’ advice.',
+        nl: 'Het verschil tussen eb en vloed is bij Nerja meestal klein. Wind, golven en muien kunnen zwemmen toch gevaarlijk maken. Kies een bewaakt strandgedeelte en volg de vlaggen en aanwijzingen van de strandwacht.',
+        sv: 'Skillnaden mellan ebb och flod är oftast liten vid Nerja. Vind, vågor och utåtgående strömmar kan ändå göra det farligt att bada. Välj en bevakad badplats och följ badflaggorna och badvakternas råd.'
       },
       linkLabel: {
         de: 'Strände in Nerja',
@@ -641,10 +641,10 @@ export const weatherConnections: Partial<Record<WeatherConnectionDestination, We
         sv: 'Tidvattnet bygger om stranden varje dag'
       },
       body: {
-        de: 'Anders als am Mittelmeer bestimmt in Tarifa der **Tidenhub** den Platz am Wasser. Besonders an den großen Stränden wie Los Lances verändert sich das Bild stündlich: Bei Ebbe zieht sich der Ozean weit zurück, der Strand wird riesig breit und es bilden sich die berühmten flachen Lagunen (Charcas) — ein Traum zum Spazieren und Kiten. Bei Flut drückt das Wasser hoch bis an die Dünen, und der Platz für Handtücher und Schirme wird knapper. Ein Blick auf den Gezeitenkalender lohnt sich für die Tagesplanung so wie der Check der Windrichtung.',
-        en: 'Unlike the Mediterranean, in Tarifa the **tidal range** decides your space at the water. On the big beaches like Los Lances the picture changes by the hour: at low tide the ocean pulls far back, the beach turns vast and the famous shallow lagoons (charcas) form — a dream for walking and kiting. At high tide the water pushes up to the dunes and space for towels and parasols gets tight. A glance at the tide calendar is as worth it for planning your day as checking the wind direction.',
-        nl: 'Anders dan aan de Middellandse Zee bepaalt in Tarifa het **getij** je plek aan het water. Vooral op de grote stranden zoals Los Lances verandert het beeld per uur: bij eb trekt de oceaan ver terug, het strand wordt enorm breed en de beroemde ondiepe lagunes (charcas) ontstaan — een droom om te wandelen en te kiten. Bij vloed duwt het water op tot aan de duinen en wordt de ruimte voor handdoeken en parasols krapper. Een blik op de getijdenkalender loont voor je dagplanning net zozeer als het checken van de windrichting.',
-        sv: 'Till skillnad från Medelhavet avgör **tidvattnet** i Tarifa din plats vid vattnet. Särskilt på de stora stränderna som Los Lances ändras bilden varje timme: vid ebb drar sig havet långt tillbaka, stranden blir enorm och de berömda grunda lagunerna (charcas) bildas — en dröm för promenader och kite. Vid flod trycker vattnet upp till dynerna och platsen för handdukar och parasoll blir knappare. En titt på tidvattenkalendern lönar sig för dagsplaneringen lika mycket som koll på vindriktningen.'
+        de: 'Bei Ebbe wird der Strand von Los Lances deutlich breiter. Bei Flut bleibt weniger Platz am Wasser. In der geschützten Küstenlagune und ihrer direkten Umgebung ist Wassersport einschließlich Kitesurfen verboten. Richtet eure Planung nach den Gezeiten und den ausgeschilderten Zonen.',
+        en: 'At low tide there is much more beach at Los Lances. At high tide there is less space by the water. Water sports, including kitesurfing, are prohibited in and immediately around the protected coastal lagoon. Check the tides and the marked zones before you go.',
+        nl: 'Bij eb is het strand van Los Lances een stuk breder. Bij vloed blijft er minder ruimte aan het water. Watersporten, waaronder kitesurfen, zijn verboden in en direct rond de beschermde kustlagune. Bekijk de getijden en volg de aangegeven zones.',
+        sv: 'Vid ebb blir stranden vid Los Lances betydligt bredare. Vid flod finns det mindre plats vid vattnet. Kitesurfing och andra vattensporter är förbjudna i och alldeles intill den skyddade kustlagunen. Kolla tidvattnet och följ skyltningen.'
       },
       linkLabel: {
         de: 'Strände in Tarifa',

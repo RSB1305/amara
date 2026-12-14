@@ -115,7 +115,7 @@ export const honeymoonContent = {
         linkToken: 'tarifa' as HoneymoonStayLinkToken
       }
     ],
-    note: l('Each stay page shows photos and the floor plan.', 'Jede Unterkunftsseite zeigt Fotos und Grundriss dazu.', 'Cada página de alojamiento muestra fotos y plano.', 'Elke accommodatiepagina toont foto’s en de plattegrond.', 'Varje boendesida visar foton och planritning.'),
+    note: l('Each accommodation page has photos and details about the rooms.', 'Auf jeder Unterkunftsseite findet ihr Fotos und Angaben zu den Räumen.', 'En la página de cada alojamiento encontraréis fotos e información sobre las estancias.', 'Op elke accommodatiepagina vinden jullie foto’s en informatie over de ruimtes.', 'På varje boendesida finns bilder och information om rummen.'),
     collectionCta: l('Compare all Romantic Hideaways', 'Alle Romantic Hideaways vergleichen', 'Comparar todos los Romantic Hideaways', 'Vergelijk alle Romantic Hideaways', 'Jämför alla Romantic Hideaways')
   },
   closing: {
