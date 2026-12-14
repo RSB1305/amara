@@ -220,6 +220,14 @@ function withLicense(
   ];
 }
 
+export const familySurfPoolSeasonNote: LocalizedText = {
+  en: 'The shared pool is usually open daily from 10 am to 9 pm, from mid-May to the end of September. The exact dates are announced in May.',
+  de: 'Der Gemeinschaftspool ist in der Regel von Mitte Mai bis Ende September täglich von 10 bis 21 Uhr geöffnet. Die genauen Saisontermine werden im Mai bekannt gegeben.',
+  es: 'La piscina comunitaria suele abrir todos los días de 10 a 21 h, desde mediados de mayo hasta finales de septiembre. Las fechas exactas de la temporada se anuncian en mayo.',
+  nl: 'Het gedeelde zwembad is doorgaans van half mei tot eind september dagelijks open van 10.00 tot 21.00 uur. De precieze seizoensdata worden in mei bekendgemaakt.',
+  sv: 'Den gemensamma poolen brukar vara öppen varje dag kl. 10–21 från mitten av maj till slutet av september. De exakta datumen för säsongen meddelas i maj.'
+};
+
 export const vacationRentalEntities: VacationRentalEntity[] = [
   {
     key: 'amara-farah',
@@ -1103,13 +1111,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
       nl: 'Direct zicht over de Atlantische Oceaan',
       sv: 'Direkt utsikt över Atlanten'
     },
-    poolSeasonNote: {
-      en: 'Open during the authorised season. Ask us about your dates.',
-      de: 'Während der freigegebenen Saison geöffnet. Fragt uns nach eurem Reisezeitraum.',
-      es: 'Abierta durante la temporada autorizada. Consultadnos las fechas de vuestra estancia.',
-      nl: 'Open tijdens het toegestane seizoen. Vraag ons naar de data van je verblijf.',
-      sv: 'Öppen under den godkända säsongen. Fråga oss vad som gäller för era resedatum.'
-    },
+    poolSeasonNote: familySurfPoolSeasonNote,
     images: routeImageSources('la-amara-family-and-surf', 'gallery'),
     imageAlt: routeImageAltText('la-amara-family-and-surf', 'card'),
     amenityFeatures: withLicense('VFT/CA/17038', [

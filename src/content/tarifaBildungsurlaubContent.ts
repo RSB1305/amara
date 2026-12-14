@@ -1,3 +1,5 @@
+import type { LocalizedText } from '../types/content';
+
 /**
  * Educational-leave spoke of the Tarifa kitesurf cluster, German copy.
  *
@@ -21,6 +23,14 @@ export interface BildungsurlaubPriceRow {
   note: string;
 }
 
+export const tarifaBildungsurlaubRecognition: LocalizedText = {
+  en: 'Whether you can take educational leave for your seminar in Tarifa depends on the course, the dates and the German state whose rules apply to you. Work Surf Balance can tell you which approvals are available.',
+  de: 'Ob euer Seminar in Tarifa als Bildungsurlaub anerkannt ist, hängt vom jeweiligen Seminar, Termin und Bundesland ab. Work Surf Balance informiert euch über die verfügbaren Anerkennungen.',
+  es: 'Que el seminario de Tarifa esté reconocido a efectos de un permiso de formación depende del curso, la fecha y el estado federado alemán que os corresponda. Work Surf Balance os indica qué reconocimientos están disponibles.',
+  nl: 'Of jullie voor het seminar in Tarifa scholingsverlof kunnen krijgen, hangt af van het programma, de datum en de Duitse deelstaat die voor jullie geldt. Work Surf Balance kan jullie vertellen welke erkenningen er zijn.',
+  sv: 'Om ni kan få utbildningsledighet för ett seminarium i Tarifa beror på vilket seminarium ni väljer, datumet och reglerna i den tyska delstat som gäller för er. Work Surf Balance kan berätta vilka godkännanden som finns.'
+};
+
 export const tarifaBildungsurlaubDe = {
   seo: {
     title: 'Bildungsurlaub in Tarifa: Seminar am Meer, Kiten nebenbei | AMARA',
@@ -30,16 +40,16 @@ export const tarifaBildungsurlaubDe = {
   hero: {
     eyebrow: 'Kitesurfen in Tarifa',
     title: 'Bildungsurlaub in Tarifa',
-    subtitle: 'Fünf Seminartage am Meer. Ob sie als Bildungsurlaub gelten, hängt vom Seminar und eurem Bundesland ab.',
+    subtitle: 'Fünf Seminartage am Meer.',
     lead:
-      'Work Surf Balance bietet fünftägige Seminare in Tarifa an. Ob euer Arbeitgeber euch dafür freistellt, hängt vom für euch geltenden Landesrecht und der Anerkennung des konkreten Seminars ab. Fragt den Anbieter nach dem Bescheid für euren Termin.'
+      `Work Surf Balance bietet fünftägige Seminare in Tarifa an. ${tarifaBildungsurlaubRecognition.de}`
   },
   week: {
     eyebrow: 'Die Woche',
     title: 'Montag bis Freitag Seminar, dazwischen neun Stunden auf dem Wasser',
     intro: 'Das Seminar füllt die fünf Tage, das Kiten die freie Zeit.',
     paragraphs: [
-      'Der Bildungsurlaub läuft von Montag bis Freitag in Tarifa. Das Kiten liegt in der freien Zeit dazwischen: **neun Stunden an zwei bis drei Tagen beim Tarifa Surf Club**, Material und Theorie inklusive, und an Tagen mit ablandigem Levante liegt das Boot des Clubs draußen. Wer schon fährt, nimmt statt des Kurses Help 2 Kite und geht mit dem Club raus.',
+      'Das Seminar in Tarifa läuft von Montag bis Freitag. Das Kiten liegt in der freien Zeit dazwischen: **neun Stunden an zwei bis drei Tagen beim Tarifa Surf Club**, Material und Theorie inklusive, und an Tagen mit ablandigem Levante liegt das Boot des Clubs draußen. Wer schon fährt, nimmt statt des Kurses Help 2 Kite und geht mit dem Club raus.',
       'Einen festen Stundenplan veröffentlicht Work Surf Balance nicht; wie sich Seminar und Wasser über die Woche verteilen, besprecht ihr bei der Anmeldung. Abends bleibt die Altstadt, von unserer Wohnung zu Fuß.'
     ]
   },
@@ -83,7 +93,7 @@ export const tarifaBildungsurlaubDe = {
       {
         id: 'nrw',
         title: 'Nordrhein-Westfalen',
-        text: 'Anerkannte Veranstaltungen müssen innerhalb von 500 Kilometern zur Landesgrenze liegen, Tarifa liegt weiter weg. Möglich bleibt eine freiwillige Freistellung durch den Arbeitgeber; für die Online-Seminare erwartet Work Surf Balance die Anerkennung 2026.'
+        text: 'Anerkannte Veranstaltungen müssen innerhalb von 500 Kilometern zur Landesgrenze liegen, Tarifa liegt weiter weg. Eine freiwillige Freistellung durch euren Arbeitgeber ist möglich.'
       },
       {
         id: 'sachsen',

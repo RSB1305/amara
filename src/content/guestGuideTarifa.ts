@@ -9,6 +9,7 @@ import type {
 } from '../types/guestGuide';
 import { routeImageAltText, routeImageSrc } from '../lib/images/routeImages';
 import { staySearchHref, type StaySearchDestination } from '../lib/staySearchHref';
+import { familySurfPoolSeasonNote } from './vacationRentalEntities';
 
 const TARIFA_SUPPORT_WHATSAPP = 'https://wa.me/34604440964';
 const TARIFA_GOOGLE_REVIEW_URL = 'https://g.page/r/CfOMtRVdxhzKEAE/review';
@@ -801,7 +802,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
           title: tarifaText('Pool', 'Pool', 'Piscina', 'Zwembad', 'Pool'),
           body: tarifaParagraphs({
             en: [
-              `The communal pool is open during the season announced by the residents’ association. Ask AMARA which dates apply to your stay.`,
+              familySurfPoolSeasonNote.en,
               `Follow the opening hours posted at the pool. Stay out of the pool area outside those hours.`,
               `Children under 12 may enter only when accompanied and supervised by a responsible adult.`,
               `A maximum of four external visitors per apartment is permitted. They must always be accompanied by a person authorised to use the pool.`,
@@ -812,7 +813,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Please remove all rubbish. Do not leave rubbish bags or organic waste such as food or nappies in the communal bins.`
             ],
             de: [
-              `Der Gemeinschaftspool öffnet in der von der Hausgemeinschaft freigegebenen Saison. Fragt AMARA nach den Terminen für euren Aufenthalt.`,
+              familySurfPoolSeasonNote.de,
               `Haltet euch an die Öffnungszeiten am Pool. Außerhalb dieser Zeiten bleibt der Poolbereich geschlossen.`,
               `Kinder unter 12 Jahren dürfen den Poolbereich nur in Begleitung und unter Aufsicht eines verantwortlichen Erwachsenen betreten.`,
               `Pro Apartment sind höchstens vier externe Besucher erlaubt. Sie müssen jederzeit von einer zur Poolnutzung berechtigten Person begleitet werden.`,
@@ -823,7 +824,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Bitte entsorgt sämtlichen Abfall. Müllbeutel und organische Abfälle wie Lebensmittel oder Windeln dürfen nicht in den Gemeinschaftspapierkörben zurückgelassen werden.`
             ],
             es: [
-              `La piscina comunitaria abre en la temporada autorizada por la comunidad de propietarios. Preguntad a AMARA qué fechas se aplican a vuestra estancia.`,
+              familySurfPoolSeasonNote.es,
               `Respetad el horario indicado en la piscina. Fuera de ese horario no se puede permanecer en el recinto.`,
               `Los menores de 12 años solo pueden acceder acompañados y supervisados por un adulto responsable.`,
               `Se permite un máximo de cuatro visitantes externos por apartamento. Siempre deberán estar acompañados por una persona autorizada para utilizar la piscina.`,
@@ -834,7 +835,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Retirad toda la basura. No dejéis bolsas de basura ni residuos orgánicos, como comida o pañales, en las papeleras comunitarias.`
             ],
             nl: [
-              `Het gemeenschappelijke zwembad is open tijdens het door de vereniging van eigenaren vastgestelde seizoen. Vraag AMARA naar de data van je verblijf.`,
+              familySurfPoolSeasonNote.nl,
               `Volg de openingstijden op het bord bij het zwembad. Buiten die tijden mag je niet in het zwembadgedeelte blijven.`,
               `Kinderen jonger dan 12 jaar mogen het zwembadgedeelte alleen betreden onder begeleiding en toezicht van een verantwoordelijke volwassene.`,
               `Per appartement zijn maximaal vier externe bezoekers toegestaan. Zij moeten altijd worden begeleid door iemand die bevoegd is om het zwembad te gebruiken.`,
@@ -845,7 +846,7 @@ const tarifaFamilySurfApartment: GuestGuideEntry = {
               `Verwijder al het afval. Laat geen vuilniszakken of organisch afval, zoals etensresten of luiers, achter in de gemeenschappelijke afvalbakken.`
             ],
             sv: [
-              `Den gemensamma poolen är öppen under den säsong som ägarföreningen har godkänt. Fråga AMARA vilka datum som gäller för er vistelse.`,
+              familySurfPoolSeasonNote.sv,
               `Följ öppettiderna som är anslagna vid poolen. Utanför de tiderna får ni inte vistas i poolområdet.`,
               `Barn under 12 år får endast vistas i poolområdet tillsammans med och under uppsikt av en ansvarig vuxen.`,
               `Högst fyra externa besökare per lägenhet är tillåtna. De måste alltid vara tillsammans med en person som har rätt att använda poolen.`,

@@ -1,4 +1,5 @@
 import type { GuestGuideAccordionItem, GuestGuideArrivalItem, GuestGuideDetailEntry, GuestGuideEntry, GuestGuideMenuLink, LocalizedText } from '../types/guestGuide';
+import { casaAmaraLateArrival } from './arrivalGuideContent';
 import { staySearchHref, type StaySearchDestination } from '../lib/staySearchHref';
 import { guidePlaceItem } from '../lib/placeProjection';
 import { routeImageAltText, routeImageFigure, routeImageFigures, routeImageSrc } from '../lib/images/routeImages';
@@ -316,7 +317,13 @@ export const sharedFrigilianaCenterArrivalItem: GuestGuideArrivalItem = {
         action: { label: c.copy.walkAction, href: c.walkingHref, icon: 'walk', variant: 'secondary' }
       }
     ],
-    note: c.copy.accessNote,
+    note: {
+      en: `${c.copy.accessNote.en} ${casaAmaraLateArrival.en}`,
+      de: `${c.copy.accessNote.de} ${casaAmaraLateArrival.de}`,
+      es: `${c.copy.accessNote.es} ${casaAmaraLateArrival.es}`,
+      nl: `${c.copy.accessNote.nl} ${casaAmaraLateArrival.nl}`,
+      sv: `${c.copy.accessNote.sv} ${casaAmaraLateArrival.sv}`
+    },
     details: [
       {
         id: 'fallback',
@@ -604,11 +611,11 @@ const sharedAmaraQuietHoursItem: GuestGuideAccordionItem = {
   },
   body: [
     {
-      en: '<strong>Quiet hours begin at 11:00 PM.</strong> From then on, please use your physical key for the main entrance door at street level rather than the electronic lock, which is disabled overnight — so please always bring your key when returning late.',
-      de: '<strong>Ab 23:00 Uhr gilt im Haus Ruhezeit.</strong> Bitte verwendet ab dann euren normalen Schlüssel für die Haustür auf Straßenebene statt des elektronischen Türschlosses, das nachts deaktiviert wird – nehmt daher bitte immer euren Schlüssel mit, wenn ihr später zurückkehrt.',
-      es: '<strong>El horario de silencio comienza a las 23:00.</strong> A partir de esa hora, utilizad vuestra llave física para la puerta principal a nivel de calle en lugar de la cerradura electrónica, que se desactiva por la noche; llevad siempre la llave si vais a regresar tarde.',
-      nl: '<strong>Vanaf 23.00 uur geldt er nachtrust in het huis.</strong> Gebruik vanaf dat moment jullie gewone sleutel voor de hoofdingang aan de straat in plaats van het elektronische deurslot, dat \'s nachts wordt uitgeschakeld — neem daarom altijd de sleutel mee als jullie later terugkeren.',
-      sv: '<strong>Från kl. 23.00 gäller nattro i huset.</strong> Använd därefter er vanliga nyckel till huvudentrén på gatunivå i stället för det elektroniska dörrlåset, som stängs av nattetid — ta därför alltid med nyckeln om ni återvänder sent.'
+      en: '<strong>Quiet hours begin at 11 pm.</strong> If you’ve already checked in and will be coming back late, take your key with you. From 11 pm, use it for the shared entrance at street level.',
+      de: '<strong>Ab 23 Uhr gilt im Haus Ruhezeit.</strong> Wenn ihr schon eingecheckt habt und spät zurückkommt, nehmt euren Schlüssel mit. Ab 23 Uhr benutzt ihr ihn für die gemeinsame Haustür auf Straßenebene.',
+      es: '<strong>El horario de silencio comienza a las 23:00.</strong> Si ya os habéis instalado y vais a volver tarde, llevad la llave con vosotros. A partir de esa hora, abrid con ella la puerta común que da a la calle.',
+      nl: '<strong>Vanaf 23.00 uur geldt nachtrust in het huis.</strong> Zijn jullie al ingecheckt en komen jullie laat terug, neem dan jullie sleutel mee. Vanaf 23.00 uur gebruiken jullie die voor de gezamenlijke voordeur aan de straat.',
+      sv: '<strong>Från kl. 23.00 gäller nattro i huset.</strong> Om ni redan har checkat in och kommer tillbaka sent, ta med er nyckeln. Efter kl. 23.00 använder ni den till den gemensamma entrén i gatuplan.'
     },
     {
       en: 'During the day you can use the electronic lock. For current key and access instructions, please use the communication channel connected to your booking or contact AMARA support.',
@@ -5191,7 +5198,7 @@ const ceramicPanelsAudioEntry: GuestGuideDetailEntry = {
           icon: 'landmark',
           title: { en: label, de: label, es: label, nl: label, sv: label },
           body: p.n === 12 ? [ceramicPanelTwelveContext] : [p.narration],
-          audio: {
+          audio: p.n === 12 ? undefined : {
             srcBase: `${ceramicPanelsAudio.audioBase}/panel-${nn}`,
             title: {
               en: `Panel ${p.n}: ${p.titleEs}`,

@@ -1,6 +1,7 @@
 import type { LinkToken } from '../lib/linkResolver';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 import type { TarifaAuthorityChildId } from '../lib/tarifa/tarifaAuthoritySubnav';
+import { familySurfPoolSeasonNote } from './vacationRentalEntities';
 
 export type LocalizedExperienceText = Record<AmaraLanguage, string>;
 
@@ -1347,11 +1348,11 @@ const family: TarifaExperienceSpokeContent = {
           'Äldre barn kan prova på kitesurfing 🪁 med en riktig skola från omkring **åtta års ålder**, en första ridlektion 🐴 eller en guidad elcykeltur 🚲 med oss — vi hänvisar er till rätt personer och hjälper till att boka.'
         ),
         l(
-          'A water park 💦 is high on many children’s wish list. The nearest one, Bahía Park in Algeciras, is closed until June 2027, so the long drive is not worth it. At Family & Surf there is a **shared pool** 🏊 during the authorised season. Ask us about the dates for your stay. On windy days, a bucket and spade 🪣 can be enough for an afternoon on dry sand.',
-          'Ganz oben auf dem Wunschzettel steht bei vielen Kindern ein Wasserpark 💦. Der nächste, der Bahía Park in Algeciras, ist allerdings bis Juni 2027 geschlossen — die weite Fahrt lohnt sich also nicht. Bei Family & Surf gibt es während der freigegebenen Saison einen **Gemeinschaftspool** 🏊. Fragt uns nach den Terminen für euren Aufenthalt. An windigen Tagen reichen für einen Nachmittag im trockenen Sand oft Eimer und Schaufel 🪣.',
-          'Un parque acuático 💦 está muy arriba en la lista de deseos de muchos niños. El más cercano, Bahía Park en Algeciras, está cerrado hasta junio de 2027, así que el largo viaje no compensa. En Family & Surf hay **piscina comunitaria** 🏊 durante la temporada autorizada. Preguntadnos qué fechas se aplican a vuestra estancia. En días de viento, un cubo y una pala 🪣 dan para una tarde en la arena seca.',
-          'Een waterpark 💦 staat bij veel kinderen hoog op het verlanglijstje. Het dichtstbijzijnde, Bahía Park in Algeciras, is gesloten tot juni 2027, dus de lange rit is het niet waard. Bij Family & Surf is er een **gemeenschappelijk zwembad** 🏊 dat tijdens het toegestane seizoen open is. Vraag ons naar de data van je verblijf. Op winderige dagen heb je aan een emmer en schep 🪣 vaak genoeg voor een middag op het droge zand.',
-          'En vattenpark 💦 står högt på många barns önskelista. Den närmaste, Bahía Park i Algeciras, är stängd till juni 2027, så den långa körningen lönar sig inte. På Family & Surf finns en **gemensam pool** 🏊 under den godkända säsongen. Fråga oss vad som gäller för era resedatum. Blåsiga dagar räcker det ofta med hink och spade 🪣 för en eftermiddag i den torra sanden.'
+          `A water park 💦 is high on many children’s wish list. The nearest one, Bahía Park in Algeciras, is closed until June 2027, so the long drive is not worth it. At Family & Surf you can round off a beach day with a swim. 🏊 ${familySurfPoolSeasonNote.en} On windy days, a bucket and spade 🪣 can be enough for an afternoon on dry sand.`,
+          `Ganz oben auf dem Wunschzettel steht bei vielen Kindern ein Wasserpark 💦. Der nächste, der Bahía Park in Algeciras, ist allerdings bis Juni 2027 geschlossen — die weite Fahrt lohnt sich also nicht. Bei Family & Surf könnt ihr nach dem Strand noch eine Runde schwimmen. 🏊 ${familySurfPoolSeasonNote.de} An windigen Tagen reichen für einen Nachmittag im trockenen Sand oft Eimer und Schaufel 🪣.`,
+          `Un parque acuático 💦 está muy arriba en la lista de deseos de muchos niños. El más cercano, Bahía Park en Algeciras, está cerrado hasta junio de 2027, así que el largo viaje no compensa. En Family & Surf podéis daros un baño al volver de la playa. 🏊 ${familySurfPoolSeasonNote.es} En días de viento, un cubo y una pala 🪣 dan para una tarde en la arena seca.`,
+          `Een waterpark 💦 staat bij veel kinderen hoog op het verlanglijstje. Het dichtstbijzijnde, Bahía Park in Algeciras, is gesloten tot juni 2027, dus de lange rit is het niet waard. Bij Family & Surf kunnen jullie na het strand nog even zwemmen. 🏊 ${familySurfPoolSeasonNote.nl} Op winderige dagen heb je aan een emmer en schep 🪣 vaak genoeg voor een middag op het droge zand.`,
+          `En vattenpark 💦 står högt på många barns önskelista. Den närmaste, Bahía Park i Algeciras, är stängd till juni 2027, så den långa körningen lönar sig inte. På Family & Surf kan ni avsluta stranddagen med ett dopp. 🏊 ${familySurfPoolSeasonNote.sv} Blåsiga dagar räcker det ofta med hink och spade 🪣 för en eftermiddag i den torra sanden.`
         )
       ]
     }

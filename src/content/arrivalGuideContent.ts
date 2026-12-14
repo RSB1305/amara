@@ -1,4 +1,5 @@
 import type { AmaraAuthoringSeo } from '../types/seo';
+import type { LocalizedText } from '../types/content';
 
 export const arrivalGuideSeo: AmaraAuthoringSeo = {
   version: "2026-08-27-v4-casa-amara-arrival",
@@ -11,6 +12,14 @@ export const arrivalGuideSeo: AmaraAuthoringSeo = {
     sv: { title: "Så hittar ni till Casa AMARA i Frigiliana", description: "Den enklaste ankomstplatsen och den korta sista promenaden till Casa AMARA på Calle Chorruelo 5 i Frigiliana.", robots: "noindex, follow", canonical: "auto" }
   },
   ogImage: "/images/amara-entrada/casa-amara-frigiliana-entrada.jpg"
+};
+
+export const casaAmaraLateArrival: LocalizedText = {
+  en: 'You can let yourselves in using our key box, even late in the evening. We’re personally available until 11 pm. If you’re arriving later, please check any access details with us in advance.',
+  de: 'Dank unserer Schlüsselbox könnt ihr auch spät am Abend selbstständig anreisen. Wir sind persönlich bis 23 Uhr für euch erreichbar. Wenn ihr später anreist, klärt bitte alle Fragen zum Zugang vorab mit uns.',
+  es: 'Con la caja de llaves podéis acceder al alojamiento por vuestra cuenta aunque lleguéis tarde. Os atendemos personalmente hasta las 23:00. Si vais a llegar más tarde, consultadnos antes cualquier duda sobre el acceso.',
+  nl: 'Met het sleutelkluisje kunnen jullie ook laat op de avond zelf naar binnen. We zijn persoonlijk bereikbaar tot 23.00 uur. Komen jullie later aan? Bespreek eventuele vragen over de toegang dan vooraf met ons.',
+  sv: 'Med vår nyckelbox går det bra att checka in själva även sent på kvällen. Ni kan nå oss personligen fram till kl. 23.00. Om ni kommer senare och har frågor om hur ni kommer in, hör gärna av er i förväg.'
 };
 
 export const arrivalGuideCopy = {
@@ -167,11 +176,11 @@ export const arrivalGuideCopy = {
         sv: "Vid den gröna ytterdörren: er incheckning"
       },
       text: {
-        en: "Before you travel, we’ll send you the instructions for the green door at Calle Chorruelo 5 and for your apartment. If you expect to arrive at or after 11 pm, let us know in advance so we can arrange access with you.",
-        de: "Vor der Reise schicken wir euch die Zugangshinweise zur grünen Haustür in der Calle Chorruelo 5 und zu eurer Unterkunft. Wenn ihr ab 23 Uhr ankommt, gebt uns vorher Bescheid. Dann stimmen wir mit euch ab, wie ihr in das Haus kommt.",
-        es: "Antes del viaje os enviaremos las instrucciones para entrar por la puerta verde de la calle Chorruelo, 5, y acceder a vuestro alojamiento. Si llegáis a partir de las 23:00, avisadnos antes para acordar cómo entrar.",
-        nl: "Vóór jullie reis sturen we de instructies voor de groene voordeur aan Calle Chorruelo 5 en voor jullie appartement. Komen jullie om 23.00 uur of later aan, laat het ons vooraf weten. Dan spreken we samen af hoe jullie binnenkomen.",
-        sv: "Innan resan skickar vi instruktioner för den gröna porten på Calle Chorruelo 5 och för ert boende. Hör av er i förväg om ni kommer klockan 23.00 eller senare, så ordnar vi hur ni kommer in."
+        en: `Before you travel, we’ll send you the instructions for the green door at Calle Chorruelo 5 and for your apartment. ${casaAmaraLateArrival.en}`,
+        de: `Vor der Reise schicken wir euch die Zugangshinweise zur grünen Haustür in der Calle Chorruelo 5 und zu eurer Unterkunft. ${casaAmaraLateArrival.de}`,
+        es: `Antes del viaje os enviaremos las instrucciones para entrar por la puerta verde de la calle Chorruelo, 5, y acceder a vuestro alojamiento. ${casaAmaraLateArrival.es}`,
+        nl: `Vóór jullie reis sturen we de instructies voor de groene voordeur aan Calle Chorruelo 5 en voor jullie appartement. ${casaAmaraLateArrival.nl}`,
+        sv: `Innan resan skickar vi instruktioner för den gröna porten på Calle Chorruelo 5 och för ert boende. ${casaAmaraLateArrival.sv}`
       }
     },
     faq: {

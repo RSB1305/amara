@@ -41,6 +41,7 @@ import {
   type VacationRentalAmenityFeature,
   type VacationRentalEntity
 } from '../../content/vacationRentalEntities';
+import { casaAmaraLateArrival } from '../../content/arrivalGuideContent';
 import {
   amenityLabels,
   amenityValueLabels,
@@ -257,7 +258,11 @@ const scheduleRows = [
   { label: t(ui.labels.checkin as LocalizedText), value: rental.checkinTime.slice(0, 5), Icon: Clock3 },
   { label: t(ui.labels.checkout as LocalizedText), value: rental.checkoutTime.slice(0, 5), Icon: Clock3 },
   ...(hasAmenity('selfCheckinCheckout')
-    ? [{ label: t(ui.labels.selfCheckin as LocalizedText), value: t(ui.labels.available as LocalizedText), Icon: KeyRound }]
+    ? [{
+        label: t(ui.labels.selfCheckin as LocalizedText),
+        value: rental.city === 'Frigiliana' ? t(casaAmaraLateArrival) : t(ui.labels.available as LocalizedText),
+        Icon: KeyRound
+      }]
     : [])
 ];
 const descriptionParagraphs = t(rental.description)
