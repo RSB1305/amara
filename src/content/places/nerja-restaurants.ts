@@ -453,7 +453,7 @@ export const nerjaRestaurantPlaceCopy = definePlaceCopy({
         de: "Torrecilla · Arroz negro & Veggie",
         es: "Torrecilla · Arroz negro y opciones vegetarianas",
         nl: "Torrecilla · Arroz negro & vega opties",
-        sv: "Torrecilla · Arroz negro & veganska alternativ"
+        sv: "Torrecilla · Arroz negro och vegetariska alternativ"
       },
       why: [
         {

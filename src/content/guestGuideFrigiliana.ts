@@ -1,7 +1,9 @@
 import type { GuestGuideAccordionItem, GuestGuideArrivalItem, GuestGuideDetailEntry, GuestGuideEntry, GuestGuideMenuLink, LocalizedText } from '../types/guestGuide';
+import { casaAmaraLateArrival } from './arrivalGuideContent';
 import { staySearchHref, type StaySearchDestination } from '../lib/staySearchHref';
 import { guidePlaceItem } from '../lib/placeProjection';
 import { routeImageAltText, routeImageFigure, routeImageFigures, routeImageSrc } from '../lib/images/routeImages';
+import { ceramicPanelTwelveContext } from './frigilianaCeramicPanelsContent';
 import ceramicPanelsAudio from './frigilianaCeramicPanelsAudio.json' with { type: 'json' };
 
 const FRIGILIANA_SUPPORT_WHATSAPP = 'https://wa.me/34604440964';
@@ -22,11 +24,11 @@ const PERSONAL_RECOMMENDATIONS_MENU_TITLE: LocalizedText = {
 };
 
 const PERSONAL_RECOMMENDATIONS_MENU_SUBTITLE: LocalizedText = {
-  en: 'Breakfast · Restaurants · Beaches · Day trips',
-  de: 'Frühstück · Restaurants · Strände · Ausflüge',
-  es: 'Desayunos · Restaurantes · Playas · Excursiones',
-  nl: 'Ontbijt · Restaurants · Stranden · Dagtrips',
-  sv: 'Frukost · Restauranger · Stränder · Utflykter'
+  en: 'Breakfast · Restaurants · Old town walks · Beaches',
+  de: 'Frühstück · Restaurants · Altstadtspaziergänge · Strände',
+  es: 'Desayunos · Restaurantes · Paseos por el casco antiguo · Playas',
+  nl: 'Ontbijt · Restaurants · Wandelingen door de oude stad · Stranden',
+  sv: 'Frukost · Restauranger · Promenader i gamla stan · Stränder'
 };
 
 const STAY_ESSENTIALS_SUBTITLE: LocalizedText = {
@@ -315,7 +317,13 @@ export const sharedFrigilianaCenterArrivalItem: GuestGuideArrivalItem = {
         action: { label: c.copy.walkAction, href: c.walkingHref, icon: 'walk', variant: 'secondary' }
       }
     ],
-    note: c.copy.accessNote,
+    note: {
+      en: `${c.copy.accessNote.en} ${casaAmaraLateArrival.en}`,
+      de: `${c.copy.accessNote.de} ${casaAmaraLateArrival.de}`,
+      es: `${c.copy.accessNote.es} ${casaAmaraLateArrival.es}`,
+      nl: `${c.copy.accessNote.nl} ${casaAmaraLateArrival.nl}`,
+      sv: `${c.copy.accessNote.sv} ${casaAmaraLateArrival.sv}`
+    },
     details: [
       {
         id: 'fallback',
@@ -603,11 +611,11 @@ const sharedAmaraQuietHoursItem: GuestGuideAccordionItem = {
   },
   body: [
     {
-      en: '<strong>Quiet hours begin at 11:00 PM.</strong> From then on, please use your physical key for the main entrance door at street level rather than the electronic lock, which is disabled overnight — so please always bring your key when returning late.',
-      de: '<strong>Ab 23:00 Uhr gilt im Haus Ruhezeit.</strong> Bitte verwendet ab dann euren normalen Schlüssel für die Haustür auf Straßenebene statt des elektronischen Türschlosses, das nachts deaktiviert wird – nehmt daher bitte immer euren Schlüssel mit, wenn ihr später zurückkehrt.',
-      es: '<strong>El horario de silencio comienza a las 23:00.</strong> A partir de esa hora, utilizad vuestra llave física para la puerta principal a nivel de calle en lugar de la cerradura electrónica, que se desactiva por la noche; llevad siempre la llave si vais a regresar tarde.',
-      nl: '<strong>Vanaf 23.00 uur geldt er nachtrust in het huis.</strong> Gebruik vanaf dat moment jullie gewone sleutel voor de hoofdingang aan de straat in plaats van het elektronische deurslot, dat \'s nachts wordt uitgeschakeld — neem daarom altijd de sleutel mee als jullie later terugkeren.',
-      sv: '<strong>Från kl. 23.00 gäller nattro i huset.</strong> Använd därefter er vanliga nyckel till huvudentrén på gatunivå i stället för det elektroniska dörrlåset, som stängs av nattetid — ta därför alltid med nyckeln om ni återvänder sent.'
+      en: '<strong>Quiet hours begin at 11 pm.</strong> If you’ve already checked in and will be coming back late, take your key with you. From 11 pm, use it for the shared entrance at street level.',
+      de: '<strong>Ab 23 Uhr gilt im Haus Ruhezeit.</strong> Wenn ihr schon eingecheckt habt und spät zurückkommt, nehmt euren Schlüssel mit. Ab 23 Uhr benutzt ihr ihn für die gemeinsame Haustür auf Straßenebene.',
+      es: '<strong>El horario de silencio comienza a las 23:00.</strong> Si ya os habéis instalado y vais a volver tarde, llevad la llave con vosotros. A partir de esa hora, abrid con ella la puerta común que da a la calle.',
+      nl: '<strong>Vanaf 23.00 uur geldt nachtrust in het huis.</strong> Zijn jullie al ingecheckt en komen jullie laat terug, neem dan jullie sleutel mee. Vanaf 23.00 uur gebruiken jullie die voor de gezamenlijke voordeur aan de straat.',
+      sv: '<strong>Från kl. 23.00 gäller nattro i huset.</strong> Om ni redan har checkat in och kommer tillbaka sent, ta med er nyckeln. Efter kl. 23.00 använder ni den till den gemensamma entrén i gatuplan.'
     },
     {
       en: 'During the day you can use the electronic lock. For current key and access instructions, please use the communication channel connected to your booking or contact AMARA support.',
@@ -714,7 +722,7 @@ const sharedAmaraDepartureInfoItem: GuestGuideAccordionItem = {
     {
       en: 'When leaving, lock the door and follow the key-return instructions in the communication channel connected to your booking. Before heading out, please take your rubbish to the designated containers. Thank you very much for your help.',
       de: 'Schließt beim Verlassen die Tür ab und folgt den Hinweisen zur Schlüsselrückgabe im Kommunikationskanal eurer Buchung. Bitte bringt vor der Abreise den Müll zu den vorgesehenen Containern. Vielen Dank für eure Hilfe.',
-      es: 'Al salir, cerrad la puerta y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva. Antes de marcharos, llevad la basura a los contenedores indicados. Muchas gracias por vuestra ayuda.',
+      es: 'Al salir, cerrad la puerta con llave y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva. Antes de marcharos, llevad la basura a los contenedores indicados. Muchas gracias por vuestra ayuda.',
       nl: 'Sluit bij vertrek de deur af en volg de instructies voor het terugbrengen van de sleutels in het communicatiekanaal van jullie boeking. Breng voor vertrek het afval naar de daarvoor bestemde containers. Hartelijk dank voor jullie hulp.',
       sv: 'Lås dörren när ni lämnar boendet och följ instruktionerna för nyckelåterlämning i kommunikationskanalen för er bokning. Ta med soporna till de avsedda behållarna före avresan. Tack så mycket för hjälpen.'
     }
@@ -758,8 +766,8 @@ const sharedAmaraLuggageAtAirportItem: GuestGuideAccordionItem = {
     {
       en: 'If a late check-out is not possible and there is still time between check-out and your flight, the question often comes up: where to leave the luggage? Here is our personal recommendation, one we have done ourselves.',
       de: 'Wenn ein Late Check-out einmal nicht möglich ist und zwischen Abreise und Flug noch Zeit bleibt, stellt sich oft die Frage: wohin mit dem Gepäck? Hier unsere persönliche Empfehlung, die wir selbst so gemacht haben.',
-      es: 'Si un late check-out no es posible y aún queda tiempo entre la salida y vuestro vuelo, suele surgir la pregunta: ¿dónde dejar el equipaje? Esta es nuestra recomendación personal, una que nosotros mismos hemos hecho.',
-      nl: 'Als een late check-out niet mogelijk is en er nog tijd is tussen het uitchecken en jullie vlucht, komt vaak de vraag op: waar laat je de bagage? Dit is onze persoonlijke aanbeveling, een die we zelf hebben gedaan.',
+      es: 'Si vuestro vuelo sale varias horas después de dejar el apartamento, podéis usar la consigna del aeropuerto de Málaga.',
+      nl: 'Vertrekt jullie vlucht pas uren nadat jullie zijn uitgecheckt? Op de luchthaven van Málaga is een bagagedepot.',
       sv: 'Om en sen utcheckning inte är möjlig och det ändå finns tid mellan utcheckningen och ert flyg dyker ofta frågan upp: var lämnar man bagaget? Här är vår personliga rekommendation, en som vi själva har gjort.'
     },
     {
@@ -834,11 +842,11 @@ const sharedAmaraOutdoorGasStoveItem: GuestGuideAccordionItem = {
       sv: 'För att tända spisen trycker ni ner vredet och vrider det långsamt — då aktiveras den elektriska gnistan och gasen börjar flöda. Håll det nedtryckt några sekunder tills lågan tänds, släpp sedan och justera värmen.'
     },
     {
-      en: 'If the electric spark does not ignite the gas, you may carefully use a long lighter while pressing and turning the knob.',
-      de: 'Falls der elektrische Funke das Gas nicht entzündet, könnt ihr vorsichtig ein langes Stabfeuerzeug verwenden, während ihr den Drehknopf gedrückt haltet und dreht.',
-      es: 'Si la chispa eléctrica no enciende el gas, podéis utilizar con cuidado un encendedor largo mientras presionáis y giráis el mando.',
-      nl: 'Als de elektrische vonk het gas niet ontsteekt, kunnen jullie voorzichtig een lange aansteker gebruiken terwijl jullie de knop ingedrukt houden en draaien.',
-      sv: 'Om den elektriska gnistan inte tänder gasen kan ni försiktigt använda en lång tändare samtidigt som ni håller vredet nedtryckt och vrider det.'
+      en: 'If the stove fails to light, turn it off and contact us. If you smell gas, keep ignition sources away, leave the area and call for help from a safe place.',
+      de: 'Wenn der Herd nicht zündet, dreht ihn aus und meldet euch bei uns. Bei Gasgeruch vermeidet jede Zündquelle, verlasst den Bereich und ruft von einem sicheren Ort Hilfe.',
+      es: 'Si el fogón no enciende, cerrad el mando y avisadnos. Si huele a gas, evitad cualquier fuente de ignición, alejaos y pedid ayuda desde un lugar seguro.',
+      nl: 'Slaat het gasfornuis niet aan, draai het dan uit en neem contact met ons op. Ruiken jullie gas, vermijd dan ontstekingsbronnen, ga weg en bel vanaf een veilige plek om hulp.',
+      sv: 'Om spisen inte tänds, stäng av den och kontakta oss. Om det luktar gas, undvik tändkällor, lämna området och ring efter hjälp från en säker plats.'
     },
     {
       en: 'After cooking, turn the stove knob fully off, then lift the black lever on the gas regulator fully up to close the gas supply.',
@@ -910,11 +918,11 @@ const frigilianaFarahHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Frigiliana'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Frigiliana with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Frigiliana mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Frigiliana con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en van Frigiliana te genieten.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Frigiliana med lätthet.'
+    en: 'We’re glad you’re here. From Farah you step straight out into the whitewashed lanes of Frigiliana’s old town.',
+    de: 'Schön, dass ihr da seid. Von Farah tretet ihr direkt in die weißen Gassen von Frigilianas Altstadt.',
+    es: 'Nos alegra que estéis aquí. Al salir de Farah estáis en las calles blancas del casco antiguo de Frigiliana.',
+    nl: 'Fijn dat jullie er zijn. Vanuit Farah stappen jullie zo de witte straatjes van het oude Frigiliana in.',
+    sv: 'Vad roligt att ni är här. Från Farah kliver ni rakt ut bland de vitkalkade gränderna i Frigilianas gamla stadskärna.'
   },
   menuLinks: [
     {
@@ -1224,11 +1232,11 @@ const frigilianaEssentials: GuestGuideEntry = {
           title: { en: 'Laundry', de: 'Wäsche', es: 'Lavandería', nl: 'Wasgoed', sv: 'Tvätt' },
           body: [
             {
-              en: 'For a normal stay, the washing machine at home is easiest. For a drop-off service, Lavandería El Acebuchal is a few minutes from the house; for a self-service launderette, the practical option is down in Nerja (Moeve AXARQUIA, formerly Cepsa).',
-              de: 'Für einen normalen Aufenthalt ist die Waschmaschine im Haus am einfachsten. Für einen Abgabe-Service liegt die Lavandería El Acebuchal ein paar Minuten vom Haus; einen Self-Service-Waschsalon findet ihr unten in Nerja (Moeve AXARQUIA, ehemals Cepsa).',
-              es: 'Para una estancia normal, lo más fácil es la lavadora de la casa. Para un servicio de recogida, la Lavandería El Acebuchal está a unos minutos de la casa; para autoservicio, la opción práctica está abajo, en Nerja (Moeve AXARQUIA, antes Cepsa).',
-              nl: 'Voor een normaal verblijf is de wasmachine in huis het makkelijkst. Voor een drop-off-service ligt Lavandería El Acebuchal een paar minuten van het huis; voor een self-service wasserette is de praktische optie beneden in Nerja (Moeve AXARQUIA, voorheen Cepsa).',
-              sv: 'För en vanlig vistelse är tvättmaskinen hemma enklast. För en inlämningstjänst ligger Lavandería El Acebuchal några minuter från huset; för en självservicetvätt finns det praktiska alternativet nere i Nerja (Moeve AXARQUIA, tidigare Cepsa).'
+              en: 'Lounis and Zaid have their own washing machines. If you’re staying in Farah or Maha, you can drop off laundry at Lavandería El Acebuchal or use the self-service launderette at Moeve AXARQUÍA in Nerja.',
+              de: 'In Lounis und Zaid gibt es eine Waschmaschine im Apartment. Wenn ihr in Farah oder Maha wohnt, könnt ihr eure Wäsche bei Lavandería El Acebuchal abgeben. Einen Waschsalon zur Selbstbedienung findet ihr bei Moeve AXARQUÍA in Nerja.',
+              es: 'Lounis y Zaid tienen lavadora en el apartamento. Si os alojáis en Farah o Maha, podéis dejar la ropa en Lavandería El Acebuchal o usar la lavandería de autoservicio de Moeve AXARQUÍA en Nerja.',
+              nl: 'Lounis en Zaid hebben een eigen wasmachine. Verblijven jullie in Farah of Maha, dan kunnen jullie de was afgeven bij Lavandería El Acebuchal of zelf wassen bij Moeve AXARQUÍA in Nerja.',
+              sv: 'Lounis och Zaid har tvättmaskin i lägenheten. Om ni bor i Farah eller Maha kan ni lämna in tvätten hos Lavandería El Acebuchal eller tvätta själva hos Moeve AXARQUÍA i Nerja.'
             }
           ]
         },
@@ -1431,28 +1439,27 @@ const frigilianaEssentials: GuestGuideEntry = {
         },
         {
           icon: 'medical',
-          recommendationIds: ['nerja.essentials.centro-de-salud-nerja'],
           title: {
-            en: 'Centro de Salud Nerja',
-            de: 'Centro de Salud Nerja',
-            es: 'Centro de Salud Nerja',
-            nl: 'Centro de Salud Nerja',
-            sv: 'Centro de Salud Nerja'
+            en: 'Local health centre in Frigiliana',
+            de: 'Öffentliche Arztpraxis in Frigiliana',
+            es: 'Consultorio de Frigiliana',
+            nl: 'Openbare huisartsenpraktijk in Frigiliana',
+            sv: 'Offentlig läkarmottagning i Frigiliana'
           },
           body: [
             {
-              en: 'For non-emergency public medical care, the nearest public health centre is <strong>Centro de Salud Nerja</strong>, about 10–15 minutes by car.',
-              de: 'Für öffentliche medizinische Hilfe ohne Notfall ist das nächste Gesundheitszentrum das <strong>Centro de Salud Nerja</strong>, etwa 10–15 Autominuten entfernt.',
-              es: 'Para atención médica pública sin emergencia, el centro de salud más cercano es el <strong>Centro de Salud Nerja</strong>, a unos 10–15 minutos en coche.',
-              nl: 'Voor openbare medische zorg zonder noodgeval is het dichtstbijzijnde gezondheidscentrum <strong>Centro de Salud Nerja</strong>, op ongeveer 10–15 minuten rijden.',
-              sv: 'För offentlig vård utan nödläge är närmaste vårdcentral <strong>Centro de Salud Nerja</strong>, cirka 10–15 minuter med bil.'
+              en: 'For public medical care that can wait, Frigiliana has a local health centre on Avenida Príncipe de Asturias 11. The Centro de Salud in Nerja is another option.',
+              de: 'Für ärztliche Hilfe ohne akuten Notfall gibt es in Frigiliana eine öffentliche Praxis in der Avenida Príncipe de Asturias 11. Eine weitere Anlaufstelle ist das Centro de Salud in Nerja.',
+              es: 'Para atención médica pública que pueda esperar, tenéis el consultorio de Frigiliana en la avenida Príncipe de Asturias, 11. Otra opción es el Centro de Salud de Nerja.',
+              nl: 'Voor openbare medische zorg zonder acute nood kunnen jullie terecht bij de openbare huisartsenpraktijk in Frigiliana, aan de Avenida Príncipe de Asturias 11. Een andere mogelijkheid is het Centro de Salud in Nerja.',
+              sv: 'När ni behöver vård som kan vänta finns en offentlig läkarmottagning i Frigiliana på Avenida Príncipe de Asturias 11. Centro de Salud i Nerja är ett annat alternativ.'
             },
             {
-              en: 'For appointments, call <strong>Salud Responde</strong>: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. The centre is listed as open Monday to Friday; services and hours can change, so call before travelling outside normal daytime hours or at a weekend.',
-              de: 'Für Termine ruft ihr <strong>Salud Responde</strong> an: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. Das Zentrum ist montags bis freitags geöffnet; Servicezeiten können sich ändern, ruft deshalb vor einem Weg außerhalb der üblichen Tageszeiten oder am Wochenende an.',
-              es: 'Para pedir cita, llamad a <strong>Salud Responde</strong>: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. El centro figura abierto de lunes a viernes; los servicios y horarios pueden cambiar, así que llamad antes de desplazaros fuera del horario diurno habitual o durante el fin de semana.',
-              nl: 'Voor afspraken bellen jullie <strong>Salud Responde</strong>: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. Het centrum staat van maandag tot en met vrijdag als geopend vermeld; diensten en openingstijden kunnen veranderen, dus bel vóór een bezoek buiten normale uren overdag of in het weekend.',
-              sv: 'För tidsbokning ringer ni <strong>Salud Responde</strong>: <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a>. Vårdcentralen anges som öppen måndag till fredag; tjänster och öppettider kan ändras, så ring före ett besök utanför normala dagtider eller på helgen.'
+              en: 'Call Salud Responde on <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> for current opening times and the right service before setting off.',
+              de: 'Unter <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> erfahrt ihr bei Salud Responde vor dem Besuch die Sprechzeiten und die passende Anlaufstelle.',
+              es: 'Antes de desplazaros, llamad a Salud Responde al <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> para consultar el horario y qué centro os corresponde.',
+              nl: 'Bel vóór jullie vertrek Salud Responde op <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> voor de openingstijden en het juiste zorgadres.',
+              sv: 'Ring Salud Responde på <a class="am-link" href="tel:+34955545060">+34 955 54 50 60</a> innan ni åker dit för att få aktuella öppettider och veta vart ni ska vända er.'
             }
           ]
         },
@@ -1561,11 +1568,11 @@ const nerjaGuestBreakfast: GuestGuideEntry = {
           recommendationId: 'nerja.breakfast.good-stuff-cafe',
           title: { en: 'Good Stuff Café', de: 'Good Stuff Café', es: 'Good Stuff Café', nl: 'Good Stuff Café', sv: 'Good Stuff Café' },
           subtitle: {
-            en: 'Nerja · Healthy & specialty · approx. 850 m',
-            de: 'Nerja · Gesund & specialty · ca. 850 m',
-            es: 'Nerja · Saludable y specialty · aprox. 850 m',
-            nl: 'Nerja · Gezond & specialty · ca. 850 m',
-            sv: 'Nerja · Hälsosamt & specialty · ca 850 m'
+            en: 'Breakfast and coffee',
+            de: 'Frühstück und Kaffee',
+            es: 'Desayuno y café',
+            nl: 'Ontbijt en koffie',
+            sv: 'Frukost och kaffe'
           },
           body: [
             {
@@ -1844,11 +1851,11 @@ const nerjaGuestRestaurants: GuestGuideEntry = {
     sv: 'Våra restaurangrekommendationer i Nerja | AMARA Guest Guide'
   },
   seoDescription: {
-    en: 'Curated restaurant picks in Nerja for AMARA guests — seafood, paella (lunch), beachfront, trendy spots, locals’ favorites, and fine dining.',
-    de: 'Kuratierte Restaurant-Tipps in Nerja für AMARA Gäste — Seafood, Paella (mittags), Beachfront, Trendy, Locals-Favoriten und Fine Dining.',
-    es: 'Selección de restaurantes en Nerja para huéspedes de AMARA — mariscos, paella (a mediodía), frente al mar, lugares trendy, favoritos de locales y alta cocina.',
-    nl: 'Geselecteerde restaurants in Nerja voor AMARA-gasten — seafood, paella (lunch), aan zee, trendy plekken, lokale favorieten en fine dining.',
-    sv: 'Utvalda restauranger i Nerja för AMARA-gäster — seafood, paella (lunch), vid stranden, trendigt, lokalfavoriter och fine dining.'
+    en: 'Our favourite places to eat in Nerja, from seafood and lunchtime paella by the beach to restaurants for a special evening.',
+    de: 'Unsere Restauranttipps für Nerja. Findet Fisch und Meeresfrüchte, Paella zum Mittagessen, Strandlokale und Adressen für einen besonderen Abend.',
+    es: 'Nuestros restaurantes recomendados en Nerja. Hay sitios para tomar pescado y marisco, comer paella al mediodía junto al mar o reservar una cena especial.',
+    nl: 'Onze restauranttips voor Nerja, van vis en paella voor de lunch aan het strand tot een tafel voor een bijzondere avond.',
+    sv: 'Våra restaurangtips för Nerja, från fisk och paella till lunch vid stranden till restauranger för en speciell kväll.'
   },
   kicker: {
     en: 'AMARA LOCAL GUIDE',
@@ -1912,7 +1919,7 @@ const nerjaGuestRestaurants: GuestGuideEntry = {
       ]
     },
     {
-      heading: { en: 'Locals Preferred', de: 'Lokale Favoriten', es: 'Favoritos locales', nl: 'Lokale favorieten', sv: 'Lokala favoriter' },
+      heading: { en: 'Local favourites', de: 'Lokale Favoriten', es: 'Favoritos locales', nl: 'Lokale favorieten', sv: 'Lokala favoriter' },
       items: [
         guidePlaceItem('nerja.restaurants.bar-redondo', 'tumbler'),
         guidePlaceItem('nerja.restaurants.el-refugio', 'dish'),
@@ -2528,21 +2535,21 @@ const frigilianaGuestSightseeing: GuestGuideEntry = {
         {
           icon: 'info',
           recommendationId: 'nerja.sightseeing.museo-de-nerja',
-          title: { en: 'Cave Museum', de: 'Höhlenmuseum', es: 'Museo de la Cueva', nl: 'Grottenmuseum', sv: 'Grottmuseum' },
+          title: { en: 'Museo de Nerja', de: 'Museo de Nerja', es: 'Museo de Nerja', nl: 'Museo de Nerja', sv: 'Museo de Nerja' },
           subtitle: {
-            en: 'Next to caves · Quick context',
-            de: 'Nahe der Höhlen · Historischer Kontext',
-            es: 'Junto a las cuevas · Contexto rápido',
-            nl: 'Naast de grotten · Korte context',
-            sv: 'Bredvid grottorna · Snabb kontext'
+            en: 'Old town · Plaza de España 4',
+            de: 'Altstadt · Plaza de España 4',
+            es: 'Casco antiguo · plaza de España, 4',
+            nl: 'Oude stad · Plaza de España 4',
+            sv: 'Gamla stan · Plaza de España 4'
           },
           body: [
             {
-              en: 'A small museum that adds context to the area\'s natural and cultural heritage. A smart add-on if you\'re already doing the caves. Rhythm: museum + cave, then a slow lunch (Maro is a calm reset nearby).',
-              de: 'Ein kleines Museum, das spannendes Hintergrundwissen zum Natur- und Kulturerbe der Region bietet. Eine clevere Ergänzung, wenn ihr euch ohnehin die Höhlen anseht. Perfekter Ablauf: Museum + Höhle, gefolgt von einem entspannten Mittagessen (Maro ist ein herrlich ruhiger Ort ganz in der Nähe).',
-              es: 'Un pequeño museo que aporta contexto al patrimonio natural y cultural de la zona. Un gran complemento si ya vais a ver las cuevas. Buen ritmo de visita: museo + cueva, y luego un almuerzo tranquilo (Maro es un lugar ideal para desconectar justo al lado).',
-              nl: 'Een klein museum dat context geeft aan het natuurlijke en culturele erfgoed van de regio. Een slimme toevoeging als jullie toch al naar de grotten gaan. Perfecte planning: museum + grot, en daarna een ontspannen lunch (Maro is een heerlijk rustig plekje vlakbij).',
-              sv: 'Ett litet museum som ger en bra inblick i områdets natur- och kulturarv. Ett smart tillägg om ni ändå ska besöka grottorna. Ett bra upplägg: museum + grotta, och därefter en långsam lunch (Maro är en lugn plats i närheten för att varva ner).'
+              en: 'The museum is in central Nerja. The exhibits tell the story of the town and explain how the nearby caves were discovered.',
+              de: 'Das Museum liegt mitten in Nerja. Ihr erfahrt dort mehr über die Stadt und die Entdeckung der Höhlen.',
+              es: 'El museo está en el centro de Nerja. Las salas recorren la historia de la localidad y cuentan cómo se descubrieron las cuevas.',
+              nl: 'Het museum ligt in het centrum van Nerja. De tentoonstelling vertelt over de geschiedenis van de stad en de ontdekking van de grotten.',
+              sv: 'Museet ligger i centrala Nerja. Utställningen berättar om stadens historia och hur grottorna upptäcktes.'
             }
           ]
         },
@@ -2747,11 +2754,11 @@ const nerjaGuestAdventure: GuestGuideEntry = {
               sv: '<strong>Vattenskoter — Upptäck kusten i snabbt tempo</strong>'
             },
             {
-              en: 'If you prefer something more dynamic, guided jet ski tours allow you to explore the same coastline in less time. For most guided tours no boating license is required — you simply follow an instructor in a small group.',
-              de: 'Wenn ihr es lieber dynamischer mögt, könnt ihr auf geführten Jetski-Touren dieselbe Küstenlinie in kürzerer Zeit erkunden. Für die meisten geführten Touren ist kein Bootsführerschein erforderlich – ihr fahrt einfach in einer kleinen Gruppe einem Guide hinterher.',
-              es: 'Si preferís algo más dinámico, las rutas guiadas en moto de agua os permiten explorar la misma costa en menos tiempo. Para la mayoría de las excursiones guiadas no se necesita titulación: simplemente seguís a un monitor en un grupo pequeño.',
-              nl: 'Als jullie de voorkeur geven aan iets meer dynamiek, bieden begeleide jetski-tours de kans om dezelfde kustlijn in kortere tijd te verkennen. Voor de meeste tours is geen vaarbewijs nodig — jullie volgen simpelweg de instructeur in een klein groepje.',
-              sv: 'Om ni föredrar något mer fartfyllt ger guidade turer på vattenskoter er möjligheten att utforska samma kustlinje på mycket kortare tid. För de flesta turer krävs inget förarbevis – ni följer helt enkelt efter en instruktör i en liten grupp.'
+              en: 'Jet skis are prohibited in the Maro–Cerro Gordo protected area. Before booking, ask the operator which routes are permitted and what you need to take part.',
+              de: 'Jetskis sind im Schutzgebiet Maro–Cerro Gordo verboten. Fragt den Anbieter vor der Buchung nach der erlaubten Route und den Teilnahmebedingungen.',
+              es: 'Las motos de agua están prohibidas en el Paraje Natural de Maro–Cerro Gordo. Antes de reservar, consultad con la empresa qué recorrido está permitido y cuáles son los requisitos.',
+              nl: 'Jetski’s zijn verboden in het beschermde natuurgebied Maro–Cerro Gordo. Vraag de aanbieder vóór het boeken welke route is toegestaan en wat de voorwaarden zijn.',
+              sv: 'Vattenskotrar är förbjudna i det skyddade området Maro–Cerro Gordo. Fråga arrangören före bokning vilken rutt som är tillåten och vilka villkor som gäller.'
             },
             {
               en: '<ul><li><strong>Typical options:</strong> 30 or 60 minutes</li><li><strong>Up to 2 persons per jet ski</strong></li><li><strong>Condition:</strong> tours depend on sea state and weather</li></ul>',
@@ -3104,11 +3111,11 @@ const nerjaGuestNightlife: GuestGuideEntry = {
     "sv": "Nattliv i Nerja | AMARA"
   },
   "seoDescription": {
-    "en": "Nerja is lively in the evenings, but it is not a full party town. That is exactly what many guests like about it. You can choose between sunset drinks with sea views, relaxed beach bars, a more social bar-hopping area, or a cultural evening with flamenco.",
-    "de": "Nerja ist abends lebendig, aber kein reiner Partyort. Genau das gefällt vielen Gästen daran. Ihr könnt zwischen Sunset-Drinks mit Meerblick, entspannten Strandbars, einer geselligeren Bar-Hopping-Zone oder einem kulturellen Abend mit Flamenco wählen.",
-    "es": "Nerja tiene ambiente por la noche, pero no es un destino puramente de fiesta. Precisamente eso es lo que muchos huéspedes valoran. Podéis elegir entre copas al atardecer con vistas al mar, beach bars relajados, una zona más social para ir de bar en bar o una noche cultural con flamenco.",
-    "nl": "Nerja is ’s avonds levendig, maar geen pure feestbestemming. Juist dat waarderen veel gasten. Jullie kunnen kiezen tussen sunset-drankjes met zeezicht, ontspannen beachbars, een socialere bar-hopping-zone of een culturele avond met flamenco.",
-    "sv": "Nerja är livligt på kvällarna, men ingen renodlad partyort. Det är just det många gäster uppskattar. Ni kan välja mellan drinkar i solnedgången med havsutsikt, avslappnade strandbarer, ett mer socialt område för bar-hopping eller en kulturell kväll med flamenco."
+    "en": "Drinks with a sea view at the Balcón, beach bars in Burriana, a late night around Plaza Tutti Frutti or an evening of flamenco. Here’s where we’d go in Nerja.",
+    "de": "Ein Getränk mit Meerblick am Balcón, Strandlokale bei Burriana, Bars an der Plaza Tutti Frutti und Flamenco. Das sind unsere Ideen für euren Abend in Nerja.",
+    "es": "Una copa con vistas en el Balcón, chiringuitos en Burriana, bares en la plaza Tutti Frutti o una noche de flamenco. Estas son nuestras ideas para salir por Nerja.",
+    "nl": "Een drankje met zeezicht bij de Balcón, strandbars in Burriana, bars rond Plaza Tutti Frutti of een avond flamenco. Dit zijn onze tips voor een avond in Nerja.",
+    "sv": "Något att dricka med havsutsikt vid Balcón, strandbarer i Burriana, barer vid Plaza Tutti Frutti eller en kväll med flamenco. Här är våra tips för kvällen i Nerja."
   },
   "kicker": RECOMMENDATIONS_KICKER,
   "title": {
@@ -3119,11 +3126,11 @@ const nerjaGuestNightlife: GuestGuideEntry = {
     "sv": "Nattliv i Nerja"
   },
   "intro": {
-    "en": "Nerja is lively in the evenings, but it is not a full party town. That is exactly what many guests like about it. You can choose between sunset drinks with sea views, relaxed beach bars, a more social bar-hopping area, or a cultural evening with flamenco. The easiest way to think about nightlife here is by area: the Balcón and old town are best for a beautiful early evening, Plaza Tutti Frutti is the liveliest zone later on, and Burriana works well for a softer beachside night in summer.",
-    "de": "Nerja ist abends lebendig, aber kein reiner Partyort. Genau das gefällt vielen Gästen daran. Ihr könnt zwischen Sunset-Drinks mit Meerblick, entspannten Strandbars, einer geselligeren Bar-Hopping-Zone oder einem kulturellen Abend mit Flamenco wählen. Am einfachsten lässt sich das Nachtleben hier nach Zonen verstehen: Balcón und Altstadt eignen sich am besten für einen schönen frühen Abend, Plaza Tutti Frutti ist später die lebhafteste Zone, und Burriana funktioniert im Sommer besonders gut für einen ruhigeren Strandabend.",
-    "es": "Nerja tiene ambiente por la noche, pero no es un destino puramente de fiesta. Precisamente eso es lo que muchos huéspedes valoran. Podéis elegir entre copas al atardecer con vistas al mar, beach bars relajados, una zona más social para ir de bar en bar o una noche cultural con flamenco. La forma más sencilla de entender la vida nocturna aquí es por zonas: el Balcón y el casco antiguo son ideales para una primera parte de la tarde-noche bonita, Plaza Tutti Frutti es la zona más animada más tarde, y Burriana funciona muy bien en verano para una noche más tranquila junto al mar.",
-    "nl": "Nerja is ’s avonds levendig, maar geen pure feestbestemming. Juist dat waarderen veel gasten. Jullie kunnen kiezen tussen sunset-drankjes met zeezicht, ontspannen beachbars, een socialere bar-hopping-zone of een culturele avond met flamenco. De makkelijkste manier om het nachtleven hier te begrijpen is per zone: de Balcón en de oude stad zijn het best voor een mooie vroege avond, Plaza Tutti Frutti is later de levendigste zone, en Burriana werkt in de zomer heel goed voor een zachtere avond aan zee.",
-    "sv": "Nerja är livligt på kvällarna, men ingen renodlad partyort. Det är just det många gäster uppskattar. Ni kan välja mellan drinkar i solnedgången med havsutsikt, avslappnade strandbarer, ett mer socialt område för bar-hopping eller en kulturell kväll med flamenco. Det enklaste sättet att förstå nattlivet här är att tänka i områden: Balcón och gamla stan passar bäst för en vacker tidig kväll, Plaza Tutti Frutti är det livligaste området senare på kvällen, och Burriana fungerar särskilt bra på sommaren för en lugnare kväll vid havet."
+    "en": "Start with a drink overlooking the sea near the Balcón de Europa. Later, the bars around Plaza Tutti Frutti stay lively. In summer, head to Burriana for a quieter evening by the beach. You’ll also find our flamenco tips below.",
+    "de": "Rund um den Balcón de Europa beginnt der Abend mit Blick aufs Meer. Später wird es an der Plaza Tutti Frutti lebhafter. Für einen ruhigeren Sommerabend am Strand empfehlen wir Burriana. Weiter unten findet ihr auch unsere Flamenco-Tipps.",
+    "es": "Para empezar la noche, podéis tomar algo con vistas al mar cerca del Balcón de Europa. Más tarde hay más ambiente en los bares de la plaza Tutti Frutti. En verano, Burriana es una buena opción para una noche tranquila junto a la playa. Más abajo tenéis también nuestras sugerencias para ver flamenco.",
+    "nl": "Begin de avond met een drankje en uitzicht op zee bij de Balcón de Europa. Later op de avond is het levendiger rond Plaza Tutti Frutti. In de zomer kunnen jullie bij Burriana rustig iets drinken aan het strand. Hieronder staan ook onze flamencotips.",
+    "sv": "Börja kvällen med något att dricka med havsutsikt vid Balcón de Europa. Senare är det livligare på barerna runt Plaza Tutti Frutti. På sommaren tipsar vi om Burriana för en lugnare kväll vid stranden. Längre ner finns våra flamencotips."
   },
   "categories": [
     {
@@ -3681,11 +3688,11 @@ const frigilianaLounisHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Frigiliana'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Frigiliana with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Frigiliana mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Frigiliana con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en van Frigiliana te genieten.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Frigiliana med lätthet.'
+    en: 'We’re glad you’re here. At Lounis you’ll stay within the historic walls of Casa AMARA and can have breakfast on your own terrace.',
+    de: 'Schön, dass ihr da seid. In Lounis wohnt ihr zwischen den alten Mauern von Casa AMARA und könnt auf eurer eigenen Terrasse frühstücken.',
+    es: 'Nos alegra que estéis aquí. En Lounis os alojáis entre los muros históricos de Casa AMARA y podéis desayunar en vuestra propia terraza.',
+    nl: 'Fijn dat jullie er zijn. In Lounis verblijven jullie tussen de oude muren van Casa AMARA en kunnen jullie ontbijten op jullie eigen terras.',
+    sv: 'Vad roligt att ni är här. I Lounis bor ni innanför Casa AMARAs gamla murar och kan äta frukost på er egen terrass.'
   },
   menuLinks: [
     {
@@ -3882,11 +3889,11 @@ const frigilianaZaidHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Frigiliana'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Frigiliana with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Frigiliana mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Frigiliana con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en van Frigiliana te genieten.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Frigiliana med lätthet.'
+    en: 'We’re glad you’re here. From your terrace at Zaid you can look out across the mango and avocado groves towards the sea.',
+    de: 'Schön, dass ihr da seid. Auf eurer Terrasse bei Zaid schaut ihr über die Mango- und Avocadoplantagen bis zum Meer.',
+    es: 'Nos alegra que estéis aquí. Desde vuestra terraza en Zaid podéis ver las plantaciones de mango y aguacate y, al fondo, el mar.',
+    nl: 'Fijn dat jullie er zijn. Vanaf jullie terras bij Zaid kijken jullie over de mango- en avocadoplantages uit tot aan zee.',
+    sv: 'Vad roligt att ni är här. Från er terrass på Zaid ser ni ut över mango- och avokadoodlingarna ända till havet.'
   },
   menuLinks: [
     {
@@ -4077,11 +4084,11 @@ const frigilianaMahaHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Frigiliana'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Frigiliana with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Frigiliana mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Frigiliana con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en Frigiliana ontspannen te beleven.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Frigiliana med lätthet.'
+    en: 'We’re glad you’re here. On Maha’s rooftop terrace you can have breakfast together and cook outdoors in the evening.',
+    de: 'Schön, dass ihr da seid. Auf Mahas Dachterrasse könnt ihr zusammen frühstücken und abends draußen kochen.',
+    es: 'Nos alegra que estéis aquí. En la azotea de Maha podéis desayunar juntos y cocinar al aire libre por la noche.',
+    nl: 'Fijn dat jullie er zijn. Op het dakterras van Maha kunnen jullie samen ontbijten en ’s avonds buiten koken.',
+    sv: 'Vad roligt att ni är här. På Mahas takterrass kan ni äta frukost tillsammans och laga middag utomhus.'
   },
   menuLinks: [
     {
@@ -4272,11 +4279,11 @@ const nerjaPlayaHub: GuestGuideEntry = {
     sv: 'Er vistelse hos AMARA i Nerja'
   },
   intro: {
-    en: 'A thoughtful guide to help you settle in, find your way, and enjoy Nerja with ease.',
-    de: 'Ein aufmerksamer Guide, der euch hilft anzukommen, euch schnell zurechtzufinden und Nerja mit Leichtigkeit zu genießen.',
-    es: 'Una guía pensada con cariño para ayudaros a instalaros, orientaros con facilidad y disfrutar de Nerja con calma.',
-    nl: 'Een zorgvuldige gids om jullie te helpen rustig aan te komen, gemakkelijk de weg te vinden en Nerja ontspannen te beleven.',
-    sv: 'En omtänksam guide som hjälper er att landa, hitta rätt och uppleva Nerja med lätthet.'
+    en: 'We’re glad you’re here. From Playa you can walk to the sea and into Nerja’s old town.',
+    de: 'Schön, dass ihr da seid. Von Playa kommt ihr zu Fuß ans Meer und in Nerjas Altstadt.',
+    es: 'Nos alegra que estéis aquí. Desde Playa podéis ir andando al mar y al casco antiguo de Nerja.',
+    nl: 'Fijn dat jullie er zijn. Vanuit Playa lopen jullie zo naar zee en naar de oude stad van Nerja.',
+    sv: 'Vad roligt att ni är här. Från Playa kan ni promenera till havet och till Nerjas gamla stadskärna.'
   },
   menuLinks: [
     {
@@ -4296,7 +4303,13 @@ const nerjaPlayaHub: GuestGuideEntry = {
       icon: 'compass',
       targetSlug: 'nerja-guest-recommendations',
       title: PERSONAL_RECOMMENDATIONS_MENU_TITLE,
-      subtitle: PERSONAL_RECOMMENDATIONS_MENU_SUBTITLE
+      subtitle: {
+        en: 'Beaches · Balcón de Europa · Restaurants',
+        de: 'Strände · Balcón de Europa · Restaurants',
+        es: 'Playas · Balcón de Europa · Restaurantes',
+        nl: 'Stranden · Balcón de Europa · Restaurants',
+        sv: 'Stränder · Balcón de Europa · Restauranger'
+      }
     }
   ],
   closingParagraphs: [
@@ -4692,7 +4705,7 @@ const nerjaPlayaAccommodation: GuestGuideEntry = {
             {
               en: 'When leaving, lock the door and follow the key-return instructions in the communication channel connected to your booking. Before heading out, please take your rubbish to the designated containers. Thank you very much for your help.',
               de: 'Schließt beim Verlassen die Tür ab und folgt den Hinweisen zur Schlüsselrückgabe im Kommunikationskanal eurer Buchung. Bitte bringt vor der Abreise den Müll zu den vorgesehenen Containern. Vielen Dank für eure Hilfe.',
-              es: 'Al salir, cerrad la puerta y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva. Antes de marcharos, llevad la basura a los contenedores indicados. Muchas gracias por vuestra ayuda.',
+              es: 'Al salir, cerrad la puerta con llave y seguid las instrucciones para devolver las llaves en el canal de comunicación asociado a vuestra reserva. Antes de marcharos, llevad la basura a los contenedores indicados. Muchas gracias por vuestra ayuda.',
               nl: 'Sluit bij vertrek de deur af en volg de instructies voor het terugbrengen van de sleutels in het communicatiekanaal van jullie boeking. Breng voor vertrek het afval naar de daarvoor bestemde containers. Hartelijk dank voor jullie hulp.',
               sv: 'Lås dörren när ni lämnar boendet och följ instruktionerna för nyckelåterlämning i kommunikationskanalen för er bokning. Ta med soporna till de avsedda behållarna före avresan. Tack så mycket för hjälpen.'
             }
@@ -5153,11 +5166,11 @@ const ceramicPanelsAudioEntry: GuestGuideDetailEntry = {
     sv: 'De tolv panelerna — ljudguide'
   },
   intro: {
-    en: 'Put in your headphones and follow the route from panel 1 by the Plaza del Ingenio down to the church. Open a stop when you reach it, press play, and let the story of 1569 unfold where it happened. Each clip is about half a minute; the text is below it to read along.',
-    de: 'Setzt die Kopfhörer auf und folgt der Route von Tafel 1 an der Plaza del Ingenio hinab bis zur Kirche. Öffnet eine Station, wenn ihr sie erreicht, drückt auf Play und lasst die Geschichte von 1569 dort entstehen, wo sie geschah. Jeder Clip dauert etwa eine halbe Minute; der Text steht zum Mitlesen darunter.',
-    es: 'Poneos los auriculares y seguid la ruta desde el azulejo 1, junto a la Plaza del Ingenio, hasta la iglesia. Abrid una parada al llegar, dadle al play y dejad que la historia de 1569 cobre vida donde ocurrió. Cada clip dura alrededor de medio minuto; el texto está debajo para leerlo a la vez.',
-    nl: 'Zet je koptelefoon op en volg de route vanaf paneel 1 bij de Plaza del Ingenio omlaag naar de kerk. Open een halte zodra je er bent, druk op play en laat het verhaal van 1569 tot leven komen waar het gebeurde. Elke clip duurt ongeveer een halve minuut; de tekst staat eronder om mee te lezen.',
-    sv: 'Sätt på er hörlurarna och följ rutten från panel 1 vid Plaza del Ingenio ner till kyrkan. Öppna ett stopp när ni är framme, tryck på play och låt berättelsen från 1569 väckas till liv där den hände. Varje klipp är ungefär en halv minut; texten står under för att läsa med.'
+    en: 'Start at panel 1 near Plaza del Ingenio and follow the twelve stops to the church. Open the stop you’re standing at to hear the story. You’ll find reading material beneath each recording.',
+    de: 'Startet an Tafel 1 in der Nähe der Plaza del Ingenio und folgt den zwölf Stationen bis zur Kirche. Öffnet unterwegs die passende Station. Unter jeder Aufnahme steht ein Text zur Tafel.',
+    es: 'Empezad en el azulejo 1, cerca de la plaza del Ingenio, y seguid las doce paradas hasta la iglesia. Abrid cada parada al llegar. Debajo de cada audio tenéis un texto sobre el azulejo.',
+    nl: 'Begin bij paneel 1, vlak bij de Plaza del Ingenio, en volg de twaalf haltes tot aan de kerk. Open onderweg het paneel waar jullie voor staan. Onder elke opname staat tekst over het paneel.',
+    sv: 'Börja vid tavla 1 nära Plaza del Ingenio och följ de tolv stoppen till kyrkan. Öppna varje stopp när ni kommer fram. Under varje inspelning finns en text om tavlan.'
   },
   authorityLink: {
     targetRoute: 'frigiliana.experience.old-town.ceramic-panels',
@@ -5184,8 +5197,8 @@ const ceramicPanelsAudioEntry: GuestGuideDetailEntry = {
         return {
           icon: 'landmark',
           title: { en: label, de: label, es: label, nl: label, sv: label },
-          body: [p.narration],
-          audio: {
+          body: p.n === 12 ? [ceramicPanelTwelveContext] : [p.narration],
+          audio: p.n === 12 ? undefined : {
             srcBase: `${ceramicPanelsAudio.audioBase}/panel-${nn}`,
             title: {
               en: `Panel ${p.n}: ${p.titleEs}`,

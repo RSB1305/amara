@@ -1113,18 +1113,18 @@ const wind: TarifaGuideContent = {
   notice: {
     eyebrow: l('Safety', 'Sicherheit', 'Seguridad', 'Veiligheid', 'Säkerhet'),
     title: l(
-      'The wind can be offshore, and that is exactly why you learn properly here',
-      'Der Wind kann ablandig sein, und genau deshalb lernt ihr hier richtig',
-      'El viento puede ser de tierra, y justo por eso aquí se aprende bien',
-      'De wind kan aflandig zijn, en juist daarom leren jullie het hier goed',
-      'Vinden kan vara frånlands, och just därför lär ni er ordentligt här'
+      'Wind conditions and safety before your lesson',
+      'Wind und Sicherheit vor eurem Kitekurs',
+      'Viento y seguridad antes de vuestra clase',
+      'Wind en veiligheid vóór jullie les',
+      'Vind och säkerhet före er lektion'
     ),
     text: l(
-      'Tarifa challenges beginners. The Levante blows from the land out to sea, the beaches have zones and flags that apply, and AEMET issues warnings when it gets serious. **We show you how to read a forecast**, and the club decides with you when you go on the water. Nothing more is needed.',
-      'Tarifa fordert Anfänger. Der Levante weht vom Land aufs Meer, die Strände haben Zonen und Flaggen, die gelten, und AEMET warnt, wenn es ernst wird. **Wir zeigen euch, wie ihr einen Forecast lest**, und der Club entscheidet mit euch, wann ihr aufs Wasser geht. Mehr braucht es nicht.',
-      'Tarifa exige a los principiantes. El levante sopla de la tierra hacia el mar, las playas tienen zonas y banderas que se cumplen, y AEMET avisa cuando la cosa va en serio. **Os enseñamos a leer un parte**, y el club decide con vosotros cuándo entráis al agua. No hace falta más.',
-      'Tarifa vraagt wat van beginners. De levante waait van het land naar zee, de stranden hebben zones en vlaggen die gelden, en AEMET waarschuwt als het serieus wordt. **We laten jullie zien hoe je een forecast leest**, en de club beslist samen met jullie wanneer jullie het water op gaan. Meer is er niet nodig.',
-      'Tarifa ställer krav på nybörjare. Levante blåser från land ut mot havet, stränderna har zoner och flaggor som gäller, och AEMET varnar när det blir allvar. **Vi visar er hur man läser en prognos**, och klubben avgör tillsammans med er när ni går ut på vattnet. Mer behövs inte.'
+      'Offshore winds can carry you out to sea. The kite school checks the wind, beach zones and official warnings before deciding where and when your lesson can go ahead.',
+      'Ablandiger Wind kann euch aufs offene Meer treiben. Die Kiteschule beurteilt Wind, Strandzonen und amtliche Warnungen und entscheidet, wo und wann der Kurs stattfinden kann.',
+      'El viento de tierra puede arrastraros mar adentro. La escuela consulta el viento, las zonas de playa y los avisos oficiales antes de decidir dónde y cuándo se puede dar la clase.',
+      'Bij aflandige wind kunnen jullie van de kust wegdrijven. De kiteschool kijkt naar de wind, de strandzones en de officiële waarschuwingen en beslist waar en wanneer jullie les door kan gaan.',
+      'Frånlandsvind kan föra er längre ut till havs. Kiteskolan kontrollerar vinden, strandzonerna och de officiella varningarna innan de avgör var och när lektionen kan hållas.'
     )
   },
   faq: [
@@ -1265,7 +1265,7 @@ const beaches: TarifaGuideContent = {
       cards: [
         { kicker: l('Swimming', 'Baden', 'Baño', 'Zwemmen', 'Bad'), title: l('Playa Chica at the causeway', 'Playa Chica am Damm', 'Playa Chica en el dique', 'Playa Chica bij de dam', 'Playa Chica vid vägbanken'), text: l('The small cove on the Mediterranean side at the causeway to the Isla: in a Levante it lies sheltered, the water is calm, and the town is a few steps away.', 'Die kleine Bucht auf der Mittelmeerseite am Damm zur Isla: Bei Levante liegt sie im Schutz, das Wasser ist ruhig, und die Stadt ist ein paar Schritte entfernt.', 'La pequeña cala del lado mediterráneo, en el dique de la Isla: con levante queda protegida, el agua está tranquila, y el pueblo a unos pasos.', 'De kleine baai aan de Middellandse Zee-kant bij de dam naar de Isla: bij Levante ligt ze beschut, het water is rustig, en de stad is een paar stappen verder.', 'Den lilla viken på Medelhavssidan vid vägbanken till Isla: vid Levante ligger den i lä, vattnet är stilla, och stan är några steg bort.') },
         { kicker: l('Wind', 'Wind', 'Viento', 'Wind', 'Vind'), title: l('Los Lances Norte and Valdevaqueros', 'Los Lances Norte und Valdevaqueros', 'Los Lances Norte y Valdevaqueros', 'Los Lances Norte en Valdevaqueros', 'Los Lances Norte och Valdevaqueros'), text: l('This is where the kites are. If you want to watch, sit down in the sand; if you want to ride, the school is at Tarifa Surf Club.', 'Hier stehen die Kites. Wer zuschauen will, setzt sich in den Sand; wer fahren will, findet die Schule beim Tarifa Surf Club.', 'Aquí están las cometas. Quien quiera mirar, se sienta en la arena; quien quiera navegar, encuentra la escuela en el Tarifa Surf Club.', 'Hier staan de kites. Wie wil kijken, gaat in het zand zitten; wie wil varen, vindt de school bij Tarifa Surf Club.', 'Här står kitarna. Den som vill titta sätter sig i sanden; den som vill köra hittar skolan hos Tarifa Surf Club.') },
-        { kicker: l('Quiet', 'Ruhe', 'Calma', 'Rust', 'Lugn'), title: l('Bolonia in the morning', 'Bolonia am Vormittag', 'Bolonia por la mañana', 'Bolonia in de ochtend', 'Bolonia på förmiddagen'), text: l('If you want space without kites, drive to Bolonia and come in the morning. The dune is protected; you go up by the signposted path.', 'Wer Weite ohne Kites will, fährt nach Bolonia und kommt vormittags. Die Düne steht unter Schutz, hinauf geht es über den ausgeschilderten Weg.', 'Quien quiera amplitud sin cometas, va a Bolonia y llega por la mañana. La duna está protegida; se sube por el sendero señalizado.', 'Wie ruimte zonder kites wil, rijdt naar Bolonia en komt in de ochtend. De duin is beschermd, omhoog ga je over het bewegwijzerde pad.', 'Den som vill ha vidd utan kitar kör till Bolonia och kommer på förmiddagen. Dynen är skyddad, upp går man på den skyltade stigen.') }
+        { kicker: l('Quiet', 'Ruhe', 'Calma', 'Rust', 'Lugn'), title: l('Bolonia in the morning', 'Bolonia am Vormittag', 'Bolonia por la mañana', 'Bolonia in de ochtend', 'Bolonia på förmiddagen'), text: l('The dune is a protected natural monument. The viewpoint is closed for construction work. For a walk, stick to the signposted routes that are open along the beach.', 'Die Düne ist ein geschütztes Naturdenkmal. Der Aussichtspunkt ist wegen Bauarbeiten geschlossen. Für einen Spaziergang bleibt auf den ausgeschilderten, offenen Wegen am Strand.', 'La duna es un monumento natural protegido. El mirador está cerrado por obras. Para pasear, seguid los tramos abiertos y señalizados junto a la playa.', 'Het duin is een beschermd natuurmonument. Het uitzichtpunt is gesloten vanwege werkzaamheden. Volg voor een wandeling de bewegwijzerde paden langs het strand die open zijn.', 'Dunen är ett skyddat naturminne. Utsiktsplatsen är stängd på grund av byggarbete. Följ de skyltade, öppna gångvägarna längs stranden.') }
       ]
     },
     {

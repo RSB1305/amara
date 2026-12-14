@@ -48,6 +48,14 @@ const defaultLinksByLang: Record<AmaraLanguage, FooterLink[]> = {
     { token: 'direct_booking_benefits', label: 'Fördelar med direktbokning' }
   ]
 };
+const footerLabel = {
+  en: 'More AMARA links',
+  de: 'Weitere Links zu AMARA',
+  es: 'Más enlaces de AMARA',
+  nl: 'Meer over AMARA',
+  sv: 'Fler länkar om AMARA'
+};
+
 const { currentLang, links = defaultLinksByLang[currentLang] ?? defaultLinksByLang.en } = Astro.props;
 const resolvedLinks = links
   .map((link) => {
@@ -66,7 +74,7 @@ const resolvedLinks = links
 ---
 
 <section class="footer-minimal border-t border-outline-variant/10 bg-surface px-6 md:px-12 py-10">
-  <nav class="footer-minimal__nav max-w-screen-2xl mx-auto" aria-label="Footer highlights">
+  <nav class="footer-minimal__nav max-w-screen-2xl mx-auto" aria-label={footerLabel[currentLang]}>
     <ul class="footer-minimal__list flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
       {resolvedLinks.map((link) => (
         <li>

@@ -37,37 +37,37 @@ export const frigilianaIngenioSeo: AmaraAuthoringSeo = {
   },
   languages: {
     en: {
-      title: 'El Ingenio in Frigiliana: The Count’s Palace That Became a Sugar Factory',
+      title: 'El Ingenio and Frigiliana’s sugar works',
       description:
-        'El Ingenio is a 16th-century count’s palace and a working miel-de-caña factory in one: the 1725 sugar works, the sgraffito facade, the cane syrup still made here — and the wild ibex on the roof.',
+        'Cane syrup and centuries of work on Plaza del Ingenio.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     de: {
-      title: 'El Ingenio in Frigiliana: Der Grafenpalast, der zur Zuckerfabrik wurde',
+      title: 'El Ingenio und Frigilianas Zuckerfabrik',
       description:
-        'El Ingenio ist Grafenpalast des 16. Jahrhunderts und arbeitende Miel-de-Caña-Fabrik zugleich: das Zuckerwerk von 1725, die Esgrafiado-Fassade, der bis heute gekochte Zuckerrohrsirup — und die wilden Steinböcke auf dem Dach.',
+        'Zuckerrohrsirup und die Geschichte der Fabrik am Plaza del Ingenio.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     es: {
-      title: 'El Ingenio de Frigiliana: el palacio condal que se hizo fábrica de azúcar',
+      title: 'El Ingenio y la fábrica de miel de caña de Frigiliana',
       description:
-        'El Ingenio es a la vez palacio condal del siglo XVI y fábrica de miel de caña en activo: el ingenio de 1725, la fachada de esgrafiados, el jarabe de caña que aún se elabora aquí y las cabras monteses en el tejado.',
+        'La miel de caña y la historia de la fábrica de la plaza del Ingenio.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     nl: {
-      title: 'El Ingenio in Frigiliana: het grafelijk paleis dat een suikerfabriek werd',
+      title: 'El Ingenio en de suikerfabriek van Frigiliana',
       description:
-        'El Ingenio is tegelijk een 16e-eeuws grafelijk paleis en een werkende miel-de-caña-fabriek: de suikerfabriek uit 1725, de esgrafiado-gevel, de rietstroop die hier nog wordt gemaakt — en de wilde steenbokken op het dak.',
+        'Rietstroop en de geschiedenis van de fabriek aan de Plaza del Ingenio.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     sv: {
-      title: 'El Ingenio i Frigiliana: grevepalatset som blev en sockerfabrik',
+      title: 'El Ingenio och Frigilianas sockerbruk',
       description:
-        'El Ingenio är på en gång ett grevepalats från 1500-talet och en fungerande miel-de-caña-fabrik: sockerbruket från 1725, esgrafiado-fasaden, sockerrörssirapen som fortfarande kokas här — och de vilda stenbockarna på taket.',
+        'Sockerrörssirap och fabrikens historia vid Plaza del Ingenio.',
       robots: 'index, follow',
       canonical: 'auto'
     }
@@ -93,19 +93,19 @@ export const frigilianaIngenioCopy = {
     ),
     title: l('El Ingenio', 'El Ingenio', 'El Ingenio', 'El Ingenio', 'El Ingenio'),
     subtitle: l(
-      'The count’s palace that became a sugar factory',
-      'Der Grafenpalast, der zur Zuckerfabrik wurde',
-      'El palacio condal que se hizo fábrica de azúcar',
-      'Het grafelijk paleis dat een suikerfabriek werd',
-      'Grevepalatset som blev en sockerfabrik'
+      'Frigiliana’s historic cane syrup factory',
+      'Frigilianas historische Zuckerfabrik',
+      'La histórica fábrica de miel de caña',
+      'De historische suikerfabriek',
+      'Frigilianas historiska sockerbruk'
     ),
     paragraphs: [
       l(
-        'On the Plaza del Ingenio at the lower edge of the old town stands Frigiliana’s largest building: El Ingenio. It looks like a palace — and it was one, the seat of the Manrique de Lara counts in the sixteenth century. It is also a working factory: since 1725 miel de caña, a concentrated cane syrup, has been boiled here. You can read the sgraffito facade from the lane, but do not count on going in — production still happens inside. And with a little luck, a wild ibex from the sierra will be standing on the roof.',
-        'An der Plaza del Ingenio am unteren Rand der Altstadt steht Frigilianas größtes Gebäude: El Ingenio. Es wirkt wie ein Palast — und war auch einer, der Sitz der Grafen Manrique de Lara im 16. Jahrhundert. Zugleich ist es eine arbeitende Fabrik: Seit 1725 wird hier Miel de Caña gekocht, ein eingedickter Zuckerrohrsirup. Die Esgrafiado-Fassade könnt ihr von der Gasse aus lesen, aber rechnet nicht mit einer Besichtigung — drinnen wird bis heute produziert. Und mit etwas Glück steht ein wilder Steinbock aus der Sierra auf dem Dach.',
-        'En la Plaza del Ingenio, en el borde bajo del casco antiguo, se alza el edificio más grande de Frigiliana: El Ingenio. Parece un palacio — y lo fue, la sede de los condes Manrique de Lara en el siglo XVI. También es una fábrica en activo: desde 1725 se cuece aquí miel de caña, un jarabe concentrado de caña de azúcar. La fachada de esgrafiados se lee desde la calle, pero no deis por hecho que se puede entrar: dentro se sigue produciendo. Y con un poco de suerte, una cabra montés de la sierra estará en el tejado.',
-        'Aan de Plaza del Ingenio, aan de onderrand van de oude kern, staat het grootste gebouw van Frigiliana: El Ingenio. Het lijkt een paleis — en dat was het ook, de zetel van de graven Manrique de Lara in de zestiende eeuw. Het is tegelijk een werkende fabriek: sinds 1725 wordt hier miel de caña gekookt, een geconcentreerde rietsuikersiroop. De esgrafiado-gevel lees je vanaf het straatje, maar reken niet op een bezoek — binnen wordt nog geproduceerd. En met een beetje geluk staat er een wilde steenbok uit de sierra op het dak.',
-        'Vid Plaza del Ingenio, i gamla stans nedre kant, reser sig Frigilianas största byggnad: El Ingenio. Den ser ut som ett palats — och var det också, grevarna Manrique de Laras säte på 1500-talet. Den är samtidigt en fungerande fabrik: sedan 1725 kokas här miel de caña, en koncentrerad sockerrörssirap. Esgrafiado-fasaden kan ni läsa från gränden, men räkna inte med att komma in — inne pågår fortfarande produktion. Och med lite tur står en vild stenbock från sierran på taket.'
+        'El Ingenio is Frigiliana’s historic sugar works. Early eighteenth-century records document the factory, and the local visitor guide also describes the building as the counts’ house. Nuestra Señora del Carmen makes cane syrup here today. You can see the sgraffito façade from the street.',
+        'El Ingenio ist der historische Standort der Zuckerproduktion in Frigiliana. Das Werk ist in Quellen aus dem frühen 18. Jahrhundert belegt. Der örtliche Reiseführer beschreibt das Bauwerk auch als Grafenpalast. Heute stellt Nuestra Señora del Carmen hier Zuckerrohrsirup her. Die Esgrafiado-Fassade seht ihr von der Straße aus.',
+        'El Ingenio es el emplazamiento histórico de la producción azucarera de Frigiliana. Los documentos de principios del siglo XVIII dan testimonio de la fábrica, y la guía turística local también describe el edificio como palacio condal. Hoy Nuestra Señora del Carmen elabora aquí miel de caña. Desde la calle podéis ver los esgrafiados de la fachada.',
+        'El Ingenio is de historische suikerfabriek van Frigiliana. In archiefstukken uit het begin van de achttiende eeuw wordt de fabriek vermeld. De plaatselijke reisgids beschrijft het gebouw ook als grafelijk paleis. Tegenwoordig maakt Nuestra Señora del Carmen hier rietstroop. Vanaf de straat zien jullie het sgraffito op de gevel.',
+        'El Ingenio är Frigilianas historiska sockerbruk. Arkivkällor från början av 1700-talet belägger bruket, och den lokala turistguiden beskriver också byggnaden som grevarnas palats. I dag tillverkar Nuestra Señora del Carmen sockerrörssirap här. Fasaden med sgraffitodekor ser ni från gatan.'
       )
     ]
   },
@@ -182,11 +182,11 @@ export const frigilianaIngenioCopy = {
       {
         value: '1508',
         label: l(
-          'Lordship of the Manrique de Lara counts',
-          'Herrschaft der Grafen Manrique de Lara',
-          'Señorío de los condes Manrique de Lara',
-          'Heerlijkheid van de graven Manrique de Lara',
-          'Grevarna Manrique de Laras länsherravälde'
+          'Lordship of the Manrique de Lara family',
+          'Herrschaft der Familie Manrique de Lara',
+          'Señorío de la familia Manrique de Lara',
+          'Heerlijkheid van de familie Manrique de Lara',
+          'Familjen Manrique de Laras länsherravälde'
         )
       },
       {
@@ -197,16 +197,6 @@ export const frigilianaIngenioCopy = {
           'Ampliación al ingenio azucarero',
           'Uitbreiding tot het suiker-ingenio',
           'Utbyggnad till socker-ingeniot'
-        )
-      },
-      {
-        value: '2.000 m²',
-        label: l(
-          'Renaissance palace, partly from castle stone',
-          'Renaissance-Palast, teils aus Burgstein',
-          'Palacio renacentista, en parte con piedra del castillo',
-          'Renaissancepaleis, deels van kasteelsteen',
-          'Renässanspalats, delvis av borgsten'
         )
       },
       {
@@ -229,42 +219,42 @@ export const frigilianaIngenioCopy = {
     )
   },
   pullQuote: l(
-    'A palace on the outside, a sugar kitchen within.',
-    'Von außen ein Palast, von innen eine Zuckerküche.',
-    'Un palacio por fuera, una cocina de azúcar por dentro.',
-    'Vanbuiten een paleis, vanbinnen een suikerkeuken.',
-    'Ett palats utanpå, ett sockerkök inuti.'
+    'Look up at the sgraffito on the factory façade',
+    'Die historischen Esgrafiados erkennt ihr von der Straße aus',
+    'Fijaos en los esgrafiados de la fachada',
+    'Vanaf de straat zien jullie het sgraffito op de gevel',
+    'Från gatan kan ni se sgraffitodekoren på fabriken'
   ),
   palaceVsFactory: {
     title: l(
-      'Palace or factory?',
-      'Palast oder Fabrik?',
-      '¿Palacio o fábrica?',
-      'Paleis of fabriek?',
-      'Palats eller fabrik?'
+      'The history of El Ingenio',
+      'Die Baugeschichte von El Ingenio',
+      'La historia de El Ingenio',
+      'De geschiedenis van El Ingenio',
+      'El Ingenios historia'
     ),
     intro: l(
-      'Both. The building holds two layers that are often confused — and once you separate them, the apparent contradiction disappears.',
-      'Beides. Der Bau vereint zwei Schichten, die oft verwechselt werden — trennt man sie, löst sich der scheinbare Widerspruch auf.',
-      'Ambas cosas. El edificio reúne dos capas que suelen confundirse; al separarlas, la aparente contradicción desaparece.',
-      'Allebei. Het gebouw verenigt twee lagen die vaak worden verward — zodra je ze scheidt, verdwijnt de schijnbare tegenspraak.',
-      'Både och. Byggnaden rymmer två lager som ofta förväxlas — skiljer man dem åt försvinner den skenbara motsägelsen.'
+      'The local guide connects the site with the Manrique de Lara family. The archives describe the expansion of sugar production in the early eighteenth century.',
+      'Der Ortsführer verbindet das Anwesen mit der Familie Manrique de Lara. Archivquellen dokumentieren den Ausbau der Zuckerproduktion im frühen 18. Jahrhundert.',
+      'La guía local vincula el lugar con los Manrique de Lara. Los archivos documentan la ampliación de la producción de azúcar a comienzos del siglo XVIII.',
+      'De plaatselijke gids verbindt het landgoed met de familie Manrique de Lara. De archieven documenteren de uitbreiding van de suikerproductie in het begin van de achttiende eeuw.',
+      'Den lokala guiden knyter platsen till familjen Manrique de Lara. Arkiven berättar om hur sockerproduktionen byggdes ut i början av 1700-talet.'
     ),
     items: [
       {
         title: l(
-          'The count’s palace (16th century)',
-          'Der Grafenpalast (16. Jahrhundert)',
-          'El palacio condal (siglo XVI)',
-          'Het grafelijk paleis (16e eeuw)',
-          'Grevepalatset (1500-talet)'
+          'The Manrique de Lara family',
+          'Die Familie Manrique de Lara',
+          'La familia Manrique de Lara',
+          'De familie Manrique de Lara',
+          'Familjen Manrique de Lara'
         ),
         text: l(
-          'The Manrique de Lara family held the lordship of Frigiliana from 1508 and completed their Renaissance residence here in the sixteenth century — more than 2,000 square metres, built in part with stone from the old Arab castle.',
-          'Die Familie Manrique de Lara hielt seit 1508 die Herrschaft über Frigiliana und vollendete hier im 16. Jahrhundert ihren Renaissance-Wohnsitz — über 2.000 Quadratmeter, teils aus Steinen der alten Maurenburg errichtet.',
-          'La familia Manrique de Lara ostentó el señorío de Frigiliana desde 1508 y culminó aquí su residencia renacentista en el siglo XVI: más de 2.000 metros cuadrados, levantada en parte con piedra del antiguo castillo árabe.',
-          'De familie Manrique de Lara had vanaf 1508 de heerlijkheid over Frigiliana en voltooide hier in de zestiende eeuw haar renaissancewoning — ruim 2.000 vierkante meter, deels gebouwd met steen van het oude Arabische kasteel.',
-          'Familjen Manrique de Lara innehade länsherraväldet över Frigiliana från 1508 och färdigställde här sin renässansbostad på 1500-talet — mer än 2 000 kvadratmeter, delvis byggd med sten från den gamla arabiska borgen.'
+          'The Andalusian heritage register connects the Manrique de Lara family with a noble house at El Ingenio. The surviving factory was altered over centuries as sugar production changed.',
+          'Das andalusische Denkmalregister verbindet El Ingenio mit einem Adelshaus der Familie Manrique de Lara. Am erhaltenen Fabrikbau wurde über Jahrhunderte umgebaut, wenn sich die Zuckerproduktion veränderte.',
+          'El registro patrimonial andaluz vincula El Ingenio con la casa solariega de los Manrique de Lara. El edificio industrial que se conserva fue reformándose a lo largo de los siglos para adaptarse a la producción.',
+          'Het Andalusische erfgoedregister verbindt El Ingenio met het herenhuis van de familie Manrique de Lara. Door de eeuwen heen is de fabriek verbouwd om de suikerproductie aan te passen.',
+          'Andalusiens kulturarvsregister knyter El Ingenio till familjen Manrique de Laras herrgård. Fabriken som finns kvar byggdes om under flera århundraden när sockerproduktionen förändrades.'
         )
       },
       {
@@ -276,11 +266,11 @@ export const frigilianaIngenioCopy = {
           'Sockerbruket (från 1725)'
         ),
         text: l(
-          'A small trapiche founded by the first count grew into today’s industrial ingenio: in 1725 the count sought permission to fell timber for the works, and by 1728/29 it was fully running. That 1725 date belongs to the factory, not to the building.',
-          'Ein kleiner trapiche des ersten Grafen wuchs zum heutigen industriellen ingenio: 1725 bat der Graf um Genehmigung zum Fällen von Bauholz, um 1728/29 lief das Werk voll. Das Jahr 1725 gehört zur Fabrik, nicht zum Gebäude.',
-          'Un pequeño trapiche del primer conde creció hasta el ingenio industrial de hoy: en 1725 el conde pidió permiso para talar madera para las obras, y hacia 1728/29 estaba en plena marcha. Esa fecha de 1725 es de la fábrica, no del edificio.',
-          'Een kleine trapiche van de eerste graaf groeide uit tot het huidige industriële ingenio: in 1725 vroeg de graaf toestemming om hout te kappen voor de werken, en rond 1728/29 draaide het volop. Dat jaartal 1725 hoort bij de fabriek, niet bij het gebouw.',
-          'En liten trapiche som förste greven grundade växte till dagens industriella ingenio: 1725 bad greven om lov att fälla virke till bygget, och omkring 1728/29 var det i full drift. Årtalet 1725 hör till fabriken, inte till byggnaden.'
+          'A small trapiche founded by the first count grew into today’s industrial ingenio: in 1725 the count sought permission to fell timber for the works, and by 1728/29 it was fully running. These records document the expansion of sugar production at El Ingenio.',
+          'Ein kleiner trapiche des ersten Grafen wuchs zum heutigen industriellen ingenio: 1725 bat der Graf um Genehmigung zum Fällen von Bauholz, um 1728/29 lief das Werk voll. Die Akten belegen den Ausbau der Zuckerproduktion in El Ingenio.',
+          'Un pequeño trapiche del primer conde creció hasta el ingenio industrial de hoy: en 1725 el conde pidió permiso para talar madera para las obras, y hacia 1728/29 estaba en plena marcha. Estos documentos dan cuenta de la ampliación de la producción azucarera en El Ingenio.',
+          'Een kleine trapiche van de eerste graaf groeide uit tot het huidige industriële ingenio: in 1725 vroeg de graaf toestemming om hout te kappen voor de werken, en rond 1728/29 draaide het volop. De stukken documenteren de uitbreiding van de suikerproductie in El Ingenio.',
+          'En liten trapiche som förste greven grundade växte till dagens industriella ingenio: 1725 bad greven om lov att fälla virke till bygget, och omkring 1728/29 var det i full drift. Handlingarna dokumenterar hur sockerproduktionen vid El Ingenio byggdes ut.'
         )
       },
       {
@@ -352,11 +342,11 @@ export const frigilianaIngenioCopy = {
           'Vapensköld och kapell'
         ),
         text: l(
-          'The counts left their stone coat of arms on the front, and in 1662 Pope Clement X allowed mass to be said in the building’s own chapel — a reminder that this was a lordly household, not only a workshop.',
-          'Die Grafen hinterließen ihr steinernes Wappen an der Front, und 1662 erlaubte Papst Clemens X. die Messe in der eigenen Kapelle des Baus — ein Hinweis darauf, dass dies ein herrschaftlicher Haushalt war, nicht nur eine Werkstatt.',
-          'Los condes dejaron su escudo de piedra en la fachada, y en 1662 el papa Clemente X permitió decir misa en la capilla propia del edificio — señal de que esto era una casa señorial, no solo un taller.',
-          'De graven lieten hun stenen wapen op de voorgevel achter, en in 1662 stond paus Clemens X toe de mis te lezen in de eigen kapel van het gebouw — een teken dat dit een heerlijk huishouden was, niet alleen een werkplaats.',
-          'Grevarna lämnade sin vapensköld i sten på framsidan, och 1662 tillät påven Clemens X att mässa lästes i byggnadens egen kapell — ett tecken på att detta var ett herrskapshushåll, inte bara en verkstad.'
+          'The counts’ stone coat of arms is still visible on the façade. The building also had its own chapel.',
+          'An der Fassade ist das steinerne Wappen der Grafen zu sehen. Zum Gebäude gehörte auch eine Kapelle.',
+          'El escudo de piedra de los condes sigue en la fachada. El edificio contaba también con una capilla propia.',
+          'Op de gevel is nog het stenen wapen van de graven te zien. Het gebouw had ook een eigen kapel.',
+          'Grevarnas vapensköld i sten syns fortfarande på fasaden. Huset hade också ett eget kapell.'
         )
       }
     ]
@@ -431,11 +421,11 @@ export const frigilianaIngenioCopy = {
     ),
     paragraphs: [
       l(
-        'If you see two slim silhouettes on the ridge of El Ingenio, look twice: they are wild Iberian ibex (cabra montés), not goats. They come down from the Sierras de Tejeda, Almijara y Alhama, the natural park at the edge of the village, where the once-threatened herd has recovered to around 1,500 animals on the Málaga side.',
-        'Wenn ihr zwei schlanke Silhouetten auf dem First von El Ingenio seht, schaut zweimal hin: Das sind wilde Iberiensteinböcke (cabra montés), keine Ziegen. Sie kommen aus den Sierras de Tejeda, Almijara y Alhama herab, dem Naturpark am Ortsrand, wo sich der einst bedrohte Bestand auf rund 1.500 Tiere auf der Málaga-Seite erholt hat.',
+        'With luck you might spot Iberian ibex on the roof of El Ingenio. These wild goats, known as cabra montés in Spanish, live in the nearby Sierras de Tejeda, Almijara y Alhama natural park.',
+        'Mit etwas Glück seht ihr auf dem Dach von El Ingenio Iberiensteinböcke. Diese Wildziegenart heißt auf Spanisch cabra montés und lebt im benachbarten Naturpark Sierras de Tejeda, Almijara y Alhama.',
         'Si veis dos siluetas esbeltas en la cumbrera de El Ingenio, mirad dos veces: son cabras monteses salvajes, no cabras domésticas. Bajan de las Sierras de Tejeda, Almijara y Alhama, el parque natural al borde del pueblo, donde la población, antes amenazada, se ha recuperado hasta unas 1.500 cabezas en la vertiente malagueña.',
-        'Zie je twee slanke silhouetten op de nok van El Ingenio, kijk dan twee keer: het zijn wilde Iberische steenbokken (cabra montés), geen geiten. Ze komen omlaag uit de Sierras de Tejeda, Almijara y Alhama, het natuurpark aan de rand van het dorp, waar de ooit bedreigde populatie is hersteld tot zo’n 1.500 dieren aan de Málaga-kant.',
-        'Ser ni två smala silhuetter på nocken av El Ingenio, titta en gång till: det är vilda iberiska stenbockar (cabra montés), inte getter. De kommer ner från Sierras de Tejeda, Almijara y Alhama, naturparken i byns utkant, där den en gång hotade stammen har återhämtat sig till omkring 1 500 djur på Málaga-sidan.'
+        'Met wat geluk zien jullie Iberische steenbokken op het dak van El Ingenio. Deze wilde geitensoort heet in het Spaans cabra montés en leeft in het nabijgelegen natuurpark Sierras de Tejeda, Almijara y Alhama.',
+        'Med lite tur får ni syn på iberiska stenbockar på taket till El Ingenio. Den vilda getarten kallas cabra montés på spanska och lever i den närliggande naturparken Sierras de Tejeda, Almijara y Alhama.'
       ),
       l(
         'They wander the lanes and rooftops as they please, so a sighting is a gift rather than something we can promise. If it happens, you will have caught the sierra and the village in the same frame.',

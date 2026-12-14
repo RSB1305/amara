@@ -12,6 +12,10 @@ export interface GettingToFrigilianaOption {
   consideration: LocalizedText;
 }
 
+// Road journey from Málaga Airport (AGP) to Frigiliana via the A-7. The source
+// and rounding boundary are recorded in frigiliana.arrival.airport-road-distance.
+export const frigilianaAirportDrive = { distanceKm: 65, durationMinutes: 60 } as const;
+
 export const gettingToFrigilianaSeo: AmaraAuthoringSeo = {
   version: '2026-09-10-getting-to-frigiliana-v1.2-A',
   pageType: 'A',
@@ -128,11 +132,11 @@ export const gettingToFrigilianaCopy = {
       sv: 'Från Málagas flygplats är det en dryg timme: först längs kusten, från Nerja serpentinerna upp till byn. Utan bil tar ni bussen till Nerja och fortsätter därifrån.'
     } satisfies LocalizedText,
     body: {
-      en: 'The drive is part of arriving: the sea on your left, then the mountains, finally the white village above you.',
-      de: 'Die Fahrt ist Teil der Ankunft: links das Meer, dann die Berge, zuletzt das weiße Dorf über euch.',
-      es: 'El trayecto forma parte de la llegada: el mar a la izquierda, luego las montañas, al final el pueblo blanco sobre vosotros.',
-      nl: 'De rit is deel van het aankomen: links de zee, dan de bergen, ten slotte het witte dorp boven jullie.',
-      sv: 'Resan är en del av ankomsten: havet till vänster, sedan bergen, till sist den vita byn ovanför er.'
+      en: 'From the airport, head east along the coast. At Nerja, the road turns inland and climbs to Frigiliana.',
+      de: 'Vom Flughafen fahrt ihr entlang der Küste nach Osten. Bei Nerja zweigt die Straße hinauf nach Frigiliana ab.',
+      es: 'Desde el aeropuerto vais hacia el este por la costa. A la altura de Nerja, la carretera gira hacia el interior y sube a Frigiliana.',
+      nl: 'Vanaf de luchthaven rijden jullie oostwaarts langs de kust. Bij Nerja draait de weg landinwaarts en klimt naar Frigiliana.',
+      sv: 'Från flygplatsen kör ni österut längs kusten. Vid Nerja svänger vägen inåt landet och stiger upp mot Frigiliana.'
     } satisfies LocalizedText,
     primaryCta: {
       en: 'The three ways',
@@ -181,11 +185,11 @@ export const gettingToFrigilianaCopy = {
           sv: 'Málaga · AGP'
         } satisfies LocalizedText,
         note: {
-          en: 'A good 65 kilometres, along the coast.',
-          de: 'Gut 65 Kilometer, die Küste entlang.',
-          es: 'Unos 65 kilómetros largos, por la costa.',
-          nl: 'Ruim 65 kilometer, langs de kust.',
-          sv: 'Drygt 65 kilometer, längs kusten.'
+          en: `About ${frigilianaAirportDrive.distanceKm} km by road along the coast.`,
+          de: `Rund ${frigilianaAirportDrive.distanceKm} km über die Küstenautobahn.`,
+          es: `Unos ${frigilianaAirportDrive.distanceKm} km por la autovía de la costa.`,
+          nl: `Ongeveer ${frigilianaAirportDrive.distanceKm} km over de kustsnelweg.`,
+          sv: `Omkring ${frigilianaAirportDrive.distanceKm} km längs kustvägen.`
         } satisfies LocalizedText
       },
       {
@@ -197,11 +201,11 @@ export const gettingToFrigilianaCopy = {
           sv: 'Restid med bil'
         } satisfies LocalizedText,
         value: {
-          en: 'About 1 hour',
-          de: 'Etwa 1 Stunde',
-          es: 'Aproximadamente 1 hora',
-          nl: 'Ongeveer 1 uur',
-          sv: 'Cirka 1 timme'
+          en: `Around ${frigilianaAirportDrive.durationMinutes} minutes by car`,
+          de: `Rund ${frigilianaAirportDrive.durationMinutes} Minuten mit dem Auto`,
+          es: `Unos ${frigilianaAirportDrive.durationMinutes} minutos en coche`,
+          nl: `Ongeveer ${frigilianaAirportDrive.durationMinutes} minuten met de auto`,
+          sv: `Omkring ${frigilianaAirportDrive.durationMinutes} minuter med bil`
         } satisfies LocalizedText,
         note: {
           en: 'In summer, late in the afternoon, an hour and a half.',

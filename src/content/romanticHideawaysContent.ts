@@ -120,11 +120,11 @@ export const romanticHideawayCards = {
       sv: 'Vår mysiga svit ligger mitt i gamla stan i Frigiliana. Efter en middag ute tillsammans väntar ett separat sovrum med queen size-säng och ett badrum med regndusch och golvvärme.'
     },
     qualities: {
-      en: 'A cosy feel, a historic old-town setting and a pleasantly warm bathroom floor.',
-      de: 'Gemütlichkeit, historische Altstadtlage und ein angenehm warmer Badezimmerboden.',
-      es: 'Ambiente acogedor, ubicación en el casco histórico y un suelo agradablemente cálido en el baño.',
-      nl: 'Gezelligheid, een plek in de historische oude stad en een heerlijk warme badkamervloer.',
-      sv: 'Mysig stämning, läget i historiska gamla stan och ett behagligt varmt badrumsgolv.'
+      en: 'A good fit if you like coffee in your suite and a short walk to dinner.',
+      de: 'Für euch, wenn ihr morgens Kaffee in der Suite trinken und abends zu Fuß essen gehen möchtet.',
+      es: 'Para quienes prefieren tomar un café en la suite y salir a cenar a pie.',
+      nl: 'Voor wie graag koffie drinkt in de suite en ’s avonds te voet uit eten gaat.',
+      sv: 'För er som gärna dricker kaffe i sviten och går ut och äter på kvällen.'
     }
   },
   lounis: {
@@ -235,11 +235,11 @@ export const romanticHideawayCards = {
       sv: 'Upptäck Tarifas vidsträckta stränder tillsammans, njut av solnedgången från er privata balkong och gör det mysigt vid brasan på vintern. På två plan finns gott om plats för semester på tu man hand eller med er lilla familj.'
     },
     qualities: {
-      en: 'Atlantic views, sunsets and cosy evenings by the fire.',
-      de: 'Atlantikblick, Sonnenuntergänge und gemütliche Kaminabende.',
-      es: 'Vistas al Atlántico, puestas de sol y veladas junto a la chimenea.',
-      nl: 'Uitzicht op de Atlantische Oceaan, zonsondergangen en gezellige avonden bij de haard.',
-      sv: 'Atlantutsikt, solnedgångar och mysiga kvällar framför brasan.'
+      en: 'Two bedrooms, two bathrooms and a reserved space in the underground car park.',
+      de: 'Zwei Schlafzimmer, zwei Bäder und euer reservierter Tiefgaragenstellplatz.',
+      es: 'Dos dormitorios, dos baños y una plaza reservada en el garaje.',
+      nl: 'Twee slaapkamers, twee badkamers en een eigen parkeerplek in de garage.',
+      sv: 'Två sovrum, två badrum och en reserverad plats i parkeringsgaraget.'
     }
   }
 } satisfies Record<VacationRentalToken, {

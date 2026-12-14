@@ -139,11 +139,11 @@ export const frigilianaWinterStaysContent = {
       id: "outdoors-in-winter",
       eyebrow: l("Outdoors", "Draußen", "Al aire libre", "Buiten", "Utomhus"),
       title: l(
-        "Walking works. Swimming does not.",
-        "Wandern geht. Baden nicht.",
-        "Caminar sí. Bañarse no.",
-        "Wandelen gaat. Zwemmen niet.",
-        "Vandring fungerar. Bad gör det inte."
+        "Mild days for walks and cooler water on the coast",
+        "Milde Tage zum Wandern, kühles Wasser an der Küste",
+        "Días suaves para caminar y agua fresca en la costa",
+        "Zachte dagen om te wandelen, koeler zeewater aan de kust",
+        "Milda dagar för vandring och svalare havsvatten"
       ),
       paragraphs: [
         l(

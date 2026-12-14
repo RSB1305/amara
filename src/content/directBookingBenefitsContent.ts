@@ -35,38 +35,22 @@ export const directBookingTrustSignals = {
   Record<AmaraLanguage, string>
 >;
 
-/**
- * Refund tiers of the AMARA direct-booking rate, as configured in Lodgify.
- * Held here so the conversion copy and the terms page state one policy.
- * Lodgify stays authoritative for the individual booking; if the rate is
- * reconfigured there, these values move with it.
- */
-export const cancellationRefundTiers = {
-  fullRefundDaysBeforeArrival: 14,
-  halfRefundDaysBeforeArrival: 7
-} as const;
-
-const fullDays = cancellationRefundTiers.fullRefundDaysBeforeArrival;
-const halfDays = cancellationRefundTiers.halfRefundDaysBeforeArrival;
-
-/** Short assurance badge shown beside a booking CTA. */
+/** The applicable terms are shown for the selected rate before booking. */
 export const cancellationAssuranceBadge = {
-  en: `Free cancellation up to ${fullDays} days before arrival`,
-  de: `Bis ${fullDays} Tage vor Anreise kostenlos stornieren`,
-  es: `Cancelación gratuita hasta ${fullDays} días antes de la llegada`,
-  nl: `Gratis annuleren tot ${fullDays} dagen voor aankomst`,
-  sv: `Avboka utan kostnad fram till ${fullDays} dagar före ankomst`
+  en: 'Cancellation terms for your booking',
+  de: 'Stornierungsbedingungen für eure Buchung',
+  es: 'Condiciones de cancelación de vuestra reserva',
+  nl: 'Annuleringsvoorwaarden voor jullie boeking',
+  sv: 'Avbokningsvillkor för er bokning'
 } satisfies Record<AmaraLanguage, string>;
 
-/** The same policy stated in full, including the partial-refund window. */
 export const cancellationAssuranceDetail = {
-  en: `Cancel at least ${fullDays} days before arrival and we refund the prepayment in full. For cancellations ${halfDays} to ${fullDays - 1} days before arrival, we refund half.`,
-  de: `Storniert ihr mindestens ${fullDays} Tage vor Anreise, erstatten wir die Anzahlung vollständig. Bei ${halfDays} bis ${fullDays - 1} Tagen vorher erstatten wir die Hälfte.`,
-  es: `Si canceláis al menos ${fullDays} días antes de la llegada, os devolvemos todo el anticipo. Si faltan entre ${halfDays} y ${fullDays - 1} días, os devolvemos la mitad.`,
-  nl: `Annuleren jullie minstens ${fullDays} dagen voor aankomst, dan betalen we de aanbetaling volledig terug. Bij ${halfDays} tot ${fullDays - 1} dagen vooraf betalen we de helft terug.`,
-  sv: `Avbokar ni minst ${fullDays} dagar före ankomst betalar vi tillbaka hela handpenningen. Vid ${halfDays} till ${fullDays - 1} dagar före ankomst betalar vi tillbaka hälften.`
+  en: 'You’ll see the cancellation terms for your selected rate before you confirm the booking.',
+  de: 'Vor dem Buchungsabschluss seht ihr die Stornierungsbedingungen für den Tarif, den ihr gewählt habt.',
+  es: 'Antes de confirmar la reserva veréis las condiciones de cancelación de la tarifa elegida.',
+  nl: 'Voordat jullie de boeking afronden, zien jullie de annuleringsvoorwaarden van het gekozen tarief.',
+  sv: 'Innan ni slutför bokningen ser ni vilka avbokningsvillkor som gäller för prisalternativet ni har valt.'
 } satisfies Record<AmaraLanguage, string>;
-
 
 export const directBookingBenefitsSeo: AmaraAuthoringSeo = {
 
@@ -116,7 +100,7 @@ export const directBookingBenefitsSeo: AmaraAuthoringSeo = {
 
     nl: {
 
-      title: 'Direct boeken: voordelen voor je verblijf',
+      title: 'De voordelen van rechtstreeks boeken bij AMARA',
 
       description: 'Boek AMARA direct: privé AMARA Gastengids, laagste beschikbare prijs, Robert vanaf het begin persoonlijk betrokken en schoonmaak vanaf 8 nachten.',
 
@@ -169,17 +153,11 @@ export const directBookingBenefitsCopy = {
   hero: {
 
     subtitle: {
-
-      en: 'Book with us',
-
-      de: 'Direkt bei uns',
-
-      es: 'Reservad con nosotros',
-
-      nl: 'Boek bij ons',
-
-      sv: 'Boka hos oss'
-
+      en: 'Personal help from the start',
+      de: 'Von Anfang an persönlich betreut',
+      es: 'Atención personal desde el principio',
+      nl: 'Persoonlijk contact vanaf het begin',
+      sv: 'Personlig hjälp från början'
     },
 
     title: {
@@ -197,30 +175,24 @@ export const directBookingBenefitsCopy = {
     },
 
     lead: {
-
-      en: 'When you book direct with us, you receive your private AMARA Guest Guide, our lowest available price and practical extras for your stay. Robert is personally involved from the start.',
-
-      de: 'Wenn ihr direkt bei uns bucht, erhaltet ihr euren privaten AMARA Gästeguide, unseren niedrigsten verfügbaren Preis und praktische Extras für euren Aufenthalt. Robert ist von Anfang an persönlich eingebunden.',
-
-      es: 'Al reservar directamente con nosotros recibís vuestra guía privada para huéspedes de AMARA, nuestro precio más bajo disponible y ventajas prácticas para vuestra estancia. Robert participa personalmente desde el principio.',
-
-      nl: 'Wanneer jullie direct bij ons boeken, krijgen jullie een privé AMARA Gastengids, onze laagste beschikbare prijs en praktische extra’s voor jullie verblijf. Robert is vanaf het begin persoonlijk betrokken.',
-
-      sv: 'När ni bokar direkt hos oss får ni en privat AMARA Gästguide, vårt lägsta tillgängliga pris och praktiska fördelar för vistelsen. Robert är personligen med från början.'
-
+      en: 'We know each of our six stays and are happy to help you find the right one for your time away. When you book direct, you’re in touch with Robert from the start and get your private AMARA Guest Guide, our lowest available rate and the extras that come with your stay.',
+      de: 'Wir kennen unsere sechs Unterkünfte persönlich und helfen euch gerne, die passende für eure Auszeit zu finden. Bei einer Direktbuchung habt ihr von Anfang an Kontakt zu Robert. Dazu kommen euer privater AMARA Gästeguide, unser niedrigster verfügbarer Preis und die Extras eurer Unterkunft.',
+      es: 'Conocemos de primera mano los seis alojamientos y os ayudamos a encontrar el que mejor encaje con vuestra escapada. Al reservar directamente, habláis con Robert desde el principio y tenéis vuestra guía privada de AMARA, nuestro precio más bajo disponible y los extras de vuestro alojamiento.',
+      nl: 'We kennen alle zes onze verblijven zelf en helpen jullie graag een fijne plek voor jullie vakantie te vinden. Boeken jullie rechtstreeks, dan hebben jullie vanaf het begin contact met Robert en krijgen jullie de privé-AMARA-gastengids, ons laagste beschikbare tarief en de extra’s die bij jullie verblijf horen.',
+      sv: 'Vi känner alla våra sex boenden och hjälper er gärna att hitta ett som passar er. När ni bokar direkt har ni kontakt med Robert från början och får er privata AMARA-gästguide, vårt lägsta tillgängliga pris och de förmåner som hör till ert boende.'
     },
 
     supportText: {
 
-      en: 'Your direct rate includes every stay-specific extra, alongside clear pricing and cancellation terms.',
+      en: 'Before you book, you’ll see the total price including all mandatory charges, along with the cancellation terms. Optional extras are charged only if you choose them or agree to them later.',
 
-      de: 'Euer Direktpreis enthält alle Extras für euren Aufenthalt und verbindet sie mit klaren Preis- und Stornierungsbedingungen.',
+      de: 'Vor dem Buchen seht ihr den Gesamtpreis mit allen Pflichtkosten und die Stornierungsbedingungen. Optionale Zusatzleistungen berechnen wir nur, wenn ihr sie auswählt oder sie später mit uns vereinbart.',
 
-      es: 'Vuestra tarifa directa incluye todas las ventajas de la estancia, junto con un precio y unas condiciones de cancelación claros.',
+      es: 'Antes de reservar veréis el precio total con todos los cargos obligatorios y las condiciones de cancelación. Los extras opcionales solo se cobran si los elegís o si los acordáis después con nosotros.',
 
-      nl: 'Jullie directe tarief omvat alle extra’s voor het verblijf, met duidelijke prijzen en annuleringsvoorwaarden.',
+      nl: 'Voor jullie boeken zien jullie de totaalprijs inclusief alle verplichte kosten en de annuleringsvoorwaarden. Optionele extra’s brengen we alleen in rekening als jullie ervoor kiezen of ze later met ons afspreken.',
 
-      sv: 'Ert direktpris omfattar alla fördelar för vistelsen, med tydlig prissättning och tydliga avbokningsvillkor.'
+      sv: 'Innan ni bokar ser ni totalpriset inklusive alla obligatoriska avgifter och villkoren för avbokning. Valfria tillägg kostar extra om ni väljer dem vid bokningen eller kommer överens med oss om dem senare.'
 
     },
 
@@ -330,29 +302,29 @@ export const directBookingBenefitsCopy = {
 
       title: {
 
-        en: 'Complimentary early check-in or late check-out',
+        en: 'Early check-in and late check-out',
 
-        de: 'Kostenloser Early Check-in oder Late Check-out',
+        de: 'Früher anreisen oder später abreisen',
 
-        es: 'Early check-in o late check-out gratuitos',
+        es: 'Entrada antes de hora y salida más tarde',
 
-        nl: 'Gratis early check-in of late check-out',
+        nl: 'Eerder inchecken of later uitchecken',
 
-        sv: 'Kostnadsfri tidig incheckning eller sen utcheckning'
+        sv: 'Tidig incheckning och sen utcheckning'
 
       },
 
       copy: {
 
-        en: 'When occupancy allows, your **early check-in or late check-out is complimentary** — giving you more time at AMARA.',
+        en: 'Message us if you’d like to arrive early or check out later. We’ll confirm the available time and any charge in advance. Staying until 6 pm is subject to the terms for your apartment.',
 
-        de: 'Wenn es die Belegung zulässt, sind **Early Check-in oder Late Check-out kostenlos** – für mehr gemeinsame Zeit bei AMARA.',
+        de: 'Schreibt uns, wenn ihr früher anreisen oder später abreisen möchtet. Wir bestätigen euch vorab die mögliche Uhrzeit und gegebenenfalls den Preis. Für die Nutzung bis 18 Uhr gelten die Konditionen eurer Unterkunft.',
 
-        es: 'Cuando la ocupación lo permite, tenéis **early check-in o late check-out sin coste** para disfrutar de más tiempo en AMARA.',
+        es: 'Escribidnos si os gustaría entrar antes o salir más tarde. Os confirmaremos la hora posible y, si corresponde, el precio. Para quedaros hasta las 18:00 se aplican las condiciones de vuestro alojamiento.',
 
-        nl: 'Als de bezetting het toelaat, zijn **early check-in of late check-out gratis** – voor meer tijd bij AMARA.',
+        nl: 'Stuur ons een bericht als jullie eerder willen inchecken of later willen uitchecken. We bevestigen vooraf welke tijd mogelijk is en of daar kosten aan verbonden zijn. Voor een verblijf tot 18.00 uur gelden de voorwaarden van jullie accommodatie.',
 
-        sv: 'När beläggningen tillåter det är **tidig incheckning eller sen utcheckning kostnadsfri** – för mer tid hos AMARA.'
+        sv: 'Skriv till oss om ni vill checka in tidigare eller checka ut senare. Vi bekräftar tid och eventuell avgift i förväg. Om ni vill stanna till kl. 18 gäller villkoren för ert boende.'
 
       }
 
@@ -486,15 +458,15 @@ export const directBookingBenefitsCopy = {
 
     promiseP1: {
 
-      en: 'Our **price promise protects your direct-booking advantage**: for the same stay, dates and conditions, we match a lower price elsewhere where possible.',
+      en: 'If you find the same apartment for the same dates and terms at a lower price, get in touch. We’ll match it where we can.',
 
-      de: 'Unser **Preisversprechen sichert euren Direktbuchervorteil**: Bei identischer Unterkunft, identischen Daten und Bedingungen gleichen wir einen günstigeren Preis nach Möglichkeit an.',
+      de: 'Wenn ihr dieselbe Unterkunft für dieselben Daten und zu denselben Bedingungen günstiger findet, schreibt uns. Wenn möglich, gleichen wir den Preis an.',
 
       es: 'Nuestro **compromiso de precio protege vuestra ventaja de reserva directa**: para el mismo alojamiento, fechas y condiciones, igualamos un precio inferior cuando es posible.',
 
-      nl: 'Onze **prijsbelofte beschermt jullie directe boekingsvoordeel**: bij hetzelfde verblijf, dezelfde data en voorwaarden passen we een lagere prijs elders waar mogelijk aan.',
+      nl: 'Vinden jullie hetzelfde appartement voor dezelfde data en onder dezelfde voorwaarden ergens voordeliger? Stuur ons dan een bericht. Waar mogelijk passen we onze prijs aan.',
 
-      sv: 'Vårt **prislöfte skyddar er direktbokningsfördel**: för samma boende, datum och villkor matchar vi ett lägre pris på annat håll när det är möjligt.'
+      sv: 'Hör av er om ni hittar samma lägenhet till ett lägre pris för samma datum och på samma villkor. Vi matchar priset när det är möjligt.'
 
     },
 

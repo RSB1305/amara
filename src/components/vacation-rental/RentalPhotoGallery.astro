@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import { ChevronLeft, ChevronRight, Images, X } from '@lucide/astro';
 import AmaraImage from '../AmaraImage.astro';
 import { resolveAmaraImageSource } from '../../lib/images/amaraImageRegistry';
+import { ui } from '../../content/vacationRentalPageContent';
 import type { AmaraLanguage } from '../../types/seo';
 
 interface Props {
@@ -15,7 +16,6 @@ interface GalleryCopy {
   browse: string;
   viewAll: string;
   photos: string;
-  openPhoto: string;
   dialogLabel: string;
   close: string;
   previous: string;
@@ -29,7 +29,6 @@ const copy: Record<AmaraLanguage, GalleryCopy> = {
     browse: 'Swipe to browse the photos',
     viewAll: 'View all photos',
     photos: 'photos',
-    openPhoto: 'Enlarge photo',
     dialogLabel: 'Accommodation photo gallery',
     close: 'Close gallery',
     previous: 'Previous photo',
@@ -41,7 +40,6 @@ const copy: Record<AmaraLanguage, GalleryCopy> = {
     browse: 'Wischt durch die Fotos',
     viewAll: 'Alle Fotos ansehen',
     photos: 'Fotos',
-    openPhoto: 'Foto vergrößern',
     dialogLabel: 'Fotogalerie der Unterkunft',
     close: 'Galerie schließen',
     previous: 'Vorheriges Foto',
@@ -50,10 +48,9 @@ const copy: Record<AmaraLanguage, GalleryCopy> = {
     of: 'von'
   },
   es: {
-    browse: 'Desliza para ver las fotos',
+    browse: 'Deslizad para ver más fotos',
     viewAll: 'Ver todas las fotos',
     photos: 'fotos',
-    openPhoto: 'Ampliar foto',
     dialogLabel: 'Galería de fotos del alojamiento',
     close: 'Cerrar galería',
     previous: 'Foto anterior',
@@ -65,7 +62,6 @@ const copy: Record<AmaraLanguage, GalleryCopy> = {
     browse: "Veeg door de foto's",
     viewAll: "Alle foto's bekijken",
     photos: "foto's",
-    openPhoto: 'Foto vergroten',
     dialogLabel: 'Fotogalerij van de accommodatie',
     close: 'Galerij sluiten',
     previous: 'Vorige foto',
@@ -77,7 +73,6 @@ const copy: Record<AmaraLanguage, GalleryCopy> = {
     browse: 'Svep för att se bilderna',
     viewAll: 'Visa alla bilder',
     photos: 'bilder',
-    openPhoto: 'Förstora bild',
     dialogLabel: 'Boendets bildgalleri',
     close: 'Stäng galleriet',
     previous: 'Föregående bild',
@@ -139,7 +134,7 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
         data-am-rental-photo-open
         data-am-photo-index={index + 1}
         aria-haspopup="dialog"
-        aria-label={`${labels.openPhoto}: ${previewAlts[index] ?? labels.photo}`}
+        aria-label={`${ui.openPhotoLabel[lang]}: ${previewAlts[index] ?? labels.photo}`}
       >
         <AmaraImage
           src={image}

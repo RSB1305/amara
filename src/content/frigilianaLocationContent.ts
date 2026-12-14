@@ -535,23 +535,23 @@ export const frigilianaLocationCopy = {
     paragraphs: textList(
       [
         'Frigiliana is busy by day and quiet from early evening; the sea is an outing, not a given. The slope comes with it: stay higher up in the Barribarto and you climb it twice a day.',
-        'If you want to walk out with a towel every morning, need level streets or would rather manage without a car, Nerja is the better base. AMARA Playa there is 200 metres from the beach, has a lift, and the bus runs straight from the airport.'
+        'If you want to walk out with a towel every morning, need level streets or would rather manage without a car, Nerja is the better base. AMARA Playa is about 200 metres from the beach. Some buses from Málaga Airport run direct to Nerja, while others involve a change in the city.'
       ],
       [
         'Frigiliana ist tagsüber gut besucht und ab dem frühen Abend ruhig; das Meer ist ein Ausflug, keine Selbstverständlichkeit. Der Hang gehört dazu: Wer höher im Barribarto wohnt, hat ihn jeden Tag zweimal.',
-        'Wer jeden Morgen mit dem Handtuch aus der Tür will, ebene Wege braucht oder lieber ohne Auto bleibt, wohnt besser in Nerja. AMARA Playa liegt dort 200 Meter vom Strand, mit Aufzug und dem Bus direkt vom Flughafen.'
+        'Wer jeden Morgen mit dem Handtuch aus der Tür will, ebene Wege braucht oder lieber ohne Auto bleibt, wohnt besser in Nerja. Von AMARA Playa sind es etwa 200 Meter zum Strand. Je nach Abfahrt erreicht ihr Nerja vom Flughafen direkt oder mit Umstieg in Málaga.'
       ],
       [
         'Frigiliana está llena de día y tranquila desde primera hora de la tarde; el mar es una salida, no algo dado. La cuesta va incluida: quien se aloja más arriba, en el Barribarto, la sube y baja cada día.',
-        'Si queréis salir cada mañana con la toalla, necesitáis calles llanas o preferís no depender del coche, Nerja es la mejor base. Allí AMARA Playa está a 200 metros de la playa, tiene ascensor y el autobús llega directo desde el aeropuerto.'
+        'Si queréis salir cada mañana con la toalla, necesitáis calles llanas o preferís no depender del coche, Nerja es la mejor base. AMARA Playa está a unos 200 metros de la playa. Según la salida, podéis llegar a Nerja directamente desde el aeropuerto o hacer transbordo en Málaga.'
       ],
       [
         'Frigiliana is overdag druk en vanaf de vroege avond rustig; de zee is een uitstapje, geen vanzelfsprekendheid. De helling hoort erbij: wie hoger in het Barribarto verblijft, loopt hem elke dag twee keer.',
-        'Wie elke ochtend met de handdoek de deur uit wil, vlakke straten nodig heeft of liever zonder auto blijft, zit beter in Nerja. AMARA Playa ligt daar 200 meter van het strand, heeft een lift en de bus rijdt rechtstreeks vanaf de luchthaven.'
+        'Wie elke ochtend met de handdoek de deur uit wil, vlakke straten nodig heeft of liever zonder auto blijft, zit beter in Nerja. AMARA Playa ligt op zo’n 200 meter van het strand. Afhankelijk van de vertrektijd reizen jullie rechtstreeks vanaf de luchthaven of met een overstap in Málaga.'
       ],
       [
         'Frigiliana är välbesökt på dagen och lugnt från tidig kväll; havet är en utflykt, inget självklart. Sluttningen hör till: den som bor högre upp i Barribarto går den två gånger om dagen.',
-        'Vill ni gå ut med handduken varje morgon, behöver plana gator eller helst klarar er utan bil är Nerja den bättre basen. AMARA Playa ligger där 200 meter från stranden, har hiss och bussen går direkt från flygplatsen.'
+        'Vill ni gå ut med handduken varje morgon, behöver plana gator eller helst klarar er utan bil är Nerja den bättre basen. AMARA Playa ligger omkring 200 meter från stranden. Beroende på avgång kommer ni direkt från flygplatsen eller byter i Málaga.'
       ]
     ),
     axes: [
@@ -612,7 +612,7 @@ export const frigilianaLocationCopy = {
     links: [
       {
         id: 'old-town',
-        label: text('The twelve ceramic panels of 1569', 'Die zwölf Keramiktafeln von 1569', 'Los doce paneles de cerámica de 1569', 'De twaalf keramische panelen van 1569', 'De tolv keramikplattorna från 1569'),
+        label: text('Twelve ceramic panels tell the story of 1569', 'Zwölf Keramiktafeln über die Ereignisse von 1569', 'Doce azulejos que cuentan lo ocurrido en 1569', 'Twaalf keramische panelen over de gebeurtenissen van 1569', 'Tolv keramiktavlor berättar om händelserna 1569'),
         text: text('A walk through the Barribarto, an unhurried hour, and you know what happened here in 1569.', 'Ein Rundgang durch das Barribarto, eine geruhsame Stunde, und ihr wisst, was hier 1569 geschah.', 'Un recorrido por el Barribarto, una hora sin prisa, y sabréis lo que pasó aquí en 1569.', 'Een rondje door het Barribarto, een rustig uur, en jullie weten wat hier in 1569 gebeurde.', 'En runda genom Barribarto, en lugn timme, och ni vet vad som hände här 1569.')
       },
       {

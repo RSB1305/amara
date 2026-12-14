@@ -32,6 +32,7 @@ interface Props {
   imageAlt: string;
   secondaryImageSrc?: ImageMetadata | string;
   secondaryImageAlt?: string;
+  secondaryImageLabel?: string;
   secondaryImageIndex?: number;
   imageCount: number;
   galleryLabel: string;
@@ -54,6 +55,7 @@ const {
   imageAlt,
   secondaryImageSrc,
   secondaryImageAlt = '',
+  secondaryImageLabel,
   secondaryImageIndex = 1,
   imageCount,
   galleryLabel,
@@ -115,7 +117,7 @@ const hasBookingModule = Astro.slots.has('booking-module');
           data-am-rental-photo-open
           data-am-photo-index={secondaryImageIndex}
           aria-haspopup="dialog"
-          aria-label={`${galleryLabel}: ${secondaryImageAlt}`}
+          aria-label={secondaryImageLabel ?? galleryLabel}
         >
           <AmaraImage
             src={secondaryImageSrc}

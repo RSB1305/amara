@@ -1,5 +1,6 @@
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 import type { LocalizedText, LocalizedTextList } from '../types/content';
+import { tarifaGarageAccessOnArrival } from './tarifaArrivalGuideContent';
 
 export type TarifaLocationHubLinkToken =
   | 'getting_to_tarifa'
@@ -172,7 +173,7 @@ export const tarifaLocationContent: {
         title: 'Two seas, a causeway between them',
         paragraphs: [
           'At the causeway to the Isla de Tarifa the Mediterranean and the Atlantic meet. To the right lies the small Playa Chica on the Mediterranean side; to the left Los Lances begins and runs west for kilometres to Valdevaqueros.',
-          'The town itself is compact: old town behind the walls, La Marina on the western edge, between them Calle Batalla del Salado with the first bars. To Valdevaqueros and Bolonia you drive ten minutes along the N-340.'
+          'The town itself is compact: old town behind the walls, La Marina on the western edge, between them Calle Batalla del Salado with the first bars. From Tarifa, it is about a ten-minute drive to Valdevaqueros and around half an hour to Bolonia.'
         ],
         markers: [
           { label: 'Two coasts', value: 'Playa Chica on the Mediterranean, Los Lances on the Atlantic' },
@@ -184,11 +185,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Arriving',
-        title: 'Along the N-340, and then straight into the garage',
+        title: 'Arrival via the N-340 and access to the garage',
         paragraphs: [
           'From Málaga along the N-340, by coach to Calle Batalla del Salado, by ferry from Tangier into the port.',
           'From Málaga it is around 160 kilometres, about two hours along the western Costa del Sol and through Algeciras. Gibraltar is closer, about an hour including the land border; Jerez a good hour and a half, Seville two to two and a half hours. The coach stops at Calle Batalla del Salado, the ferry from Tangier in the port.',
-          'The apartment comes with an underground parking space: drive in, stop looking. In town you walk; you need the car for the western beaches and Bolonia.'
+          tarifaGarageAccessOnArrival.en + ' In town you walk; you need the car for the western beaches and Bolonia.'
         ],
         link: { label: 'Airports, coach and the garage in detail', token: 'getting_to_tarifa' }
       },
@@ -246,13 +247,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Beach day', tarifa: 'The wind decides: Los Lances with the Poniente, Playa Chica with the Levante', nerja: 'Town beaches and coves, before breakfast' },
           { id: 'evening', title: 'Evenings', tarifa: 'Old-town lanes and Calle Batalla del Salado, kiters at the bar', nerja: 'The Balcón, the promenade, tapas in the lanes' },
           { id: 'season', title: 'Season', tarifa: 'July and August full, quiet from September; kite camps in autumn', nerja: 'Lively in summer; promenade, cave and museum in winter' },
-          { id: 'car', title: 'Car', tarifa: 'On foot in town; a car for the western beaches and Bolonia, a garage space at the apartment', nerja: 'Bus straight from the airport, unnecessary in the centre' }
+          { id: 'car', title: 'Car', tarifa: 'On foot in town; a car for the western beaches and Bolonia, a garage space at the apartment', nerja: 'Bus from the airport, sometimes with a change in Málaga. Most of the centre is walkable.' }
         ],
         link: { label: 'See Nerja as the alternative base', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'From September', text: 'Quiet, kite camps at the club, the same faces in the supermarket; fireplace and heating in the apartment.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Parking', text: 'The old town is residents-only from 13:30; the apartment comes with an underground garage space.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Parking', text: 'Old-town access is signposted. A garage space comes with the apartment.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Everyday life', text: 'Supermarket opposite, bakery and pharmacy in the same street; Calle Batalla del Salado on foot in the evening.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Wind and weather', text: 'The Levante warm and strong from the east, the Poniente steady off the Atlantic; monthly values for your dates.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Beach and coast', text: 'Swim close to town or watch the kiters further west; which beach suits today depends on the wind.', token: 'tarifa_beaches_authority' },
@@ -280,7 +281,7 @@ export const tarifaLocationContent: {
         title: 'Beach, wind, old town and a day in Bolonia',
         paragraphs: ['Bolonia with the Roman town of Baelo Claudia fills a whole day; in migration season the birds cross the Strait above you, and in the evening you sit in the lanes.'],
         links: [
-          { label: 'See how many nights suit which days in Tarifa', token: 'tarifa_experience_hub' },
+          { label: 'Ideas for your days in Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Choose the beach by wind: Los Lances or Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Wind, spots and lessons for beginners', token: 'tarifa_kitesurfing_hub' }
         ]
@@ -314,7 +315,7 @@ export const tarifaLocationContent: {
         title: 'Zwei Meere, ein Damm dazwischen',
         paragraphs: [
           'Am Damm zur Isla de Tarifa treffen sich Mittelmeer und Atlantik. Rechts davon liegt die kleine Playa Chica auf der Mittelmeerseite, links beginnt Los Lances und zieht sich kilometerlang nach Westen bis Valdevaqueros.',
-          'Der Ort selbst ist kompakt: Altstadt hinter den Mauern, La Marina am westlichen Rand, dazwischen die Calle Batalla del Salado mit den ersten Bars. Nach Valdevaqueros und Bolonia fahrt ihr zehn Minuten über die N-340.'
+          'Der Ort selbst ist kompakt: Altstadt hinter den Mauern, La Marina am westlichen Rand, dazwischen die Calle Batalla del Salado mit den ersten Bars. Von Tarifa braucht ihr mit dem Auto etwa zehn Minuten nach Valdevaqueros und rund eine halbe Stunde nach Bolonia.'
         ],
         markers: [
           { label: 'Zwei Küsten', value: 'Playa Chica am Mittelmeer, Los Lances am Atlantik' },
@@ -326,11 +327,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Ankommen',
-        title: 'Über die N-340, und dann direkt in die Garage',
+        title: 'Anreise über die N-340 und Zugang zur Tiefgarage',
         paragraphs: [
           'Von Málaga über die N-340, mit dem Fernbus bis zur Calle Batalla del Salado, mit der Fähre aus Tanger in den Hafen.',
           'Von Málaga sind es rund 160 Kilometer, etwa zwei Stunden über die westliche Costa del Sol und durch Algeciras. Gibraltar liegt näher, mit Landgrenze etwa eine Stunde; Jerez gut eineinhalb Stunden, Sevilla zwei bis zweieinhalb. Der Fernbus hält an der Calle Batalla del Salado, die Fähre aus Tanger im Hafen.',
-          'Zur Wohnung gehört ein Tiefgaragenplatz: hineinfahren, aufhören zu suchen. Im Ort geht ihr zu Fuß, das Auto braucht ihr für die westlichen Strände und Bolonia.'
+          tarifaGarageAccessOnArrival.de + ' Im Ort geht ihr zu Fuß, das Auto braucht ihr für die westlichen Strände und Bolonia.'
         ],
         link: { label: 'Flughäfen, Fernbus und die Garage im Detail', token: 'getting_to_tarifa' }
       },
@@ -386,13 +387,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Strandtag', tarifa: 'Der Wind entscheidet: Los Lances bei Poniente, Playa Chica bei Levante', nerja: 'Stadtstrände und Buchten, vor dem Frühstück' },
           { id: 'evening', title: 'Abende', tarifa: 'Altstadtgassen und die Calle Batalla del Salado, Kiter an der Bar', nerja: 'Balcón, Promenade, Tapas in den Gassen' },
           { id: 'season', title: 'Saison', tarifa: 'Juli und August voll, ab September ruhig; Kitecamps im Herbst', nerja: 'Sommer lebhaft; Promenade, Höhle und Museum im Winter' },
-          { id: 'car', title: 'Auto', tarifa: 'Im Ort zu Fuß; Auto für die westlichen Strände und Bolonia, Tiefgaragenplatz zur Wohnung', nerja: 'Bus direkt vom Flughafen, im Zentrum verzichtbar' }
+          { id: 'car', title: 'Auto', tarifa: 'Im Ort zu Fuß; Auto für die westlichen Strände und Bolonia, Tiefgaragenplatz zur Wohnung', nerja: 'Vom Flughafen per Bus, je nach Abfahrt mit Umstieg in Málaga. Im Zentrum kommt ihr zu Fuß zurecht.' }
         ],
         link: { label: 'Nerja als andere Base ansehen', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'Ab September', text: 'Ruhig, Kitecamps im Club, dieselben Gesichter im Supermarkt; Kamin und Heizung in der Wohnung.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Parken', text: 'Altstadt ab 13:30 nur für Anwohner und Berechtigte; zur Wohnung gehört ein Tiefgaragenplatz.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Parken', text: 'Die Beschilderung regelt die Zufahrt zur Altstadt. Zur Wohnung gehört ein Tiefgaragenplatz.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Alltag', text: 'Supermarkt gegenüber, Bäckerei und Apotheke in derselben Straße; abends die Calle Batalla del Salado zu Fuß.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Wind und Wetter', text: 'Levante warm und kräftig aus Osten, Poniente gleichmäßig vom Atlantik; Monatswerte für eure Reisezeit.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Strand und Küste', text: 'Nah am Ort baden oder weiter westlich den Kitern zuschauen; welcher Strand passt, entscheidet der Wind.', token: 'tarifa_beaches_authority' },
@@ -420,7 +421,7 @@ export const tarifaLocationContent: {
         title: 'Strand, Wind, Altstadt und ein Tag in Bolonia',
         paragraphs: ['Bolonia mit der Römerstadt Baelo Claudia füllt einen ganzen Tag; zur Zugzeit ziehen die Vögel über die Meerenge, und abends sitzt ihr in den Gassen.'],
         links: [
-          { label: 'Sehen, wie viele Nächte zu welchen Tagen in Tarifa passen', token: 'tarifa_experience_hub' },
+          { label: 'Ideen für eure Tage in Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Den Strand nach Wind wählen: Los Lances oder Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Wind, Spots und Kurse für Anfänger', token: 'tarifa_kitesurfing_hub' }
         ]
@@ -454,7 +455,7 @@ export const tarifaLocationContent: {
         title: 'Dos mares, un dique en medio',
         paragraphs: [
           'En el dique de la Isla de Tarifa se encuentran el Mediterráneo y el Atlántico. A la derecha queda la pequeña Playa Chica, del lado mediterráneo; a la izquierda empieza Los Lances y se extiende kilómetros hacia el oeste hasta Valdevaqueros.',
-          'El pueblo es compacto: casco antiguo tras las murallas, La Marina en el borde oeste, en medio la calle Batalla del Salado con los primeros bares. A Valdevaqueros y Bolonia vais diez minutos por la N-340.'
+          'El pueblo es compacto: casco antiguo tras las murallas, La Marina en el borde oeste, en medio la calle Batalla del Salado con los primeros bares. Desde Tarifa se tarda unos diez minutos en coche hasta Valdevaqueros y alrededor de media hora hasta Bolonia.'
         ],
         markers: [
           { label: 'Dos costas', value: 'Playa Chica en el Mediterráneo, Los Lances en el Atlántico' },
@@ -466,11 +467,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Llegar',
-        title: 'Por la N-340, y luego directo al garaje',
+        title: 'Llegada por la N-340 y acceso al garaje',
         paragraphs: [
           'Desde Málaga por la N-340, en autobús hasta la calle Batalla del Salado, en ferry desde Tánger al puerto.',
           'Desde Málaga son unos 160 kilómetros, alrededor de dos horas por la Costa del Sol occidental y a través de Algeciras. Gibraltar está más cerca, alrededor de una hora con la frontera terrestre; Jerez, una hora y media larga; Sevilla, entre dos horas y dos y media. El autobús para en la calle Batalla del Salado, el ferry de Tánger en el puerto.',
-          'El apartamento incluye plaza en el garaje subterráneo: entrar y dejar de buscar. En el pueblo vais a pie; el coche lo necesitáis para las playas del oeste y Bolonia.'
+          tarifaGarageAccessOnArrival.es + ' En el pueblo vais a pie; el coche lo necesitáis para las playas del oeste y Bolonia.'
         ],
         link: { label: 'Aeropuertos, autobús y el garaje en detalle', token: 'getting_to_tarifa' }
       },
@@ -528,13 +529,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Día de playa', tarifa: 'Decide el viento: Los Lances con poniente, Playa Chica con levante', nerja: 'Playas urbanas y calas, antes de desayunar' },
           { id: 'evening', title: 'Noches', tarifa: 'Las calles del casco antiguo y la Calle Batalla del Salado, kitesurfistas en la barra', nerja: 'El Balcón, el paseo, tapas por las calles' },
           { id: 'season', title: 'Temporada', tarifa: 'Julio y agosto llenos, tranquilo desde septiembre; kitecamps en otoño', nerja: 'Animado en verano; paseo, cueva y museo en invierno' },
-          { id: 'car', title: 'Coche', tarifa: 'A pie en el pueblo; coche para las playas del oeste y Bolonia, plaza de garaje en el apartamento', nerja: 'Autobús directo desde el aeropuerto, innecesario en el centro' }
+          { id: 'car', title: 'Coche', tarifa: 'A pie en el pueblo; coche para las playas del oeste y Bolonia, plaza de garaje en el apartamento', nerja: 'Autobús desde el aeropuerto, directo o con transbordo en Málaga según la salida. El centro se recorre a pie.' }
         ],
         link: { label: 'Ver Nerja como base alternativa', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'Desde septiembre', text: 'Tranquilo, kitecamps en el club, las mismas caras en el supermercado; chimenea y calefacción en el apartamento.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Aparcar', text: 'El casco antiguo es solo para residentes y autorizados desde las 13:30; el apartamento incluye plaza de garaje.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Aparcar', text: 'La señalización regula el acceso al casco antiguo. El apartamento incluye plaza de garaje.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Día a día', text: 'Supermercado enfrente, panadería y farmacia en la misma calle; por la noche la Calle Batalla del Salado a pie.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Viento y tiempo', text: 'Levante cálido y fuerte del este, poniente constante del Atlántico; valores mensuales para vuestras fechas.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Playa y costa', text: 'Bañarse cerca del pueblo o ver a los kitesurfistas más al oeste; qué playa toca hoy lo decide el viento.', token: 'tarifa_beaches_authority' },
@@ -562,7 +563,7 @@ export const tarifaLocationContent: {
         title: 'Playa, viento, casco antiguo y un día en Bolonia',
         paragraphs: ['Bolonia con la ciudad romana de Baelo Claudia llena un día entero; en época de paso las aves cruzan el Estrecho sobre vosotros, y por la noche os sentáis en las calles.'],
         links: [
-          { label: 'Ver cuántas noches encajan con qué días en Tarifa', token: 'tarifa_experience_hub' },
+          { label: 'Ideas para vuestros días en Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Elegir la playa según el viento: Los Lances o Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Viento, spots y cursos para principiantes', token: 'tarifa_kitesurfing_hub' }
         ]
@@ -596,7 +597,7 @@ export const tarifaLocationContent: {
         title: 'Twee zeeën, een dam ertussen',
         paragraphs: [
           'Bij de dam naar de Isla de Tarifa komen Middellandse Zee en Atlantische Oceaan samen. Rechts ervan ligt de kleine Playa Chica aan de Middellandse Zee-kant, links begint Los Lances en trekt zich kilometers naar het westen tot Valdevaqueros.',
-          'De plaats zelf is compact: oude stad achter de muren, La Marina aan de westrand, ertussen de Calle Batalla del Salado met de eerste bars. Naar Valdevaqueros en Bolonia rijd je tien minuten over de N-340.'
+          'De plaats zelf is compact: oude stad achter de muren, La Marina aan de westrand, ertussen de Calle Batalla del Salado met de eerste bars. Vanuit Tarifa is het ongeveer tien minuten rijden naar Valdevaqueros en een halfuur naar Bolonia.'
         ],
         markers: [
           { label: 'Twee kusten', value: 'Playa Chica aan de Middellandse Zee, Los Lances aan de Atlantische Oceaan' },
@@ -608,11 +609,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Aankomen',
-        title: 'Over de N-340, en dan direct de garage in',
+        title: 'Aankomst via de N-340 en toegang tot de garage',
         paragraphs: [
           'Vanuit Málaga over de N-340, met de streekbus tot de Calle Batalla del Salado, met de veerboot uit Tanger de haven in.',
           'Vanuit Málaga is het zo’n 160 kilometer, ongeveer twee uur over de westelijke Costa del Sol en door Algeciras. Gibraltar ligt dichterbij, ongeveer een uur inclusief de landgrens; Jerez ruim anderhalf uur, Sevilla twee tot tweeënhalf uur. De streekbus stopt aan de Calle Batalla del Salado, de veerboot uit Tanger in de haven.',
-          'Bij het appartement hoort een plek in de ondergrondse garage: naar binnen rijden, klaar met zoeken. In de plaats loop je, de auto heb je nodig voor de westelijke stranden en Bolonia.'
+          tarifaGarageAccessOnArrival.nl + ' In de plaats loop je, de auto heb je nodig voor de westelijke stranden en Bolonia.'
         ],
         link: { label: 'Luchthavens, bus en de garage in detail', token: 'getting_to_tarifa' }
       },
@@ -670,13 +671,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Stranddag', tarifa: 'De wind beslist: Los Lances bij Poniente, Playa Chica bij Levante', nerja: 'Stadsstranden en baaien, vóór het ontbijt' },
           { id: 'evening', title: 'Avonden', tarifa: 'Straatjes van de oude stad en de Calle Batalla del Salado, kiters aan de bar', nerja: 'De Balcón, de boulevard, tapas in de straatjes' },
           { id: 'season', title: 'Seizoen', tarifa: 'Juli en augustus vol, rustig vanaf september; kitekampen in de herfst', nerja: 'Levendig in de zomer; boulevard, grot en museum in de winter' },
-          { id: 'car', title: 'Auto', tarifa: 'Te voet in het dorp; auto voor de westelijke stranden en Bolonia, garageplek bij het appartement', nerja: 'Bus rechtstreeks vanaf de luchthaven, in het centrum overbodig' }
+          { id: 'car', title: 'Auto', tarifa: 'Te voet in het dorp; auto voor de westelijke stranden en Bolonia, garageplek bij het appartement', nerja: 'Bus vanaf de luchthaven, afhankelijk van de vertrektijd met een overstap in Málaga. Het centrum is goed te voet te bereiken.' }
         ],
         link: { label: 'Nerja als alternatieve basis bekijken', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'Vanaf september', text: 'Rustig, kitekampen bij de club, dezelfde gezichten in de supermarkt; open haard en verwarming in het appartement.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Parkeren', text: 'De oude stad is vanaf 13:30 alleen voor bewoners en vergunninghouders; bij het appartement hoort een garageplek.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Parkeren', text: 'De borden geven aan waar jullie de oude stad in mogen rijden. Bij het appartement hoort een garageplaats.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Dagelijks leven', text: 'Supermarkt tegenover, bakker en apotheek in dezelfde straat; ’s avonds te voet naar de Calle Batalla del Salado.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Wind en weer', text: 'Levante warm en krachtig uit het oosten, Poniente gelijkmatig van de Atlantische Oceaan; maandwaarden voor jullie reisperiode.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Strand en kust', text: 'Dicht bij het dorp zwemmen of verder westelijk naar de kiters kijken; welk strand vandaag past, bepaalt de wind.', token: 'tarifa_beaches_authority' },
@@ -704,7 +705,7 @@ export const tarifaLocationContent: {
         title: 'Strand, wind, oude stad en een dag in Bolonia',
         paragraphs: ['Bolonia met de Romeinse stad Baelo Claudia vult een hele dag; in de trektijd trekken de vogels boven jullie over de Straat, en ’s avonds zit je in de straatjes.'],
         links: [
-          { label: 'Zie hoeveel nachten bij welke dagen in Tarifa passen', token: 'tarifa_experience_hub' },
+          { label: 'Ideeën voor jullie dagen in Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Kies het strand op wind: Los Lances of Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Wind, spots en lessen voor beginners', token: 'tarifa_kitesurfing_hub' }
         ]
@@ -738,7 +739,7 @@ export const tarifaLocationContent: {
         title: 'Två hav, en vägbank emellan',
         paragraphs: [
           'Vid vägbanken till Isla de Tarifa möts Medelhavet och Atlanten. Till höger ligger den lilla Playa Chica på Medelhavssidan, till vänster börjar Los Lances och sträcker sig kilometervis västerut till Valdevaqueros.',
-          'Orten själv är kompakt: gamla stan bakom murarna, La Marina i västra kanten, emellan Calle Batalla del Salado med de första barerna. Till Valdevaqueros och Bolonia kör ni tio minuter på N-340.'
+          'Orten själv är kompakt: gamla stan bakom murarna, La Marina i västra kanten, emellan Calle Batalla del Salado med de första barerna. Från Tarifa tar det ungefär tio minuter med bil till Valdevaqueros och omkring en halvtimme till Bolonia.'
         ],
         markers: [
           { label: 'Två kuster', value: 'Playa Chica vid Medelhavet, Los Lances vid Atlanten' },
@@ -750,11 +751,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Att komma fram',
-        title: 'Via N-340, och sedan direkt in i garaget',
+        title: 'Ankomst via N-340 och tillgång till garaget',
         paragraphs: [
           'Från Málaga via N-340, med fjärrbuss till Calle Batalla del Salado, med färja från Tanger in i hamnen.',
           'Från Málaga är det omkring 160 kilometer, ungefär två timmar längs västra Costa del Sol och genom Algeciras. Gibraltar ligger närmare, omkring en timme med landgränsen; Jerez drygt en och en halv timme, Sevilla två till två och en halv timme. Fjärrbussen stannar vid Calle Batalla del Salado, färjan från Tanger i hamnen.',
-          'Till lägenheten hör en plats i garaget under huset: kör in, sluta leta. I stan går ni till fots, bilen behöver ni för de västliga stränderna och Bolonia.'
+          tarifaGarageAccessOnArrival.sv + ' I stan går ni till fots, bilen behöver ni för de västliga stränderna och Bolonia.'
         ],
         link: { label: 'Flygplatser, buss och garaget i detalj', token: 'getting_to_tarifa' }
       },
@@ -812,13 +813,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Stranddag', tarifa: 'Vinden avgör: Los Lances vid poniente, Playa Chica vid levante', nerja: 'Stadsstränder och vikar, före frukost' },
           { id: 'evening', title: 'Kvällar', tarifa: 'Gamla stans gränder och Calle Batalla del Salado, kitesurfare vid baren', nerja: 'Balcón, promenaden, tapas i gränderna' },
           { id: 'season', title: 'Säsong', tarifa: 'Juli och augusti fullt, lugnt från september; kitecamp på hösten', nerja: 'Livligt på sommaren; promenad, grotta och museum på vintern' },
-          { id: 'car', title: 'Bil', tarifa: 'Till fots i staden; bil för de västra stränderna och Bolonia, garageplats vid lägenheten', nerja: 'Buss direkt från flygplatsen, onödig i centrum' }
+          { id: 'car', title: 'Bil', tarifa: 'Till fots i staden; bil för de västra stränderna och Bolonia, garageplats vid lägenheten', nerja: 'Buss från flygplatsen, vid behov med byte i Málaga. Det mesta i centrum ligger på gångavstånd.' }
         ],
         link: { label: 'Se Nerja som alternativ bas', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'Från september', text: 'Lugnt, kitecamp på klubben, samma ansikten i mataffären; öppen spis och värme i lägenheten.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Parkering', text: 'Gamla stan är bara för boende och behöriga från 13:30; till lägenheten hör en garageplats.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Parkering', text: 'Skyltarna visar var ni får köra in i gamla stan. En garageplats ingår i boendet.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Vardag', text: 'Mataffär mittemot, bageri och apotek på samma gata; på kvällen Calle Batalla del Salado till fots.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Vind och väder', text: 'Levante varm och kraftig från öster, poniente jämn från Atlanten; månadsvärden för er resa.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Strand och kust', text: 'Bada nära staden eller se på kitesurfarna längre västerut; vilken strand som passar i dag avgör vinden.', token: 'tarifa_beaches_authority' },
@@ -846,7 +847,7 @@ export const tarifaLocationContent: {
         title: 'Strand, vind, gamla stan och en dag i Bolonia',
         paragraphs: ['Bolonia med den romerska staden Baelo Claudia fyller en hel dag; under flyttningstiden drar fåglarna över sundet ovanför er, och på kvällen sitter ni i gränderna.'],
         links: [
-          { label: 'Se hur många nätter som passar vilka dagar i Tarifa', token: 'tarifa_experience_hub' },
+          { label: 'Tips för era dagar i Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Välj strand efter vind: Los Lances eller Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Vind, spots och kurser för nybörjare', token: 'tarifa_kitesurfing_hub' }
         ]

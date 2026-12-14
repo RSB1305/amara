@@ -115,12 +115,12 @@ export const honeymoonContent = {
         linkToken: 'tarifa' as HoneymoonStayLinkToken
       }
     ],
-    note: l('Each stay page shows photos and the floor plan.', 'Jede Unterkunftsseite zeigt Fotos und Grundriss dazu.', 'Cada página de alojamiento muestra fotos y plano.', 'Elke accommodatiepagina toont foto’s en de plattegrond.', 'Varje boendesida visar foton och planritning.'),
+    note: l('Each accommodation page has photos and details about the rooms.', 'Auf jeder Unterkunftsseite findet ihr Fotos und Angaben zu den Räumen.', 'En la página de cada alojamiento encontraréis fotos e información sobre las estancias.', 'Op elke accommodatiepagina vinden jullie foto’s en informatie over de ruimtes.', 'På varje boendesida finns bilder och information om rummen.'),
     collectionCta: l('Compare all Romantic Hideaways', 'Alle Romantic Hideaways vergleichen', 'Comparar todos los Romantic Hideaways', 'Vergelijk alle Romantic Hideaways', 'Jämför alla Romantic Hideaways')
   },
   closing: {
     title: l('Tell us what matters to the two of you', 'Sagt uns, was euch beiden wichtig ist', 'Contadnos qué es importante para vosotros', 'Vertel ons wat voor jullie telt', 'Berätta vad som betyder mest för er'),
-    paragraphs: lp(['Send us your dates and your two or three must-haves. We know every stay and will help you narrow down the choice.'], ['Schickt uns eure Reisedaten und zwei oder drei Dinge, auf die ihr nicht verzichten möchtet. Wir kennen jede Unterkunft und helfen euch, die Auswahl einzugrenzen.'], ['Enviadnos las fechas y dos o tres cosas imprescindibles para vosotros. Conocemos cada alojamiento y os ayudaremos a reducir la selección.'], ['Stuur ons jullie data en twee of drie dingen die echt belangrijk zijn. We kennen elk verblijf en helpen jullie de keuze kleiner te maken.'], ['Skicka era datum och två eller tre saker ni inte vill vara utan. Vi känner varje boende och hjälper er att begränsa valet.']),
+    paragraphs: lp(['Message us on WhatsApp with your dates and what matters most to you. We’ll help you choose a place to stay.'], ['Schreibt uns per WhatsApp, wann ihr reisen möchtet und was euch bei der Unterkunft wichtig ist. Wir helfen euch bei der Wahl.'], ['Escribidnos por WhatsApp con vuestras fechas y contadnos qué buscáis. Os ayudaremos a elegir alojamiento.'], ['Laat ons via WhatsApp weten wanneer jullie willen komen en wat voor jullie telt. We helpen jullie een passend verblijf te kiezen.'], ['Skriv till oss på WhatsApp när ni vill resa och vad ni önskar av boendet. Vi hjälper er att hitta ett som passar.']),
     cta: l('Check availability', 'Verfügbarkeit prüfen', 'Consultar disponibilidad', 'Beschikbaarheid bekijken', 'Se tillgänglighet')
   },
   footerHighlights: {

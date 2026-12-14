@@ -608,7 +608,7 @@ export const frigilianaRestaurantsContent: Record<
       planning: 'Preparar la velada'
     },
     overview: {
-      title: 'Empieza por la velada que te apetece',
+      title: 'Ideas para salir a cenar',
       intro:
         'Para la noche lo que cuenta es cómo queréis que sea: ruidosa o tranquila, corta o larga, en el pueblo o junto al mar.',
       reviewed: 'Actualizado en octubre de 2026',
@@ -697,12 +697,12 @@ export const frigilianaRestaurantsContent: Record<
       }
     ],
     planning: {
-      title: 'Prepara la velada y después déjate llevar',
+      title: 'Reservas y horarios',
       intro:
         'Unas pocas decisiones prácticas evitan la mayoría de decepciones sin convertir la cena en un horario rígido.',
       items: [
         {
-          title: 'Reserva donde importa',
+          title: 'Cuándo conviene reservar',
           text:
             'Reserva con tiempo las terrazas y las cenas especiales. Para tapas informales suelen servir más la flexibilidad y llegar pronto que una reserva formal.'
         },
@@ -717,7 +717,7 @@ export const frigilianaRestaurantsContent: Record<
             'Si el alcohol forma parte de la noche, decidid el regreso antes de reservar y concretad la ruta a pie o el taxi para ese restaurante.'
         },
         {
-          title: 'Cuenta con un ritmo más tardío',
+          title: 'A qué hora se cena',
           text:
             'En España se cena más tarde que en el norte de Europa. Si prefieres calma, elige el primer turno en vez de la hora de mayor ambiente local.'
         }

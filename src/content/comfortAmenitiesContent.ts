@@ -84,11 +84,11 @@ export const comfortAmenitiesEditorial = {
     }
   },
   highlightsTitle: {
-    en: 'The little things that make a stay feel good',
-    de: 'Die kleinen und großen Dinge, die euren Aufenthalt schön machen.',
+    en: 'Beds, showers, terraces and fires',
+    de: 'Betten, Duschen, Terrassen und Feuerstellen',
     es: 'Los detalles que hacen agradable vuestra estancia',
-    nl: 'Kleine en grote dingen die jullie verblijf fijn maken',
-    sv: 'Små och stora detaljer som gör vistelsen fin'
+    nl: 'Bedden, douches, terrassen en kachels',
+    sv: 'Sängar, duschar, terrasser och eldstäder'
   },
   inventoryTitle: {
     en: 'Amenities in all six stays',
@@ -116,7 +116,7 @@ export const comfortAmenitiesEditorial = {
         en: 'Enjoy a little more room for a lie-in in the 180 × 200 cm bed at Zaid or the spacious 200 × 200 cm bed at Playa.',
         de: 'Bei Zaid schlaft ihr in einem 180 × 200 cm großen Bett, bei Playa in einem besonders großzügigen 200 × 200 cm großen Bett. Da könnt ihr euch morgens noch einmal umdrehen.',
         es: 'En Zaid tenéis una cama de 180 × 200 cm y en Playa una aún más amplia, de 200 × 200 cm. Hay espacio de sobra para remolonear un rato más.',
-        nl: 'Bij Zaid slapen jullie in een bed van 180 × 200 cm en bij Playa in een ruim bed van 200 × 200 cm. Genoeg plek om je ’s ochtends nog eens om te draaien.',
+        nl: 'Bij Zaid is het bed 180 × 200 cm en bij Playa 200 × 200 cm. Genoeg ruimte voor twee om ’s ochtends nog even te blijven liggen.',
         sv: 'I Zaid väntar en säng på 180 × 200 cm och i Playa en extra rymlig säng på 200 × 200 cm. Gott om plats för att vända sig om och ligga kvar en stund.'
       }
     },

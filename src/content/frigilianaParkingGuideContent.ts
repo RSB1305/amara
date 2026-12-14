@@ -32,11 +32,11 @@ const hero = {
   ),
   summaryEyebrow: l('In short', 'Kurz gesagt', 'En resumen', 'Kort gezegd', 'Kort sagt'),
   summary: l(
-    'Come before eleven or after five, park under the plaza or on Avenida Carlos Cano and walk the last metres. That is the whole trick.',
-    'Kommt vor elf oder nach fünf, parkt unter der Plaza oder an der Avenida Carlos Cano und geht die letzten Meter zu Fuß. Das ist der ganze Trick.',
-    'Venid antes de las once o después de las cinco, aparcad bajo la plaza o en la avenida Carlos Cano y recorred los últimos metros a pie. Ese es todo el truco.',
-    'Kom voor elf of na vijf, parkeer onder het plein of aan Avenida Carlos Cano en loop de laatste meters. Dat is de hele truc.',
-    'Kom före elva eller efter fem, parkera under torget eller på Avenida Carlos Cano och gå de sista metrarna. Det är hela knepet.'
+    'Park in the car park under Plaza de las Tres Culturas or on Avenida Carlos Cano, then walk to your accommodation.',
+    'Parkt in der Tiefgarage unter der Plaza de las Tres Culturas oder an der Avenida Carlos Cano und geht von dort zu Fuß weiter.',
+    'Aparcad en el aparcamiento bajo la Plaza de las Tres Culturas o en la avenida Carlos Cano y seguid a pie hasta el alojamiento.',
+    'Parkeer in de garage onder de Plaza de las Tres Culturas of aan de Avenida Carlos Cano. Loop van daar naar jullie accommodatie.',
+    'Parkera i garaget under Plaza de las Tres Culturas eller på Avenida Carlos Cano och gå till ert boende därifrån.'
   ),
   note: l(
     'Tell us your arrival time and we tell you whether the lanes are open.',
@@ -49,7 +49,7 @@ const hero = {
 };
 
 const facts = [
-  { label: l('The village streets', 'Die Dorfstraßen', 'Las calles del pueblo', 'De dorpsstraten', 'Byns gator'), value: l('Usually closed from about 10–11 until around 17:00', 'Meist von etwa 10–11 bis gegen 17 Uhr gesperrt', 'Suelen cerrarse de 10–11 h a las 17 h', 'Meestal dicht van ongeveer 10–11 tot 17 uur', 'Oftast avstängda från cirka 10–11 till omkring 17') },
+  { label: l('The village streets', 'Die Dorfstraßen', 'Las calles del pueblo', 'De dorpsstraten', 'Byns gator'), value: l('Vehicle access to the old town is restricted at certain times.', 'Die Zufahrt zur Altstadt ist zeitweise eingeschränkt.', 'El acceso en coche al casco antiguo está restringido en determinados momentos.', 'Op bepaalde tijden is de toegang tot het oude centrum beperkt.', 'Biltrafiken i gamla stan är begränsad under vissa tider.') },
   { label: l('Where to leave it', 'Wo ihr es abstellt', 'Dónde dejarlo', 'Waar je hem laat', 'Var ni lämnar den'), value: l('Paid car park below Plaza de las Tres Culturas', 'Kostenpflichtiger Parkplatz unter der Plaza de las Tres Culturas', 'Aparcamiento de pago bajo la Plaza de las Tres Culturas', 'Betaalde parking onder de Plaza de las Tres Culturas', 'Avgiftsparkering under Plaza de las Tres Culturas') },
   { label: l('Rough cost', 'Ungefährer Preis', 'Coste aproximado', 'Richtprijs', 'Ungefär pris'), value: l('About €2.50/hour, €15/day cap (seen Aug 2026; the sign has today’s rate)', 'Etwa 2,50 €/Std., max. 15 €/Tag (Stand Aug. 2026; es gilt das Schild)', 'Unos 2,50 €/h, máx. 15 €/día (visto en ago. 2026; vale el cartel)', 'Circa € 2,50/u, max. € 15/dag (gezien aug. 2026; het bord geldt)', 'Cirka 2,50 €/tim, max 15 €/dygn (sett aug. 2026; skylten gäller)') },
   { label: l('The last stretch', 'Der letzte Weg', 'El último tramo', 'Het laatste stuk', 'Sista biten'), value: l('Gradients, cobbles and steps', 'Steigung, Pflaster und Stufen', 'Cuestas, adoquines y escalones', 'Hellingen, kasseien en trappen', 'Backar, kullersten och trappsteg') },
@@ -60,7 +60,7 @@ const sections: Array<{ id: ParkingGuideSection['id']; eyebrow: Localized; title
   {
     id: 'parking-reality',
     eyebrow: l('Timing', 'Zeitpunkt', 'La hora', 'Timing', 'Tidpunkt'),
-    title: l('Arrive before eleven or after five', 'Kommt vor elf oder nach fünf', 'Llegad antes de las once o después de las cinco', 'Kom voor elf of na vijf', 'Kom före elva eller efter fem'),
+    title: l('Planning your arrival', 'Wann ihr am besten ankommt', 'Cómo planificar la llegada', 'Jullie aankomst plannen', 'Planera ankomsten'),
     paragraphs: [
       l(
         'Over the years we see the same rhythm: day visitors arrive late in the morning and leave in the early afternoon. Our guests often do the opposite: to the beach in the morning, back when the village is empty again.',
@@ -70,11 +70,11 @@ const sections: Array<{ id: ParkingGuideSection['id']; eyebrow: Localized; title
         'Genom åren ser vi samma rytm: dagsbesökare kommer sent på förmiddagen och åker tidigt på eftermiddagen. Våra gäster gör ofta tvärtom: till stranden på morgonen, tillbaka när byn är tom igen.'
       ),
       l(
-        '**If you can choose your arrival time: before eleven or after five.** Then the streets are open and the last stretch is short.',
-        '**Wenn ihr euch die Ankunftszeit aussuchen könnt: vor elf oder nach fünf.** Dann sind die Straßen offen und der letzte Weg kurz.',
-        '**Si podéis elegir la hora de llegada: antes de las once o después de las cinco.** Entonces las calles están abiertas y el último tramo es corto.',
-        '**Als jullie de aankomsttijd kunnen kiezen: voor elf of na vijf.** Dan zijn de straten open en is de laatste weg kort.',
-        '**Kan ni välja ankomsttid: före elva eller efter fem.** Då är gatorna öppna och den sista biten kort.'
+        'If you need to drive to your accommodation to unload, ask us about vehicle access before you arrive.',
+        'Wenn ihr zum Ausladen bis zur Unterkunft fahren müsst, fragt uns vor der Anreise nach der aktuellen Zufahrt.',
+        'Si necesitáis llegar en coche hasta el alojamiento para descargar, consultadnos antes del viaje.',
+        'Willen jullie voor de deur uitladen? Vraag ons vóór aankomst wat er mogelijk is.',
+        'Om ni behöver köra fram till boendet för att lasta ur, fråga oss före ankomsten vad som gäller.'
       )
     ]
   },
