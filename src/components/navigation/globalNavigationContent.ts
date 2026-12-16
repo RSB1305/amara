@@ -9,6 +9,7 @@
 import { trustLabels } from '../../content/trustLabels';
 import { AMARA_LANGUAGE_LABELS } from '../../lib/languageLabels';
 import type { LinkToken } from '../../lib/linkResolver';
+import type { LocalizedText } from '../../types/content';
 import type { AmaraLanguage } from '../../types/seo';
 
 export type NavigationLanguageOption = { code: AmaraLanguage; label: string };
@@ -20,6 +21,23 @@ export const navigationLanguages: NavigationLanguageOption[] = [
   { code: 'nl', label: AMARA_LANGUAGE_LABELS.nl },
   { code: 'sv', label: AMARA_LANGUAGE_LABELS.sv }
 ];
+
+/** The menu group is "About us". Its first link opens the story behind AMARA. */
+export const storyLabels: LocalizedText = {
+  en: 'Our story',
+  de: 'Unsere Geschichte',
+  es: 'Nuestra historia',
+  nl: 'Ons verhaal',
+  sv: 'Vår historia'
+};
+
+export const shortContextLabels = {
+  story: { en: 'Our story', de: 'Geschichte', es: 'Historia', nl: 'Verhaal', sv: 'Historia' },
+  reviews: { en: 'Reviews', de: 'Bewertungen', es: 'Reseñas', nl: 'Reviews', sv: 'Omdömen' },
+  benefits: { en: 'Benefits', de: 'Vorteile', es: 'Ventajas', nl: 'Voordelen', sv: 'Fördelar' },
+  comfort: { en: 'Comfort', de: 'Komfort', es: 'Confort', nl: 'Comfort', sv: 'Komfort' },
+  direct: { en: 'Direct booking', de: 'Direktbuchung', es: 'Reserva directa', nl: 'Direct boeken', sv: 'Direktbokning' }
+} satisfies Record<string, LocalizedText>;
 
 /** Breadcrumb label of the availability + direct-booking page (the stays search results). */
 export const availabilityBookingLabels: Record<AmaraLanguage, string> = {
@@ -247,11 +265,11 @@ export const globalNavLabels = {
     sv: 'Takvåning vid Atlanten · upp till 4 gäster'
   },
   aboutMeta: {
-    en: 'What you can expect from us, and who is behind the six stays.',
-    de: 'Was ihr von uns erwarten könnt — und wer hinter den sechs Unterkünften steht.',
-    es: 'Qué podéis esperar de nosotros y quién está detrás de los seis alojamientos.',
-    nl: 'Wat je van ons kunt verwachten, en wie er achter de zes verblijven zit.',
-    sv: 'Vad ni kan förvänta er av oss, och vilka som står bakom de sex boendena.'
+    en: 'Meet the people behind AMARA and find out how it all began in Frigiliana.',
+    de: 'Wie alles in Frigiliana begann und wer euch heute bei AMARA willkommen heißt.',
+    es: 'Cómo nació AMARA en Frigiliana y quiénes os reciben hoy.',
+    nl: 'Hoe het allemaal begon in Frigiliana en wie jullie nu bij AMARA verwelkomen.',
+    sv: 'Hur allt började i Frigiliana och vilka som välkomnar er till AMARA i dag.'
   },
   reviewsMeta: {
     en: 'What guests write after their stay.',
@@ -385,7 +403,7 @@ export function createGlobalNavGroups(currentLang: AmaraLanguage): GlobalNavGrou
       items: [
         {
           token: 'about',
-          label: trustLabels.about[currentLang],
+          label: storyLabels[currentLang],
           description: t('aboutMeta'),
           overview: true
         },
