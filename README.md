@@ -155,10 +155,12 @@ owned by `AMARA-BOOKING-ARCHITECTURE.md`.
 
 ## Deployment
 
-Cloudflare Pages builds from the repository and serves `dist/`.
-`PUBLIC_SITE_URL` must be set in the Production environment. Redirects live in
-`astro.config.mjs` and in the Cloudflare redirect list, both covered by the slug
-policy check.
+Cloudflare Pages serves the existing Astro staging build from `dist/`.
+The parallel Workers target uses `npm run workers:build` with
+`PUBLIC_SITE_URL=https://amara-lodging.es`. Public assets and protected guide
+HTML are packaged separately. The [deployment runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md)
+covers validation, isolated staging, secrets and rollback.
+`public/_redirects` remains the owner of the redirect list.
 
 ## Working conventions
 

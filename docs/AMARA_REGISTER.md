@@ -1,12 +1,12 @@
 ---
 document_id: AMARA-REG-001
 title: AMARA Register
-version: 1.83.0
+version: 1.84.0
 status: ACTIVE
 authority_class: LIVING BINDING REGISTER
 activation_state: ACTIVE
 effective_from: 2026-08-14
-last_modified: 2026-09-14T10:55:40.982Z
+last_modified: 2026-12-10T14:36:27Z
 canonical_path: /docs/AMARA_REGISTER.md
 ---
 
@@ -26,7 +26,7 @@ The AMARA Register is the single source for active documents, authority classes,
 | 04 | AMARA URL, Route & Link Contract | PENDING Package 2 | CONTRACT / governing | Interim snapshot: `docs/interim/05_AMARA_URL_and_Route_Infrastructure_V4.md` (4.1.0; transition note 2026-09-04 and published-locale amendment 2026-09-14) + Decision Register `DR-URL-003/005`, `DR-ROUTE-003` + executable owner `src/lib/publicRouteManifest.mjs` |
 | 05 | AMARA Governance, Execution & Documentation Lifecycle | 5.9.0 ACTIVE | CONTRACT / governing | `docs/standards/05_AMARA_Governance_Execution_and_Documentation_Lifecycle_V5.md` |
 | 06 | AMARA Performance & Delivery Standard | 2.1.0 ACTIVE INTERIM | PRINCIPLE/CONTRACT / governing | `docs/interim/07_AMARA_Performance_Standard_V2.md` |
-| 07 | AMARA Register | 1.82.0 ACTIVE | LIVING BINDING REGISTER | `docs/AMARA_REGISTER.md` |
+| 07 | AMARA Register | 1.84.0 ACTIVE | LIVING BINDING REGISTER | `docs/AMARA_REGISTER.md` |
 | 08 | AMARA Guest Utility Feature Contract | 2.11.0 ACTIVE INTERIM | FEATURE CONTRACT | `docs/interim/08_AMARA_Guest_Utility_Architecture_V2.md` |
 | 09 | AMARA Content Production & Localization Playbook | 1.9.1 ACTIVE INTERIM | OPERATIONAL PLAYBOOK / non-governing | `docs/interim/10_AMARA_Content_Production_and_Localization_Playbook_V1_2.md` |
 | 10 | AMARA Frigiliana–Nerja SEO Strategy | PENDING Package 2/3 | WORKING STRATEGY / non-governing | Interim snapshot: `docs/interim/09_AMARA_Frigiliana_Nerja_SEO_Strategy_V2_1.md` |
@@ -42,6 +42,7 @@ Current operational feature owner during transition:
 |---|---|---|---|
 | External booking / availability / checkout boundary | ACTIVE INTERIM CONTRACT | `AMARA-BOOKING-ARCHITECTURE.md` | Checkout URLs remain centralized through `src/lib/directBooking.ts`; static Astro is extended only by the narrow Cloudflare Pages GET-only Booking Gateway, including live availability, rates, quotes and the validated provider-owned checkout handoff. |
 | AMARA Experience booked-guest access | ACTIVE CODE / PRODUCTION ACTIVATION PENDING SECRET | `docs/interim/08_AMARA_Guest_Utility_Architecture_V2.md` + `AMARA-BOOKING-ARCHITECTURE.md` | Public landing remains static and sends booked guests to a separate localized access page. Fixed Pages Functions verify one confirmed Lodgify reservation, identify its AMARA stay and protect the complete existing Guest Welcome content under the encrypted, no-store, noindex AMARA Experience route family. Production stays closed until `AMARA_EXPERIENCE_SESSION_SECRET` is configured with at least 32 random characters. |
+| Static-first Workers migration | ISOLATED STAGING, CUTOVER PENDING | `docs/adr/001-workers-static-assets.md` + `docs/CLOUDFLARE-WORKERS-CUTOVER.md` | Astro public HTML and URL ownership stay with the existing owners. A native Workers dispatcher preserves the gateway contracts, and protected guest documents stay outside the Workers Static Assets upload. Pages remains the Astro fallback. |
 | Official destination short-term forecasts | ACTIVE INTERIM CONTRACT | `docs/interim/04_AMARA_Runtime_and_SEO_Standard_V4.md` | The static Frigiliana, Nerja and Tarifa Weather pages each progressively consume one fixed same-origin GET route; AEMET credentials, municipality mappings, provider URLs, normalization and caching remain server-side. |
 | AMARA Experience knowledge product and recommendation approval | ACTIVE CONTRACT / SCHEMA AND PILOTS PENDING | `docs/features/11_AMARA_Experience_Knowledge_Product_Feature_Contract_V1.md` + `knowledge/README.md` | The public Experience versus AMARA Experience boundary, research-to-recommendation flow and human approval gate are active. Dedicated recommendation schema/manifests and the two pilot research packages remain separate workstreams. |
 
@@ -220,6 +221,7 @@ Routine new evidence/ideas may be captured here or in the relevant working evide
 
 | Timestamp | Scope | Version/change | Decision refs | Commit |
 |---|---|---|---|---|
+| 2026-12-10T14:36:27Z | Workers static delivery | Recorded the isolated Workers target, protected static Guest Guide delivery and the separate cutover gate. | DR-PLATFORM-001, DR-BOOK-001, DR-GUEST-003, DR-SEC-001 | this revision |
 | 2026-09-06T23:30:00+02:00 | Guest Guide: exclusive places visible; Stage 3 worksheet | Inside the guide, a place whose record is `amara-experience` now carries the label "Guest Guide only" (five languages) and comes first within its category; a data-backed line under the intro says how many addresses the page holds and how many exist only here (`src/lib/guestGuideExclusive.ts`, contract test `guestGuideExclusive.test.ts`). Generated the Stage 3 worksheet `knowledge/open-questions/gaesteguide-stufe-3-arbeitsbogen.md` (120 linked places on 15 guide pages, 12 with a first-hand sentence today) for the operator to fill with reservation lines, on-the-day notes, plan B and dated notes; answers go into the guide fields of the place copy only. Register 1.80.0. | DR-GUEST-006, DR-GUEST-005, DR-EXPERIENCE-004 | local |
 | 2026-09-06T22:30:00+02:00 | Image source: Guest Guide photographs | Extended the image source to the Guest Guide: the six accommodation hubs (`guestwelcome-*`) own their hero photograph, the coffee-machine figure belongs to `guesthome-frigiliana-farah` and the three induction-hob figures to `guesthome-frigiliana-lounis`; the shared guide items reference them through `routeImageFigure` / `routeImageFigures`, and the hub entries read `heroImage` and `heroAlt` from the source. New role `utility` for device figures, every guide entry marked `surfaces: ['guide']`; `routeImages.test.ts` accepts Guest Guide page keys and requires the guide-only mark on them. Register 1.79.0. | DR-DESIGN-021, DR-GUEST-006, DR-DESIGN-010 | local |
 | 2026-09-06T21:30:00+02:00 | Image source: campaign pages; home folder retired | Added the image source for the stays hub (six cards), honeymoon and wedding anniversary (hero and choice photograph), Casa AMARA groups (hero, four cards, connection, house), Frigiliana weddings (hero, village, house, prepare) and the Tarifa where-to-stay photograph, which the unrouted overview and wind branches of the Tarifa guide page share. The alt texts moved out of six content files into the entries; the honeymoon and anniversary pages take their Open Graph image from the source as a stable public path instead of a hashed build asset. The seven duplicate files under `src/assets/images/home` are deleted after their last importers (campaign pages, two design-lab tools, `stayCardImages`) moved to the content root. Noted for the operator: the Zaid card on the stays hub shows `amara-lounis/17-amara-frigiliana.jpg` under Zaid's alt text, unchanged from before. Register 1.78.0. | DR-DESIGN-021, DR-DESIGN-010 | local |
@@ -419,3 +421,4 @@ Separate controlled workstreams remain for:
 | 1.82.0 | 2026-09-14T10:31:12.316Z | Registered Runtime 4.5.0, URL/Route 4.1.0 and DR-ROUTE-004: permanently German-only Bildungsurlaub, one published-locale contract and direct redirects for retired variants. | this revision |
 
 | 1.83.0 | 2026-09-14T10:55:40.982Z | Registered Runtime 4.6.0 and DR-SCHEMA-002: separate portfolio publisher from physical rentals. | this revision |
+| 1.84.0 | 2026-12-10T14:36:27Z | Registered the isolated Workers migration and cutover runbook under the existing runtime, booking and Guest Guide contracts. | this revision |

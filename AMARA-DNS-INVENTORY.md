@@ -85,8 +85,7 @@ in our own Cloudflare account would route Cloudflare to Cloudflare and can trigg
 as 1014 (cross-user CNAME). This is the most likely failure point in Phase 1 — verify the site
 loads immediately after the switch.
 
-At cutover these four records are replaced by the Cloudflare Pages target, and the two
-validation records should be removed once `amara-lodging.es` is unlinked from Lodgify.
+The original cutover plan targeted Cloudflare Pages. The current [Workers cutover runbook](docs/CLOUDFLARE-WORKERS-CUTOVER.md) requires a fresh DNS export and a verified Lodgify rollback before attaching the new Worker. Preserve the records needed by that rollback until the operator approves cleanup.
 
 ### Mail — all IONOS, all required
 
