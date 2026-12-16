@@ -313,6 +313,7 @@ const hasPlaces = places.length > 0;
             <article class="am-home-stay-card group relative flex flex-col" data-am-home-stay={apt.id}>
               <div class="overflow-hidden">
                 <img
+                  data-am-caption-context="card"
                   src={apt.img}
                   srcset={apt.imgSrcSet}
                   sizes={apt.imgSizes}
@@ -487,6 +488,7 @@ const hasPlaces = places.length > 0;
       </blockquote>
       <figcaption class="mt-6 flex flex-col items-center gap-3">
         <img
+          data-am-caption-context="profile"
           src={hostAvatarSrc}
           srcset={hostAvatarSrcSet}
           sizes={hostAvatarSizes}
@@ -497,7 +499,7 @@ const hasPlaces = places.length > 0;
           loading="lazy"
           decoding="async"
         />
-        <span class="am-text-caption text-on-surface">{hostSignature}</span>
+        <span class="am-text-caption text-on-surface-variant">{hostSignature}</span>
       </figcaption>
     </figure>
     {hostAboutHref && (

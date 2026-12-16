@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../../types/seo';
 import type { RequiredLinkResolver } from '../../lib/linkResolver';
 import type { WinterStaysLocale } from '../../content/winterStaysContent';
@@ -108,7 +109,7 @@ const galleryColsClass =
                 class="aspect-[4/3] w-full rounded-sm object-cover"
               />
               {image.caption && (
-                <figcaption class="am-text-caption mt-3 normal-case tracking-normal text-on-surface-variant">{image.caption}</figcaption>
+                <PhotoCaption>{image.caption}</PhotoCaption>
               )}
             </figure>
           ))}
@@ -131,7 +132,7 @@ const galleryColsClass =
             />
           </div>
           {sunBridgeImage.caption && (
-            <figcaption class="am-text-caption mt-3 max-w-3xl normal-case tracking-normal text-on-surface-variant">{sunBridgeImage.caption}</figcaption>
+            <PhotoCaption class="max-w-3xl">{sunBridgeImage.caption}</PhotoCaption>
           )}
         </figure>
       </div>

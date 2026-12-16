@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import PhotoSlideshow from '../../components/media/PhotoSlideshow.astro';
 import type { LabeledLink } from '../../lib/linkResolver';
 import LocationExperienceHero from '../../components/location/LocationExperienceHero.astro';
@@ -96,6 +97,14 @@ const marketPhotos = [
   ...routeImages('frigiliana.experience.market', 'hero', currentLang),
   ...routeImages('frigiliana.experience.market', 'gallery', currentLang)
 ];
+
+const archCaption = {
+  en: "An old brick arch in Frigiliana",
+  de: "Ein alter Ziegelbogen in Frigiliana",
+  es: "Un antiguo arco de ladrillo en Frigiliana",
+  nl: "Een oude bakstenen boog in Frigiliana",
+  sv: "Ett gammalt tegelvalv i Frigiliana"
+} as const;
 ---
 
 <LocationAuthorityLayout
@@ -214,7 +223,7 @@ const marketPhotos = [
       <section class="bg-surface-container-low border-y border-outline-variant/5">
         <div class="max-w-screen-2xl mx-auto px-6 md:px-12 py-32">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-            <div class="am-mobile-full-bleed lg:col-span-6">
+            <figure class="am-mobile-full-bleed lg:col-span-6">
               <AmaraImage
                 src={ingenioImage.src}
                 alt={t(copy.ingenio.imageAlt)}
@@ -223,7 +232,8 @@ const marketPhotos = [
                 loading="lazy"
                 decoding="async"
               />
-            </div>
+              <PhotoCaption class="max-md:px-6">{archCaption[currentLang]}</PhotoCaption>
+            </figure>
             <div class="lg:col-span-6 lg:pl-10">
               <span class="am-text-section-caption text-primary mb-6">
                 {t(copy.ingenio.eyebrow)}

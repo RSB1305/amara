@@ -284,6 +284,21 @@ const visualAlts = {
 const doorPhotos = routeImages('frigiliana.experience.old-town', 'split', currentLang);
 const nightPhotos = routeImages('frigiliana.experience.old-town', 'gallery', currentLang);
 const eveningTitle = t({ en: 'Evenings in the old town', de: 'Abends in der Altstadt', es: 'La noche en el casco antiguo', nl: 'De oude kern in de avond', sv: 'Kvällar i gamla stan' });
+
+const historicCaption = {
+  en: "An old photograph of Frigiliana below the Peñón",
+  de: "Frigiliana unterhalb des Peñón auf einer alten Aufnahme",
+  es: "Antigua fotografía de Frigiliana al pie del Peñón",
+  nl: "Een oude foto van Frigiliana aan de voet van de Peñón",
+  sv: "Ett äldre fotografi av Frigiliana nedanför Peñón"
+} as const;
+const aerialCaption = {
+  en: "The tiled roofs of Frigiliana from above",
+  de: "Frigilianas Ziegeldächer von oben",
+  es: "Los tejados de Frigiliana desde el aire",
+  nl: "De pannendaken van Frigiliana van bovenaf",
+  sv: "Frigilianas tegeltak från ovan"
+} as const;
 ---
 
 <LocationAuthorityLayout
@@ -339,6 +354,7 @@ const eveningTitle = t({ en: 'Evenings in the old town', de: 'Abends in der Alts
                   >
                     {media?.image ? (
                       <AmaraImage
+                        captionContext="card"
                         src={media.image}
                         alt={media.alt ? t(media.alt) : item.title}
                         profile="card"
@@ -412,7 +428,7 @@ const eveningTitle = t({ en: 'Evenings in the old town', de: 'Abends in der Alts
         </div>
 
         <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <AmaraMediaFrame role="gallery" mobileFullBleed class="lg:col-span-5 lg:self-start">
+          <AmaraMediaFrame role="gallery" caption={historicCaption[currentLang]} mobileFullBleed class="lg:col-span-5 lg:self-start">
             <AmaraImage
               src={historicVillageImage}
               alt={t(visualAlts.history)}
@@ -463,7 +479,7 @@ const eveningTitle = t({ en: 'Evenings in the old town', de: 'Abends in der Alts
 
       <div class="bg-surface px-6 pb-16 md:px-12 md:pb-24">
         <div class="mx-auto max-w-screen-2xl">
-          <AmaraMediaFrame role="editorial" mobileFullBleed>
+          <AmaraMediaFrame role="editorial" caption={aerialCaption[currentLang]} mobileFullBleed>
             <AmaraImage
               src={roofscapeImage}
               alt={t(visualAlts.heritage)}

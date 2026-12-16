@@ -19,6 +19,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'Nerja en invierno: casas blancas sobre una bahía en calma con las montañas de la Almijara al fondo y una playa vacía bajo un sol bajo y brillante',
         nl: 'Nerja in de winter: witte huizen boven een rustige baai met de Almijara-bergen erachter en een leeg strand onder een lage, heldere zon',
         sv: 'Nerja på vintern: vita hus ovanför en stilla vik med Almijarabergen bakom och en tom strand under en låg, klar sol'
+      },
+      caption: {
+        en: "Winter in Nerja with the Sierra de Almijara beyond",
+        de: "Nerja im Winter vor der Sierra de Almijara",
+        es: "Nerja en invierno con la sierra de Almijara al fondo",
+        nl: "Nerja in de winter met de Sierra de Almijara op de achtergrond",
+        sv: "Nerja på vintern med Sierra de Almijara i bakgrunden"
       }
     },
     {
@@ -31,6 +38,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'El paseo de palmeras del Balcón de Europa, vacío, con luz de invierno',
         nl: 'De lege palmenpromenade bij de Balcón de Europa in winterlicht',
         sv: 'Den tomma palmpromenaden vid Balcón de Europa i vinterljus'
+      },
+      caption: {
+        en: "The palm-lined promenade at the Balcón de Europa",
+        de: "Die Palmenpromenade am Balcón de Europa",
+        es: "El paseo de palmeras del Balcón de Europa",
+        nl: "De palmenlaan op het Balcón de Europa",
+        sv: "Palmpromenaden vid Balcón de Europa"
       }
     },
     {
@@ -43,6 +57,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'Una playa vacía con una sola palmera y el reflejo del sol en el mar en calma',
         nl: 'Een leeg strand met één palm en de zonneschittering op de kalme zee',
         sv: 'En tom strand med en ensam palm och solens strimma på det stilla havet'
+      },
+      caption: {
+        en: "Winter sun on the Mediterranean",
+        de: "Wintersonne auf dem Mittelmeer",
+        es: "Sol de invierno sobre el Mediterráneo",
+        nl: "Winterzon op de Middellandse Zee",
+        sv: "Vintersol över Medelhavet"
       }
     },
     {
@@ -55,6 +76,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'Sombrillas plegadas en una playa vacía bajo los acantilados en invierno',
         nl: 'Ingeklapte parasols op een leeg strand onder de kliffen in de winter',
         sv: 'Hopfällda parasoller på en tom strand under klipporna på vintern'
+      },
+      caption: {
+        en: "Furled parasols below the cliffs",
+        de: "Geschlossene Sonnenschirme unter den Klippen",
+        es: "Sombrillas cerradas al pie de los acantilados",
+        nl: "Dichtgeklapte parasols onder de kliffen",
+        sv: "Hopfällda parasoller nedanför klipporna"
       }
     },
     {
@@ -67,6 +95,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'Vista desde el Balcón de Europa sobre las casas blancas hacia las montañas',
         nl: 'Uitzicht vanaf de Balcón de Europa over de witte huizen naar de bergen',
         sv: 'Utsikt från Balcón de Europa över de vita husen mot bergen'
+      },
+      caption: {
+        en: "Looking inland from the Balcón de Europa",
+        de: "Vom Balcón de Europa zu den Bergen",
+        es: "Vistas a la sierra desde el Balcón de Europa",
+        nl: "Zicht op de bergen vanaf het Balcón de Europa",
+        sv: "Vy mot bergen från Balcón de Europa"
       }
     },
     {
@@ -79,6 +114,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'La plaza tranquila junto al Balcón de Europa con la iglesia y una gran araucaria',
         nl: 'Het rustige plein bij de Balcón de Europa met de kerk en een hoge araucaria',
         sv: 'Det lugna torget vid Balcón de Europa med kyrkan och en hög araukaria'
+      },
+      caption: {
+        en: "The church square by the Balcón de Europa",
+        de: "Der Kirchplatz am Balcón de Europa",
+        es: "La plaza de la iglesia junto al Balcón de Europa",
+        nl: "Het kerkplein bij het Balcón de Europa",
+        sv: "Kyrktorget vid Balcón de Europa"
       }
     },
     {
@@ -91,6 +133,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'Una estatua del Balcón de Europa a contraluz del sol de invierno sobre el mar',
         nl: 'Een standbeeld bij de Balcón de Europa in tegenlicht van de winterzon boven de zee',
         sv: 'En staty vid Balcón de Europa i motljus från vintersolen över havet'
+      },
+      caption: {
+        en: "A statue silhouetted against the winter sun",
+        de: "Eine Statue im Gegenlicht der Wintersonne",
+        es: "Una estatua a contraluz bajo el sol de invierno",
+        nl: "Een standbeeld in het tegenlicht van de winterzon",
+        sv: "En staty i silhuett mot vintersolen"
       }
     },
     {
@@ -103,6 +152,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'La pequeña cala de Calahonda bajo el Balcón de Europa, vista desde arriba una mañana de invierno',
         nl: 'De kleine baai Calahonda onder de Balcón de Europa, van boven gezien op een winterochtend',
         sv: 'Den lilla viken Calahonda nedanför Balcón de Europa, sedd uppifrån en vintermorgon'
+      },
+      caption: {
+        en: "Calahonda cove in winter",
+        de: "Die Bucht von Calahonda im Winter",
+        es: "La cala de Calahonda en invierno",
+        nl: "De baai van Calahonda in de winter",
+        sv: "Calahondaviken på vintern"
       }
     },
     {
@@ -115,6 +171,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'Un timón en el Balcón de Europa, con el mar y la costa detrás bajo la luz de invierno',
         nl: 'Een stuurwiel op de Balcón de Europa met de zee en de kust erachter in winterlicht',
         sv: 'Ett skeppsratt på Balcón de Europa med havet och kusten bakom i vinterljus'
+      },
+      caption: {
+        en: "The ship’s wheel at the Balcón de Europa",
+        de: "Das Steuerrad am Balcón de Europa",
+        es: "El timón del Balcón de Europa",
+        nl: "Het scheepsroer op het Balcón de Europa",
+        sv: "Skeppsratten vid Balcón de Europa"
       }
     },
     {
@@ -127,6 +190,13 @@ export const nerjaWinterImages = defineRouteImages({
         es: 'Un pasaje encalado con suelo de mosaico de cantos que baja al mar junto al Balcón de Europa',
         nl: 'Een witgekalkte doorgang met een vloer van kiezelmozaïek die bij de Balcón de Europa naar zee afdaalt',
         sv: 'En vitkalkad passage med golv av stenmosaik som leder ner mot havet nära Balcón de Europa'
+      },
+      caption: {
+        en: "A pebble mosaic in a whitewashed passage",
+        de: "Kieselmosaik im weiß gekalkten Durchgang",
+        es: "Un mosaico de cantos rodados en un pasaje encalado",
+        nl: "Kiezelmozaïek in een witgekalkte doorgang",
+        sv: "Stenmosaik i en vitkalkad passage"
       }
     },
     {

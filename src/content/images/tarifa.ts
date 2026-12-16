@@ -13,6 +13,13 @@ export const tarifaImages = defineRouteImages({
         es: "Vista desde AMARA sobre Tarifa hacia la costa atlántica",
         nl: "Uitzicht vanaf AMARA over Tarifa richting de Atlantische kust",
         sv: "Utsikt från AMARA över Tarifa mot Atlantkusten"
+      },
+      caption: {
+        en: "Across Tarifa to the Atlantic",
+        de: "Blick über Tarifa zum Atlantik",
+        es: "Vistas de Tarifa y el Atlántico",
+        nl: "Uitzicht over Tarifa tot aan de Atlantische Oceaan",
+        sv: "Utsikt över Tarifa mot Atlanten"
       }
     },
     {
@@ -67,6 +74,13 @@ export const tarifaImages = defineRouteImages({
         es: "AMARA Family & Surf en La Marina, Tarifa",
         nl: "AMARA Family & Surf in La Marina, Tarifa",
         sv: "AMARA Family & Surf i La Marina, Tarifa"
+      },
+      caption: {
+        en: "AMARA Family & Surf in La Marina, Tarifa",
+        de: "AMARA Family & Surf in La Marina, Tarifa",
+        es: "AMARA Family & Surf en La Marina, Tarifa",
+        nl: "AMARA Family & Surf in La Marina, Tarifa",
+        sv: "AMARA Family & Surf i La Marina i Tarifa"
       }
     },
     {
@@ -80,6 +94,13 @@ export const tarifaImages = defineRouteImages({
         es: "Edificio encalado con almenas y palmeras en una plaza del casco antiguo de Tarifa",
         nl: "Witgekalkt gebouw met kantelen en palmen aan een plein in de oude stad van Tarifa",
         sv: "Vitkalkad byggnad med tinnar och palmer vid ett torg i Tarifas gamla stad"
+      },
+      caption: {
+        en: "Battlements and palms in Tarifa’s old town",
+        de: "Zinnen und Palmen in Tarifas Altstadt",
+        es: "Almenas y palmeras en el casco antiguo de Tarifa",
+        nl: "Kantelen en palmen in de oude stad van Tarifa",
+        sv: "Tinnar och palmer i Tarifas gamla stad"
       }
     },
     {
@@ -93,6 +114,13 @@ export const tarifaImages = defineRouteImages({
         es: "Atardecer sobre la ancha arena de la playa de Los Lances en Tarifa",
         nl: "Zonsondergang boven het brede zand van het strand Los Lances in Tarifa",
         sv: "Solnedgång över den breda sanden på stranden Los Lances i Tarifa"
+      },
+      caption: {
+        en: "Sunset on Los Lances beach",
+        de: "Sonnenuntergang am Strand von Los Lances",
+        es: "Puesta de sol en la playa de Los Lances",
+        nl: "Zonsondergang op het strand van Los Lances",
+        sv: "Solnedgång på stranden Los Lances"
       }
     }
   ],

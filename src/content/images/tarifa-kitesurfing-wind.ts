@@ -13,6 +13,13 @@ export const tarifaKitesurfingWindImages = defineRouteImages({
         es: "Un kitesurfista muy alto sobre las olas frente a las antiguas naves de la almadraba de Tarifa",
         nl: "Een kitesurfer hoog boven de golven voor de oude almadraba-gebouwen bij Tarifa",
         sv: "En kitesurfare högt över vågorna framför Tarifas gamla tonfiskeribyggnader"
+      },
+      caption: {
+        en: "Above the waves by the old almadraba",
+        de: "Über den Wellen vor der alten Almadraba",
+        es: "Sobre las olas frente a la antigua almadraba",
+        nl: "Boven de golven bij de oude almadraba",
+        sv: "Över vågorna vid den gamla almadraban"
       }
     },
     {
@@ -28,11 +35,11 @@ export const tarifaKitesurfingWindImages = defineRouteImages({
         sv: "Mark från Tarifa Surf Club och Robert från AMARA på en mur ovanför stranden Los Lances"
       },
       caption: {
-        en: "Mark and Robert: direct coordination in Tarifa",
+        en: "Mark and Robert in Tarifa",
         de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert: coordinación directa en Tarifa",
-        nl: "Mark en Robert: directe afstemming in Tarifa",
-        sv: "Mark och Robert: direkt samordning i Tarifa"
+        es: "Mark y Robert en Tarifa",
+        nl: "Mark en Robert in Tarifa",
+        sv: "Mark och Robert i Tarifa"
       }
     },
     {

@@ -13,6 +13,13 @@ export const frigilianaExperienceOldTownIngenioImages = defineRouteImages({
         es: 'El Ingenio, el antiguo palacio condal y fábrica de azúcar, en el borde bajo del casco antiguo de Frigiliana',
         nl: 'El Ingenio, het voormalige grafelijk paleis en de suikerfabriek, aan de onderrand van de oude kern van Frigiliana',
         sv: 'El Ingenio, det forna grevepalatset och sockerbruket, i nedre kanten av Frigilianas gamla stan'
+      },
+      caption: {
+        en: "El Ingenio on the edge of the old town",
+        de: "El Ingenio am Rand der Altstadt",
+        es: "El Ingenio a la entrada del casco antiguo",
+        nl: "El Ingenio aan de rand van de oude dorpskern",
+        sv: "El Ingenio i utkanten av gamla stan"
       }
     },
     {

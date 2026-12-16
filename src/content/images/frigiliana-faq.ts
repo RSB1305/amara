@@ -13,6 +13,13 @@ export const frigilianaFaqImages = defineRouteImages({
         es: "Frigiliana y sus calles blancas en la ladera",
         nl: "Frigiliana met de witte straten tegen de heuvel",
         sv: "Frigiliana med sina vitkalkade gränder på sluttningen"
+      },
+      caption: {
+        en: "White houses on the hillside in Frigiliana",
+        de: "Die weißen Häuser am Hang von Frigiliana",
+        es: "Las casas blancas de la ladera de Frigiliana",
+        nl: "De witte huizen op de helling in Frigiliana",
+        sv: "De vita husen på sluttningen i Frigiliana"
       }
     }
   ]

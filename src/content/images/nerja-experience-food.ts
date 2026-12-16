@@ -19,6 +19,13 @@ export const nerjaExperienceFoodImages = defineRouteImages({
         es: "Mesas de café bajo un plátano en una plaza del centro de Nerja, sombrillas al sol de la mañana",
         nl: "Cafétafels onder een plataan op een plein in het centrum van Nerja, parasols in de ochtendzon",
         sv: "Kafébord under en platan på ett torg i Nerjas centrum, parasoller i morgonsolen"
+      },
+      caption: {
+        en: "Café tables under a plane tree",
+        de: "Cafétische unter einer Platane",
+        es: "Mesas de café bajo un plátano de sombra",
+        nl: "Cafétafeltjes onder een plataan",
+        sv: "Kafébord under en platan"
       }
     },
     {
@@ -32,6 +39,13 @@ export const nerjaExperienceFoodImages = defineRouteImages({
         es: "Mesas de café bajo sombrillas en una pequeña plaza de Nerja, con flores en primer plano",
         nl: "Cafétafels onder parasols op een pleintje in Nerja, bloemen op de voorgrond",
         sv: "Kafébord under parasoller på ett litet torg i Nerja, blommor i förgrunden"
+      },
+      caption: {
+        en: "A shady spot in a Nerja square",
+        de: "Ein Platz im Schatten in Nerja",
+        es: "Una terraza a la sombra en Nerja",
+        nl: "Een plekje in de schaduw in Nerja",
+        sv: "En plats i skuggan i Nerja"
       }
     }
   ],

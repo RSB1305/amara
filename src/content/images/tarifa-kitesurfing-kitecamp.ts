@@ -12,6 +12,13 @@ export const tarifaKitesurfingKitecampImages = defineRouteImages({
         es: "Foto de grupo de Tarifa Surf Club junto a la playa",
         nl: "Groepsfoto van Tarifa Surf Club bij het strand",
         sv: "Gruppfoto av Tarifa Surf Club vid stranden"
+      },
+      caption: {
+        en: "Tarifa Surf Club on the beach",
+        de: "Der Tarifa Surf Club am Strand",
+        es: "El Tarifa Surf Club en la playa",
+        nl: "De Tarifa Surf Club op het strand",
+        sv: "Tarifa Surf Club på stranden"
       }
     },
     {
@@ -45,6 +52,13 @@ export const tarifaKitesurfingKitecampImages = defineRouteImages({
         es: "Grupo del kitecamp con neoprenos en la playa bajo la bandera gris de Tarifa Surf Club, con cometas en el cielo",
         nl: "Kitecampgroep in wetsuits op het strand onder de grijze vlag van Tarifa Surf Club, met kites in de lucht",
         sv: "Kitecampgruppen i våtdräkter på stranden under Tarifa Surf Clubs grå flagga, med kites på himlen"
+      },
+      caption: {
+        en: "The kite camp group on the beach",
+        de: "Die Campgruppe am Strand",
+        es: "El grupo del campamento en la playa",
+        nl: "De groep van het kitecamp op het strand",
+        sv: "Lägergruppen på stranden"
       }
     },
     {
@@ -58,6 +72,13 @@ export const tarifaKitesurfingKitecampImages = defineRouteImages({
         es: "Grupo del kitecamp con camisetas rojas de Tarifa Surf Club y la bandera del club en un muro sobre la playa",
         nl: "Kitecampgroep in rode Tarifa Surf Club-shirts met de clubvlag op een muurtje boven het strand",
         sv: "Kitecampgruppen i röda Tarifa Surf Club-tröjor med klubbflaggan på en mur ovanför stranden"
+      },
+      caption: {
+        en: "With the club flag on the promenade",
+        de: "Mit der Clubflagge auf der Promenade",
+        es: "Con la bandera del club en el paseo marítimo",
+        nl: "Met de clubvlag op de boulevard",
+        sv: "Med klubbflaggan på strandpromenaden"
       }
     },
     {
@@ -71,6 +92,13 @@ export const tarifaKitesurfingKitecampImages = defineRouteImages({
         es: "Participantes del kitecamp celebrando delante de la bandera roja de Tarifa Surf Club",
         nl: "Deelnemers van het kitecamp juichen voor de rode vlag van Tarifa Surf Club",
         sv: "Deltagare i kitecampet jublar framför Tarifa Surf Clubs röda flagga"
+      },
+      caption: {
+        en: "Cheers by the red club flag",
+        de: "Jubel vor der roten Clubflagge",
+        es: "Celebración junto a la bandera roja del club",
+        nl: "Gejuich bij de rode clubvlag",
+        sv: "Jubel vid den röda klubbflaggan"
       }
     },
     {

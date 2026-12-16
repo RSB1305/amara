@@ -16,7 +16,14 @@ export const frigilianaExperienceMarketImages = defineRouteImages({
         sv: "Målade skålar och keramik i ett marknadsstånd i Frigiliana"
       },
       takenAt: "2026-10-15",
-      width: 1800
+      width: 1800,
+      caption: {
+        en: "Painted pottery at Frigiliana market",
+        de: "Bemalte Keramik auf dem Markt von Frigiliana",
+        es: "Cerámica pintada en el mercadillo de Frigiliana",
+        nl: "Beschilderd aardewerk op de markt van Frigiliana",
+        sv: "Målad keramik på marknaden i Frigiliana"
+      }
     },
     {
       role: "gallery",

@@ -12,6 +12,13 @@ export const tarifaKitesurfingSpotsImages = defineRouteImages({
         es: "Vista desde AMARA sobre Tarifa hacia la costa atlántica",
         nl: "Uitzicht vanaf AMARA over Tarifa naar de Atlantische kust",
         sv: "Utsikt från AMARA över Tarifa mot Atlantkusten"
+      },
+      caption: {
+        en: "Across Tarifa to the Atlantic",
+        de: "Blick über Tarifa zum Atlantik",
+        es: "Vistas de Tarifa y el Atlántico",
+        nl: "Uitzicht over Tarifa tot aan de Atlantische Oceaan",
+        sv: "Utsikt över Tarifa mot Atlanten"
       }
     },
     {

@@ -25,6 +25,7 @@ export interface PhotoBriefProps {
 export interface RouteHeroProps {
   imageSrc?: string;
   imageAlt?: string;
+  imageCaption?: string;
   imageWidth?: number;
   imageSizes?: string;
   brief?: PhotoBriefProps;
@@ -101,15 +102,15 @@ export function requireRouteBrief(routeKey: string, id: string): PhotoBriefProps
 }
 
 /** Hero props for a route that has its photograph: `{ imageSrc, imageAlt, imageWidth, imageSizes }`. */
-export function routeHeroImage(routeKey: string, lang: AmaraLanguage): Required<Pick<RouteHeroProps, 'imageSrc' | 'imageAlt'>> & Pick<RouteHeroProps, 'imageWidth' | 'imageSizes'> {
+export function routeHeroImage(routeKey: string, lang: AmaraLanguage): Required<Pick<RouteHeroProps, 'imageSrc' | 'imageAlt'>> & Pick<RouteHeroProps, 'imageWidth' | 'imageSizes' | 'imageCaption'> {
   const image = requireRouteImage(routeKey, 'hero', lang);
-  return { imageSrc: image.src, imageAlt: image.alt, imageWidth: image.width, imageSizes: image.sizes };
+  return { imageSrc: image.src, imageAlt: image.alt, imageCaption: image.caption, imageWidth: image.width, imageSizes: image.sizes };
 }
 
 /** Hero props for an experience route: the image when it exists, otherwise the brief that holds its slot. */
 export function routeHero(routeKey: string, lang: AmaraLanguage): RouteHeroProps {
   const image = routeImage(routeKey, 'hero', lang);
-  if (image) return { imageSrc: image.src, imageAlt: image.alt, imageWidth: image.width, imageSizes: image.sizes };
+  if (image) return { imageSrc: image.src, imageAlt: image.alt, imageCaption: image.caption, imageWidth: image.width, imageSizes: image.sizes };
   const brief = routeBrief(routeKey, 'hero');
   if (brief) return { brief };
   throw new Error(`[AMARA images] ${routeKey} has neither a hero image nor a hero brief.`);
