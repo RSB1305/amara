@@ -1,4 +1,5 @@
 ---
+import { vacationRentalEntities } from '../content/vacationRentalEntities';
 import { resolveLink } from '../lib/linkResolver';
 import type { AmaraLanguage } from '../types/seo';
 import AmaraActionButton from './actions/AmaraActionButton.astro';
@@ -64,11 +65,16 @@ const copy: Record<
 };
 
 const labels = copy[lang];
+// Resolve the actual public destinations at build time, never from link labels or slug patterns.
+const stayTargets = vacationRentalEntities.map(({ token, bookingKey }) =>
+  [resolveLink(token, lang), bookingKey]
+);
 ---
 
 <aside
   class="analytics-consent"
   data-am-analytics-consent
+  data-am-stay-targets={JSON.stringify(stayTargets)}
   aria-labelledby="am-analytics-consent-title"
   aria-label={labels.ariaLabel}
   hidden

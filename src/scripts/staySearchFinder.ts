@@ -1,3 +1,4 @@
+import { trackFinderSearch } from './analyticsConsent';
 import {
   MAX_NIGHTS,
   MAX_ADVANCE_DAYS,
@@ -868,7 +869,10 @@ export function enhanceStaySearchFinders() {
       const valid = ['all', 'frigiliana', 'nerja', 'tarifa'].includes(destination.value) &&
         arrival.value >= today && departure.value > arrival.value && departure.value <= latest &&
         nights >= 1 && nights <= MAX_NIGHTS && Number(guests.value) >= 1 && Number(guests.value) <= 4;
-      if (valid) return;
+      if (valid) {
+        if (!event.defaultPrevented) trackFinderSearch(destination.value, nights);
+        return;
+      }
       event.preventDefault();
       error.hidden = false;
       if (!arrival.value) void openCalendar('arrival', arrivalTrigger);
