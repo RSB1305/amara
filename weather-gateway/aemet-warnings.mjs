@@ -386,7 +386,7 @@ export function createZoneWarningsRoute({ zone = 'tarifa', fetchImpl = fetch, ca
     const cacheKey = new Request(new URL(`/api/weather/${zone}-warnings`, request.url), { method: 'GET' });
 
     if (edgeCache) {
-      const cached = await edgeCache.match(cacheKey);
+      const cached = await edgeCache.match(cacheKey).catch(() => undefined);
       if (cached) return cached;
     }
 

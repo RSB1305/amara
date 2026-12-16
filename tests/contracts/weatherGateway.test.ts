@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { unstable_readConfig as readConfig } from 'wrangler';
 import {
   createAemetForecastRoute,
   fetchAemetDailyForecast,
@@ -31,25 +31,27 @@ const destinations = [
   { destination: 'tarifa', locationName: 'Tarifa', municipalityId: '11035' }
 ] as const;
 
-test('Cloudflare Pages dispatches server-owned function and private guide routes', () => {
-  const routes = JSON.parse(readFileSync(new URL('../../public/_routes.json', import.meta.url), 'utf8'));
-  expect(routes.include).toEqual([
-    '/api/booking/*',
-    '/api/weather/*',
-    '/api/guest/*',
-    '/guia-huesped/*',
-    '/en/guest-guide/*',
-    '/de/gaesteguide/*',
-    '/nl/gastengids/*',
-    '/sv/gastguide/*'
-  ]);
-  expect(routes.exclude).toEqual([
-    '/guia-huesped/acceso',
-    '/en/guest-guide/access',
-    '/de/gaesteguide/zugang',
-    '/nl/gastengids/toegang',
-    '/sv/gastguide/atkomst'
-  ]);
+test('both Workers share routing for APIs, public access forms and protected guides', () => {
+  const production = readConfig({ config: 'wrangler.jsonc' });
+  const staging = readConfig({ config: 'wrangler.jsonc', env: 'staging' });
+  expect(production.name).toBe('amara-lodging-workers');
+  expect(staging.name).toBe('amara-lodging-migration-staging');
+  expect(production.workers_dev).toBe(false);
+  expect(staging.workers_dev).toBe(true);
+  for (const target of [production, staging]) {
+    expect(target.preview_urls).toBe(false);
+    expect(target.assets?.binding).toBe('ASSETS');
+    expect(target.assets?.run_worker_first).toEqual([
+      '/api/booking', '/api/booking/*',
+      '/api/guest', '/api/guest/*',
+      '/api/weather', '/api/weather/*',
+      '/guia-huesped', '/guia-huesped/*', '!/guia-huesped/acceso',
+      '/en/guest-guide', '/en/guest-guide/*', '!/en/guest-guide/access',
+      '/de/gaesteguide', '/de/gaesteguide/*', '!/de/gaesteguide/zugang',
+      '/nl/gastengids', '/nl/gastengids/*', '!/nl/gastengids/toegang',
+      '/sv/gastguide', '/sv/gastguide/*', '!/sv/gastguide/atkomst'
+    ]);
+  }
 });
 
 function jsonResponse(payload: unknown, status = 200): Response {

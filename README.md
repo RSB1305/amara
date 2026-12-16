@@ -3,9 +3,9 @@
 Static Astro site for AMARA Lodging: six holiday rentals in Frigiliana, Nerja and
 Tarifa, published in five languages across roughly 470 pages.
 
-The site is static-first by design. There is no server runtime, no hydration in the
-production output, and no client-side framework on the page. Booking, availability
-and checkout live behind a separate external boundary (see below).
+Astro renders the website at build time. Cloudflare Workers Static Assets serves
+public documents directly. One Worker handles booking, weather and guest access.
+Lodgify still owns the final checkout.
 
 ## Setup
 
@@ -25,8 +25,9 @@ The dev server runs on port 4321.
 | `npm run dev` | Dev server, including the internal tools at `/tools/*` |
 | `npm run typecheck` | Fast targeted check for relevant Astro/TypeScript changes; validation depth is governed by `AGENTS.md`. |
 | `npm run check` | Typecheck plus the slug, fallback and image policy checks |
-| `npm run build` | Production build. Runs `npm run check` first and fails on any error. |
-| `npm run preview` | Serve the built `dist/` locally |
+| `npm run build` | Build and audit Astro, then package the Worker and public assets |
+| `npm run test:workers` | Exercise the packaged site with workerd and synthetic credentials |
+| `npm run preview` | Serve the integrated Worker locally with Wrangler |
 
 A production build needs `PUBLIC_SITE_URL`:
 
@@ -155,10 +156,13 @@ owned by `AMARA-BOOKING-ARCHITECTURE.md`.
 
 ## Deployment
 
-Cloudflare Pages builds from the repository and serves `dist/`.
-`PUBLIC_SITE_URL` must be set in the Production environment. Redirects live in
-`astro.config.mjs` and in the Cloudflare redirect list, both covered by the slug
-policy check.
+Staging and production use the same [Worker](worker/index.mjs) and
+[Wrangler configuration](wrangler.jsonc). The staging branch targets the
+Access-protected staging Worker. Main targets the production Worker on
+`amara-lodging.es`. Only `dist-workers/public/` is eligible for asset upload.
+Never publish `dist/`, the full `dist-workers/` tree or a local QA build.
+See the [deployment runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md) for the checks,
+credentials, branch rules and rollback. `public/_redirects` owns static redirects.
 
 ## Working conventions
 

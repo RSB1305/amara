@@ -13,7 +13,7 @@ export interface CheckoutHandoffInput {
  * AMARA Direct Booking — Lodgify checkout host
  *
  * This Astro build owns amara-lodging.es. A domain resolves to one host, so
- * once the apex points at Cloudflare Pages, Lodgify can no longer serve
+ * once the apex points at Cloudflare Workers, Lodgify can no longer serve
  * anything under it — the checkout needs a host of its own. Lodgify keeps the
  * identical page structure there, so no rental slug has to change.
  *
@@ -29,7 +29,7 @@ export interface CheckoutHandoffInput {
  * Switching back is one line here; all booking links derive from it.
  *
  * Cutover order matters — whichever host is used must be set as Lodgify's main
- * domain before the apex is pointed at Cloudflare Pages.
+ * domain before the apex is pointed at Cloudflare Workers.
  */
 export const DIRECT_BOOKING_ORIGIN = 'https://amara.lodgify.com';
 

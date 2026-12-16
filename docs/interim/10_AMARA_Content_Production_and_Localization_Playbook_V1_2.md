@@ -1,7 +1,7 @@
 ---
 document_id: AMARA-INT-CONTENT-010
-title: AMARA Content Production & Localization Playbook V1.9.1
-version: 1.9.1
+title: AMARA Content Production & Localization Playbook V1.10.0
+version: 1.10.0
 status: ACTIVE
 authority_class: OPERATIONAL PLAYBOOK / NON-GOVERNING INTERIM
 source_type: INTERIM SNAPSHOT FROM APPROVED PDF + APPROVED REPOSITORY AMENDMENT
@@ -9,7 +9,10 @@ source_attachment: "10_AMARA_Content_Production_and_Localization_Playbook_V1_2(1
 source_sha256: adab58c901709b270fb264498158f2cb3010006bac7dfea18e6358627a0f10ae
 snapshot_created: 2026-08-14T09:08:00+02:00
 migration_state: PENDING PACKAGE 2/3 NORMALIZATION
-last_modified: 2026-09-01T07:30:00+02:00
+effective_from: 2026-12-16
+last_modified: 2026-12-16T08:24:00+01:00
+canonical_path: /docs/interim/10_AMARA_Content_Production_and_Localization_Playbook_V1_2.md
+decision_refs: [TR-CONTENT-002, TR-CONTENT-008, TR-CONTENT-010, DR-EVIDENCE-001, DR-EXPERIENCE-007]
 ---
 
 # AMARA Content Production & Localization Playbook V1.2 — Interim Markdown Snapshot
@@ -904,6 +907,29 @@ Worked reference — Frigiliana weather to winter stays:
 The same four moves are written natively in every locale. Sentence count and construction follow the language, not the English draft.
 
 
+## Approved repository amendment — reviewing guest-facing copy
+
+Apply `TR-CONTENT-010` to new or materially revised wording on public pages and in the Guest Guide. Use the existing editorial review for each affected edition (DE, EN, ES, NL, SV). Keep a small change focused on the changed passage and its immediate context.
+
+### Read as a first-time visitor
+
+Read the rendered passage in the target language before looking at another edition or the author's explanation. What would guests know at this point in their stay? What would they expect to happen next? Remove assumptions about previous visits, personal preferences and knowledge of local arrangements. Keep a practical detail when it changes what guests can do.
+
+A first-time visitor might find a restaurant fully booked. “Euer Lieblingsrestaurant” assumes the guests already have a favourite. “Wenn ihr keinen Tisch bekommt, findet ihr im Gästeguide weitere Restauranttipps für euren Abend” works on the first evening too. A host can still describe a personal favourite when the recommendation is genuine.
+
+### Check the meaning independently
+
+For each affected language, ask a reviewer who did not draft the passage to read the heading, text and nearby action together. Include affected metadata, captions and accessible labels. Ask what the wording promises, who must act and when. Rewrite awkward phrasing in the local idiom. Then compare that reading with the verified facts and required meaning, including exceptions, dates and the difference between advice and obligation. English can help explain the intent. Each language chooses its own wording.
+
+In the existing handoff, state what was checked for each locale. If the author alone has checked the wording, mark the independent review as pending. Label an independent AI review as such. Record human native-speaker approval only for the wording and language the reviewer actually approved. Flag any outstanding language review explicitly. A passing build or parity test alone leaves language review open.
+
+### Keep changing facts in one place
+
+Identify the approved source for the specific property, season or rate. Reuse its value wherever the detail is needed. When a value varies by booking, tell guests where and when they can see their terms. Avoid manually copying the value into marketing text, FAQs, metadata or the Guest Guide. Preserve required disclosures and essential instructions.
+
+- For the Tarifa pool, distinguish the usual season from confirmed opening dates. Reuse the shared `familySurfPoolSeasonNote`, which tells guests when exact dates are announced. Leave internal administration out of the guest message.
+- For payment and cancellation, point to the terms shown for the selected rate before booking. If checkout, confirmation and contract disagree, keep the discrepancy open for the booking owner. A general website reference cannot settle it.
+
 ## Revision history
 
 | Version | Timestamp | Change |
@@ -919,3 +945,4 @@ The same four moves are written natively in every locale. Sentence count and con
 | 1.8.1 | 2026-08-30T17:05:00+02:00 | Clarified the fourth move for the return direction: the answering fact may be the one the destination page carries, not only a property fact. |
 | 1.9.0 | 2026-09-01T07:25:00+02:00 | Made positive definition binding in the Human Voice gate: public editorial value is stated through the concrete offer, fact, detail or scene, never through what the subject is not. Preserved direct factual wording for material limitations, safety, legal, utility and system copy. |
 | 1.9.1 | 2026-09-01T07:30:00+02:00 | Made the collective host and plural guest perspectives explicit: public editorial prose always speaks as we/us/our to plural guests, while named people such as Robert remain in bylines and author metadata rather than third-person narration. |
+| 1.10.0 | 2026-12-16T08:24:00+01:00 | Added first-visit and independent locale checks and guidance for changing facts under TR-CONTENT-010 (this revision). |
