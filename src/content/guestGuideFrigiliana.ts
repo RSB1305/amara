@@ -5125,12 +5125,8 @@ const nerjaEssentials: GuestGuideEntry = {
   ]
 };
 
-/**
- * The ceramic-panels audio guide: one detail entry with twelve stops, each an
- * accordion carrying its self-hosted narration (Edge neural voices) and the same
- * text as a visible transcript. Narration and audio come from one source
- * (frigilianaCeramicPanelsAudio.json); the mp3s live under public/audio.
- */
+// Stops 1–11 pair the recording with its transcript. The final stop uses the
+// corrected text shared with the public walk until the new recording is ready.
 const ceramicPanelsAudioEntry: GuestGuideDetailEntry = {
   slug: 'frigiliana-guest-ceramic-panels',
   type: 'detail',
@@ -5145,11 +5141,11 @@ const ceramicPanelsAudioEntry: GuestGuideDetailEntry = {
     sv: 'Frigiliana Gästguide — Ljudguide till keramikpanelerna | AMARA'
   },
   seoDescription: {
-    en: 'Walk the twelve ceramic panels of Frigiliana with a spoken guide for each stop, from La Tierra to El Holocausto.',
-    de: 'Geht die zwölf Keramiktafeln von Frigiliana mit einer gesprochenen Erzählung je Station ab, von La Tierra bis El Holocausto.',
-    es: 'Recorred los doce azulejos de Frigiliana con una narración hablada en cada parada, de La Tierra a El Holocausto.',
-    nl: 'Loop de twaalf keramiekpanelen van Frigiliana af met een gesproken verhaal bij elke halte, van La Tierra tot El Holocausto.',
-    sv: 'Vandra Frigilianas tolv keramikpaneler med en talad berättelse vid varje stopp, från La Tierra till El Holocausto.'
+    en: 'Explore Frigiliana’s twelve ceramic panels. Listen to the stories behind the first eleven and read about panel 12 by the church.',
+    de: 'Entdeckt die zwölf Keramiktafeln in Frigiliana. Zu den ersten elf könnt ihr euch die Geschichte anhören. Zu Tafel 12 an der Kirche gibt es einen Text.',
+    es: 'Recorred la ruta de los doce azulejos de Frigiliana. Podéis escuchar la historia de los once primeros y leer la del azulejo 12 junto a la iglesia.',
+    nl: 'Wandel langs de twaalf keramische panelen van Frigiliana. Bij de eerste elf kunnen jullie het verhaal beluisteren. Het verhaal bij paneel 12, naast de kerk, kunnen jullie hier lezen.',
+    sv: 'Följ de tolv keramiktavlorna genom Frigiliana. Vid de första elva kan ni lyssna på berättelsen och vid tavla 12 intill kyrkan kan ni läsa den.'
   },
   kicker: {
     en: 'AMARA AUDIO GUIDE',
@@ -5159,24 +5155,24 @@ const ceramicPanelsAudioEntry: GuestGuideDetailEntry = {
     sv: 'AMARA LJUDGUIDE'
   },
   title: {
-    en: 'The twelve panels — audio guide',
-    de: 'Die zwölf Tafeln — Audioguide',
-    es: 'Los doce azulejos — audioguía',
-    nl: 'De twaalf panelen — audiogids',
-    sv: 'De tolv panelerna — ljudguide'
+    en: 'The twelve ceramic panels',
+    de: 'Die zwölf Keramiktafeln',
+    es: 'La ruta de los doce azulejos',
+    nl: 'Langs de twaalf keramische panelen',
+    sv: 'De tolv keramiktavlorna'
   },
   intro: {
-    en: 'Start at panel 1 near Plaza del Ingenio and follow the twelve stops to the church. Open the stop you’re standing at to hear the story. You’ll find reading material beneath each recording.',
-    de: 'Startet an Tafel 1 in der Nähe der Plaza del Ingenio und folgt den zwölf Stationen bis zur Kirche. Öffnet unterwegs die passende Station. Unter jeder Aufnahme steht ein Text zur Tafel.',
-    es: 'Empezad en el azulejo 1, cerca de la plaza del Ingenio, y seguid las doce paradas hasta la iglesia. Abrid cada parada al llegar. Debajo de cada audio tenéis un texto sobre el azulejo.',
-    nl: 'Begin bij paneel 1, vlak bij de Plaza del Ingenio, en volg de twaalf haltes tot aan de kerk. Open onderweg het paneel waar jullie voor staan. Onder elke opname staat tekst over het paneel.',
-    sv: 'Börja vid tavla 1 nära Plaza del Ingenio och följ de tolv stoppen till kyrkan. Öppna varje stopp när ni kommer fram. Under varje inspelning finns en text om tavlan.'
+    en: 'Start at panel 1 near Plaza del Ingenio and follow the route to the church. Open each of the first eleven stops to listen or read along. At panel 12, you’ll find the final story in writing.',
+    de: 'Der Weg beginnt an Tafel 1 nahe der Plaza del Ingenio und führt bis zur Kirche. Öffnet unterwegs die jeweilige Station. Bei den ersten elf Tafeln könnt ihr zuhören und mitlesen. Die Geschichte zu Tafel 12 findet ihr hier zum Nachlesen.',
+    es: 'Empezad en el azulejo 1, cerca de la plaza del Ingenio, y seguid la ruta hasta la iglesia. Abrid cada parada al llegar. En las once primeras podéis escuchar el relato y seguirlo por escrito. El relato del azulejo 12 está disponible solo por escrito.',
+    nl: 'Begin bij paneel 1 vlak bij de Plaza del Ingenio en volg de route naar de kerk. Tik onderweg op het nummer van het paneel waar jullie staan. Bij de eerste elf kunnen jullie luisteren en meelezen. Bij paneel 12 kunnen jullie het laatste verhaal lezen.',
+    sv: 'Börja vid tavla 1 nära Plaza del Ingenio och följ vägen till kyrkan. Öppna varje stopp när ni kommer fram. Vid de första elva tavlorna kan ni lyssna och läsa samtidigt. Berättelsen om tavla 12 finns här som text.'
   },
   authorityLink: {
     targetRoute: 'frigiliana.experience.old-town.ceramic-panels',
     label: {
       en: 'Prefer to read? The full panel-by-panel guide →',
-      de: 'Lieber lesen? Der vollständige Führer Tafel für Tafel →',
+      de: 'Lieber lesen? Alle zwölf Tafeln im Überblick →',
       es: '¿Preferís leer? La guía completa azulejo a azulejo →',
       nl: 'Liever lezen? De volledige gids paneel voor paneel →',
       sv: 'Läser ni hellre? Hela guiden panel för panel →'
