@@ -21,7 +21,23 @@ export const staySearchDestinations: Array<{
   { value: 'tarifa', label: localized({ en: 'Tarifa', de: 'Tarifa', es: 'Tarifa', nl: 'Tarifa', sv: 'Tarifa' }) }
 ];
 
+export const resetTripLabel = localized({
+  en: 'Clear trip details', de: 'Reiseauswahl löschen', es: 'Borrar la selección',
+  nl: 'Reisgegevens wissen', sv: 'Rensa reseuppgifter'
+});
+
 export const staySearchCopy = {
+  capacity: localized({
+    en: 'Up to {count} guests', de: 'Bis zu {count} Gäste', es: 'Hasta {count} huéspedes',
+    nl: 'Maximaal {count} gasten', sv: 'Upp till {count} gäster'
+  }),
+  checkSelection: localized({
+    en: 'Check availability to see total prices for these dates.',
+    de: 'Prüft die Verfügbarkeit, um die Gesamtpreise für eure Reisedaten zu sehen.',
+    es: 'Consultad la disponibilidad para ver el precio total de cada alojamiento.',
+    nl: 'Controleer de beschikbaarheid om de totaalprijzen voor jullie verblijf te zien.',
+    sv: 'Se vilka boenden som är lediga och vad hela vistelsen kostar genom att söka på era datum.'
+  }),
   eyebrow: localized({ en: 'Find your AMARA stay', de: 'Eure AMARA-Unterkunft finden', es: 'Encontrad vuestro alojamiento AMARA', nl: 'Vind jullie AMARA-verblijf', sv: 'Hitta ert AMARA-boende' }),
   destination: localized({ en: 'Destination', de: 'Reiseziel', es: 'Destino', nl: 'Bestemming', sv: 'Resmål' }),
   arrival: localized({ en: 'Arrival', de: 'Anreise', es: 'Llegada', nl: 'Aankomst', sv: 'Ankomst' }),
