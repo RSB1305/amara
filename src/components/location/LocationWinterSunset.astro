@@ -1,8 +1,5 @@
 ---
-// A small comparison graphic for the winter pages: how much later the sun sets
-// on the Costa del Sol than in the reader's home city on the shortest day of the
-// year (21 December). Spain keeps Central European Time despite sitting far west,
-// so the afternoon stays light much longer. Times are exact for that one date.
+// Compare local sunset clock times around the winter solstice.
 import type { AmaraLanguage } from '../../types/seo';
 
 interface Props {
@@ -24,75 +21,55 @@ const cityMin = toMin(citySunset);
 const lo = Math.min(placeMin, cityMin) - 45;
 const hi = Math.max(placeMin, cityMin) + 45;
 const pos = (value: number) => ((value - lo) / (hi - lo)) * 100;
-const deltaMin = Math.round((placeMin - cityMin) / 5) * 5;
-const dh = Math.floor(deltaMin / 60);
-const dm = deltaMin % 60;
 
 type Copy = {
   eyebrow: string;
   title: string;
   intro: string;
-  more: string;
-  duration: (h: number, m: number) => string;
-  takeaway: (place: string, ps: string, city: string, cs: string, dur: string) => string;
+  localTimeLabel: string;
+  takeaway: (place: string, ps: string, city: string, cs: string) => string;
 };
 
 const copyByLang: Record<AmaraLanguage, Copy> = {
   de: {
-    eyebrow: 'Längere Nachmittage',
-    title: 'Die Sonne geht hier später unter',
-    intro:
-      'Am kürzesten Tag des Jahres, dem 21. Dezember, bleibt es an der Costa del Sol deutlich länger hell als im Norden — Spanien liegt weit westlich, hält aber mitteleuropäische Zeit.',
-    more: 'mehr Tageslicht',
-    duration: (h, m) => (h > 0 ? (m > 0 ? `${h} Std ${m} Min` : `${h} Stunden`) : `${m} Minuten`),
-    takeaway: (place, ps, city, cs, dur) =>
-      `Am 21. Dezember geht die Sonne in ${place} erst um ${ps} Uhr unter — in ${city} schon um ${cs} Uhr. Das sind rund ${dur} mehr Nachmittag.`
+    eyebrow: 'Wintersonnenwende',
+    title: 'Wann die Sonne untergeht',
+    intro: 'Die Grafik vergleicht den Sonnenuntergang um den 21. Dezember. Jede Uhrzeit gilt am angegebenen Ort.',
+    localTimeLabel: 'Ortszeiten',
+    takeaway: (place, ps, city, cs) => `In ${place} geht die Sonne gegen ${ps} Uhr unter, in ${city} gegen ${cs} Uhr.`
   },
   en: {
-    eyebrow: 'Longer afternoons',
-    title: 'The sun sets later here',
-    intro:
-      'On the shortest day of the year, 21 December, the Costa del Sol stays light far longer than the north — Spain lies far west but keeps Central European Time.',
-    more: 'more daylight',
-    duration: (h, m) => (h > 0 ? (m > 0 ? `${h} h ${m} min` : `${h} h`) : `${m} min`),
-    takeaway: (place, ps, city, cs, dur) =>
-      `On 21 December the sun sets in ${place} only at ${ps} — in ${city} already at ${cs}. That is about ${dur} more afternoon.`
+    eyebrow: 'Winter solstice',
+    title: 'When the sun sets',
+    intro: 'The chart compares sunset around 21 December. Each time is local to the place shown.',
+    localTimeLabel: 'Local times',
+    takeaway: (place, ps, city, cs) => `Sunset is around ${ps} in ${place} and around ${cs} in ${city}.`
   },
   es: {
-    eyebrow: 'Tardes más largas',
-    title: 'Aquí el sol se pone más tarde',
-    intro:
-      'En el día más corto del año, el 21 de diciembre, en la Costa del Sol hay luz mucho más tiempo que en el norte: España está muy al oeste pero mantiene el horario de Europa Central.',
-    more: 'más luz',
-    duration: (h, m) => (h > 0 ? (m > 0 ? `${h} h ${m} min` : `${h} h`) : `${m} min`),
-    takeaway: (place, ps, city, cs, dur) =>
-      `El 21 de diciembre el sol se pone en ${place} a las ${ps} — en ${city} ya a las ${cs}. Son unas ${dur} más de tarde.`
+    eyebrow: 'Solsticio de invierno',
+    title: 'A qué hora se pone el sol',
+    intro: 'El gráfico compara la puesta de sol en torno al 21 de diciembre. Cada hora se indica en el horario local.',
+    localTimeLabel: 'Horas locales',
+    takeaway: (place, ps, city, cs) => `En ${place} el sol se pone sobre las ${ps}, y en ${city} sobre las ${cs}.`
   },
   nl: {
-    eyebrow: 'Langere middagen',
-    title: 'Hier gaat de zon later onder',
-    intro:
-      'Op de kortste dag van het jaar, 21 december, blijft het aan de Costa del Sol veel langer licht dan in het noorden — Spanje ligt ver westelijk maar houdt Midden-Europese tijd aan.',
-    more: 'meer daglicht',
-    duration: (h, m) => (h > 0 ? (m > 0 ? `${h} u ${m} min` : `${h} u`) : `${m} min`),
-    takeaway: (place, ps, city, cs, dur) =>
-      `Op 21 december gaat de zon in ${place} pas om ${ps} onder — in ${city} al om ${cs}. Dat is ongeveer ${dur} meer middag.`
+    eyebrow: 'Winterzonnewende',
+    title: 'Hoe laat de zon ondergaat',
+    intro: 'De grafiek vergelijkt de zonsondergang rond 21 december. Bij iedere plaats staat de plaatselijke tijd.',
+    localTimeLabel: 'Plaatselijke tijden',
+    takeaway: (place, ps, city, cs) => `In ${place} gaat de zon rond ${ps} uur onder en in ${city} rond ${cs} uur.`
   },
   sv: {
-    eyebrow: 'Längre eftermiddagar',
-    title: 'Solen går ner senare här',
-    intro:
-      'På årets kortaste dag, den 21 december, är det ljust mycket längre på Costa del Sol än i norr — Spanien ligger långt västerut men håller centraleuropeisk tid.',
-    more: 'mer dagsljus',
-    duration: (h, m) => (h > 0 ? (m > 0 ? `${h} tim ${m} min` : `${h} tim`) : `${m} min`),
-    takeaway: (place, ps, city, cs, dur) =>
-      `Den 21 december går solen ner i ${place} först ${ps} — i ${city} redan ${cs}. Det är ungefär ${dur} mer eftermiddag.`
+    eyebrow: 'Vintersolståndet',
+    title: 'När solen går ner',
+    intro: 'Diagrammet jämför solnedgången kring den 21 december. Tiderna är lokala för respektive ort.',
+    localTimeLabel: 'Lokala tider',
+    takeaway: (place, ps, city, cs) => `Solen går ner omkring ${ps} i ${place} och omkring ${cs} i ${city}.`
   }
 };
 
 const copy = copyByLang[lang];
-const durationLabel = copy.duration(dh, dm);
-const takeaway = copy.takeaway(placeName, placeSunset, cityName, citySunset, durationLabel);
+const takeaway = copy.takeaway(placeName, placeSunset, cityName, citySunset);
 ---
 
 <section class="bg-surface" data-am-winter-sunset>
@@ -116,7 +93,7 @@ const takeaway = copy.takeaway(placeName, placeSunset, cityName, citySunset, dur
           <p class="tabular-nums am-text-subtitle leading-none text-on-surface-variant">{citySunset}</p>
           <p class="mt-1 am-text-label am-text-label--sm text-muted">{cityName}</p>
         </div>
-        <p class="mt-1 text-center am-text-label am-text-label--sm text-primary">{copy.more}</p>
+        <p class="mt-1 text-center am-text-label am-text-label--sm text-primary">{copy.localTimeLabel}</p>
         <div class="text-right">
           <p class="tabular-nums am-text-subtitle leading-none text-on-surface">{placeSunset}</p>
           <p class="mt-1 am-text-label am-text-label--sm text-primary">{placeName}</p>

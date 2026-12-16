@@ -1,4 +1,5 @@
 import type { LinkToken } from '../lib/linkResolver';
+import type { LocalizedText, LocalizedTextList } from '../types/content';
 import { routeOgImage } from '../lib/images/routeImages';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 
@@ -100,6 +101,23 @@ const seo: AmaraAuthoringSeo = {
   }
 };
 
+const nerjaAmaraStayEditorial = {
+  title: {
+    en: 'Walk to the sea and the old town',
+    de: 'Das Meer und die Altstadt zu Fuß',
+    es: 'El mar y el casco antiguo, a pie',
+    nl: 'Te voet naar zee en de oude stad',
+    sv: 'Till havet och gamla stan till fots'
+  } satisfies LocalizedText,
+  paragraphs: {
+    en: ['We stayed in this apartment ourselves for years before we bought it. Walking to the Balcón after dinner was a habit. At AMARA Playa you can walk down to Torrecilla in the morning, come back to the apartment during the day and go out for dinner in the old town on foot.', 'The apartment faces the courtyard from the fifth floor, away from most street noise. The bedroom has a two-metre-wide bed and the balcony has a side view towards the sea.', 'Ten steps lead to the lift. If you come by car, use the public parking in Nerja. In summer you can head down to the sea before breakfast. In winter a walk along the seafront makes for a good start, and the caves or museum are options on a grey day.'],
+    de: ['Wir waren jahrelang selbst Gäste in dieser Wohnung, bevor wir sie gekauft haben. Nach dem Essen sind wir oft noch zum Balcón gegangen. Von AMARA Playa könnt ihr morgens zu Fuß nach Torrecilla, zwischendurch in die Wohnung zurück und abends zu Fuß in die Altstadt zum Essen.', 'Die Wohnung liegt im fünften Stock zum Innenhof, abseits des meisten Straßenlärms. Vom Balkon blickt ihr seitlich aufs Meer. Im Schlafzimmer steht ein zwei Meter breites Bett.', 'Zum Aufzug führen zehn Stufen. Wenn ihr mit dem Auto anreist, parkt ihr öffentlich. Im Sommer könnt ihr vor dem Frühstück ans Meer. Im Winter bietet sich ein Spaziergang an der Promenade an, an einem grauen Tag die Höhlen oder das Museum.'],
+    es: ['Durante años nos alojamos en este apartamento antes de comprarlo. Pasear hasta el Balcón después de cenar era una costumbre. Desde AMARA Playa podéis ir andando a Torrecilla por la mañana, volver al apartamento durante el día y salir a cenar al casco antiguo a pie.', 'El apartamento está en la quinta planta y da al patio interior, apartado de la mayor parte del ruido de la calle. Desde el balcón tenéis vistas laterales al mar y en el dormitorio hay una cama de dos metros de ancho.', 'Hay diez escalones hasta el ascensor. Si venís en coche, aparcaréis en los espacios públicos de Nerja. En verano podéis acercaros al mar antes de desayunar. En invierno apetece pasear junto al mar y, para un día gris, están las cuevas o el museo.'],
+    nl: ['We kwamen zelf jarenlang als gast in dit appartement voordat we het kochten. Na het eten wandelden we vaak nog naar het Balcón. Vanaf AMARA Playa lopen jullie ’s ochtends naar Torrecilla, komen jullie tussendoor terug naar het appartement en gaan jullie ’s avonds te voet uit eten in de oude stad.', 'Het appartement ligt op de vijfde verdieping aan de binnenplaats, met het meeste straatgeluid op afstand. Op het balkon hebben jullie zijdelings zeezicht en in de slaapkamer staat een bed van twee meter breed.', 'Er zijn tien treden tot de lift. Komen jullie met de auto, dan parkeren jullie op een openbare plek. In de zomer kunnen jullie voor het ontbijt naar zee. In de winter is de boulevard fijn voor een wandeling, en op een grijze dag zijn de grotten of het museum een optie.'],
+    sv: ['I flera år bodde vi själva som gäster i den här lägenheten innan vi köpte den. Efter middagen brukade vi promenera till Balcón. Från AMARA Playa kan ni gå till Torrecilla på morgonen, komma tillbaka till lägenheten under dagen och promenera till gamla stan för att äta på kvällen.', 'Lägenheten ligger på femte våningen mot innergården, på avstånd från det mesta av gatuljudet. Från balkongen ser ni havet åt sidan och i sovrummet står en två meter bred säng.', 'Det är tio trappsteg fram till hissen. Kommer ni med bil parkerar ni på allmän parkering. På sommaren kan ni gå ner till havet före frukost. Vintertid passar en tur på strandpromenaden, och en grå dag finns grottorna eller museet som alternativ.']
+  } satisfies LocalizedTextList
+};
+
 export const nerjaLocationHubContent: {
   token: 'location_nerja';
   seo: AmaraAuthoringSeo;
@@ -148,7 +166,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Arrival & mobility',
         title: 'The bus goes direct, then the car stays parked',
         paragraphs: [
-          'From Málaga airport the ALSA bus runs to Nerja without changes, a good hour. It ends at the bus station; with suitcases you take a taxi from there to Calle Castilla Pérez 60.',
+          'Some ALSA services run direct from Málaga Airport to Nerja. If none suits your arrival, change in central Málaga. From the Nerja bus station, a taxi can take you to Calle Castilla Pérez 60.',
           'In town you need no car most days. For Maro, Frigiliana and the Axarquía one or two rental days are enough; you park in the Balcón de Europa or Verano Azul car park, a space of its own does not come with the apartment.',
           'The address for taxi and sat-nav: Calle Castilla Pérez 60.'
         ],
@@ -171,9 +189,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Beaches',
-        title: 'Level town beaches in the centre, chiringuitos to the east, clear water at Maro',
+        title: 'From the steps at Calahonda to the Torrecilla promenade',
         paragraphs: [
-          'Below the Balcón and to its west lie the town beaches, level and reached on foot; to the east follows Burriana with chiringuitos and paella at lunchtime, and the way back to the centre climbs. For clear water you drive to Maro and Cantarriján.'
+          'Steps lead down to Calahonda below the Balcón. To the west, you can walk to the Torrecilla promenade. Burriana lies to the east, with an uphill walk back into town.'
         ],
         link: { label: 'See which beach you reach on the level and which has the clearest water', token: 'nerja_beaches_authority' }
       },
@@ -197,7 +215,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'On your doorstep', nerja: 'Torrecilla beach 200 metres away, the Balcón 500, the promenade for the evening', frigiliana: 'White lanes, Calle Real with its restaurants, the village to yourselves from the evening' },
           { id: 'sea', title: 'Getting to the sea', nerja: 'Into the water before breakfast, on foot', frigiliana: 'Ten minutes down, by car, bus or taxi' },
           { id: 'steps', title: 'Steps and slopes', nerja: 'Level in the centre; uphill only towards Burriana and the upper districts', frigiliana: 'A hillside village with cobbles and steps; level along the lower main axis' },
-          { id: 'car', title: 'Car', nerja: 'Unnecessary; the bus runs straight from the airport, one or two rental days for Maro and the Axarquía', frigiliana: 'Unnecessary in the village, useful for beaches and day trips' }
+          { id: 'car', title: 'Car', nerja: 'Walk around the centre. A car is useful for Maro and the Axarquía. From the airport, the bus may involve a change in Málaga.', frigiliana: 'Unnecessary in the village, useful for beaches and day trips' }
         ],
         link: { label: 'Compare everyday life in Nerja and Frigiliana', token: 'nerja_vs_frigiliana' }
       },
@@ -206,7 +224,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Staying longer', text: 'Quiet from October, the centre largely car-free; heating, air conditioning, a full kitchen and a washing machine carry ordinary weeks.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Parking', text: 'In the centre the car stays put: Balcón de Europa or Verano Azul car park; the apartment has no space of its own.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Everyday life and shopping', text: 'Supermarket and pharmacy in the same street; one or two rental days cover Maro, Frigiliana and the Axarquía.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Beaches', text: 'Level town beaches below the Balcón, Burriana with chiringuitos to the east, clear water at Maro and Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Beaches', text: 'Nerja’s beaches and their access routes: steps at Calahonda, the promenade at Torrecilla and Burriana to the east.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Food', text: 'Fish or paella by the sea at lunchtime, tapas in the lanes in the evening; at weekends a reservation is worth it.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Nerja Caves', text: 'At Maro, half a day; timed admission and steps inside, so check tickets beforehand.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'All experiences', text: 'The Balcón, Verano Azul, evening life and day trips: Málaga, Granada, Ronda and the Caminito each deserve a day.', token: 'nerja_experience_hub' }
@@ -224,13 +242,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Your Nerja base',
-        title: 'From guest to host in Nerja',
-        paragraphs: [
-          'For years we were guests in this apartment ourselves before we bought it. The walk to the Balcón was never an item on a programme, but a habit after dinner.',
-          'The apartment is on the fifth floor with a lift, at the back and therefore quiet, with a balcony and a side view of the sea. Before the lift there are ten steps, there is no private parking; in return the car simply stays parked during the day.',
-          'In summer you swim before breakfast and eat at nine. In winter the promenade is yours, and on a grey day the cave and the museum are open.',
-          'Address: Calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.en,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.en, 'Address: Calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m to Torrecilla beach',
           '500 m to the Balcón de Europa',
@@ -288,7 +301,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Anreise & Mobilität',
         title: 'Der Bus fährt direkt, das Auto bleibt dann stehen',
         paragraphs: [
-          'Vom Flughafen Málaga fährt der ALSA-Bus ohne Umstieg nach Nerja, gut eine Stunde. Er endet am Busbahnhof; mit Koffern nehmt ihr von dort ein Taxi.',
+          'Einige ALSA-Busse fahren direkt vom Flughafen Málaga nach Nerja. Passt keine Direktverbindung, könnt ihr in Málaga umsteigen. Vom Busbahnhof in Nerja kommt ihr mit dem Taxi zur Calle Castilla Pérez 60.',
           'Im Ort braucht ihr an den meisten Tagen kein Auto. Für Maro, Frigiliana und die Axarquía reichen ein oder zwei Miettage; geparkt wird im Parkhaus Balcón de Europa oder Verano Azul, ein eigener Platz gehört nicht zur Wohnung.',
           'Die Adresse für Taxi und Navi: Calle Castilla Pérez 60.'
         ],
@@ -311,9 +324,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Strände',
-        title: 'Ebene Stadtstrände im Zentrum, Chiringuitos im Osten, klares Wasser bei Maro',
+        title: 'Von der Treppe zur Calahonda bis zur Promenade an der Torrecilla',
         paragraphs: [
-          'Unter dem Balcón und westlich davon liegen die Stadtstrände, eben und zu Fuß erreichbar; nach Osten folgt Burriana mit Chiringuitos und Paella am Mittag, zurück ins Zentrum geht es bergauf. Für klares Wasser fahrt ihr nach Maro und Cantarriján.'
+          'Zur Calahonda direkt unter dem Balcón führt eine Treppe. Westlich davon erreicht ihr die Promenade an der Torrecilla zu Fuß. Östlich liegt Burriana, von dort geht es bergauf zurück ins Zentrum.'
         ],
         link: { label: 'Sehen, welcher Strand eben erreichbar ist und welcher das klarste Wasser hat', token: 'nerja_beaches_authority' }
       },
@@ -337,7 +350,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'Vor der Tür', nerja: 'Strand Torrecilla 200 Meter, Balcón 500, die Promenade für den Abend', frigiliana: 'Weiße Gassen, die Calle Real mit Restaurants, ab dem Abend das Dorf für euch' },
           { id: 'sea', title: 'Der Weg zum Meer', nerja: 'Vor dem Frühstück ins Wasser, zu Fuß', frigiliana: 'Zehn Minuten hinunter, mit Auto, Bus oder Taxi' },
           { id: 'steps', title: 'Stufen und Steigungen', nerja: 'Im Zentrum eben; bergauf nur Richtung Burriana und in die oberen Viertel', frigiliana: 'Hangdorf mit Pflaster und Stufen; unten an der Hauptachse eben' },
-          { id: 'car', title: 'Auto', nerja: 'Verzichtbar; Bus direkt vom Flughafen, für Maro und die Axarquía ein, zwei Miettage', frigiliana: 'Im Dorf verzichtbar, für Strand und Ausflüge hilfreich' }
+          { id: 'car', title: 'Auto', nerja: 'Im Zentrum seid ihr zu Fuß unterwegs. Für Maro und die Axarquía ist ein Auto hilfreich. Vom Flughafen geht es je nach Abfahrt direkt oder mit Umstieg per Bus.', frigiliana: 'Im Dorf verzichtbar, für Strand und Ausflüge hilfreich' }
         ],
         link: { label: 'Nerja und Frigiliana im Alltag vergleichen', token: 'nerja_vs_frigiliana' }
       },
@@ -346,7 +359,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Länger bleiben', text: 'Ab Oktober ruhig, das Zentrum weitgehend autofrei; Heizung, Klimaanlage, Küche und Waschmaschine tragen normale Wochen.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Parken', text: 'Im Zentrum bleibt das Auto stehen: Parkhaus Balcón de Europa oder Verano Azul, ein eigener Platz gehört nicht zur Wohnung.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Alltag und Einkauf', text: 'Supermarkt und Apotheke in derselben Straße; für Maro, Frigiliana und die Axarquía reichen ein, zwei Miettage.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Strände', text: 'Stadtstrände eben unter dem Balcón, Burriana mit Chiringuitos im Osten, klares Wasser bei Maro und Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Strände', text: 'Nerjas Strände und ihre Zugänge: Calahonda über Stufen, Torrecilla an der Promenade, Burriana im Osten.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Essen', text: 'Mittags Fisch oder Paella am Meer, abends Tapas in den Gassen; am Wochenende lohnt sich eine Reservierung.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Höhle von Nerja', text: 'Bei Maro, ein halber Tag; feste Einlasszeiten und Stufen im Inneren, Tickets vorher prüfen.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'Alle Erlebnisse', text: 'Balcón, Verano Azul, Abendleben und Tagesausflüge: Málaga, Granada, Ronda und der Caminito verdienen je einen Tag.', token: 'nerja_experience_hub' }
@@ -364,13 +377,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Eure Basis in Nerja',
-        title: 'Vom Gast zum Gastgeber in Nerja',
-        paragraphs: [
-          'Wir waren jahrelang selbst Gäste in dieser Wohnung, bevor wir sie gekauft haben. Der Weg zum Balcón war nie ein Programmpunkt, sondern eine Gewohnheit nach dem Essen.',
-          'Die Wohnung liegt im fünften Stock mit Aufzug, nach hinten raus und deshalb ruhig, mit Balkon und seitlichem Meerblick. Vor dem Aufzug sind es zehn Stufen, einen eigenen Parkplatz gibt es nicht; dafür bleibt das Auto tagsüber einfach stehen.',
-          'Im Sommer geht ihr vor dem Frühstück ins Meer und esst um neun. Im Winter gehört euch die Promenade, und an einem grauen Tag sind Höhle und Museum offen.',
-          'Adresse: Calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.de,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.de, 'Adresse: Calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m zum Strand Torrecilla',
           '500 m zum Balcón de Europa',
@@ -428,7 +436,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Llegada y movilidad',
         title: 'El autobús va directo, y luego el coche se queda aparcado',
         paragraphs: [
-          'Desde el aeropuerto de Málaga el autobús de ALSA va a Nerja sin cambios, una hora larga. Termina en la estación; con maletas cogéis desde allí un taxi hasta la calle Castilla Pérez 60.',
+          'Algunas salidas de Alsa enlazan el aeropuerto de Málaga con Nerja sin transbordo. Si no os encaja ninguna, podéis hacer transbordo en Málaga capital. Desde la estación de Nerja podéis coger un taxi hasta la calle Castilla Pérez 60.',
           'En el pueblo no necesitáis coche la mayoría de los días. Para Maro, Frigiliana y la Axarquía bastan uno o dos días de alquiler; se aparca en el parking Balcón de Europa o Verano Azul, el apartamento no incluye plaza propia.',
           'La dirección para el taxi y el navegador: calle Castilla Pérez 60.'
         ],
@@ -451,9 +459,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Playas',
-        title: 'Playas urbanas llanas en el centro, chiringuitos al este, agua clara en Maro',
+        title: 'De las escaleras de Calahonda al paseo de la Torrecilla',
         paragraphs: [
-          'Bajo el Balcón y hacia el oeste están las playas urbanas, llanas y a pie; hacia el este sigue Burriana con chiringuitos y paella a mediodía, y la vuelta al centro es cuesta arriba. Para agua clara vais en coche a Maro y Cantarriján.'
+          'A Calahonda, justo debajo del Balcón, se baja por unas escaleras. Hacia el oeste podéis llegar a pie al paseo de la Torrecilla. Burriana queda al este y la vuelta al centro es cuesta arriba.'
         ],
         link: { label: 'Ver a qué playa se llega en llano y cuál tiene el agua más clara', token: 'nerja_beaches_authority' }
       },
@@ -477,7 +485,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'En la puerta', nerja: 'La playa de Torrecilla a 200 metros, el Balcón a 500, el paseo para la noche', frigiliana: 'Calles blancas, la calle Real con sus restaurantes, el pueblo para vosotros desde la tarde' },
           { id: 'sea', title: 'Llegar al mar', nerja: 'Al agua antes de desayunar, a pie', frigiliana: 'Diez minutos bajando, en coche, autobús o taxi' },
           { id: 'steps', title: 'Escalones y cuestas', nerja: 'Llano en el centro; cuesta arriba solo hacia Burriana y los barrios altos', frigiliana: 'Pueblo en ladera con empedrado y escalones; llano en el eje principal de abajo' },
-          { id: 'car', title: 'Coche', nerja: 'Innecesario; el autobús llega directo desde el aeropuerto, uno o dos días de alquiler para Maro y la Axarquía', frigiliana: 'Innecesario en el pueblo, útil para playas y excursiones' }
+          { id: 'car', title: 'Coche', nerja: 'Podéis recorrer el centro a pie. El coche es práctico para Maro y la Axarquía. Desde el aeropuerto hay autobuses directos y opciones con transbordo.', frigiliana: 'Innecesario en el pueblo, útil para playas y excursiones' }
         ],
         link: { label: 'Comparar el día a día en Nerja y Frigiliana', token: 'nerja_vs_frigiliana' }
       },
@@ -486,7 +494,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Quedarse más tiempo', text: 'Tranquilo desde octubre, el centro casi sin coche; calefacción, aire acondicionado, cocina completa y lavadora sostienen las semanas normales.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Aparcar', text: 'En el centro el coche se queda aparcado: parking Balcón de Europa o Verano Azul; el apartamento no tiene plaza propia.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Día a día y compras', text: 'Supermercado y farmacia en la misma calle; uno o dos días de alquiler bastan para Maro, Frigiliana y la Axarquía.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Playas', text: 'Playas urbanas llanas bajo el Balcón, Burriana con chiringuitos al este, agua clara en Maro y Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Playas', text: 'Playas de Nerja y sus accesos: escaleras en Calahonda, paseo en la Torrecilla y Burriana al este.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Comer', text: 'A mediodía pescado o paella junto al mar, de noche tapas por las calles; los fines de semana conviene reservar.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Cueva de Nerja', text: 'En Maro, medio día; entradas con horario y escalones dentro, comprobad los tickets antes.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'Todas las experiencias', text: 'El Balcón, Verano Azul, la noche y las excursiones: Málaga, Granada, Ronda y el Caminito merecen un día cada uno.', token: 'nerja_experience_hub' }
@@ -504,13 +512,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Vuestra base en Nerja',
-        title: 'De huéspedes a anfitriones en Nerja',
-        paragraphs: [
-          'Durante años fuimos nosotros los huéspedes de este apartamento antes de comprarlo. El paseo al Balcón nunca fue un punto del programa, sino una costumbre después de cenar.',
-          'El apartamento está en un quinto con ascensor, en la parte trasera y por eso tranquilo, con balcón y vistas laterales al mar. Antes del ascensor hay diez escalones, no hay aparcamiento propio; a cambio, el coche se queda aparcado durante el día.',
-          'En verano os bañáis antes del desayuno y cenáis a las nueve. En invierno el paseo es vuestro, y en un día gris la cueva y el museo están abiertos.',
-          'Dirección: calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.es,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.es, 'Dirección: calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m a la playa de Torrecilla',
           '500 m al Balcón de Europa',
@@ -568,7 +571,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Aankomst & mobiliteit',
         title: 'De bus rijdt rechtstreeks, daarna blijft de auto staan',
         paragraphs: [
-          'Vanaf de luchthaven Málaga rijdt de ALSA-bus zonder overstap naar Nerja, ruim een uur. Hij eindigt bij het busstation; met koffers neem je van daar een taxi naar Calle Castilla Pérez 60.',
+          'Sommige ALSA-bussen rijden rechtstreeks vanaf de luchthaven van Málaga naar Nerja. Is er geen passende rechtstreekse bus, stap dan over in het centrum van Málaga. Vanaf het busstation in Nerja kunnen jullie een taxi nemen naar Calle Castilla Pérez 60.',
           'In de stad heb je de meeste dagen geen auto nodig. Voor Maro, Frigiliana en de Axarquía volstaan een of twee huurdagen; parkeren doe je in de parkeergarage Balcón de Europa of Verano Azul, een eigen plek hoort niet bij het appartement.',
           'Het adres voor taxi en navigatie: Calle Castilla Pérez 60.'
         ],
@@ -591,9 +594,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Stranden',
-        title: 'Vlakke stadsstranden in het centrum, chiringuito’s in het oosten, helder water bij Maro',
+        title: 'Van de trap naar Calahonda tot de boulevard van Torrecilla',
         paragraphs: [
-          'Onder de Balcón en ten westen ervan liggen de stadsstranden, vlak en te voet bereikbaar; naar het oosten volgt Burriana met chiringuito’s en paella rond het middaguur, terug naar het centrum gaat het omhoog. Voor helder water rijd je naar Maro en Cantarriján.'
+          'Via een trap komen jullie bij Calahonda onder het Balcón. Naar het westen kunnen jullie te voet naar de boulevard van Torrecilla. Burriana ligt ten oosten en op de terugweg naar het centrum lopen jullie bergop.'
         ],
         link: { label: 'Zie welk strand je vlak bereikt en welk het helderste water heeft', token: 'nerja_beaches_authority' }
       },
@@ -617,7 +620,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'Voor de deur', nerja: 'Het strand Torrecilla op 200 meter, de Balcón op 500, de boulevard voor de avond', frigiliana: 'Witte straatjes, de Calle Real met restaurants, vanaf de avond het dorp voor jullie' },
           { id: 'sea', title: 'Naar zee', nerja: 'Vóór het ontbijt het water in, te voet', frigiliana: 'Tien minuten naar beneden, met auto, bus of taxi' },
           { id: 'steps', title: 'Treden en hellingen', nerja: 'Vlak in het centrum; omhoog alleen richting Burriana en de hogere wijken', frigiliana: 'Hellingdorp met kasseien en treden; vlak langs de lagere hoofdas' },
-          { id: 'car', title: 'Auto', nerja: 'Overbodig; de bus rijdt rechtstreeks vanaf de luchthaven, een of twee huurdagen voor Maro en de Axarquía', frigiliana: 'In het dorp overbodig, handig voor stranden en uitstapjes' }
+          { id: 'car', title: 'Auto', nerja: 'In het centrum kunnen jullie lopen. Een auto is handig voor Maro en de Axarquía. Vanaf de luchthaven rijdt de bus afhankelijk van de vertrektijd rechtstreeks of via Málaga.', frigiliana: 'In het dorp overbodig, handig voor stranden en uitstapjes' }
         ],
         link: { label: 'Het dagelijks leven in Nerja en Frigiliana vergelijken', token: 'nerja_vs_frigiliana' }
       },
@@ -626,7 +629,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Langer blijven', text: 'Rustig vanaf oktober, het centrum grotendeels autovrij; verwarming, airco, een volledige keuken en een wasmachine dragen gewone weken.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Parkeren', text: 'In het centrum blijft de auto staan: parkeergarage Balcón de Europa of Verano Azul; het appartement heeft geen eigen plek.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Dagelijks leven en boodschappen', text: 'Supermarkt en apotheek in dezelfde straat; een of twee huurdagen volstaan voor Maro, Frigiliana en de Axarquía.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Stranden', text: 'Vlakke stadsstranden onder de Balcón, Burriana met chiringuito’s in het oosten, helder water bij Maro en Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Stranden', text: 'Stranden en toegang in Nerja: trappen bij Calahonda, de boulevard bij Torrecilla en Burriana in het oosten.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Eten', text: '’s Middags vis of paella aan zee, ’s avonds tapas in de straatjes; in het weekend loont reserveren.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Grotten van Nerja', text: 'Bij Maro, een halve dag; vaste toegangstijden en trappen binnen, dus tickets vooraf checken.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'Alle ervaringen', text: 'De Balcón, Verano Azul, het avondleven en dagtochten: Málaga, Granada, Ronda en de Caminito verdienen elk een dag.', token: 'nerja_experience_hub' }
@@ -644,13 +647,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Jullie uitvalsbasis in Nerja',
-        title: 'Van gast naar gastheer in Nerja',
-        paragraphs: [
-          'Jarenlang waren we zelf gast in dit appartement voordat we het kochten. De wandeling naar de Balcón was nooit een programmapunt, maar een gewoonte na het eten.',
-          'Het appartement ligt op de vijfde verdieping met lift, aan de achterkant en daarom rustig, met balkon en zijdelings zeezicht. Voor de lift zijn er tien treden, een eigen parkeerplaats is er niet; daarvoor blijft de auto overdag gewoon staan.',
-          'In de zomer ga je voor het ontbijt de zee in en eet je om negen uur. In de winter is de promenade van jullie, en op een grijze dag zijn grot en museum open.',
-          'Adres: Calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.nl,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.nl, 'Adres: Calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m naar het strand Torrecilla',
           '500 m naar de Balcón de Europa',
@@ -708,7 +706,7 @@ export const nerjaLocationHubContent: {
         eyebrow: 'Ankomst & mobilitet',
         title: 'Bussen går direkt, sedan står bilen kvar',
         paragraphs: [
-          'Från Málagas flygplats går ALSA-bussen utan byte till Nerja, en dryg timme. Den slutar vid busstationen; med resväskor tar ni taxi därifrån till Calle Castilla Pérez 60.',
+          'Vissa av ALSA:s bussar går direkt från Málagas flygplats till Nerja. Om ingen direktbuss passar kan ni byta inne i Málaga. Från busstationen i Nerja går det att ta taxi till Calle Castilla Pérez 60.',
           'I stan behöver ni ingen bil de flesta dagar. För Maro, Frigiliana och Axarquía räcker en eller två hyrdagar; ni parkerar i parkeringshuset Balcón de Europa eller Verano Azul, en egen plats hör inte till lägenheten.',
           'Adressen för taxi och GPS: Calle Castilla Pérez 60.'
         ],
@@ -731,9 +729,9 @@ export const nerjaLocationHubContent: {
       },
       coast: {
         eyebrow: 'Stränder',
-        title: 'Plana stadsstränder i centrum, chiringuitos i öster, klart vatten vid Maro',
+        title: 'Från trappan till Calahonda till strandpromenaden vid Torrecilla',
         paragraphs: [
-          'Nedanför Balcón och västerut ligger stadsstränderna, plana och nåbara till fots; österut följer Burriana med chiringuitos och paella till lunch, och vägen tillbaka till centrum går uppför. För klart vatten kör ni till Maro och Cantarriján.'
+          'Nedanför Balcón leder en trappa ner till Calahonda. Västerut går ni till strandpromenaden vid Torrecilla. Burriana ligger i öster, och därifrån går vägen uppför tillbaka till centrum.'
         ],
         link: { label: 'Se vilken strand ni når på plan mark och vilken som har klarast vatten', token: 'nerja_beaches_authority' }
       },
@@ -757,7 +755,7 @@ export const nerjaLocationHubContent: {
           { id: 'doorstep', title: 'Utanför dörren', nerja: 'Stranden Torrecilla 200 meter bort, Balcón 500, promenaden för kvällen', frigiliana: 'Vita gränder, Calle Real med restauranger, från kvällen byn för er' },
           { id: 'sea', title: 'Vägen till havet', nerja: 'I vattnet före frukost, till fots', frigiliana: 'Tio minuter nedför, med bil, buss eller taxi' },
           { id: 'steps', title: 'Trappor och backar', nerja: 'Plant i centrum; uppför bara mot Burriana och de övre kvarteren', frigiliana: 'Sluttningsby med kullersten och trappor; plant längs det nedre huvudstråket' },
-          { id: 'car', title: 'Bil', nerja: 'Onödig; bussen går direkt från flygplatsen, en eller två hyrdagar för Maro och Axarquía', frigiliana: 'Onödig i byn, användbar för stränder och utflykter' }
+          { id: 'car', title: 'Bil', nerja: 'I centrum tar ni er fram till fots. En bil är praktisk för Maro och Axarquía. Från flygplatsen går bussen direkt eller med byte, beroende på avgång.', frigiliana: 'Onödig i byn, användbar för stränder och utflykter' }
         ],
         link: { label: 'Jämför vardagen i Nerja och Frigiliana', token: 'nerja_vs_frigiliana' }
       },
@@ -766,7 +764,7 @@ export const nerjaLocationHubContent: {
         { id: 'winter', group: 'stay', label: 'Stanna längre', text: 'Lugnt från oktober, centrum till stor del bilfritt; värme, luftkonditionering, fullt kök och tvättmaskin bär vanliga veckor.', token: 'nerja_winter_stays' },
         { id: 'parking', group: 'stay', label: 'Parkering', text: 'I centrum får bilen stå: parkeringshuset Balcón de Europa eller Verano Azul; lägenheten har ingen egen plats.', token: 'nerja_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Vardag och inköp', text: 'Mataffär och apotek på samma gata; en eller två hyrdagar räcker för Maro, Frigiliana och Axarquía.', token: 'nerja_daily_life' },
-        { id: 'beaches', group: 'explore', label: 'Stränder', text: 'Plana stadsstränder nedanför Balcón, Burriana med chiringuitos i öster, klart vatten vid Maro och Cantarriján.', token: 'nerja_beaches_authority' },
+        { id: 'beaches', group: 'explore', label: 'Stränder', text: 'Nerjas stränder och vägarna dit: trappa till Calahonda, strandpromenad vid Torrecilla och Burriana i öster.', token: 'nerja_beaches_authority' },
         { id: 'food', group: 'explore', label: 'Mat', text: 'Fisk eller paella vid havet till lunch, tapas i gränderna på kvällen; på helger lönar det sig att boka.', token: 'nerja_food_authority' },
         { id: 'caves', group: 'explore', label: 'Nerjagrottan', text: 'Vid Maro, en halv dag; fasta insläppstider och trappor inne, kontrollera biljetter i förväg.', token: 'nerja_caves' },
         { id: 'experiences', group: 'explore', label: 'Alla upplevelser', text: 'Balcón, Verano Azul, kvällslivet och dagsutflykter: Málaga, Granada, Ronda och Caminito förtjänar en dag var.', token: 'nerja_experience_hub' }
@@ -784,13 +782,8 @@ export const nerjaLocationHubContent: {
       },
       amara: {
         eyebrow: 'Er bas i Nerja',
-        title: 'Från gäst till värd i Nerja',
-        paragraphs: [
-          'I flera år var vi själva gäster i den här lägenheten innan vi köpte den. Promenaden till Balcón var aldrig en programpunkt utan en vana efter maten.',
-          'Lägenheten ligger på femte våningen med hiss, mot baksidan och därför stilla, med balkong och havsutsikt åt sidan. Före hissen är det tio trappsteg, egen parkering finns inte; i gengäld står bilen bara kvar under dagen.',
-          'På sommaren badar ni före frukost och äter vid nio. På vintern är strandpromenaden er, och en grå dag har grottan och museet öppet.',
-          'Adress: Calle Castilla Pérez 60, Nerja.'
-        ],
+        title: nerjaAmaraStayEditorial.title.sv,
+        paragraphs: [...nerjaAmaraStayEditorial.paragraphs.sv, 'Adress: Calle Castilla Pérez 60, Nerja.'],
         facts: [
           '200 m till stranden Torrecilla',
           '500 m till Balcón de Europa',
@@ -817,7 +810,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · place & stay',
       title: 'Nerja as a place to stay',
       subtitle: 'Into the sea in the morning, tapas in the evening, and a town that is open all year',
-      standfirst: 'Nerja is a coastal town with small coves, a broad beach to the east and the Balcón de Europa in the middle. From Málaga airport the bus runs straight here, and in town almost everything is on foot. Our apartment is in Torrecilla: 200 metres to the beach, 500 to the Balcón, fifth floor with a view of the sea.',
+      standfirst: 'Nerja is a coastal town with small coves, a broad beach to the east and the Balcón de Europa in the middle. Some buses from Málaga Airport run directly to Nerja. You can also change in central Málaga and explore Nerja on foot once you arrive. Our apartment is in Torrecilla: 200 metres to the beach, 500 to the Balcón, fifth floor with a view of the sea.',
       note: '',
       updated: 'As of October 2026'
     },
@@ -835,8 +828,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja is flat and compact; the difference is proximity: to the beach, to the tapas, to the quiet.']
     },
     amara: {
-      eyebrow: 'Our apartment',
-      title: 'AMARA Playa: fifth floor, sea view, 200 metres to the beach'
+      eyebrow: 'Our apartment'
     },
     seasons: {
       eyebrow: 'Seasons',
@@ -863,7 +855,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · Ort & Aufenthalt',
       title: 'Nerja als Urlaubsort',
       subtitle: 'Morgens ins Meer, abends Tapas, und das ganze Jahr eine Stadt, die geöffnet hat',
-      standfirst: 'Nerja ist eine Küstenstadt mit kleinen Buchten, einem breiten Strand im Osten und dem Balcón de Europa in der Mitte. Vom Flughafen Málaga fährt der Bus direkt hierher, im Ort geht fast alles zu Fuß. Unsere Wohnung liegt in Torrecilla: 200 Meter zum Strand, 500 zum Balcón, fünfter Stock mit Blick aufs Meer.',
+      standfirst: 'Nerja ist eine Küstenstadt mit kleinen Buchten, einem breiten Strand im Osten und dem Balcón de Europa in der Mitte. Vom Flughafen Málaga kommt ihr je nach Abfahrt direkt oder mit Umstieg nach Nerja. Im Ort ist vieles zu Fuß erreichbar. Unsere Wohnung liegt in Torrecilla: 200 Meter zum Strand, 500 zum Balcón, fünfter Stock mit Blick aufs Meer.',
       note: '',
       updated: 'Stand Oktober 2026'
     },
@@ -881,8 +873,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja ist eben und kompakt, den Unterschied macht die Nähe: zum Strand, zu den Tapas, zur Ruhe.']
     },
     amara: {
-      eyebrow: 'Unsere Wohnung',
-      title: 'AMARA Playa: fünfter Stock, Meerblick, 200 Meter zum Strand'
+      eyebrow: 'Unsere Wohnung'
     },
     seasons: {
       eyebrow: 'Jahreszeiten',
@@ -909,7 +900,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · lugar y estancia',
       title: 'Nerja como base de vacaciones',
       subtitle: 'Al mar por la mañana, tapas por la noche, y todo el año una ciudad abierta',
-      standfirst: 'Nerja es una ciudad costera con calas pequeñas, una playa ancha al este y el Balcón de Europa en el centro. Desde el aeropuerto de Málaga el autobús llega directo, y en el pueblo casi todo se hace a pie. Nuestro apartamento está en Torrecilla: 200 metros a la playa, 500 al Balcón, un quinto con vistas al mar.',
+      standfirst: 'Nerja es una ciudad costera con calas pequeñas, una playa ancha al este y el Balcón de Europa en el centro. Según la salida, podéis llegar en autobús desde el aeropuerto de Málaga con o sin transbordo. Una vez en Nerja, muchos sitios quedan a pie. Nuestro apartamento está en Torrecilla: 200 metros a la playa, 500 al Balcón, un quinto con vistas al mar.',
       note: '',
       updated: 'Actualizado en octubre de 2026'
     },
@@ -927,8 +918,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja es llana y compacta; la diferencia está en la cercanía: a la playa, a las tapas, a la tranquilidad.']
     },
     amara: {
-      eyebrow: 'Nuestro apartamento',
-      title: 'AMARA Playa: quinta planta, vistas al mar, 200 metros a la playa'
+      eyebrow: 'Nuestro apartamento'
     },
     seasons: {
       eyebrow: 'Estaciones',
@@ -955,7 +945,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · plek & verblijf',
       title: 'Nerja als vakantiebasis',
       subtitle: '’s Ochtends de zee in, ’s avonds tapas, en het hele jaar een stad die open is',
-      standfirst: 'Nerja is een kustplaats met kleine baaien, een breed strand in het oosten en de Balcón de Europa in het midden. Vanaf de luchthaven Málaga rijdt de bus rechtstreeks hierheen, in de stad gaat bijna alles te voet. Ons appartement ligt in Torrecilla: 200 meter naar het strand, 500 naar de Balcón, vijfde verdieping met zeezicht.',
+      standfirst: 'Nerja is een kustplaats met kleine baaien, een breed strand in het oosten en de Balcón de Europa in het midden. Vanaf de luchthaven van Málaga reizen jullie rechtstreeks of met een overstap, afhankelijk van de vertrektijd. In Nerja is veel op loopafstand. Ons appartement ligt in Torrecilla: 200 meter naar het strand, 500 naar de Balcón, vijfde verdieping met zeezicht.',
       note: '',
       updated: 'Stand oktober 2026'
     },
@@ -973,8 +963,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja is vlak en compact, het verschil zit in de nabijheid: van het strand, van de tapas, van de rust.']
     },
     amara: {
-      eyebrow: 'Ons appartement',
-      title: 'AMARA Playa: vijfde verdieping, zeezicht, 200 meter naar het strand'
+      eyebrow: 'Ons appartement'
     },
     seasons: {
       eyebrow: 'Seizoenen',
@@ -1001,7 +990,7 @@ const nerjaLocationPeopleFirstCopy = {
       eyebrow: 'Nerja · plats & vistelse',
       title: 'Nerja som semesterbas',
       subtitle: 'Ut i havet på morgonen, tapas på kvällen, och året runt en stad som är öppen',
-      standfirst: 'Nerja är en kuststad med små vikar, en bred strand i öster och Balcón de Europa i mitten. Från Málagas flygplats går bussen direkt hit, och i stan går nästan allt till fots. Vår lägenhet ligger i Torrecilla: 200 meter till stranden, 500 till Balcón, femte våningen med havsutsikt.',
+      standfirst: 'Nerja är en kuststad med små vikar, en bred strand i öster och Balcón de Europa i mitten. Beroende på avgång kan ni åka direkt från Málagas flygplats eller byta inne i Málaga. I Nerja når ni det mesta till fots. Vår lägenhet ligger i Torrecilla: 200 meter till stranden, 500 till Balcón, femte våningen med havsutsikt.',
       note: '',
       updated: 'Uppdaterad oktober 2026'
     },
@@ -1019,8 +1008,7 @@ const nerjaLocationPeopleFirstCopy = {
       paragraphs: ['Nerja är platt och kompakt, skillnaden ligger i närheten: till stranden, till tapasen, till lugnet.']
     },
     amara: {
-      eyebrow: 'Vår lägenhet',
-      title: 'AMARA Playa: femte våningen, havsutsikt, 200 meter till stranden'
+      eyebrow: 'Vår lägenhet'
     },
     seasons: {
       eyebrow: 'Årstider',
@@ -1046,7 +1034,7 @@ const nerjaLocationPeopleFirstCopy = {
   hero: NerjaLocationHubLocale['hero'];
   orientation: Pick<NerjaLocationHubLocale['orientation'], 'eyebrow' | 'title' | 'paragraphs'>;
   areas: Pick<NerjaLocationHubLocale['areas'], 'eyebrow' | 'title' | 'paragraphs'>;
-  amara: Pick<NerjaLocationHubLocale['amara'], 'eyebrow' | 'title'>;
+  amara: Pick<NerjaLocationHubLocale['amara'], 'eyebrow'>;
   seasons: NerjaLocationHubLocale['seasons'];
   experience: Pick<NerjaLocationHubLocale['experience'], 'eyebrow' | 'title' | 'paragraphs' | 'links'>;
 }>;

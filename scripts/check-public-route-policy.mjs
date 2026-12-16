@@ -40,6 +40,7 @@ const violations = [];
  */
 const approvedExplicitRouteFiles = new Set([
   'src/pages/404.astro',
+  'src/pages/[lang]/404.astro',
   'src/pages/[...path].astro',
   'src/pages/[guideSlug].astro',
   'src/pages/[lang]/[...path].astro',

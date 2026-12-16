@@ -21,6 +21,7 @@ const LOCALE_PREFIXES = new Set(['de', 'en', 'es', 'nl', 'sv']);
 const ALTERNATE_LOCALES = ['es', 'de', 'en', 'nl', 'sv'];
 /** Legacy redirect pages and internal surfaces outside the manifest. */
 const EXCLUDED_SLUGS = new Set([
+  '404',
   'arrival-parking-guide',
   'frigiliana-arrival-parking-guide',
   'frigiliana-stairs-layout',

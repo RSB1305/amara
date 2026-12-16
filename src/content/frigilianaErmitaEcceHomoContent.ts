@@ -59,7 +59,7 @@ export const frigilianaErmitaEcceHomoCopy = {
   },
   keyFigures: {
     figures: [
-      { value: '18. Jh.', label: l('A small single-nave chapel', 'Kleine einschiffige Kapelle', 'Capilla pequeña de una sola nave', 'Kleine eenbeukige kapel', 'Litet enskeppigt kapell') },
+      { value: l('18th century', '18. Jh.', 'siglo XVIII', '18e eeuw', '1700-talet'), label: l('A small single-nave chapel', 'Kleine einschiffige Kapelle', 'Capilla pequeña de una sola nave', 'Kleine eenbeukige kapel', 'Litet enskeppigt kapell') },
       { value: 'Cristo', label: l('Home of the Santo Cristo de la Caña', 'Heimat des Santo Cristo de la Caña', 'Alberga al Santo Cristo de la Caña', 'Huis van de Santo Cristo de la Caña', 'Hem för Santo Cristo de la Caña') },
       { value: 'Borde', label: l('At the edge of the old town', 'Am Rand der Altstadt', 'Al borde del casco antiguo', 'Aan de rand van de oude kern', 'Vid kanten av gamla stan') },
       { value: 'Miércoles', label: l('Carried to San Antonio on Holy Wednesday', 'Am Karmittwoch zu San Antonio getragen', 'Llevado a San Antonio el Miércoles Santo', 'Op Stille Woensdag naar San Antonio gedragen', 'Bärs till San Antonio på dymmelonsdagen') }

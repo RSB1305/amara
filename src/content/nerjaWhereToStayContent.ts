@@ -208,8 +208,8 @@ const es: WhereToStayCopy = {
   factorEyebrow: 'Lo que cuenta en Nerja',
   factor: {
     title: 'Todo es cuestión de cercanía',
-    intro: 'Nerja es compacta y casi llana — no es un pueblo de montaña. Aquí no decide la altura, sino la cercanía: qué lejos está la playa por la mañana, las tapas por la noche, y qué tan tranquila es la noche.',
-    copy: 'Unos cientos de metros marcan la diferencia entre „playa en la puerta“ y „primero el coche“, entre „en pleno ambiente nocturno“ y „una noche tranquila“. La mejor ubicación es aquella cuya **cercanía** encaja con vuestras vacaciones.',
+    intro: 'Nerja es compacta y bastante llana. Al elegir barrio, pensad en cuánto queréis caminar hasta la playa o los bares de tapas y en lo tranquilo que os gustaría que fuera por la noche.',
+    copy: 'Según el barrio, podéis ir andando a la playa o necesitar coche. En las calles con más bares suele haber más ambiente por la noche.',
     note: 'Un día junto al mar: playa por la mañana, el pueblo de día, tapas por la noche — ¿y una noche tranquila?',
     day: ['Por la mañana, a la playa', 'Café y compras en el pueblo', 'Por la tarde, al Balcón de Europa', 'Por la noche, tapas en el casco', 'De madrugada, ¿ruido o calma?']
   },

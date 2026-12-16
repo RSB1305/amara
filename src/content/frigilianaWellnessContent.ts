@@ -186,7 +186,7 @@ export const frigilianaWellnessContent: Record<
         {
           title: 'One massage, in peace',
           text:
-            'Lidia does Californian massage, alone with you and without a clock.'
+            'Lidia offers one-to-one Californian massage appointments in the countryside.'
         }
       ]
     },
@@ -480,7 +480,7 @@ export const frigilianaWellnessContent: Record<
         {
           title: 'Un masaje, con calma',
           text:
-            'Lidia hace masaje californiano, a solas con vosotros y sin reloj.'
+            'Lidia ofrece sesiones individuales de masaje californiano en el campo.'
         }
       ]
     },
@@ -627,7 +627,7 @@ export const frigilianaWellnessContent: Record<
         {
           title: 'Eén massage, in rust',
           text:
-            'Lidia doet Californische massage, alleen met jullie en zonder klok.'
+            'Lidia geeft individuele Californische massages op het platteland bij Frigiliana.'
         }
       ]
     },

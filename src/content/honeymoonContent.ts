@@ -34,32 +34,44 @@ export const honeymoonSeo: AmaraAuthoringSeo = {
 
 export const honeymoonContent = {
   hero: {
-    kicker: l('HONEYMOON IN ANDALUSIA', 'FLITTERWOCHEN IN ANDALUSIEN', 'LUNA DE MIEL EN ANDALUCÍA', 'HUWELIJKSREIS IN ANDALUSIË', 'SMEKMÅNAD I ANDALUSIEN'),
-    title: l('A hideaway for the two of you', 'Ein Hideaway für euch zwei', 'Un refugio para vosotros dos', 'Een hideaway voor jullie samen', 'Ett hideaway för er två'),
+    kicker: l('FRIGILIANA · NERJA · TARIFA', 'FRIGILIANA · NERJA · TARIFA', 'FRIGILIANA · NERJA · TARIFA', 'FRIGILIANA · NERJA · TARIFA', 'FRIGILIANA · NERJA · TARIFA'),
+    title: l(
+      'Honeymoon in Andalusia',
+      'Flitterwochen in Andalusien',
+      'Luna de miel en Andalucía',
+      'Huwelijksreis in Andalusië',
+      'Smekmånad i Andalusien'
+    ),
     lead: l(
-      'A house for the two of you, a terrace with a hammock, a bed you stay in late. The rest is Andalusia.',
-      'Ein Haus für euch zwei, eine Terrasse mit Hängematte, ein Bett, in dem man lang liegen bleibt. Der Rest ist Andalusien.',
-      'Una casa para vosotros dos, una terraza con hamaca, una cama en la que quedarse hasta tarde. El resto es Andalucía.',
-      'Een huis voor jullie twee, een terras met hangmat, een bed waarin je lang blijft liggen. De rest is Andalusië.',
-      'Ett hus för er två, en terrass med hängmatta, en säng man ligger kvar länge i. Resten är Andalusien.'
+      'A special place for your first trip together as a married couple.',
+      'Ein besonderer Ort für eure erste gemeinsame Reise als Ehepaar.',
+      'Un lugar especial para vuestro primer viaje como pareja casada.',
+      'Een bijzondere plek voor jullie eerste reis samen als getrouwd stel.',
+      'En speciell plats för er första resa tillsammans som gifta.'
     ),
     paragraphs: lp(
-      ['AMARA has six stays in Frigiliana, Nerja and Tarifa. Depending on the hideaway, you can have a generous bathroom, a double shower, a 180 or 200 centimetre-wide bed, a private terrace with a hammock, quiet or views towards the sea. No single stay has everything. Frigiliana brings the old town and terraces, Nerja the beach within easy walking distance, and Tarifa more room with an Atlantic view. We look after all six stays ourselves and will tell you honestly which one has the details that matter to you.'],
-      ['AMARA hat sechs Unterkünfte in Frigiliana, Nerja und Tarifa. Je nach Hideaway bekommt ihr ein großzügiges Bad, eine Doppeldusche, ein 180 oder 200 Zentimeter breites Bett, eine private Terrasse mit Hängematte, Ruhe oder Aussicht bis zum Meer. Keine Unterkunft hat alles. In Frigiliana geht es um Altstadt und Terrassen, in Nerja um den Strand zu Fuß und in Tarifa um mehr Raum mit Atlantikblick. Wir betreuen alle sechs Unterkünfte selbst und sagen euch ehrlich, wo ihr die Details findet, die euch wichtig sind.'],
-      ['AMARA reúne seis alojamientos en Frigiliana, Nerja y Tarifa. Según el refugio, tendréis un baño amplio, ducha doble, una cama de 180 o 200 centímetros de ancho, terraza privada con hamaca, tranquilidad o vistas hacia el mar. Ningún alojamiento lo tiene todo. Frigiliana aporta casco antiguo y terrazas; Nerja, la playa a pie; y Tarifa, más espacio con vistas al Atlántico. Cuidamos personalmente los seis alojamientos y os diremos con sinceridad cuál tiene los detalles que más os importan.'],
-      ['AMARA heeft zes verblijven in Frigiliana, Nerja en Tarifa. Afhankelijk van de hideaway krijgen jullie een ruime badkamer, dubbele douche, een bed van 180 of 200 centimeter breed, een privéterras met hangmat, rust of uitzicht richting zee. Geen enkel verblijf heeft alles. Frigiliana biedt de oude stad en terrassen, Nerja het strand op loopafstand en Tarifa meer ruimte met uitzicht op de Atlantische Oceaan. We beheren alle zes verblijven zelf en zeggen eerlijk waar jullie de details vinden die belangrijk zijn.'],
-      ['AMARA har sex boenden i Frigiliana, Nerja och Tarifa. Beroende på hideaway får ni ett rymligt badrum, dubbeldusch, en 180 eller 200 centimeter bred säng, privat terrass med hängmatta, lugn eller utsikt mot havet. Inget boende har allt. Frigiliana ger er gamla stan och terrasser, Nerja gångavstånd till stranden och Tarifa mer utrymme med utsikt över Atlanten. Vi tar hand om alla sex boenden själva och berättar ärligt var ni hittar detaljerna som betyder mest för er.']
+      ['Spend a few days in Frigiliana’s whitewashed lanes, on a private terrace with a view towards the Mediterranean or close to the beach in Nerja. In Tarifa you can feel the Atlantic open out in front of you and watch the sun go down from your balcony.', 'Our six hideaways give you different ways to spend these first days together.'],
+      ['Ein paar Tage in den weißen Gassen Frigilianas, auf einer privaten Terrasse mit Blick bis zum Mittelmeer oder ganz nah am Strand von Nerja. In Tarifa könnt ihr gemeinsam die Weite des Atlantiks erleben und den Tag mit einem Sonnenuntergang auf dem Balkon ausklingen lassen.', 'Unsere sechs Hideaways bieten euch unterschiedliche Möglichkeiten, diese besondere Zeit gemeinsam zu verbringen.'],
+      ['Podéis pasar unos días entre las calles blancas de Frigiliana, en una terraza privada con vistas al Mediterráneo o muy cerca de la playa de Nerja. En Tarifa os espera la amplitud del Atlántico y un balcón desde el que ver ponerse el sol.', 'Nuestros seis refugios os ofrecen distintas formas de compartir estos primeros días.'],
+      ['Breng een paar dagen door in de witte straatjes van Frigiliana, op een privéterras met uitzicht op de Middellandse Zee of vlak bij het strand van Nerja. In Tarifa beleven jullie samen de weidsheid van de Atlantische Oceaan en zien jullie vanaf het balkon de zon ondergaan.', 'Onze zes hideaways geven jullie elk een andere manier om deze eerste dagen samen door te brengen.'],
+      ['Tillbringa några dagar i Frigilianas vitkalkade gränder, på en egen terrass med utsikt mot Medelhavet eller nära stranden i Nerja. I Tarifa kan ni uppleva Atlantens vidder tillsammans och se solen gå ner från balkongen.', 'Våra sex hideaways ger er olika sätt att tillbringa de här speciella dagarna tillsammans.']
     ),
     cta: l('See which stay fits', 'Schaut, welche Unterkunft passt', 'Ver qué alojamiento encaja', 'Bekijk welk verblijf past', 'Se vilket boende som passar'),
   },
   choice: {
-    title: l('What you feel every day', 'Was ihr jeden Tag spürt', 'Lo que notáis cada día', 'Wat jullie elke dag merken', 'Det ni känner varje dag'),
+    title: l(
+      'Time for the good things together',
+      'Zeit für die schönen Dinge zu zweit.',
+      'Tiempo para disfrutar juntos de las pequeñas cosas',
+      'Tijd voor de fijne dingen samen',
+      'Tid för det fina tillsammans'
+    ),
     paragraphs: lp(
-      ['For us, romance is not rose petals on the bed. It is a slow morning on your own terrace, a shower with room for two, a comfortable large bed and a view that makes you stay outside a little longer.', 'Every feature belongs to a specific stay. That is why we name the hideaway instead of making one promise for the whole collection.'],
-      ['Für uns sind Rosenblätter auf dem Bett nicht das Entscheidende. Romantisch ist ein langsamer Morgen auf der eigenen Terrasse, eine Dusche mit Platz für zwei, ein bequemes großes Bett und ein Ausblick, bei dem ihr noch ein bisschen länger draußen bleibt.', 'Jedes Merkmal gehört zu einer bestimmten Unterkunft. Deshalb nennen wir das Hideaway beim Namen, statt ein Versprechen für die ganze Kollektion zu machen.'],
-      ['Para nosotros, lo importante no son los pétalos de rosa sobre la cama. Es una mañana tranquila en vuestra terraza, una ducha con espacio para dos, una cama grande y cómoda y unas vistas que invitan a quedaros un poco más fuera.', 'Cada detalle pertenece a un alojamiento concreto. Por eso nombramos el refugio en lugar de prometer lo mismo para toda la colección.'],
-      ['Voor ons draait romantiek niet om rozenblaadjes op het bed. Wel om een rustige ochtend op jullie eigen terras, een douche met ruimte voor twee, een comfortabel groot bed en uitzicht waardoor jullie nog wat langer buiten blijven.', 'Elk kenmerk hoort bij een specifiek verblijf. Daarom noemen we de hideaway bij naam en doen we geen algemene belofte voor de hele collectie.'],
-      ['För oss handlar romantik inte om rosenblad på sängen. Det är en lugn morgon på er egen terrass, en dusch med plats för två, en bekväm stor säng och en utsikt som får er att stanna ute lite längre.', 'Varje detalj hör till ett visst boende. Därför nämner vi rätt hideaway i stället för att lova samma sak för hela kollektionen.']
+      ['Sleep in together, have breakfast on the terrace, wander through Andalusia and stay outside a little longer in the evening. Pick the stay with the double shower, big bed, hammock or view you’ll most enjoy.'],
+      ['Gemeinsam ausschlafen, auf der Terrasse frühstücken, durch Andalusien schlendern und abends noch ein bisschen länger draußen sitzen. Je nach Unterkunft erwarten euch bei uns eine Doppeldusche, ein großes Bett, eine Hängematte oder ein besonderer Ausblick.'],
+      ['Dormid hasta tarde, desayunad en la terraza, pasead por Andalucía y quedaos un poco más fuera al caer la tarde. Según el alojamiento, os esperan una ducha doble, una cama grande, una hamaca o unas vistas especiales.'],
+      ['Samen uitslapen, ontbijten op het terras, door Andalusië slenteren en ’s avonds nog wat langer buiten zitten. Afhankelijk van het verblijf wacht jullie een dubbele douche, een groot bed, een hangmat of een bijzonder uitzicht.'],
+      ['Sov ut tillsammans, ät frukost på terrassen, strosa genom Andalusien och sitt ute lite längre på kvällen. Beroende på boende väntar en dubbeldusch, en stor säng, en hängmatta eller en särskild utsikt.']
     ),
   },
   stayOptions: {
@@ -70,7 +82,13 @@ export const honeymoonContent = {
         id: 'frigiliana',
         eyebrow: l('OLD TOWN · PRIVATE TERRACES', 'ALTSTADT · PRIVATE TERRASSEN', 'CASCO ANTIGUO · TERRAZAS PRIVADAS', 'OUDE STAD · PRIVÉTERRASSEN', 'GAMLA STAN · PRIVATA TERRASSER'),
         title: l('Frigiliana: terraces, hammocks and double showers', 'Frigiliana: Terrassen, Hängematten und Doppelduschen', 'Frigiliana: terrazas, hamacas y duchas dobles', 'Frigiliana: terrassen, hangmatten en dubbele douches', 'Frigiliana: terrasser, hängmattor och dubbelduschar'),
-        text: l('Lounis, Zaid and Maha each have a private terrace with a hammock, two loungers and an outdoor shower. Lounis and Zaid have double rain showers; Zaid has a 180 × 200 cm bed. Maha gives you a 64 m² terrace and the widest view in the house.', 'Lounis, Zaid und Maha haben jeweils eine private Terrasse mit Hängematte, zwei Liegen und Außendusche. Bei Lounis und Zaid gibt es eine Doppeldusche; Zaid hat ein 180 × 200 cm großes Bett. Maha bietet 64 m² Terrasse und die weiteste Aussicht im Haus.', 'Lounis, Zaid y Maha tienen terraza privada con hamaca, dos tumbonas y ducha exterior. Lounis y Zaid cuentan con ducha doble; Zaid tiene una cama de 180 × 200 cm. Maha ofrece una terraza de 64 m² y las vistas más amplias de la casa.', 'Lounis, Zaid en Maha hebben elk een privéterras met hangmat, twee ligbedden en buitendouche. Lounis en Zaid hebben een dubbele regendouche; Zaid een bed van 180 × 200 cm. Maha biedt een terras van 64 m² en het verste uitzicht van het huis.', 'Lounis, Zaid och Maha har varsin privat terrass med hängmatta, två solsängar och utedusch. Lounis och Zaid har dubbeldusch; Zaid har en säng på 180 × 200 cm. Maha erbjuder en terrass på 64 m² och husets vidaste utsikt.'),
+        text: l(
+          'Farah is a cosy old-town suite for a short stay. Lounis has historic walls and a double rain shower. Zaid has a 180 × 200 cm king-size bed, a double rain shower and a view to the Mediterranean. At Maha, cook outside on the 64 m² rooftop terrace with the widest view in the house. Lounis, Zaid and Maha each have a private terrace with a hammock, two loungers and an outdoor shower.',
+          'Farah ist eine gemütliche Altstadt-Suite für kürzere Aufenthalte. Lounis hat historische Mauern und eine Doppeldusche. Bei Zaid erwarten euch ein 180 × 200 cm großes Kingsize-Bett, eine Doppeldusche und der Blick bis zum Mittelmeer. Bei Maha kocht ihr draußen auf der 64 m² großen Dachterrasse mit der weitesten Aussicht im Haus. Lounis, Zaid und Maha haben jeweils eine private Terrasse mit Hängematte, zwei Liegen und Außendusche.',
+          'Farah es una suite acogedora en el casco antiguo para estancias cortas. Lounis conserva muros históricos y tiene una ducha doble de lluvia. Zaid tiene una cama king size de 180 × 200 cm, ducha doble de lluvia y vistas hasta el Mediterráneo. En Maha podéis cocinar fuera, en la azotea de 64 m² con las vistas más amplias de la casa. Lounis, Zaid y Maha tienen cada uno una terraza privada con hamaca, dos tumbonas y ducha exterior.',
+          'Farah is een knusse suite in de oude dorpskern voor een kort verblijf. Lounis heeft historische muren en een dubbele regendouche. Bij Zaid vinden jullie een kingsize bed van 180 × 200 cm, een dubbele regendouche en uitzicht tot aan de Middellandse Zee. Bij Maha koken jullie buiten op het dakterras van 64 m² met het verste uitzicht van het huis. Lounis, Zaid en Maha hebben elk een privéterras met hangmat, twee ligbedden en buitendouche.',
+          'Farah är en ombonad svit i gamla stan för en kortare vistelse. Lounis har historiska murar och en dubbel regndusch. I Zaid finns en kingsize-säng på 180 × 200 cm, dubbel regndusch och utsikt ända till Medelhavet. I Maha lagar ni mat ute på takterrassen på 64 m² med husets vidaste utsikt. Lounis, Zaid och Maha har varsin privat terrass med hängmatta, två solstolar och utedusch.'
+        ),
         linkLabel: l('Compare the Frigiliana stays', 'Unterkünfte in Frigiliana vergleichen', 'Comparar los alojamientos de Frigiliana', 'Vergelijk de verblijven in Frigiliana', 'Jämför boendena i Frigiliana'),
         linkToken: 'romantic_hideaways' as HoneymoonStayLinkToken
       },
@@ -86,17 +104,23 @@ export const honeymoonContent = {
         id: 'tarifa',
         eyebrow: l('ATLANTIC · MORE ROOM', 'ATLANTIK · MEHR RAUM', 'ATLÁNTICO · MÁS ESPACIO', 'ATLANTISCHE OCEAAN · MEER RUIMTE', 'ATLANTEN · MER UTRYMME'),
         title: l('Tarifa: space and an Atlantic view', 'Tarifa: viel Raum und Atlantikblick', 'Tarifa: espacio y vistas al Atlántico', 'Tarifa: ruimte en uitzicht op de oceaan', 'Tarifa: utrymme och utsikt över Atlanten'),
-        text: l('AMARA Family & Surf spreads 75 m² over two floors, with two bathrooms and a private Atlantic-facing balcony. It is generous for two and also has a shared pool and reserved underground parking.', 'AMARA Family & Surf verteilt 75 m² auf zwei Etagen, mit zwei Bädern und einem privaten Balkon zum Atlantik. Zu zweit wohnt ihr hier sehr großzügig; dazu kommen Gemeinschaftspool und reservierter Tiefgaragenplatz.', 'AMARA Family & Surf reparte 75 m² en dos plantas, con dos baños y balcón privado orientado al Atlántico. Para dos es muy amplio y además cuenta con piscina comunitaria y plaza reservada en el garaje.', 'AMARA Family & Surf heeft 75 m² verdeeld over twee verdiepingen, met twee badkamers en een privébalkon aan de Atlantische Oceaan. Voor twee is het bijzonder ruim; er zijn ook een gedeeld zwembad en een gereserveerde garageplaats.', 'AMARA Family & Surf har 75 m² i två plan, med två badrum och en privat balkong mot Atlanten. För två är det mycket rymligt, och dessutom finns gemensam pool och reserverad garageplats.'),
+        text: l(
+          'At AMARA Family & Surf, watch the sun set over the Atlantic from your private balcony and settle by the fireplace in winter. There are 75 m² over two floors, two bathrooms, a shared pool and a reserved underground parking space.',
+          'Bei AMARA Family & Surf erlebt ihr Sonnenuntergänge über dem Atlantik vom privaten Balkon. Im Winter könnt ihr es euch am Kamin gemütlich machen. Die 75 m² verteilen sich auf zwei Etagen mit zwei Bädern. Dazu kommen Gemeinschaftspool und ein reservierter Tiefgaragenplatz.',
+          'En AMARA Family & Surf podéis ver la puesta de sol sobre el Atlántico desde vuestro balcón privado. En invierno os espera la chimenea. Los 75 m² se reparten en dos plantas con dos baños. También hay piscina comunitaria y plaza reservada en el garaje.',
+          'Bij AMARA Family & Surf zien jullie de zon ondergaan boven de Atlantische Oceaan vanaf jullie privébalkon. In de winter kunnen jullie bij de haard zitten. De 75 m² liggen verdeeld over twee verdiepingen met twee badkamers. Er zijn ook een gedeeld zwembad en een gereserveerde ondergrondse parkeerplaats.',
+          'I AMARA Family & Surf kan ni se solen gå ner över Atlanten från er egen balkong. På vintern kan ni sätta er vid brasan. De 75 m² är fördelade på två våningar med två badrum. Här finns också gemensam pool och en reserverad garageplats.'
+        ),
         linkLabel: l('See Family & Surf', 'Family & Surf ansehen', 'Ver Family & Surf', 'Bekijk Family & Surf', 'Se Family & Surf'),
         linkToken: 'tarifa' as HoneymoonStayLinkToken
       }
     ],
-    note: l('Each stay page shows photos and the floor plan.', 'Jede Unterkunftsseite zeigt Fotos und Grundriss dazu.', 'Cada página de alojamiento muestra fotos y plano.', 'Elke accommodatiepagina toont foto’s en de plattegrond.', 'Varje boendesida visar foton och planritning.'),
+    note: l('Each accommodation page has photos and details about the rooms.', 'Auf jeder Unterkunftsseite findet ihr Fotos und Angaben zu den Räumen.', 'En la página de cada alojamiento encontraréis fotos e información sobre las estancias.', 'Op elke accommodatiepagina vinden jullie foto’s en informatie over de ruimtes.', 'På varje boendesida finns bilder och information om rummen.'),
     collectionCta: l('Compare all Romantic Hideaways', 'Alle Romantic Hideaways vergleichen', 'Comparar todos los Romantic Hideaways', 'Vergelijk alle Romantic Hideaways', 'Jämför alla Romantic Hideaways')
   },
   closing: {
     title: l('Tell us what matters to the two of you', 'Sagt uns, was euch beiden wichtig ist', 'Contadnos qué es importante para vosotros', 'Vertel ons wat voor jullie telt', 'Berätta vad som betyder mest för er'),
-    paragraphs: lp(['Send us your dates and your two or three must-haves. We know every stay and will help you narrow down the choice.'], ['Schickt uns eure Reisedaten und zwei oder drei Dinge, auf die ihr nicht verzichten möchtet. Wir kennen jede Unterkunft und helfen euch, die Auswahl einzugrenzen.'], ['Enviadnos las fechas y dos o tres cosas imprescindibles para vosotros. Conocemos cada alojamiento y os ayudaremos a reducir la selección.'], ['Stuur ons jullie data en twee of drie dingen die echt belangrijk zijn. We kennen elk verblijf en helpen jullie de keuze kleiner te maken.'], ['Skicka era datum och två eller tre saker ni inte vill vara utan. Vi känner varje boende och hjälper er att begränsa valet.']),
+    paragraphs: lp(['Message us on WhatsApp with your dates and what matters most to you. We’ll help you choose a place to stay.'], ['Schreibt uns per WhatsApp, wann ihr reisen möchtet und was euch bei der Unterkunft wichtig ist. Wir helfen euch bei der Wahl.'], ['Escribidnos por WhatsApp con vuestras fechas y contadnos qué buscáis. Os ayudaremos a elegir alojamiento.'], ['Laat ons via WhatsApp weten wanneer jullie willen komen en wat voor jullie telt. We helpen jullie een passend verblijf te kiezen.'], ['Skriv till oss på WhatsApp när ni vill resa och vad ni önskar av boendet. Vi hjälper er att hitta ett som passar.']),
     cta: l('Check availability', 'Verfügbarkeit prüfen', 'Consultar disponibilidad', 'Beschikbaarheid bekijken', 'Se tillgänglighet')
   },
   footerHighlights: {

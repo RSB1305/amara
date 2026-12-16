@@ -209,7 +209,7 @@ export const globalNavLabels = {
     de: 'Kompakte Suite · 2 Gäste',
     es: 'Suite compacta · 2 huéspedes',
     nl: 'Compacte suite · 2 gasten',
-    sv: 'Kompakt suite · 2 gäster'
+    sv: 'Kompakt svit · 2 gäster'
   },
   lounisMeta: {
     en: 'Historic apartment · 2 guests',
@@ -261,11 +261,11 @@ export const globalNavLabels = {
     sv: 'Vad gäster skriver efter sin vistelse.'
   },
   directBookingMeta: {
-    en: 'Best rate, mid-stay cleaning and direct contact.',
-    de: 'Bestpreis, Zwischenreinigung und direkter Kontakt.',
-    es: 'Mejor precio, limpieza intermedia y contacto directo.',
-    nl: 'Beste prijs, tussentijdse schoonmaak en direct contact.',
-    sv: 'Bästa pris, mellanstädning och direktkontakt.'
+    en: 'Best rate, direct contact and a mid-stay clean from eight nights.',
+    de: 'Bestpreis, direkter Kontakt und Zwischenreinigung ab acht Nächten.',
+    es: 'Mejor precio, contacto directo y limpieza durante la estancia a partir de ocho noches.',
+    nl: 'Beste prijs, direct contact en tussentijdse schoonmaak vanaf acht nachten.',
+    sv: 'Bästa pris, direktkontakt och mellanstädning från åtta nätter.'
   },
   amenitiesMeta: {
     en: 'Comfort and services across all stays.',

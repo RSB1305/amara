@@ -1,4 +1,6 @@
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
+import type { LocalizedText, LocalizedTextList } from '../types/content';
+import { tarifaGarageAccessOnArrival } from './tarifaArrivalGuideContent';
 
 export type TarifaLocationHubLinkToken =
   | 'getting_to_tarifa'
@@ -123,6 +125,23 @@ const seo: AmaraAuthoringSeo = {
   }
 };
 
+const tarifaAmaraStayEditorial = {
+  title: {
+    en: 'Active days and evenings by the Atlantic',
+    de: 'Aktive Tage und schöne Abende am Atlantik',
+    es: 'Días activos y buenas veladas junto al Atlántico',
+    nl: 'Actieve dagen en fijne avonden aan de Atlantische Oceaan',
+    sv: 'Aktiva dagar och fina kvällar vid Atlanten'
+  } satisfies LocalizedText,
+  paragraphs: {
+    en: ['From AMARA Family & Surf in La Marina you can walk to Los Lances and to the restaurants in the old town. After a beach day or a kitesurfing session, sit out on your private west-facing balcony looking out over the Atlantic. With a clear horizon you can watch the sun go down. The bedroom above the balcony has the same sea view. In winter you can sit by the fireplace indoors.', 'Robert spent months at a time here over the years, kitesurfing and seeing his friends. When the apartment came up for sale, we bought it and renovated it.', 'There are 75 square metres over two floors, with two bedrooms and two bathrooms. It suits a couple or two adults with one or two younger children. The lift takes you to the apartment door. Stairs inside lead to the bedrooms. The apartment has a reserved underground space for your car and boards, and the supermarket is opposite.', 'The shared pool opens in the summer season. Check the current opening period before booking. If you like to have the Castillo on your doorstep, look for a stay in the old town.'],
+    de: ['Von AMARA Family & Surf in La Marina erreicht ihr Los Lances und die Restaurants der Altstadt zu Fuß. Nach einem Strandtag oder einer Kitesurf-Session sitzt ihr auf eurem privaten Westbalkon über dem Atlantik. Bei freiem Horizont seht ihr dort die Sonne untergehen. Das Schlafzimmer darüber blickt ebenfalls aufs Meer. Im Winter macht ihr es euch drinnen am Kamin gemütlich.', 'Robert hat hier immer wieder monatelang gewohnt, zum Kitesurfen und mit Freunden. Als die Wohnung zum Verkauf stand, haben wir sie gekauft und modernisiert.', 'Die 75 Quadratmeter auf zwei Etagen mit zwei Schlafzimmern und zwei Bädern eignen sich für zwei oder für zwei Erwachsene mit einem oder zwei jüngeren Kindern. Der Aufzug bringt euch bis vor die Wohnungstür. Drinnen führt eine Treppe zu den Schlafzimmern. Für Auto und Boards gehört ein reservierter Tiefgaragenplatz dazu. Der Supermarkt liegt gegenüber.', 'Der Gemeinschaftspool öffnet in der Sommersaison. Erkundigt euch vor der Buchung nach dem Öffnungszeitraum für eure Reisedaten. Wenn ihr das Castillo direkt vor der Tür haben möchtet, bietet sich eine Unterkunft in der Altstadt an.'],
+    es: ['Desde AMARA Family & Surf, en La Marina, podéis ir andando a Los Lances y a los restaurantes del casco antiguo. Después de un día de playa o de una sesión de kitesurf, vuestro balcón privado mira hacia el oeste, sobre el Atlántico. Con el horizonte despejado podéis ver ponerse el sol. El dormitorio de arriba tiene las mismas vistas al mar y, en invierno, podéis disfrutar de la chimenea.', 'Robert ha vivido aquí temporadas de varios meses, haciendo kitesurf y pasando tiempo con sus amigos. Cuando el apartamento salió a la venta, lo compramos y lo renovamos.', 'Son 75 metros cuadrados en dos plantas, con dos dormitorios y dos baños, para dos personas o para dos adultos con uno o dos niños pequeños. El ascensor llega hasta la puerta del apartamento. Dentro hay una escalera hasta los dormitorios. Tenéis una plaza reservada en el garaje subterráneo para el coche y las tablas, y un supermercado enfrente.', 'La piscina comunitaria abre en la temporada de verano. Consultad el periodo de apertura antes de reservar. Si queréis el Castillo en la puerta, buscad alojamiento en el casco antiguo.'],
+    nl: ['Vanaf AMARA Family & Surf in La Marina lopen jullie naar Los Lances en naar de restaurants in de oude stad. Na een stranddag of een kitesurfsessie zitten jullie op jullie eigen balkon op het westen, met uitzicht over de Atlantische Oceaan. Bij een vrije horizon zien jullie de zon ondergaan. De slaapkamer erboven kijkt ook uit over zee en in de winter is er binnen de open haard.', 'Robert woonde hier geregeld maanden achter elkaar om te kitesurfen en vrienden te zien. Toen het appartement te koop kwam, kochten en moderniseerden we het.', 'Jullie hebben 75 vierkante meter op twee verdiepingen, met twee slaapkamers en twee badkamers. Dat past bij een stel of twee volwassenen met een of twee jonge kinderen. De lift komt tot de voordeur van het appartement. Binnen leidt een trap naar de slaapkamers. Jullie hebben een gereserveerde ondergrondse parkeerplaats voor de auto en boards, en er ligt een supermarkt tegenover.', 'Het gezamenlijke zwembad is open in het zomerseizoen. Vraag voor het boeken naar de huidige openingsperiode. Willen jullie het Castillo direct voor de deur, dan ligt een verblijf in de oude stad voor de hand.'],
+    sv: ['Från AMARA Family & Surf i La Marina kan ni gå till Los Lances och till restaurangerna i gamla stan. Efter en stranddag eller kitesurfingstund kan ni sitta på er privata västbalkong med utsikt över Atlanten. När horisonten är fri kan ni se solen gå ner. Sovrummet ovanför har också havsutsikt och på vintern kan ni slå er ner vid öppna spisen.', 'Robert bodde här i flera månader åt gången genom åren för att kitesurfa och träffa sina vänner. När lägenheten blev till salu köpte vi den och rustade upp den.', 'Lägenheten har 75 kvadratmeter i två plan med två sovrum och två badrum. Den passar för två eller för två vuxna med ett eller två yngre barn. Hissen går fram till lägenhetsdörren och inne leder en trappa till sovrummen. Ni har en reserverad plats för bil och brädor i garaget och mataffären ligger mittemot.', 'Den gemensamma poolen öppnar under sommarsäsongen. Kontrollera öppettiderna innan ni bokar. Vill ni ha Castillo alldeles utanför dörren passar ett boende i gamla stan.']
+  } satisfies LocalizedTextList
+};
+
 export const tarifaLocationContent: {
   token: 'location_tarifa';
   seo: AmaraAuthoringSeo;
@@ -154,7 +173,7 @@ export const tarifaLocationContent: {
         title: 'Two seas, a causeway between them',
         paragraphs: [
           'At the causeway to the Isla de Tarifa the Mediterranean and the Atlantic meet. To the right lies the small Playa Chica on the Mediterranean side; to the left Los Lances begins and runs west for kilometres to Valdevaqueros.',
-          'The town itself is compact: old town behind the walls, La Marina on the western edge, between them Calle Batalla del Salado with the first bars. To Valdevaqueros and Bolonia you drive ten minutes along the N-340.'
+          'The town itself is compact: old town behind the walls, La Marina on the western edge, between them Calle Batalla del Salado with the first bars. From Tarifa, it is about a ten-minute drive to Valdevaqueros and around half an hour to Bolonia.'
         ],
         markers: [
           { label: 'Two coasts', value: 'Playa Chica on the Mediterranean, Los Lances on the Atlantic' },
@@ -166,11 +185,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Arriving',
-        title: 'Along the N-340, and then straight into the garage',
+        title: 'Arrival via the N-340 and access to the garage',
         paragraphs: [
           'From Málaga along the N-340, by coach to Calle Batalla del Salado, by ferry from Tangier into the port.',
           'From Málaga it is around 160 kilometres, about two hours along the western Costa del Sol and through Algeciras. Gibraltar is closer, about an hour including the land border; Jerez a good hour and a half, Seville two to two and a half hours. The coach stops at Calle Batalla del Salado, the ferry from Tangier in the port.',
-          'The apartment comes with an underground parking space: drive in, stop looking. In town you walk; you need the car for the western beaches and Bolonia.'
+          tarifaGarageAccessOnArrival.en + ' In town you walk; you need the car for the western beaches and Bolonia.'
         ],
         link: { label: 'Airports, coach and the garage in detail', token: 'getting_to_tarifa' }
       },
@@ -228,13 +247,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Beach day', tarifa: 'The wind decides: Los Lances with the Poniente, Playa Chica with the Levante', nerja: 'Town beaches and coves, before breakfast' },
           { id: 'evening', title: 'Evenings', tarifa: 'Old-town lanes and Calle Batalla del Salado, kiters at the bar', nerja: 'The Balcón, the promenade, tapas in the lanes' },
           { id: 'season', title: 'Season', tarifa: 'July and August full, quiet from September; kite camps in autumn', nerja: 'Lively in summer; promenade, cave and museum in winter' },
-          { id: 'car', title: 'Car', tarifa: 'On foot in town; a car for the western beaches and Bolonia, a garage space at the apartment', nerja: 'Bus straight from the airport, unnecessary in the centre' }
+          { id: 'car', title: 'Car', tarifa: 'On foot in town; a car for the western beaches and Bolonia, a garage space at the apartment', nerja: 'Bus from the airport, sometimes with a change in Málaga. Most of the centre is walkable.' }
         ],
         link: { label: 'See Nerja as the alternative base', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'From September', text: 'Quiet, kite camps at the club, the same faces in the supermarket; fireplace and heating in the apartment.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Parking', text: 'The old town is residents-only from 13:30; the apartment comes with an underground garage space.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Parking', text: 'Old-town access is signposted. A garage space comes with the apartment.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Everyday life', text: 'Supermarket opposite, bakery and pharmacy in the same street; Calle Batalla del Salado on foot in the evening.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Wind and weather', text: 'The Levante warm and strong from the east, the Poniente steady off the Atlantic; monthly values for your dates.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Beach and coast', text: 'Swim close to town or watch the kiters further west; which beach suits today depends on the wind.', token: 'tarifa_beaches_authority' },
@@ -246,18 +265,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Our apartment',
-        title: 'Why we live in La Marina',
-        paragraphs: [
-          'The balcony faces west over the Atlantic; in the evening the sun goes down into the sea there. Above it is the bedroom with the same view: you wake up with the sea, and when there is wind, you see it in the kites over Los Lances.',
-          'Robert has lived here for months at a time, again and again, to kitesurf and to be with friends. When the apartment came up for sale, we bought it and modernised it. Because of the evenings, and because it simply works day to day: 75 square metres on two floors, two bedrooms, two bathrooms, underground garage for car and boards, the supermarket opposite.',
-          'The pool belongs to the complex and is open in summer. If you want the Castillo outside the door, you are better off in the old town; if you want to see the beach, with us.',
-          'One thing worth saying plainly: if you want historic Tarifa right outside your door, the Old Town will suit you better than we do. The pool belongs to the complex rather than the apartment and operates seasonally; check the current opening period before booking.'
-        ],
+        title: tarifaAmaraStayEditorial.title.en,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.en,
         facts: [
           '75 m² on two levels, bedroom with sea view',
           'West-facing balcony over the Atlantic',
           'Underground parking space for car and boards',
-          'Supermarket opposite, Los Lances five minutes on foot',
+          'Supermarket opposite, around 500 m to Los Lances',
           'Old town ten to fifteen minutes on foot'
         ],
         link: { label: 'View AMARA Family & Surf', token: 'tarifa' }
@@ -267,7 +281,7 @@ export const tarifaLocationContent: {
         title: 'Beach, wind, old town and a day in Bolonia',
         paragraphs: ['Bolonia with the Roman town of Baelo Claudia fills a whole day; in migration season the birds cross the Strait above you, and in the evening you sit in the lanes.'],
         links: [
-          { label: 'See how many nights suit which days in Tarifa', token: 'tarifa_experience_hub' },
+          { label: 'Ideas for your days in Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Choose the beach by wind: Los Lances or Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Wind, spots and lessons for beginners', token: 'tarifa_kitesurfing_hub' }
         ]
@@ -301,7 +315,7 @@ export const tarifaLocationContent: {
         title: 'Zwei Meere, ein Damm dazwischen',
         paragraphs: [
           'Am Damm zur Isla de Tarifa treffen sich Mittelmeer und Atlantik. Rechts davon liegt die kleine Playa Chica auf der Mittelmeerseite, links beginnt Los Lances und zieht sich kilometerlang nach Westen bis Valdevaqueros.',
-          'Der Ort selbst ist kompakt: Altstadt hinter den Mauern, La Marina am westlichen Rand, dazwischen die Calle Batalla del Salado mit den ersten Bars. Nach Valdevaqueros und Bolonia fahrt ihr zehn Minuten über die N-340.'
+          'Der Ort selbst ist kompakt: Altstadt hinter den Mauern, La Marina am westlichen Rand, dazwischen die Calle Batalla del Salado mit den ersten Bars. Von Tarifa braucht ihr mit dem Auto etwa zehn Minuten nach Valdevaqueros und rund eine halbe Stunde nach Bolonia.'
         ],
         markers: [
           { label: 'Zwei Küsten', value: 'Playa Chica am Mittelmeer, Los Lances am Atlantik' },
@@ -313,11 +327,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Ankommen',
-        title: 'Über die N-340, und dann direkt in die Garage',
+        title: 'Anreise über die N-340 und Zugang zur Tiefgarage',
         paragraphs: [
           'Von Málaga über die N-340, mit dem Fernbus bis zur Calle Batalla del Salado, mit der Fähre aus Tanger in den Hafen.',
           'Von Málaga sind es rund 160 Kilometer, etwa zwei Stunden über die westliche Costa del Sol und durch Algeciras. Gibraltar liegt näher, mit Landgrenze etwa eine Stunde; Jerez gut eineinhalb Stunden, Sevilla zwei bis zweieinhalb. Der Fernbus hält an der Calle Batalla del Salado, die Fähre aus Tanger im Hafen.',
-          'Zur Wohnung gehört ein Tiefgaragenplatz: hineinfahren, aufhören zu suchen. Im Ort geht ihr zu Fuß, das Auto braucht ihr für die westlichen Strände und Bolonia.'
+          tarifaGarageAccessOnArrival.de + ' Im Ort geht ihr zu Fuß, das Auto braucht ihr für die westlichen Strände und Bolonia.'
         ],
         link: { label: 'Flughäfen, Fernbus und die Garage im Detail', token: 'getting_to_tarifa' }
       },
@@ -373,13 +387,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Strandtag', tarifa: 'Der Wind entscheidet: Los Lances bei Poniente, Playa Chica bei Levante', nerja: 'Stadtstrände und Buchten, vor dem Frühstück' },
           { id: 'evening', title: 'Abende', tarifa: 'Altstadtgassen und die Calle Batalla del Salado, Kiter an der Bar', nerja: 'Balcón, Promenade, Tapas in den Gassen' },
           { id: 'season', title: 'Saison', tarifa: 'Juli und August voll, ab September ruhig; Kitecamps im Herbst', nerja: 'Sommer lebhaft; Promenade, Höhle und Museum im Winter' },
-          { id: 'car', title: 'Auto', tarifa: 'Im Ort zu Fuß; Auto für die westlichen Strände und Bolonia, Tiefgaragenplatz zur Wohnung', nerja: 'Bus direkt vom Flughafen, im Zentrum verzichtbar' }
+          { id: 'car', title: 'Auto', tarifa: 'Im Ort zu Fuß; Auto für die westlichen Strände und Bolonia, Tiefgaragenplatz zur Wohnung', nerja: 'Vom Flughafen per Bus, je nach Abfahrt mit Umstieg in Málaga. Im Zentrum kommt ihr zu Fuß zurecht.' }
         ],
         link: { label: 'Nerja als andere Base ansehen', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'Ab September', text: 'Ruhig, Kitecamps im Club, dieselben Gesichter im Supermarkt; Kamin und Heizung in der Wohnung.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Parken', text: 'Altstadt ab 13:30 nur für Anwohner und Berechtigte; zur Wohnung gehört ein Tiefgaragenplatz.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Parken', text: 'Die Beschilderung regelt die Zufahrt zur Altstadt. Zur Wohnung gehört ein Tiefgaragenplatz.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Alltag', text: 'Supermarkt gegenüber, Bäckerei und Apotheke in derselben Straße; abends die Calle Batalla del Salado zu Fuß.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Wind und Wetter', text: 'Levante warm und kräftig aus Osten, Poniente gleichmäßig vom Atlantik; Monatswerte für eure Reisezeit.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Strand und Küste', text: 'Nah am Ort baden oder weiter westlich den Kitern zuschauen; welcher Strand passt, entscheidet der Wind.', token: 'tarifa_beaches_authority' },
@@ -391,17 +405,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Unsere Wohnung',
-        title: 'Warum wir in La Marina wohnen',
-        paragraphs: [
-          'Der Balkon zeigt nach Westen über den Atlantik, abends geht dort die Sonne ins Meer. Darüber liegt das Schlafzimmer mit demselben Blick: Ihr wacht mit dem Meer auf, und wenn Wind steht, seht ihr es an den Kites über Los Lances.',
-          'Robert hat hier immer wieder monatelang gelebt, zum Kitesurfen und mit Freunden. Als die Wohnung zum Verkauf stand, haben wir sie gekauft und modernisiert. Wegen der Abende, und weil sie im Alltag einfach funktioniert: 75 Quadratmeter auf zwei Etagen, zwei Schlafzimmer, zwei Bäder, Tiefgarage für Auto und Boards, der Supermarkt gegenüber.',
-          'Der Pool gehört zur Anlage und ist im Sommer geöffnet. Wer das Castillo vor der Tür haben will, wohnt besser in der Altstadt; wer den Strand sehen will, bei uns.'
-        ],
+        title: tarifaAmaraStayEditorial.title.de,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.de,
         facts: [
           '75 m² auf zwei Ebenen, Schlafzimmer mit Meerblick',
           'Westbalkon über dem Atlantik',
           'Tiefgaragenplatz für Auto und Boards',
-          'Supermarkt gegenüber, Los Lances fünf Minuten zu Fuß',
+          'Supermarkt gegenüber, rund 500 m zum Strand Los Lances',
           'Altstadt zehn bis fünfzehn Minuten zu Fuß'
         ],
         link: { label: 'AMARA Family & Surf ansehen', token: 'tarifa' }
@@ -411,7 +421,7 @@ export const tarifaLocationContent: {
         title: 'Strand, Wind, Altstadt und ein Tag in Bolonia',
         paragraphs: ['Bolonia mit der Römerstadt Baelo Claudia füllt einen ganzen Tag; zur Zugzeit ziehen die Vögel über die Meerenge, und abends sitzt ihr in den Gassen.'],
         links: [
-          { label: 'Sehen, wie viele Nächte zu welchen Tagen in Tarifa passen', token: 'tarifa_experience_hub' },
+          { label: 'Ideen für eure Tage in Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Den Strand nach Wind wählen: Los Lances oder Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Wind, Spots und Kurse für Anfänger', token: 'tarifa_kitesurfing_hub' }
         ]
@@ -445,7 +455,7 @@ export const tarifaLocationContent: {
         title: 'Dos mares, un dique en medio',
         paragraphs: [
           'En el dique de la Isla de Tarifa se encuentran el Mediterráneo y el Atlántico. A la derecha queda la pequeña Playa Chica, del lado mediterráneo; a la izquierda empieza Los Lances y se extiende kilómetros hacia el oeste hasta Valdevaqueros.',
-          'El pueblo es compacto: casco antiguo tras las murallas, La Marina en el borde oeste, en medio la calle Batalla del Salado con los primeros bares. A Valdevaqueros y Bolonia vais diez minutos por la N-340.'
+          'El pueblo es compacto: casco antiguo tras las murallas, La Marina en el borde oeste, en medio la calle Batalla del Salado con los primeros bares. Desde Tarifa se tarda unos diez minutos en coche hasta Valdevaqueros y alrededor de media hora hasta Bolonia.'
         ],
         markers: [
           { label: 'Dos costas', value: 'Playa Chica en el Mediterráneo, Los Lances en el Atlántico' },
@@ -457,11 +467,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Llegar',
-        title: 'Por la N-340, y luego directo al garaje',
+        title: 'Llegada por la N-340 y acceso al garaje',
         paragraphs: [
           'Desde Málaga por la N-340, en autobús hasta la calle Batalla del Salado, en ferry desde Tánger al puerto.',
           'Desde Málaga son unos 160 kilómetros, alrededor de dos horas por la Costa del Sol occidental y a través de Algeciras. Gibraltar está más cerca, alrededor de una hora con la frontera terrestre; Jerez, una hora y media larga; Sevilla, entre dos horas y dos y media. El autobús para en la calle Batalla del Salado, el ferry de Tánger en el puerto.',
-          'El apartamento incluye plaza en el garaje subterráneo: entrar y dejar de buscar. En el pueblo vais a pie; el coche lo necesitáis para las playas del oeste y Bolonia.'
+          tarifaGarageAccessOnArrival.es + ' En el pueblo vais a pie; el coche lo necesitáis para las playas del oeste y Bolonia.'
         ],
         link: { label: 'Aeropuertos, autobús y el garaje en detalle', token: 'getting_to_tarifa' }
       },
@@ -519,13 +529,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Día de playa', tarifa: 'Decide el viento: Los Lances con poniente, Playa Chica con levante', nerja: 'Playas urbanas y calas, antes de desayunar' },
           { id: 'evening', title: 'Noches', tarifa: 'Las calles del casco antiguo y la Calle Batalla del Salado, kitesurfistas en la barra', nerja: 'El Balcón, el paseo, tapas por las calles' },
           { id: 'season', title: 'Temporada', tarifa: 'Julio y agosto llenos, tranquilo desde septiembre; kitecamps en otoño', nerja: 'Animado en verano; paseo, cueva y museo en invierno' },
-          { id: 'car', title: 'Coche', tarifa: 'A pie en el pueblo; coche para las playas del oeste y Bolonia, plaza de garaje en el apartamento', nerja: 'Autobús directo desde el aeropuerto, innecesario en el centro' }
+          { id: 'car', title: 'Coche', tarifa: 'A pie en el pueblo; coche para las playas del oeste y Bolonia, plaza de garaje en el apartamento', nerja: 'Autobús desde el aeropuerto, directo o con transbordo en Málaga según la salida. El centro se recorre a pie.' }
         ],
         link: { label: 'Ver Nerja como base alternativa', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'Desde septiembre', text: 'Tranquilo, kitecamps en el club, las mismas caras en el supermercado; chimenea y calefacción en el apartamento.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Aparcar', text: 'El casco antiguo es solo para residentes y autorizados desde las 13:30; el apartamento incluye plaza de garaje.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Aparcar', text: 'La señalización regula el acceso al casco antiguo. El apartamento incluye plaza de garaje.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Día a día', text: 'Supermercado enfrente, panadería y farmacia en la misma calle; por la noche la Calle Batalla del Salado a pie.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Viento y tiempo', text: 'Levante cálido y fuerte del este, poniente constante del Atlántico; valores mensuales para vuestras fechas.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Playa y costa', text: 'Bañarse cerca del pueblo o ver a los kitesurfistas más al oeste; qué playa toca hoy lo decide el viento.', token: 'tarifa_beaches_authority' },
@@ -537,18 +547,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Nuestro apartamento',
-        title: 'Por qué vivimos en La Marina',
-        paragraphs: [
-          'El balcón mira al oeste, sobre el Atlántico; por la tarde el sol se pone allí en el mar. Encima está el dormitorio con la misma vista: os despertáis con el mar, y cuando hay viento lo veis en las cometas sobre Los Lances.',
-          'Robert ha vivido aquí una y otra vez durante meses, para hacer kitesurf y con amigos. Cuando el apartamento salió a la venta, lo compramos y lo modernizamos. Por las tardes, y porque en el día a día simplemente funciona: 75 metros cuadrados en dos plantas, dos dormitorios, dos baños, garaje para el coche y las tablas, el supermercado enfrente.',
-          'La piscina es de la urbanización y abre en verano. Quien quiera el castillo en la puerta, mejor en el casco antiguo; quien quiera ver la playa, con nosotros.',
-          'Lo decimos con claridad: si queréis la Tarifa histórica justo en la puerta, el casco antiguo os encajará mejor que nosotros. La piscina pertenece a la comunidad, no al apartamento, y funciona por temporada; comprobad el periodo actual antes de reservar.'
-        ],
+        title: tarifaAmaraStayEditorial.title.es,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.es,
         facts: [
           '75 m² en dos niveles, dormitorio con vistas al mar',
           'Balcón al oeste sobre el Atlántico',
           'Plaza de garaje para coche y tablas',
-          'Supermercado enfrente, Los Lances a cinco minutos a pie',
+          'Supermercado enfrente, unos 500 m a Los Lances',
           'Casco antiguo a diez o quince minutos a pie'
         ],
         link: { label: 'Ver AMARA Family & Surf', token: 'tarifa' }
@@ -558,7 +563,7 @@ export const tarifaLocationContent: {
         title: 'Playa, viento, casco antiguo y un día en Bolonia',
         paragraphs: ['Bolonia con la ciudad romana de Baelo Claudia llena un día entero; en época de paso las aves cruzan el Estrecho sobre vosotros, y por la noche os sentáis en las calles.'],
         links: [
-          { label: 'Ver cuántas noches encajan con qué días en Tarifa', token: 'tarifa_experience_hub' },
+          { label: 'Ideas para vuestros días en Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Elegir la playa según el viento: Los Lances o Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Viento, spots y cursos para principiantes', token: 'tarifa_kitesurfing_hub' }
         ]
@@ -592,7 +597,7 @@ export const tarifaLocationContent: {
         title: 'Twee zeeën, een dam ertussen',
         paragraphs: [
           'Bij de dam naar de Isla de Tarifa komen Middellandse Zee en Atlantische Oceaan samen. Rechts ervan ligt de kleine Playa Chica aan de Middellandse Zee-kant, links begint Los Lances en trekt zich kilometers naar het westen tot Valdevaqueros.',
-          'De plaats zelf is compact: oude stad achter de muren, La Marina aan de westrand, ertussen de Calle Batalla del Salado met de eerste bars. Naar Valdevaqueros en Bolonia rijd je tien minuten over de N-340.'
+          'De plaats zelf is compact: oude stad achter de muren, La Marina aan de westrand, ertussen de Calle Batalla del Salado met de eerste bars. Vanuit Tarifa is het ongeveer tien minuten rijden naar Valdevaqueros en een halfuur naar Bolonia.'
         ],
         markers: [
           { label: 'Twee kusten', value: 'Playa Chica aan de Middellandse Zee, Los Lances aan de Atlantische Oceaan' },
@@ -604,11 +609,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Aankomen',
-        title: 'Over de N-340, en dan direct de garage in',
+        title: 'Aankomst via de N-340 en toegang tot de garage',
         paragraphs: [
           'Vanuit Málaga over de N-340, met de streekbus tot de Calle Batalla del Salado, met de veerboot uit Tanger de haven in.',
           'Vanuit Málaga is het zo’n 160 kilometer, ongeveer twee uur over de westelijke Costa del Sol en door Algeciras. Gibraltar ligt dichterbij, ongeveer een uur inclusief de landgrens; Jerez ruim anderhalf uur, Sevilla twee tot tweeënhalf uur. De streekbus stopt aan de Calle Batalla del Salado, de veerboot uit Tanger in de haven.',
-          'Bij het appartement hoort een plek in de ondergrondse garage: naar binnen rijden, klaar met zoeken. In de plaats loop je, de auto heb je nodig voor de westelijke stranden en Bolonia.'
+          tarifaGarageAccessOnArrival.nl + ' In de plaats loop je, de auto heb je nodig voor de westelijke stranden en Bolonia.'
         ],
         link: { label: 'Luchthavens, bus en de garage in detail', token: 'getting_to_tarifa' }
       },
@@ -666,13 +671,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Stranddag', tarifa: 'De wind beslist: Los Lances bij Poniente, Playa Chica bij Levante', nerja: 'Stadsstranden en baaien, vóór het ontbijt' },
           { id: 'evening', title: 'Avonden', tarifa: 'Straatjes van de oude stad en de Calle Batalla del Salado, kiters aan de bar', nerja: 'De Balcón, de boulevard, tapas in de straatjes' },
           { id: 'season', title: 'Seizoen', tarifa: 'Juli en augustus vol, rustig vanaf september; kitekampen in de herfst', nerja: 'Levendig in de zomer; boulevard, grot en museum in de winter' },
-          { id: 'car', title: 'Auto', tarifa: 'Te voet in het dorp; auto voor de westelijke stranden en Bolonia, garageplek bij het appartement', nerja: 'Bus rechtstreeks vanaf de luchthaven, in het centrum overbodig' }
+          { id: 'car', title: 'Auto', tarifa: 'Te voet in het dorp; auto voor de westelijke stranden en Bolonia, garageplek bij het appartement', nerja: 'Bus vanaf de luchthaven, afhankelijk van de vertrektijd met een overstap in Málaga. Het centrum is goed te voet te bereiken.' }
         ],
         link: { label: 'Nerja als alternatieve basis bekijken', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'Vanaf september', text: 'Rustig, kitekampen bij de club, dezelfde gezichten in de supermarkt; open haard en verwarming in het appartement.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Parkeren', text: 'De oude stad is vanaf 13:30 alleen voor bewoners en vergunninghouders; bij het appartement hoort een garageplek.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Parkeren', text: 'De borden geven aan waar jullie de oude stad in mogen rijden. Bij het appartement hoort een garageplaats.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Dagelijks leven', text: 'Supermarkt tegenover, bakker en apotheek in dezelfde straat; ’s avonds te voet naar de Calle Batalla del Salado.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Wind en weer', text: 'Levante warm en krachtig uit het oosten, Poniente gelijkmatig van de Atlantische Oceaan; maandwaarden voor jullie reisperiode.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Strand en kust', text: 'Dicht bij het dorp zwemmen of verder westelijk naar de kiters kijken; welk strand vandaag past, bepaalt de wind.', token: 'tarifa_beaches_authority' },
@@ -684,18 +689,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Ons appartement',
-        title: 'Waarom wij in La Marina wonen',
-        paragraphs: [
-          'Het balkon kijkt naar het westen over de Atlantische Oceaan, ’s avonds gaat daar de zon in zee. Daarboven ligt de slaapkamer met hetzelfde uitzicht: je wordt wakker met de zee, en als er wind staat, zie je het aan de kites boven Los Lances.',
-          'Robert heeft hier steeds weer maandenlang gewoond, om te kitesurfen en met vrienden. Toen het appartement te koop kwam, hebben we het gekocht en gemoderniseerd. Vanwege de avonden, en omdat het in het dagelijks leven gewoon werkt: 75 vierkante meter op twee verdiepingen, twee slaapkamers, twee badkamers, ondergrondse garage voor auto en boards, de supermarkt aan de overkant.',
-          'Het zwembad hoort bij het complex en is in de zomer open. Wie het Castillo voor de deur wil, woont beter in de oude stad; wie het strand wil zien, bij ons.',
-          'Eén ding zeggen we open: willen jullie het historische Tarifa direct voor de deur, dan past de oude stad beter bij jullie dan wij. Het zwembad hoort bij het complex, niet bij het appartement, en is seizoensgebonden; controleer de actuele openingsperiode voor het boeken.'
-        ],
+        title: tarifaAmaraStayEditorial.title.nl,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.nl,
         facts: [
           '75 m² op twee niveaus, slaapkamer met zeezicht',
           'Westbalkon boven de Atlantische Oceaan',
           'Ondergrondse parkeerplaats voor auto en boards',
-          'Supermarkt aan de overkant, Los Lances vijf minuten te voet',
+          'Supermarkt aan de overkant, circa 500 m naar Los Lances',
           'Oude stad tien tot vijftien minuten te voet'
         ],
         link: { label: 'Bekijk AMARA Family & Surf', token: 'tarifa' }
@@ -705,7 +705,7 @@ export const tarifaLocationContent: {
         title: 'Strand, wind, oude stad en een dag in Bolonia',
         paragraphs: ['Bolonia met de Romeinse stad Baelo Claudia vult een hele dag; in de trektijd trekken de vogels boven jullie over de Straat, en ’s avonds zit je in de straatjes.'],
         links: [
-          { label: 'Zie hoeveel nachten bij welke dagen in Tarifa passen', token: 'tarifa_experience_hub' },
+          { label: 'Ideeën voor jullie dagen in Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Kies het strand op wind: Los Lances of Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Wind, spots en lessen voor beginners', token: 'tarifa_kitesurfing_hub' }
         ]
@@ -739,7 +739,7 @@ export const tarifaLocationContent: {
         title: 'Två hav, en vägbank emellan',
         paragraphs: [
           'Vid vägbanken till Isla de Tarifa möts Medelhavet och Atlanten. Till höger ligger den lilla Playa Chica på Medelhavssidan, till vänster börjar Los Lances och sträcker sig kilometervis västerut till Valdevaqueros.',
-          'Orten själv är kompakt: gamla stan bakom murarna, La Marina i västra kanten, emellan Calle Batalla del Salado med de första barerna. Till Valdevaqueros och Bolonia kör ni tio minuter på N-340.'
+          'Orten själv är kompakt: gamla stan bakom murarna, La Marina i västra kanten, emellan Calle Batalla del Salado med de första barerna. Från Tarifa tar det ungefär tio minuter med bil till Valdevaqueros och omkring en halvtimme till Bolonia.'
         ],
         markers: [
           { label: 'Två kuster', value: 'Playa Chica vid Medelhavet, Los Lances vid Atlanten' },
@@ -751,11 +751,11 @@ export const tarifaLocationContent: {
       },
       arrival: {
         eyebrow: 'Att komma fram',
-        title: 'Via N-340, och sedan direkt in i garaget',
+        title: 'Ankomst via N-340 och tillgång till garaget',
         paragraphs: [
           'Från Málaga via N-340, med fjärrbuss till Calle Batalla del Salado, med färja från Tanger in i hamnen.',
           'Från Málaga är det omkring 160 kilometer, ungefär två timmar längs västra Costa del Sol och genom Algeciras. Gibraltar ligger närmare, omkring en timme med landgränsen; Jerez drygt en och en halv timme, Sevilla två till två och en halv timme. Fjärrbussen stannar vid Calle Batalla del Salado, färjan från Tanger i hamnen.',
-          'Till lägenheten hör en plats i garaget under huset: kör in, sluta leta. I stan går ni till fots, bilen behöver ni för de västliga stränderna och Bolonia.'
+          tarifaGarageAccessOnArrival.sv + ' I stan går ni till fots, bilen behöver ni för de västliga stränderna och Bolonia.'
         ],
         link: { label: 'Flygplatser, buss och garaget i detalj', token: 'getting_to_tarifa' }
       },
@@ -813,13 +813,13 @@ export const tarifaLocationContent: {
           { id: 'beach', title: 'Stranddag', tarifa: 'Vinden avgör: Los Lances vid poniente, Playa Chica vid levante', nerja: 'Stadsstränder och vikar, före frukost' },
           { id: 'evening', title: 'Kvällar', tarifa: 'Gamla stans gränder och Calle Batalla del Salado, kitesurfare vid baren', nerja: 'Balcón, promenaden, tapas i gränderna' },
           { id: 'season', title: 'Säsong', tarifa: 'Juli och augusti fullt, lugnt från september; kitecamp på hösten', nerja: 'Livligt på sommaren; promenad, grotta och museum på vintern' },
-          { id: 'car', title: 'Bil', tarifa: 'Till fots i staden; bil för de västra stränderna och Bolonia, garageplats vid lägenheten', nerja: 'Buss direkt från flygplatsen, onödig i centrum' }
+          { id: 'car', title: 'Bil', tarifa: 'Till fots i staden; bil för de västra stränderna och Bolonia, garageplats vid lägenheten', nerja: 'Buss från flygplatsen, vid behov med byte i Málaga. Det mesta i centrum ligger på gångavstånd.' }
         ],
         link: { label: 'Se Nerja som alternativ bas', token: 'location_nerja' }
       },
       corridors: [
         { id: 'winter', group: 'stay', label: 'Från september', text: 'Lugnt, kitecamp på klubben, samma ansikten i mataffären; öppen spis och värme i lägenheten.', token: 'tarifa_winter_stays' },
-        { id: 'parking', group: 'stay', label: 'Parkering', text: 'Gamla stan är bara för boende och behöriga från 13:30; till lägenheten hör en garageplats.', token: 'tarifa_parking' },
+        { id: 'parking', group: 'stay', label: 'Parkering', text: 'Skyltarna visar var ni får köra in i gamla stan. En garageplats ingår i boendet.', token: 'tarifa_parking' },
         { id: 'dailyLife', group: 'stay', label: 'Vardag', text: 'Mataffär mittemot, bageri och apotek på samma gata; på kvällen Calle Batalla del Salado till fots.', token: 'tarifa_daily_life' },
         { id: 'weather', group: 'stay', label: 'Vind och väder', text: 'Levante varm och kraftig från öster, poniente jämn från Atlanten; månadsvärden för er resa.', token: 'tarifa_weather' },
         { id: 'beaches', group: 'explore', label: 'Strand och kust', text: 'Bada nära staden eller se på kitesurfarna längre västerut; vilken strand som passar i dag avgör vinden.', token: 'tarifa_beaches_authority' },
@@ -831,18 +831,13 @@ export const tarifaLocationContent: {
       ],
       amara: {
         eyebrow: 'Vår lägenhet',
-        title: 'Varför vi bor i La Marina',
-        paragraphs: [
-          'Balkongen vetter mot väster över Atlanten, på kvällen går solen ner i havet där. Ovanför ligger sovrummet med samma utsikt: ni vaknar med havet, och när det blåser ser ni det på kitarna över Los Lances.',
-          'Robert har gång på gång bott här i månader, för att kitesurfa och med vänner. När lägenheten kom ut till försäljning köpte vi den och moderniserade den. För kvällarnas skull, och för att den helt enkelt fungerar i vardagen: 75 kvadratmeter på två plan, två sovrum, två badrum, garage för bil och brädor, mataffären mittemot.',
-          'Poolen tillhör anläggningen och är öppen på sommaren. Den som vill ha Castillo utanför dörren bor bättre i gamla stan; den som vill se stranden, hos oss.',
-          'En sak säger vi rakt ut: vill ni ha det historiska Tarifa direkt utanför dörren passar gamla stan er bättre än vi gör. Poolen tillhör anläggningen, inte lägenheten, och drivs säsongsvis; kontrollera den aktuella öppningsperioden före bokning.'
-        ],
+        title: tarifaAmaraStayEditorial.title.sv,
+        paragraphs: tarifaAmaraStayEditorial.paragraphs.sv,
         facts: [
           '75 m² på två plan, sovrum med havsutsikt',
           'Västbalkong över Atlanten',
           'Garageplats för bil och brädor',
-          'Mataffär mittemot, Los Lances fem minuter till fots',
+          'Mataffär mittemot, cirka 500 m till Los Lances',
           'Gamla stan tio till femton minuter till fots'
         ],
         link: { label: 'Visa AMARA Family & Surf', token: 'tarifa' }
@@ -852,7 +847,7 @@ export const tarifaLocationContent: {
         title: 'Strand, vind, gamla stan och en dag i Bolonia',
         paragraphs: ['Bolonia med den romerska staden Baelo Claudia fyller en hel dag; under flyttningstiden drar fåglarna över sundet ovanför er, och på kvällen sitter ni i gränderna.'],
         links: [
-          { label: 'Se hur många nätter som passar vilka dagar i Tarifa', token: 'tarifa_experience_hub' },
+          { label: 'Tips för era dagar i Tarifa', token: 'tarifa_experience_hub' },
           { label: 'Välj strand efter vind: Los Lances eller Playa Chica', token: 'tarifa_beaches_authority' },
           { label: 'Vind, spots och kurser för nybörjare', token: 'tarifa_kitesurfing_hub' }
         ]

@@ -47,18 +47,18 @@ const ui = {
   eyebrow: { en: 'Kitesurfing in Tarifa', de: 'Kitesurfen in Tarifa', es: 'Kitesurf en Tarifa', nl: 'Kitesurfen in Tarifa', sv: 'Kitesurfing i Tarifa' },
   title: { en: 'Educational leave in Tarifa', de: 'Bildungsurlaub in Tarifa', es: 'Bildungsurlaub en Tarifa', nl: 'Bildungsurlaub in Tarifa', sv: 'Bildungsurlaub i Tarifa' },
   subtitle: {
-    en: 'A seminar in the morning, the water in the afternoon, recognised in thirteen German states.',
-    de: 'Vormittags Seminar, nachmittags aufs Wasser, anerkannt in dreizehn Bundesländern.',
-    es: 'Seminario por la mañana, agua por la tarde, reconocido en trece estados alemanes.',
-    nl: '’s Ochtends seminar, ’s middags het water op, erkend in dertien Duitse deelstaten.',
-    sv: 'Seminarium på förmiddagen, vattnet på eftermiddagen, erkänt i tretton tyska delstater.'
+    en: 'Five-day seminars by the sea',
+    de: 'Fünftägige Seminare am Meer',
+    es: 'Seminarios de cinco días junto al mar',
+    nl: 'Vijfdaagse seminars aan zee',
+    sv: 'Femdagarsseminarier vid havet'
   },
   lead: {
-    en: 'This page is being written. What is already settled: Work Surf Balance GmbH runs the recognised seminar weeks, five days a year, on AI and mental health, and the kiting is booked through Tarifa Surf Club. Until the page is ready, the short version stands on the kitecamp page.',
-    de: 'Diese Seite entsteht gerade.',
-    es: 'Esta página está en preparación. Lo que ya está claro: las semanas de seminario reconocidas las organiza Work Surf Balance GmbH, cinco días al año, sobre IA y salud mental, y el kite se reserva con Tarifa Surf Club. Hasta que esté lista, la versión corta está en la página del kitecamp.',
-    nl: 'Deze pagina wordt nog geschreven. Wat al vaststaat: de erkende seminarweken worden georganiseerd door Work Surf Balance GmbH, vijf dagen per jaar, over AI en mentale gezondheid, en het kiten boek je bij Tarifa Surf Club. Tot de pagina klaar is, staat de korte versie op de kitecamp-pagina.',
-    sv: 'Den här sidan skrivs just nu. Det som redan är klart: de erkända seminarieveckorna arrangeras av Work Surf Balance GmbH, fem dagar om året, om AI och mental hälsa, och kitingen bokas hos Tarifa Surf Club. Tills sidan är klar finns den korta versionen på kitecamp-sidan.'
+    en: 'Work Surf Balance runs five-day seminars on AI and mental health in Tarifa. If you work in Germany, ask the provider whether your course and dates qualify for educational leave in the relevant state. Kitesurf lessons are available separately from Tarifa Surf Club.',
+    de: 'Work Surf Balance bietet in Tarifa fünftägige Seminare zu KI und mentaler Gesundheit an. Fragt den Anbieter nach der Anerkennung für euer Bundesland und euren konkreten Termin. Kitesurfkurse gibt es separat beim Tarifa Surf Club.',
+    es: 'Work Surf Balance organiza en Tarifa seminarios de cinco días sobre inteligencia artificial y salud mental. Si trabajáis en Alemania, consultad si vuestro curso y fecha permiten pedir un permiso de formación en el estado federado correspondiente. Las clases de kitesurf se reservan aparte con Tarifa Surf Club.',
+    nl: 'Work Surf Balance organiseert in Tarifa vijfdaagse seminars over AI en mentale gezondheid. Werk je in Duitsland, vraag dan of het seminar op jouw datum in de betreffende deelstaat in aanmerking komt voor scholingsverlof. Kitesurflessen boek je apart bij Tarifa Surf Club.',
+    sv: 'Work Surf Balance ordnar femdagarsseminarier i Tarifa om AI och psykisk hälsa. Om ni arbetar i Tyskland, fråga arrangören om seminariet på ert datum omfattas av reglerna för utbildningsledighet i den aktuella delstaten. Kitesurflektioner bokas separat hos Tarifa Surf Club.'
   },
   campLink: { en: 'Educational leave on the kitecamp page', de: 'Bildungsurlaub auf der Kitecamp-Seite', es: 'Bildungsurlaub en la página del kitecamp', nl: 'Bildungsurlaub op de kitecamp-pagina', sv: 'Bildungsurlaub på kitecamp-sidan' },
   providerLink: { en: 'Work Surf Balance', de: 'Work Surf Balance', es: 'Work Surf Balance', nl: 'Work Surf Balance', sv: 'Work Surf Balance' },
@@ -204,14 +204,6 @@ const labelClass = 'block text-on-surface-variant am-text-label am-text-label--s
                 <p class="am-text-body mt-6 leading-relaxed text-on-surface"><InlineEmphasis text={de.states.howTo} /></p>
               </div>
               <div class="grid gap-5 sm:grid-cols-2">
-                <section class="border-t border-border-subtle bg-surface/70 px-5 pb-7 pt-6 sm:col-span-2">
-                  <h3 class="text-primary am-text-label am-text-label--sm">{de.states.recognisedTitle}</h3>
-                  <ul class="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                    {de.states.recognised.map((state) => (
-                      <li class="am-text-body leading-relaxed text-on-surface">{state}</li>
-                    ))}
-                  </ul>
-                </section>
                 {de.states.notes.map((note) => (
                   <section class="border-t border-border-subtle bg-surface/70 px-5 pb-7 pt-6">
                     <h3 class="am-text-subtitle text-on-surface">{note.title}</h3>

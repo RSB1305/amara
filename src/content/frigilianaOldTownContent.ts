@@ -35,7 +35,7 @@ export const frigilianaOldTownSeo: AmaraAuthoringSeo = {
       de: 'Altstadt von Frigiliana (Conjunto Histórico)',
       es: 'Casco antiguo de Frigiliana (Conjunto Histórico)',
       nl: 'Oude kern van Frigiliana (Conjunto Histórico)',
-      sv: 'Frigilianas gamla stan (Conjunto Histórico)'
+      sv: 'Frigilianas gamla stadskärna (Conjunto Histórico)'
     },
     // Protected historic ensemble, BIC (Conjunto Histórico) by Decreto 183/2014 (BOJA 2015/23); representative point in the core.
     latitude: 36.792357,
@@ -79,9 +79,9 @@ export const frigilianaOldTownSeo: AmaraAuthoringSeo = {
       canonical: 'auto'
     },
     sv: {
-      title: 'Frigilianas gamla stan: sevärdheter, promenad & historia',
+      title: 'Frigilianas gamla stadskärna: sevärdheter och historia',
       description:
-        'En vandringsguide genom Frigilianas skyddade gamla stan: de tolv keramikpanelerna, El Ingenio, Calle Real och Barribarto — och historien från 1569 bakom dem.',
+        'Gå genom Frigilianas skyddade stadskärna, från de tolv keramiktavlorna och El Ingenio till Calle Real och Barribarto. Tavlorna berättar om händelserna 1569.',
       robots: 'index, follow',
       canonical: 'auto'
     }
@@ -137,7 +137,7 @@ export const frigilianaOldTownCopy = {
       'Frigilianas Altstadt',
       'El casco antiguo de Frigiliana',
       'De oude kern van Frigiliana',
-      'Frigilianas gamla stan'
+      'Frigilianas gamla stadskärna'
     ),
     subtitle: l(
       'What to see, and why it still looks like this',
@@ -225,11 +225,11 @@ export const frigilianaOldTownCopy = {
           'En fabrik i drift, inte ett museum'
         ),
         text: l(
-          'The large building at the lower end of the village is often described as a count’s palace. Archive research published in 2023 places it more precisely: it was built around 1725 as an industrial sugar works and was fully operating by 1728. Today it houses the Nuestra Señora del Carmen factory, where miel de caña is still made — a concentrated cane syrup with a long local production tradition. It is a production site, so do not count on going in.',
-          'Das große Gebäude am unteren Ortsrand wird oft als Grafenpalast beschrieben. Eine 2023 veröffentlichte Archivforschung ordnet es genauer ein: Es entstand um 1725 als industrielles Zuckerwerk und war 1728 voll in Betrieb. Heute arbeitet dort die Fabrik Nuestra Señora del Carmen, in der bis heute Miel de Caña hergestellt wird — ein konzentrierter Zuckerrohrsirup mit langer lokaler Produktionstradition. Es ist eine Produktionsstätte — rechnet nicht mit einer Besichtigung.',
-          'El gran edificio de la parte baja suele describirse como un palacio condal. Una investigación de archivo publicada en 2023 lo sitúa con más precisión: se levantó hacia 1725 como ingenio azucarero industrial y estaba plenamente operativo en 1728. Hoy alberga la fábrica Nuestra Señora del Carmen, donde se sigue elaborando miel de caña: un jarabe concentrado de caña de azúcar con una larga tradición productiva local. Es un espacio de producción: no deis por hecho que se puede visitar.',
-          'Het grote gebouw aan de onderkant van het dorp wordt vaak een grafelijk paleis genoemd. Archiefonderzoek uit 2023 plaatst het preciezer: het werd rond 1725 gebouwd als industriële suikerfabriek en draaide in 1728 volledig. Vandaag huist er de fabriek Nuestra Señora del Carmen, waar tot op vandaag miel de caña wordt gemaakt — een geconcentreerde rietsuikersiroop met een lange lokale productietraditie. Het is een productielocatie; reken niet op een bezoek.',
-          'Den stora byggnaden i byns nedre del beskrivs ofta som ett grevligt palats. Arkivforskning publicerad 2023 placerar den mer exakt: den uppfördes omkring 1725 som ett industriellt sockerbruk och var i full drift 1728. I dag rymmer den fabriken Nuestra Señora del Carmen, där miel de caña fortfarande tillverkas – en koncentrerad sockerrörssirap med lång lokal produktionstradition. Det är en produktionsplats – räkna inte med att komma in.'
+          'El Ingenio is Frigiliana’s historic sugar works. Early eighteenth-century records document the factory, and the local visitor guide also describes the building as the counts’ house. Nuestra Señora del Carmen makes cane syrup here today. You can see the sgraffito façade from the street.',
+          'El Ingenio ist der historische Standort der Zuckerproduktion in Frigiliana. Das Werk ist in Quellen aus dem frühen 18. Jahrhundert belegt. Der örtliche Reiseführer beschreibt das Bauwerk auch als Grafenpalast. Heute stellt Nuestra Señora del Carmen hier Zuckerrohrsirup her. Die Esgrafiado-Fassade seht ihr von der Straße aus.',
+          'El Ingenio es el emplazamiento histórico de la producción azucarera de Frigiliana. Los documentos de principios del siglo XVIII dan testimonio de la fábrica, y la guía turística local también describe el edificio como palacio condal. Hoy Nuestra Señora del Carmen elabora aquí miel de caña. Desde la calle podéis ver los esgrafiados de la fachada.',
+          'El Ingenio is de historische suikerfabriek van Frigiliana. In archiefstukken uit het begin van de achttiende eeuw wordt de fabriek vermeld. De plaatselijke reisgids beschrijft het gebouw ook als grafelijk paleis. Tegenwoordig maakt Nuestra Señora del Carmen hier rietstroop. Vanaf de straat zien jullie het sgraffito op de gevel.',
+          'El Ingenio är Frigilianas historiska sockerbruk. Arkivkällor från början av 1700-talet belägger bruket, och den lokala turistguiden beskriver också byggnaden som grevarnas palats. I dag tillverkar Nuestra Señora del Carmen sockerrörssirap här. Fasaden med sgraffitodekor ser ni från gatan.'
         )
       },
       {
@@ -248,11 +248,11 @@ export const frigilianaOldTownCopy = {
           'Från lantbruksmagasin till kulturcentrum'
         ),
         text: l(
-          'Built in the early 17th century as El Ingenio’s farm annex — granary, stables and store for the apero, the farming gear — the Casa del Apero today holds the village cultural centre: the municipal library, the Frigiliana archaeological museum, the historical archive and the tourist office. It is the most practical stop on the walk: current opening times, festival programmes or a village map are here.',
-          'Anfang des 17. Jahrhunderts als Wirtschaftshof von El Ingenio gebaut — Speicher, Ställe und Lager für das Gerät, das apero —, beherbergt die Casa del Apero heute das Kulturzentrum des Dorfes: die Gemeindebibliothek, das Archäologische Museum von Frigiliana, das Gemeindearchiv und das Tourismusbüro. Der praktischste Halt der Runde: aktuelle Öffnungszeiten, Festprogramme oder ein Ortsplan gibt es hier.',
-          'Construida a principios del siglo XVII como dependencia agrícola de El Ingenio —granero, cuadras y almacén para el apero—, hoy la Casa del Apero acoge el centro cultural del pueblo: la biblioteca municipal, el Museo Arqueológico de Frigiliana, el archivo histórico y la oficina de turismo. Es la parada más práctica del paseo: horarios actualizados, programas de fiestas o un plano del pueblo se piden aquí.',
-          'Begin 17e eeuw gebouwd als landbouwbijgebouw van El Ingenio — graanopslag, stallen en berging voor het apero, het gereedschap — herbergt de Casa del Apero vandaag het cultureel centrum van het dorp: de gemeentebibliotheek, het archeologisch museum van Frigiliana, het historisch archief en het toeristenbureau. Het is de praktischste stop van de wandeling: actuele openingstijden, feestprogramma’s of een plattegrond vraag je hier.',
-          'Byggd i början av 1600-talet som El Ingenios lantbruksbyggnad — spannmålsbod, stall och förråd för aperot, redskapen — rymmer Casa del Apero i dag byns kulturcentrum: kommunbiblioteket, Frigilianas arkeologiska museum, det historiska arkivet och turistbyrån. Det är vandringens mest praktiska stopp: aktuella öppettider, festprogram eller en bykarta får ni här.'
+          'The municipality dates Casa del Apero to around the early seventeenth century and connects it with local sugar production. The former storehouse now houses the municipal library, the archaeology museum, the archive and the tourism office.',
+          'Die Gemeinde datiert die Casa del Apero vermutlich ins frühe 17. Jahrhundert und verbindet sie mit der örtlichen Zuckerwirtschaft. Heute befinden sich hier Bibliothek, Archäologisches Museum, Gemeindearchiv und Tourismusbüro.',
+          'El Ayuntamiento sitúa la Casa del Apero probablemente a principios del siglo XVII y la vincula a la producción local de azúcar. Hoy alberga la biblioteca, el museo arqueológico, el archivo municipal y la oficina de turismo.',
+          'De gemeente dateert de Casa del Apero vermoedelijk in het begin van de zeventiende eeuw en brengt het gebouw in verband met de plaatselijke suikerproductie. Nu zijn er de bibliotheek, het archeologisch museum, het gemeentearchief en het toeristenbureau.',
+          'Kommunen daterar Casa del Apero till troligen början av 1600-talet och knyter huset till den lokala sockertillverkningen. I dag finns biblioteket, det arkeologiska museet, kommunarkivet och turistbyrån i byggnaden.'
         )
       },
       {
@@ -353,8 +353,8 @@ export const frigilianaOldTownCopy = {
           'A public grain bank of 1767, built to secure the villagers’ supply through bad harvests. The structure is now folded into private houses, but its well-kept red-brick arches stand clear of the surrounding whitewash — a key witness to the village’s economic history.',
           'Eine öffentliche Getreidebank von 1767, gebaut, um die Versorgung der Dorfbewohner durch Missernten zu sichern. Der Bau ist heute in Wohnhäuser integriert, doch seine gut erhaltenen roten Ziegelbögen heben sich klar von der umgebenden Tünche ab — ein zentrales Zeugnis der Wirtschaftsgeschichte.',
           'Una alhóndiga pública de 1767, levantada para asegurar el abastecimiento de los vecinos en los malos años. La estructura está hoy integrada en viviendas, pero sus arcos de ladrillo rojo, bien conservados, destacan sobre el encalado del entorno: testimonio clave de la historia económica del pueblo.',
-          'Een openbare graanbank uit 1767, gebouwd om de voorziening van de dorpelingen in slechte oogstjaren veilig te stellen. De structuur is nu opgenomen in woonhuizen, maar de goed bewaarde rode baksteenbogen steken helder af tegen het omringende witsel — een sleuteltuige van de economische geschiedenis.',
-          'En offentlig spannmålsbank från 1767, byggd för att trygga bybornas försörjning genom dåliga skördar. Byggnaden är i dag infogad i bostadshus, men dess välbevarade rödtegelbågar sticker ut mot den omgivande kalkputsen — ett nyckelvittne om byns ekonomiska historia.'
+          'De rode bakstenen bogen herinneren aan de graanvoorraad die het dorp door slechte oogsten hielp.',
+          'De röda tegelbågarna finns kvar från förrådet där byn lagrade spannmål inför dåliga skördar.'
         )
       },
       {
@@ -738,18 +738,18 @@ export const frigilianaOldTownCopy = {
   },
   closing: {
     title: l(
-      'Stay inside the story, not next to it',
-      'Mittendrin wohnen, nicht daneben',
-      'Alojarse dentro del relato, no al lado',
-      'Verblijf in het verhaal, niet ernaast',
-      'Bo mitt i berättelsen, inte bredvid'
+      'Stay in Frigiliana’s old town',
+      'Mitten in der Altstadt wohnen',
+      'Alojaos en el casco antiguo de Frigiliana',
+      'Overnachten in de oude dorpskern',
+      'Bo mitt i Frigilianas gamla by'
     ),
     lead: l(
-      'Casa AMARA sits in the lower part of the historic centre, near San Antonio. From here you reach Calle Real and several everyday destinations without the long stair runs of the upper Barribarto — which makes a practical difference with shopping, luggage or several trips in a day.',
-      'Casa AMARA liegt im unteren Bereich des historischen Zentrums bei San Antonio. Von hier erreicht ihr die Calle Real und mehrere alltägliche Ziele ohne die langen Treppenfolgen des oberen Barribarto — bei Einkäufen, Gepäck oder mehreren Wegen am Tag macht das einen praktischen Unterschied.',
-      'Casa AMARA está en la parte baja del casco histórico, junto a San Antonio. Desde aquí se llega a la calle Real y a varios destinos cotidianos sin los largos tramos de escaleras del Barribarto alto, lo que marca una diferencia práctica con la compra, el equipaje o varios recorridos en un mismo día.',
-      'Casa AMARA ligt in het lagere deel van de historische kern, bij San Antonio. Vanaf hier bereik je Calle Real en verschillende dagelijkse bestemmingen zonder de lange trappenreeksen van het hogere Barribarto — met boodschappen, bagage of meerdere tochtjes op een dag scheelt dat praktisch.',
-      'Casa AMARA ligger i den nedre delen av den historiska kärnan, nära San Antonio. Härifrån når ni Calle Real och flera vardagliga mål utan de långa trapploppen i övre Barribarto – med matinköp, bagage eller flera turer på en dag gör det praktisk skillnad.'
+      'Casa AMARA sits in the lower part of the historic centre by San Antonio. From our door you reach Calle Real without the long flights of steps in the upper Barribarto, which helps with luggage, shopping and short walks through the village on different days. At Lounis, the story continues indoors in the old walls and original floor tiles we kept.',
+      'Casa AMARA liegt im unteren Teil des historischen Dorfkerns bei San Antonio. Zur Calle Real geht ihr von unserer Tür aus ohne die langen Treppenfolgen des oberen Barribarto. Das hilft mit Gepäck, beim Einkaufen und wenn ihr an mehreren Tagen nur eine kurze Runde drehen möchtet. In Lounis entdeckt ihr die Geschichte des Dorfes auch drinnen. Dort haben wir altes Mauerwerk und Originalfliesen erhalten.',
+      'Casa AMARA está en la parte baja del casco histórico, junto a San Antonio. Desde nuestra puerta llegáis a la calle Real sin subir los largos tramos de escaleras del Barribarto alto. Se agradece con el equipaje, al hacer la compra o al salir a dar un paseo corto varios días. En Lounis, la historia del pueblo sigue dentro, entre los muros antiguos y las baldosas originales que conservamos.',
+      'Casa AMARA ligt in het lagere deel van de oude kern bij San Antonio. Vanaf onze deur bereiken jullie Calle Real zonder de lange trappen van het hogere Barribarto. Dat scheelt met bagage, boodschappen en als jullie op verschillende dagen even een rondje willen lopen. In Lounis gaat de geschiedenis binnen verder, met oud metselwerk en originele vloertegels die we hebben behouden.',
+      'Casa AMARA ligger i historiska bykärnans nedre del vid San Antonio. Från vår dörr når ni Calle Real utan de långa trapporna i övre Barribarto. Det underlättar med packning, inköp och korta promenader genom byn under flera dagar. I Lounis möter ni byns historia också inomhus, i det gamla murverket och originalgolvets plattor som vi bevarat.'
     ),
     availabilityCta: l(
       'Check availability',

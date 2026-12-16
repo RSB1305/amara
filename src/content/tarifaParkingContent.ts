@@ -1,5 +1,6 @@
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 import type { ParkingGuideLocale, ParkingGuideSection } from './parkingGuideContent';
+import { tarifaGarageAccessOnArrival } from './tarifaArrivalGuideContent';
 
 type Localized = Record<AmaraLanguage, string>;
 const l = (en: string, de: string, es: string, nl: string, sv: string): Localized => ({ en, de, es, nl, sv });
@@ -9,11 +10,11 @@ const article = { datePublished: '2026-08-21', dateModified: '2026-08-29', autho
 export const tarifaParkingSeo: AmaraAuthoringSeo = {
   version: '2026-08-29-tarifa-parking-v2.0', pageType: 'A', entityKey: 'amara-brand', article,
   languages: {
-    en: { title: 'Parking in Tarifa: A Garage Space Is Included', description: 'AMARA Family & Surf comes with a reserved underground space, so arrival is settled. July and August are the hardest months for public parking in town.', robots: 'index, follow', canonical: 'auto' },
-    de: { title: 'Parken in Tarifa: Ein Garagenplatz ist dabei', description: 'Zu AMARA Family & Surf gehört ein reservierter Tiefgaragenplatz — die Ankunft ist damit geklärt. Juli und August sind die schwierigsten Monate für öffentliches Parken.', robots: 'index, follow', canonical: 'auto' },
-    es: { title: 'Aparcar en Tarifa: la plaza de garaje va incluida', description: 'AMARA Family & Surf incluye una plaza reservada en el garaje, así que la llegada está resuelta. Julio y agosto son los meses más difíciles para aparcar en la calle.', robots: 'index, follow', canonical: 'auto' },
-    nl: { title: 'Parkeren in Tarifa: een garageplaats is inbegrepen', description: 'Bij AMARA Family & Surf hoort een gereserveerde garageplaats, dus de aankomst is geregeld. Juli en augustus zijn de lastigste maanden voor openbaar parkeren.', robots: 'index, follow', canonical: 'auto' },
-    sv: { title: 'Parkering i Tarifa: en garageplats ingår', description: 'Till AMARA Family & Surf hör en reserverad garageplats, så ankomsten är löst. Juli och augusti är de svåraste månaderna för allmän parkering i staden.', robots: 'index, follow', canonical: 'auto' }
+    en: { title: 'Parking in Tarifa: A Garage Space Is Included', description: 'AMARA Family & Surf comes with a reserved underground space. July and August are the hardest months for public parking in town.', robots: 'index, follow', canonical: 'auto' },
+    de: { title: 'Parken in Tarifa: Ein Garagenplatz ist dabei', description: 'Zu AMARA Family & Surf gehört ein reservierter Tiefgaragenplatz. Juli und August sind die schwierigsten Monate für öffentliches Parken.', robots: 'index, follow', canonical: 'auto' },
+    es: { title: 'Aparcar en Tarifa: la plaza de garaje va incluida', description: 'AMARA Family & Surf incluye una plaza reservada en el garaje. Julio y agosto son los meses más difíciles para aparcar en la calle.', robots: 'index, follow', canonical: 'auto' },
+    nl: { title: 'Parkeren in Tarifa: een garageplaats is inbegrepen', description: 'Bij AMARA Family & Surf hoort een gereserveerde garageplaats. Juli en augustus zijn de lastigste maanden voor openbaar parkeren.', robots: 'index, follow', canonical: 'auto' },
+    sv: { title: 'Parkering i Tarifa: en garageplats ingår', description: 'Till AMARA Family & Surf hör en reserverad garageplats. Juli och augusti är de svåraste månaderna för allmän parkering i staden.', robots: 'index, follow', canonical: 'auto' }
   }
 };
 
@@ -23,11 +24,11 @@ const hero = {
   eyebrow: l('Parking & access · Tarifa', 'Parken & Erreichbarkeit · Tarifa', 'Aparcamiento y acceso · Tarifa', 'Parkeren & toegankelijkheid · Tarifa', 'Parkering & tillgänglighet · Tarifa'),
   title: l('At AMARA, parking is already solved', 'Bei AMARA ist das Parken schon geklärt', 'En AMARA el aparcamiento ya está resuelto', 'Bij AMARA is parkeren al geregeld', 'Hos AMARA är parkeringen redan löst'),
   standfirst: l(
-    'AMARA Family & Surf comes with a reserved underground parking space: arrive, drive in, done. That counts most in July and August, when Tarifa is full. The garage solves the accommodation; for a beach further west or an evening in the old town, tell us the destination and we will tell you where to park.',
-    'Zu AMARA Family & Surf gehört ein reservierter Tiefgaragenplatz: ankommen, hineinfahren, fertig. Das zählt vor allem im Juli und August, wenn Tarifa voll ist. Die Garage löst die Unterkunft; für einen Strand weiter westlich oder einen Abend in der Altstadt sagt ihr uns das Ziel, und wir sagen euch, wo ihr parkt.',
-    'AMARA Family & Surf incluye una plaza reservada en el garaje subterráneo: llegar, entrar, listo. Eso cuenta sobre todo en julio y agosto, cuando Tarifa está llena. El garaje resuelve el alojamiento; para una playa más al oeste o una noche en el casco antiguo, decidnos el destino y os decimos dónde aparcar.',
-    'Bij AMARA Family & Surf hoort een gereserveerde plek in de ondergrondse garage: aankomen, naar binnen rijden, klaar. Dat telt vooral in juli en augustus, als Tarifa vol is. De garage lost het verblijf op; voor een strand verder westelijk of een avond in de oude stad zeg je ons het doel, en wij zeggen waar je parkeert.',
-    'Till AMARA Family & Surf hör en reserverad plats i garaget under huset: kom fram, kör in, klart. Det räknas mest i juli och augusti, när Tarifa är fullt. Garaget löser boendet; för en strand längre västerut eller en kväll i gamla stan säger ni oss målet, och vi säger var ni parkerar.'
+    'AMARA Family & Surf includes a reserved underground space. That comes in handy in July and August, when Tarifa is busy. Ask us about parking for a trip to the old town or one of the beaches further west.',
+    'Zu AMARA Family & Surf gehört ein reservierter Tiefgaragenplatz. Das hilft besonders im Juli und August, wenn in Tarifa viel los ist. Fragt uns, wo ihr für einen Besuch in der Altstadt oder an einem der westlichen Strände parken könnt.',
+    'AMARA Family & Surf incluye una plaza reservada en el garaje subterráneo. Se agradece especialmente en julio y agosto, cuando Tarifa está más concurrida. Preguntadnos dónde aparcar si vais al casco antiguo o a una playa más al oeste.',
+    'Bij AMARA Family & Surf hoort een gereserveerde plek in de ondergrondse garage. Vooral in juli en augustus is dat handig, als het druk is in Tarifa. Vraag ons waar je kunt parkeren voor een bezoek aan de oude stad of aan een strand verder naar het westen.',
+    'Till AMARA Family & Surf hör en reserverad plats i garaget under huset. Det är praktiskt särskilt i juli och augusti, när det är mycket folk i Tarifa. Fråga oss var ni kan parkera när ni ska till gamla stan eller till en strand längre västerut.'
   ),
   note: l(
     'You get the exact garage entrance and access with your arrival information.',
@@ -50,8 +51,9 @@ const sections: Array<{ id: ParkingGuideSection['id']; eyebrow: Localized; title
   {
     id: 'arrival-luggage',
     eyebrow: l('Arrival', 'Ankunft', 'Llegada', 'Aankomst', 'Ankomst'),
-    title: l('You drive in and you are done', 'Ihr fahrt hinein und seid fertig', 'Entráis y ya está', 'Jullie rijden naar binnen en klaar', 'Ni kör in och är klara'),
+    title: l('Getting into the garage', 'So kommt ihr in die Tiefgarage', 'Cómo entrar en el garaje', 'Zo kom je de garage in', 'Så kommer ni in i garaget'),
     paragraphs: [
+      tarifaGarageAccessOnArrival,
       l(
         'From the car into the lift, from the lift to the apartment door, without a single step outside.',
         'Vom Auto in den Aufzug, vom Aufzug vor die Wohnungstür, ohne eine Stufe draußen.',

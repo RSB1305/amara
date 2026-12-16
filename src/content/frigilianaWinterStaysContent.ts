@@ -139,11 +139,11 @@ export const frigilianaWinterStaysContent = {
       id: "outdoors-in-winter",
       eyebrow: l("Outdoors", "Draußen", "Al aire libre", "Buiten", "Utomhus"),
       title: l(
-        "Village walks and a day by the sea",
-        "Wege durchs Dorf und ein Tag am Meer",
-        "Paseos por el pueblo y un día junto al mar",
-        "Een dorpswandeling en een dag aan zee",
-        "Gränderna och en dag vid havet"
+        "Mild days for walks and cooler water on the coast",
+        "Milde Tage zum Wandern, kühles Wasser an der Küste",
+        "Días suaves para caminar y agua fresca en la costa",
+        "Zachte dagen om te wandelen, koeler zeewater aan de kust",
+        "Milda dagar för vandring och svalare havsvatten"
       ),
       paragraphs: [
         l(

@@ -365,7 +365,7 @@ test('empty availability and technical failures remain distinct', async ({ page 
   const unavailableRequests = await mockGateway(page, { unavailable: new Set(['farah', 'lounis', 'zaid', 'maha']) });
   await page.goto(searchUrl('frigiliana', arrival, departure));
   await expect(page.locator('[data-am-stay-search-empty]')).toBeVisible();
-  await expect(page.locator('[data-am-stay-search-empty-copy]')).toContainText('none of our stays');
+  await expect(page.locator('[data-am-stay-search-empty-copy]')).toContainText('no stays you can book for your chosen dates');
   await expect(page.locator('[data-am-stay-search-warning]')).toBeHidden();
   expect(unavailableRequests).toHaveLength(4);
 

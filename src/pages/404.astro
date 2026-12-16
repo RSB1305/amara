@@ -3,44 +3,53 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AmaraPageShell from '../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../components/layout/AmaraSection.astro';
 import { resolveLink } from '../lib/linkResolver';
-import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
+import { DEFAULT_LANGUAGE } from '../lib/routeOwnership';
+import type { LocalizedText } from '../types/content';
+import type { AmaraAuthoringSeo, AmaraLanguage, AmaraSeoLanguageEntry } from '../types/seo';
 
-const currentLang: AmaraLanguage = 'es';
+interface Props {
+  lang?: AmaraLanguage;
+}
 
+const { lang: currentLang = DEFAULT_LANGUAGE } = Astro.props;
+
+const heading: LocalizedText = {
+  en: 'Page not found',
+  de: 'Seite nicht gefunden',
+  es: 'Página no encontrada',
+  nl: 'Pagina niet gevonden',
+  sv: 'Sidan kunde inte hittas'
+};
+const message: LocalizedText = {
+  en: 'The link may be out of date. You’ll find all our holiday homes on the AMARA homepage.',
+  de: 'Vielleicht ist der Link veraltet. Auf unserer Startseite findet ihr alle AMARA-Unterkünfte.',
+  es: 'Puede que el enlace haya cambiado. En la página de inicio de AMARA encontraréis todos nuestros alojamientos.',
+  nl: 'Misschien is de link verouderd. Op de startpagina van AMARA vinden jullie al onze vakantieverblijven.',
+  sv: 'Länken kan vara inaktuell. På vår startsida hittar ni alla våra boenden.'
+};
+const homeLabel: LocalizedText = {
+  en: 'Go to the homepage',
+  de: 'Zur Startseite',
+  es: 'Ir a la página de inicio',
+  nl: 'Naar de startpagina',
+  sv: 'Till startsidan'
+};
+
+const seoEntry = (lang: AmaraLanguage): AmaraSeoLanguageEntry => ({
+  title: heading[lang],
+  description: message[lang],
+  robots: 'noindex, follow',
+  canonical: 'auto'
+});
 const seo: AmaraAuthoringSeo = {
-  version: '2026-08-09-404-v1.0-utility',
+  version: '2026-12-16-404-v2',
   pageType: 'utility',
   languages: {
-    en: {
-      title: 'Page not found | AMARA',
-      description: 'The requested page is not available. Return to the AMARA homepage.',
-      robots: 'noindex, follow',
-      canonical: 'auto'
-    },
-    de: {
-      title: 'Seite nicht gefunden | AMARA',
-      description: 'Die angeforderte Seite ist nicht verfügbar. Kehren Sie zur AMARA-Startseite zurück.',
-      robots: 'noindex, follow',
-      canonical: 'auto'
-    },
-    es: {
-      title: 'Página no encontrada | AMARA',
-      description: 'La página solicitada no está disponible. Volved a la página principal de AMARA.',
-      robots: 'noindex, follow',
-      canonical: 'auto'
-    },
-    nl: {
-      title: 'Pagina niet gevonden | AMARA',
-      description: 'De opgevraagde pagina is niet beschikbaar. Ga terug naar de homepage van AMARA.',
-      robots: 'noindex, follow',
-      canonical: 'auto'
-    },
-    sv: {
-      title: 'Sidan kunde inte hittas | AMARA',
-      description: 'Sidan du söker är inte tillgänglig. Gå tillbaka till AMARAs startsida.',
-      robots: 'noindex, follow',
-      canonical: 'auto'
-    }
+    en: seoEntry('en'),
+    de: seoEntry('de'),
+    es: seoEntry('es'),
+    nl: seoEntry('nl'),
+    sv: seoEntry('sv')
   }
 };
 
@@ -50,14 +59,11 @@ const homeHref = resolveLink('home', currentLang);
 <BaseLayout seo={seo} pageLang={currentLang} showContextNavigation={false}>
   <AmaraPageShell family="not-found" dataLang={currentLang} whiteCanvas>
     <AmaraSection variant="hero" dataComponent="not-found" class="flex min-h-[62vh] items-center">
-      <div class="max-w-3xl border-t border-outline-variant/30 pt-10 md:pt-14">
-        <p class="am-text-label text-primary">Error 404</p>
-        <h1 class="am-text-display mt-5">Esta página ya no está aquí.</h1>
-        <p class="am-text-body mt-7 max-w-2xl text-on-surface-variant">
-          Puede que el enlace haya cambiado o que la dirección no sea correcta. Desde la
-          página principal podéis volver a descubrir todos los alojamientos y destinos de AMARA.
-        </p>
-        <a class="am-btn am-btn--primary mt-9" href={homeHref}>Volver a AMARA</a>
+      <div class="max-w-3xl pt-10 md:pt-14">
+        <p class="am-text-label text-primary">404</p>
+        <h1 class="am-text-display mt-5">{heading[currentLang]}</h1>
+        <p class="am-text-body mt-7 max-w-2xl text-on-surface-variant">{message[currentLang]}</p>
+        <a class="am-btn am-btn--primary mt-9" href={homeHref}>{homeLabel[currentLang]}</a>
       </div>
     </AmaraSection>
   </AmaraPageShell>

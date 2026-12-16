@@ -5,6 +5,8 @@ import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
 import ApartmentCard from '../../components/location/ApartmentCard.astro';
 import { staySearchCopy, staySearchLocale } from '../../content/staySearchContent';
+import { romanticHideawayCards } from '../../content/romanticHideawaysContent';
+import { requireRouteImage } from '../../lib/images/routeImages';
 import { trustLabels } from '../../content/trustLabels';
 import { vacationRentalEntities } from '../../content/vacationRentalEntities';
 import { resolveLink, resolveOptionalLink, type LabeledLink } from '../../lib/linkResolver';
@@ -47,10 +49,6 @@ const seo: AmaraAuthoringSeo = {
     sv: { title: 'Tillgänglighet och priser hos AMARA', description: 'Aktuell tillgänglighet och totalpriser för AMARA-boenden i Frigiliana, Nerja och Tarifa.', robots: 'noindex, follow', canonical: 'auto' }
   }
 };
-const firstSentence = (value: string) => {
-  const end = value.indexOf('.');
-  return end === -1 ? value : value.slice(0, end + 1);
-};
 const guestCapacity = (count: number) => {
   const template = t(count === 1 ? staySearchCopy.guest : staySearchCopy.guestsPlural);
   return template.replace('{count}', String(count));
@@ -61,7 +59,8 @@ const cards = vacationRentalEntities.flatMap((rental) => {
   return [{
     rental,
     href,
-    destination: rental.city.toLowerCase()
+    destination: rental.city.toLowerCase(),
+    photo: requireRouteImage(rental.slug, 'card', currentLang)
   }];
 });
 ---
@@ -74,16 +73,19 @@ const cards = vacationRentalEntities.flatMap((rental) => {
         <h1 id="stay-search-title" class="am-text-title am-text-title--answer mt-4 text-on-surface">
           {t(staySearchCopy.resultsTitle)}
         </h1>
+        <p class="am-text-body mt-4 max-w-2xl text-on-surface-variant">
+          {t(staySearchCopy.resultsLead)}
+        </p>
+      </div>
+
+      <div class="mt-8">
+        <StaySearchFinder lang={currentLang} action={action} variant="results" />
         <p class="am-text-caption mt-4 max-w-2xl text-on-surface-variant">
           {t(staySearchCopy.directBookingNote)}{' '}
           <a class="am-link" href={directBookingBenefitsHref}>
             {t(staySearchCopy.directBookingLinkLabel)}
           </a>
         </p>
-      </div>
-
-      <div class="mt-8">
-        <StaySearchFinder lang={currentLang} action={action} variant="results" />
       </div>
     </AmaraSection>
 
@@ -111,17 +113,17 @@ const cards = vacationRentalEntities.flatMap((rental) => {
             class="am-text-subtitle text-on-surface"
             data-am-stay-search-results-heading
           >
-            {t(staySearchCopy.resultsTitle)}
+            {t(staySearchCopy.availableResultsTitle)}
           </h2>
           <div class="am-stay-results-grid mt-8" data-am-stay-search-grid>
-            {cards.map(({ rental, href, destination }) => (
+            {cards.map(({ rental, href, destination, photo }) => (
               <ApartmentCard
                 href={href}
-                imageSrc={rental.images[0]}
-                imageAlt={rental.imageAlt[currentLang] ?? rental.imageAlt.en}
+                imageSrc={photo.src}
+                imageAlt={photo.alt}
                 meta={`${rental.city} · ${guestCapacity(rental.occupancy)}`}
                 title={rental.name}
-                description={firstSentence(rental.lead[currentLang] ?? rental.lead.en)}
+                description={t(romanticHideawayCards[rental.token].character)}
                 ctaLabel={t(staySearchCopy.viewStay).replace('{stay}', rental.name)}
                 linkAriaLabel={t(staySearchCopy.viewStay).replace('{stay}', rental.name)}
                 dataStay={rental.bookingKey}

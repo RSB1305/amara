@@ -183,8 +183,8 @@ export const frigilianaHikingContent = {
       {
         id: 'after-the-walk',
         token: 'amenities',
-        title: text('Where do you come back to?', 'Wohin kommt ihr zurück?', '¿A dónde volvéis?', 'Waar kom je op terug?', 'Vart kommer ni tillbaka?'),
-        text: text('After four hours on the mountain the outdoor shower on your own terrace is the best part of the day. Lounis, Zaid and Maha each have one, with a hammock and two loungers.', 'Nach vier Stunden am Berg ist die Außendusche auf der eigenen Terrasse das Beste am Tag. Lounis, Zaid und Maha haben je eine, dazu Hängematte und zwei Liegen.', 'Después de cuatro horas en la sierra, la ducha exterior de vuestra propia terraza es lo mejor del día. Lounis, Zaid y Maha tienen una cada uno, con hamaca y dos tumbonas.', 'Na vier uur in de bergen is de buitendouche op je eigen terras het beste van de dag. Lounis, Zaid en Maha hebben er elk een, met hangmat en twee ligbedden.', 'Efter fyra timmar i bergen är utduschen på er egen terrass det bästa med dagen. Lounis, Zaid och Maha har var sin, med hängmatta och två solsängar.'),
+        title: text('Where do you come back to?', 'Wohin kommt ihr zurück?', '¿A dónde volvéis?', 'Waar komen jullie tot rust na de wandeling?', 'Vart kommer ni tillbaka?'),
+        text: text('After four hours on the mountain the outdoor shower on your own terrace is the best part of the day. Lounis, Zaid and Maha each have one, with a hammock and two loungers.', 'Nach vier Stunden am Berg ist die Außendusche auf der eigenen Terrasse das Beste am Tag. Lounis, Zaid und Maha haben je eine, dazu Hängematte und zwei Liegen.', 'Después de cuatro horas en la sierra, la ducha exterior de vuestra propia terraza es lo mejor del día. Lounis, Zaid y Maha tienen una cada uno, con hamaca y dos tumbonas.', 'Na vier uur in de bergen is de buitendouche op je eigen terras het beste van de dag. Lounis, Zaid en Maha hebben er elk een, met hangmat en twee ligbedden.', 'Efter några timmar i bergen är det skönt med en dusch utomhus. Lounis, Zaid och Maha har varsin terrass med utedusch, hängmatta och två solstolar.'),
         label: text('What is waiting in the apartments', 'Was in den Apartments wartet', 'Qué os espera en los apartamentos', 'Wat er in de appartementen klaarstaat', 'Vad som väntar i lägenheterna')
       },
       {
@@ -258,8 +258,20 @@ export const frigilianaHikingContent = {
     href: 'https://spanishwalkingadventures.com/'
   },
   closing: {
-    title: text('Steps that suit your stay', 'Stufen, die zu eurem Aufenthalt passen', 'Escaleras que encajan con vuestra estancia', 'Trappen die bij jullie verblijf passen', 'Trappor som passar er vistelse'),
-    lead: text('After a day on Frigiliana’s walking routes, we also look at the steps inside your accommodation because they shape your comfort. Farah continues on one level after the shared entrance step; Lounis, Zaid and Maha each add further stairs.', 'Nach einem Tag auf Frigilianas Wanderwegen achten wir auch auf die Stufen in eurer Unterkunft, denn sie prägen euren Komfort. Farah verläuft nach der gemeinsamen Eingangsstufe auf einer Ebene; Lounis, Zaid und Maha haben jeweils zusätzliche Treppen.', 'Después de un día por las rutas de Frigiliana, también nos fijamos en las escaleras del alojamiento porque influyen en vuestro descanso. Farah continúa en un solo nivel tras el peldaño de la entrada compartida; Lounis, Zaid y Maha suman más escaleras.', 'Na een dag op de wandelroutes van Frigiliana letten we ook op de trappen in jullie accommodatie, omdat die jullie comfort bepalen. Farah loopt na de gedeelde entreetrede door op één niveau; Lounis, Zaid en Maha hebben elk extra trappen.', 'Efter en dag på Frigilianas vandringsleder tittar vi också på trapporna i boendet, eftersom de påverkar er komfort. Farah fortsätter på ett plan efter det gemensamma entrésteget; Lounis, Zaid och Maha har ytterligare trappor.'),
+    title: text(
+      'Back in the village after your hike',
+      'Nach der Wanderung zurück ins Dorf',
+      'De vuelta al pueblo tras la ruta',
+      'Na de wandeling terug in het dorp',
+      'Tillbaka i byn efter vandringen'
+    ),
+    lead: text(
+      'Back at Casa AMARA after your hike, you can sit outside or rinse off in the outdoor shower on your own terrace at Lounis, Zaid or Maha. For the way to your apartment, Farah is on one level once you’re past the shared entrance step. Lounis, Zaid and Maha each have additional steps.',
+      'Zurück in Casa AMARA könnt ihr bei Lounis, Zaid und Maha auf eurer eigenen Terrasse sitzen oder euch draußen abduschen. Der Zugang unterscheidet sich je nach Unterkunft. Farah liegt nach der gemeinsamen Eingangsstufe auf einer Ebene. Zu Lounis, Zaid und Maha gehören jeweils weitere Stufen.',
+      'Al volver a Casa AMARA, en Lounis, Zaid o Maha podéis sentaros en vuestra terraza privada o refrescaros en la ducha exterior. El acceso depende del alojamiento. Tras el escalón de la entrada común, Farah está en una sola planta. En Lounis, Zaid y Maha hay escalones adicionales.',
+      'Terug bij Casa AMARA kunnen jullie bij Lounis, Zaid of Maha op jullie eigen terras zitten of je afspoelen onder de buitendouche. De toegang verschilt per verblijf. Na de trede bij de gezamenlijke ingang is Farah gelijkvloers. Bij Lounis, Zaid en Maha komen daar nog treden bij.',
+      'Tillbaka på Casa AMARA kan ni sitta på er egen terrass eller skölja av er i uteduschen i Lounis, Zaid eller Maha. Tillgången varierar mellan boendena. Farah ligger på ett plan efter steget vid den gemensamma entrén. I Lounis, Zaid och Maha finns ytterligare trappsteg.'
+    ),
     nextCta: text('Steps at our Frigiliana stays', 'Stufen in unseren Frigiliana-Unterkünften', 'Escaleras en nuestros alojamientos de Frigiliana', 'Trappen in onze verblijven in Frigiliana', 'Trappor i våra boenden i Frigiliana')
   }
 } as const;

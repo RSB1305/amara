@@ -22,6 +22,14 @@ const personalGreeting: Record<AmaraLanguage, { fallback: string; personalized: 
   nl: { fallback: 'Beste gasten', personalized: 'Beste {name}' },
   sv: { fallback: 'Kära gäster', personalized: 'Hej {name}' }
 };
+const menuLabel = {
+  en: 'Guest Guide menu',
+  de: 'Navigation im Gästeguide',
+  es: 'Menú de la guía de huéspedes',
+  nl: 'Menu van de gastengids',
+  sv: 'Meny i gästguiden'
+};
+
 const greeting = personalGreeting[lang];
 
 const seo: AmaraAuthoringSeo = {
@@ -53,7 +61,7 @@ const seo: AmaraAuthoringSeo = {
 
     <GuestGuideHomescreenHint lang={lang} />
 
-    <nav aria-label="Guide menu">
+    <nav aria-label={menuLabel[lang]}>
       {entry.menuLinks.map((link) => (
         <GuestGuideMenuItem
           icon={link.icon}

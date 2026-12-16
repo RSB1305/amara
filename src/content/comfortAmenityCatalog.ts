@@ -224,7 +224,9 @@ export const comfortAmenityExclusionsByPropertyId: Record<
       'stove',
       'microwave',
       'cooking-basics',
-      'kitchen'
+      'kitchen',
+      'freezer',
+      'mini-fridge'
     ]
   },
   maha: {
@@ -242,6 +244,26 @@ export const comfortAmenityOverridesByPropertyId: Record<
   string,
   Record<string, ComfortAmenityOverride>
 > = {
+  farah: {
+    refrigerator: {
+      title: {
+        en: 'Tea and coffee area with a fridge',
+        de: 'Teeküche mit Kühlschrank',
+        es: 'Zona de café y té con nevera',
+        nl: 'Koffie- en theehoek met koelkast',
+        sv: 'Kaffe- och tehörna med kylskåp'
+      }
+    },
+    workspace: {
+      title: {
+        en: 'Counter with a stool',
+        de: 'Arbeitsplatte mit Hocker',
+        es: 'Encimera con taburete',
+        nl: 'Werkblad met een kruk',
+        sv: 'Bänk med pall'
+      }
+    }
+  },
   lounis: {
     fireplace: pelletStoveOverride
   },

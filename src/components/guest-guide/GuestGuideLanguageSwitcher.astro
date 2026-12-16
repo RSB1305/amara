@@ -16,20 +16,35 @@ interface Props {
 
 const { slug, currentLang, variant = 'inline', target = 'guide' } = Astro.props;
 if (target === 'guide' && !slug) throw new Error('Guest Guide language switching requires a guide slug.');
+const triggerLabel = {
+  en: 'Change language',
+  de: 'Sprache wechseln',
+  es: 'Cambiar de idioma',
+  nl: 'Taal wijzigen',
+  sv: 'Byt språk'
+};
+const menuLabel = {
+  en: 'Languages',
+  de: 'Sprachen',
+  es: 'Idiomas',
+  nl: 'Talen',
+  sv: 'Språk'
+};
+
 const hrefForLanguage = (lang: AmaraLanguage) => (
   target === 'access' ? experienceAccessHref(lang) : guideHref(slug!, lang)
 );
 ---
 
 <details class={`am-lang-menu ${variant === 'overlay' ? 'am-lang-menu--overlay' : ''}`}>
-  <summary class="am-lang-menu__trigger" aria-label="Change language">
+  <summary class="am-lang-menu__trigger" aria-label={triggerLabel[currentLang]}>
     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="10"></circle>
       <line x1="2" y1="12" x2="22" y2="12"></line>
       <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
     </svg>
   </summary>
-  <nav class="am-lang-menu__panel" aria-label="Language">
+  <nav class="am-lang-menu__panel" aria-label={menuLabel[currentLang]}>
     {SUPPORTED_LANGUAGES.map((lang) => (
       <a
         class="am-lang-menu__option"

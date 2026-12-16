@@ -53,33 +53,19 @@ const seo: AmaraAuthoringSeo = {
 };
 
 const copy = {
-  kicker: {
-    en: 'AMARA on Instagram',
+  heading: {
     de: 'AMARA auf Instagram',
+    en: 'AMARA on Instagram',
     es: 'AMARA en Instagram',
     nl: 'AMARA op Instagram',
     sv: 'AMARA på Instagram'
   },
-  heading: {
-    en: 'See what is happening at AMARA.',
-    de: 'Was es bei AMARA Neues gibt.',
-    es: 'Lo que ocurre en AMARA.',
-    nl: 'Bekijk wat er bij AMARA gebeurt.',
-    sv: 'Se vad som händer hos AMARA.'
-  },
   lead: {
-    en: 'Apartment updates, new photographs and the places we recommend around Frigiliana, Nerja and Tarifa.',
-    de: 'Neuigkeiten zu den Unterkünften, neue Fotos und Orte, die wir rund um Frigiliana, Nerja und Tarifa empfehlen.',
-    es: 'Novedades de los alojamientos, fotos nuevas y lugares que recomendamos en Frigiliana, Nerja y Tarifa.',
-    nl: 'Nieuws over de verblijven, nieuwe foto’s en plekken die we aanraden rond Frigiliana, Nerja en Tarifa.',
-    sv: 'Nyheter om boendena, nya bilder och platser vi rekommenderar runt Frigiliana, Nerja och Tarifa.'
-  },
-  support: {
-    en: 'Photos from the six AMARA stays, plus restaurants, beaches and practical local tips from Frigiliana, Nerja and Tarifa.',
-    de: 'Fotos aus den sechs AMARA-Unterkünften sowie Restaurants, Strände und praktische Tipps aus Frigiliana, Nerja und Tarifa.',
-    es: 'Fotos de los seis alojamientos AMARA, además de restaurantes, playas y consejos prácticos de Frigiliana, Nerja y Tarifa.',
-    nl: 'Foto’s van de zes AMARA-verblijven, plus restaurants, stranden en praktische tips uit Frigiliana, Nerja en Tarifa.',
-    sv: 'Bilder från AMARAs sex boenden, plus restauranger, stränder och praktiska tips från Frigiliana, Nerja och Tarifa.'
+    de: 'Auf Instagram teilen wir Fotos aus unseren sechs Unterkünften und Tipps für Frigiliana, Nerja und Tarifa.',
+    en: 'Find photos from our six places to stay and our tips for Frigiliana, Nerja and Tarifa on Instagram.',
+    es: 'En Instagram compartimos fotos de nuestros seis alojamientos y recomendaciones para Frigiliana, Nerja y Tarifa.',
+    nl: 'Op Instagram delen we foto’s van onze zes verblijven en tips voor Frigiliana, Nerja en Tarifa.',
+    sv: 'På Instagram delar vi bilder från våra sex boenden och tips för Frigiliana, Nerja och Tarifa.'
   },
   externalLabel: {
     en: 'Follow @amaralodging',
@@ -106,9 +92,6 @@ const apartmentsHref = resolveOptionalLink('romantic_hideaways', currentLang, { 
     <AmaraSection variant="hero" dataComponent="instagram-landing">
       <div class="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-end lg:gap-12">
         <header class="lg:col-span-7">
-          <span class="mb-8 block am-text-label text-primary">
-            {copy.kicker[currentLang]}
-          </span>
           <h1 class="max-w-[12ch] am-text-display text-on-surface">
             {copy.heading[currentLang]}
           </h1>
@@ -117,9 +100,6 @@ const apartmentsHref = resolveOptionalLink('romantic_hideaways', currentLang, { 
         <div class="lg:col-span-5 lg:pb-3">
           <p class="max-w-xl am-text-body text-on-surface-variant">
             {copy.lead[currentLang]}
-          </p>
-          <p class="mt-6 max-w-xl am-text-body text-muted">
-            {copy.support[currentLang]}
           </p>
           <div class="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
             {instagramUrl && (

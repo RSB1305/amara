@@ -145,7 +145,7 @@ export const frigilianaSanAntonioCopy = {
         )
       },
       {
-        value: 'Barock',
+        value: l('Baroque', 'Barock', 'Barroco', 'Barok', 'Barock'),
         label: l(
           'Official heritage classification',
           'Amtliche Denkmal-Einordnung',

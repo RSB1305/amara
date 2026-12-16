@@ -72,7 +72,7 @@ const de: WhereToStayCopy = {
     {
       id: 'losLancesSur',
       sub: 'Zone 3 · Los Lances Sur',
-      h3: 'Das direkte Strandviertel — eben, am Wasser, hier wohnen wir',
+      h3: 'La Marina, unser Apartment nahe am Strand',
       desc: 'Absolut flaches Küstengebiet auf Meereshöhe, direkt hinter dem südlichen Ende des kilometerlangen Sandstrandes. Breite, befestigte Straßen, keine Steigungen und — verglichen mit der Altstadt — eine sehr entspannte Parksituation. Hier liegt das Barrio La Marina.',
       quarters: [
         { id: 'marina', name: 'La Marina', note: 'Moderne, breite Straßen, Tiefgaragen und Aufzüge, Strand und Promenade vor der Tür. Über flache Wege in wenigen Minuten bei den Supermärkten und Cafés der Neustadt — hier wohnt AMARA.' }
@@ -186,7 +186,7 @@ const en: WhereToStayCopy = {
     {
       id: 'losLancesSur',
       sub: 'Zone 3 · Los Lances Sur',
-      h3: 'The beach quarter itself — flat, at the water, where we live',
+      h3: 'La Marina, where our apartment is close to the beach',
       desc: 'Completely flat coastal ground at sea level, right behind the southern end of the kilometre-long sandy beach. Wide, paved streets, no climbs and — compared with the old town — a very relaxed parking situation. This is where the Barrio La Marina lies.',
       quarters: [
         { id: 'marina', name: 'La Marina', note: 'Modern, wide streets, underground garages and lifts, the beach and promenade at the door. On flat paths a few minutes to the supermarkets and cafés of the new town — this is where AMARA is.' }
@@ -242,7 +242,7 @@ const es: WhereToStayCopy = {
     eyebrow: 'Dónde alojarse · Tarifa',
     title: 'Dónde alojarse en Tarifa',
     lede: 'Un extremo ventoso entre dos mares — un llano barrio de playa junto al agua, un casco amurallado y laderas que ascienden con vistas.',
-    body: 'Donde el Atlántico y el Mediterráneo se encuentran: un casco antiguo de aire árabe tras murallas centenarias, la playa kilométrica de Los Lances y viento todo el año. Dos cosas deciden dónde os conviene alojaros — cuánto viento queréis en la puerta y cómo es el terreno: suelo llano y a ras del agua o laderas que suben con vistas al estrecho. Nosotros vivimos en el llano La Marina, justo detrás de la playa.',
+    body: 'Donde el Atlántico y el Mediterráneo se encuentran: un casco antiguo de aire árabe tras murallas centenarias, la playa kilométrica de Los Lances y viento todo el año. Dos cosas deciden dónde os conviene alojaros — cuánto viento queréis en la puerta y cómo es el terreno: suelo llano y a ras del agua o laderas que suben con vistas al estrecho. Nosotros vivimos en La Marina, un barrio llano junto a la playa, justo detrás de la playa.',
     traits: ['**Levante y Poniente**', 'Llano junto al agua', 'Casco amurallado', 'Zona de kite', 'Todo el año'],
     stats: [
       { id: 'winds', k: '2', l: 'vientos que marcan el día: Levante del este, Poniente del oeste' },
@@ -300,7 +300,7 @@ const es: WhereToStayCopy = {
     {
       id: 'losLancesSur',
       sub: 'Zona 3 · Los Lances Sur',
-      h3: 'El propio barrio de playa — llano, junto al agua, donde vivimos',
+      h3: 'La Marina, nuestro apartamento cerca de la playa',
       desc: 'Terreno costero completamente llano a nivel del mar, justo detrás del extremo sur de la playa kilométrica. Calles anchas y pavimentadas, sin cuestas y — comparado con el casco — una situación de aparcamiento muy relajada. Aquí se encuentra el Barrio La Marina.',
       quarters: [
         { id: 'marina', name: 'La Marina', note: 'Calles modernas y anchas, garajes subterráneos y ascensores, la playa y el paseo en la puerta. Por caminos llanos, a pocos minutos de los supermercados y cafeterías de la ciudad nueva — aquí vive AMARA.' }
@@ -331,7 +331,7 @@ const es: WhereToStayCopy = {
   whoIntro: 'Tarifa encaja con quienes quieren viento, agua y un casco animado entre dos mares — con la zona de kite en la puerta. Quien busca sobre todo playa tranquila sin viento está mejor en la costa más resguardada de Nerja.',
   who: [
     { id: 'families', title: 'Familias', text: 'Playa llana y amplia para corretear, caminos a nivel junto al agua para carritos y bártulos de playa, y además el casco para pasear — Tarifa es cómoda para los niños.' },
-    { id: 'kite', title: 'Kite y windsurfistas', text: 'Los Lances y Valdevaqueros en la puerta, Levante y Poniente casi todo el año.' },
+    { id: 'kite', title: 'Kitesurfistas y windsurfistas', text: 'Los Lances y Valdevaqueros en la puerta, Levante y Poniente casi todo el año.' },
     { id: 'active', title: 'Activos y amantes de la naturaleza', text: 'Senderismo en el cabo, avistamiento de cetáceos en el estrecho, excursiones a Bolonia — entre dos mares.' },
     { id: 'longstay', title: 'Quienes buscan calma', text: 'Quien quiere desconectar encuentra amplitud y calma en las afueras — y en el pueblo, aun así, vida diaria y ambiente.' }
   ],
@@ -414,7 +414,7 @@ const nl: WhereToStayCopy = {
     {
       id: 'losLancesSur',
       sub: 'Zone 3 · Los Lances Sur',
-      h3: 'De strandwijk zelf — vlak, aan het water, waar wij wonen',
+      h3: 'La Marina, waar ons appartement dicht bij het strand ligt',
       desc: 'Volledig vlak kustgebied op zeeniveau, vlak achter het zuidelijke uiteinde van het kilometerslange zandstrand. Brede, verharde straten, geen klimmen en — vergeleken met de oude stad — een heel ontspannen parkeersituatie. Hier ligt het Barrio La Marina.',
       quarters: [
         { id: 'marina', name: 'La Marina', note: 'Moderne, brede straten, ondergrondse garages en liften, het strand en de boulevard voor de deur. Over vlakke wegen in een paar minuten bij de supermarkten en cafés van de nieuwe stad — hier woont AMARA.' }
@@ -447,7 +447,7 @@ const nl: WhereToStayCopy = {
     { id: 'families', title: 'Gezinnen', text: 'Een vlak, weids strand om op te ravotten, vlakke wegen aan het water voor kinderwagens en strandspullen, plus de oude stad om te slenteren — Tarifa is ontspannen voor kinderen.' },
     { id: 'kite', title: 'Kite- & windsurfers', text: 'Los Lances en Valdevaqueros voor de deur, Levante en Poniente bijna het hele jaar.' },
     { id: 'active', title: 'Actievelingen & natuurliefhebbers', text: 'Wandelen op de kaap, walvissen spotten in de zeestraat, uitstapjes naar Bolonia — tussen twee zeeën.' },
-    { id: 'longstay', title: 'Rustzoekers', text: 'Wie wil ontschakelen vindt in het buitengebied ruimte en rust — en in het dorp toch dagelijks leven en drukte.' }
+    { id: 'longstay', title: 'Rustzoekers', text: 'Zoeken jullie rust en ruimte? Kijk dan naar een verblijf buiten Tarifa. In de stad liggen winkels en restaurants op loopafstand.' }
   ],
   pointer: {
     text: '**Nog niet zeker hoeveel wind je wilt?** De wind is hét kenmerk van Tarifa — de ene dag zacht, de andere krachtig. Een blik op de winden en de spots helpt bij de keuze.',
@@ -528,7 +528,7 @@ const sv: WhereToStayCopy = {
     {
       id: 'losLancesSur',
       sub: 'Zon 3 · Los Lances Sur',
-      h3: 'Själva strandstadsdelen — flack, vid vattnet, där vi bor',
+      h3: 'La Marina, där vår lägenhet ligger nära stranden',
       desc: 'Helt flack kustmark i havsnivå, precis bakom den södra änden av den kilometerlånga sandstranden. Breda, asfalterade gator, inga backar och — jämfört med gamla stan — en mycket avslappnad parkeringssituation. Här ligger Barrio La Marina.',
       quarters: [
         { id: 'marina', name: 'La Marina', note: 'Moderna, breda gator, garage under jord och hissar, stranden och strandpromenaden vid dörren. På flacka vägar några minuter till mataffärer och kaféer i nya staden — här bor AMARA.' }

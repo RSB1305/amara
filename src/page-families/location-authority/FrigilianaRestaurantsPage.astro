@@ -4,6 +4,7 @@ import LocationGuideEvidence from '../../components/location/LocationGuideEviden
 import Navigation from '../../components/Navigation.astro';
 import GuideClosingSection from './GuideClosingSection.astro';
 import GuestGuideBridge from '../../components/experience/GuestGuideBridge.astro';
+import { stayCollectionLabels } from '../../content/stayCollectionLabels';
 import ExperienceContextNav from '../../components/experience/ExperienceContextNav.astro';
 import {
   frigilianaRestaurantsContent,
@@ -148,6 +149,11 @@ const combineItems = copy.combine.items.map((item) => ({
         lead={copy.closing.lead}
         lang={currentLang}
         links={[
+          {
+            token: 'frigiliana_stays',
+            label: stayCollectionLabels.compareLabel[currentLang],
+            style: 'text'
+          },
           {
             token: 'frigiliana_events_authority',
             label: copy.closing.nextCta,

@@ -1,4 +1,4 @@
-import { MARKET_CURATED } from '../types/content';
+import { MARKET_CURATED, type LocalizedText, type LocalizedTextList } from '../types/content';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 import { stayCollectionLabels } from './stayCollectionLabels';
 import { routeOgImage } from '../lib/images/routeImages';
@@ -370,6 +370,37 @@ export const experienceHubSeo: AmaraAuthoringSeo = {
  * English remains the semantic reference for facts; locale editions own their
  * story hierarchy and guest-facing emphasis.
  */
+const frigilianaExperienceEditorial = {
+  subtitle: {
+    en: 'Whitewashed lanes, evenings in the village and time to linger.',
+    de: 'Weiße Gassen, schöne Abende und Zeit zum Genießen.',
+    es: 'Calles blancas, noches de pueblo y tiempo para disfrutar.',
+    nl: 'Witte straatjes, fijne dorpsavonden en alle tijd om te genieten.',
+    sv: 'Vita gränder, fina bykvällar och tid att njuta.'
+  } satisfies LocalizedText,
+  intro: {
+    en: ['Frigiliana sits on the south slope of the Sierra de Almijara, around ten minutes by car above Nerja. Start the morning in the whitewashed lanes, where the Morisco past is still visible, before the day visitors arrive. Downhill you’ll find El Ingenio, the old sugar-cane factory. On another day, follow a trail from the village, drive down to the coast or visit another place in Andalusia. Back in the evening, you can walk out for dinner.'],
+    de: ['Frigiliana liegt am Südhang der Sierra de Almijara, rund zehn Autominuten oberhalb von Nerja. Morgens könnt ihr durch die weißen Gassen aus moriskischer Zeit schlendern, bevor die Tagesgäste kommen. Am unteren Dorfrand steht die alte Zuckerrohrfabrik El Ingenio. An einem anderen Tag brecht ihr vom Dorf aus in die Berge auf, fahrt hinunter ans Meer oder macht einen Ausflug in Andalusien. Abends kehrt ihr zurück und geht zu Fuß essen.'],
+    es: ['Frigiliana está en la ladera sur de la Sierra de Almijara, a unos diez minutos en coche desde Nerja. Pasead temprano por las calles blancas de origen morisco, antes de que lleguen los visitantes del día. En la parte baja queda la antigua fábrica de caña de azúcar de El Ingenio. Otro día podéis salir del pueblo a caminar por la sierra, bajar al mar o hacer una excursión por Andalucía. Al volver, podéis ir a cenar andando.'],
+    nl: ['Frigiliana ligt op de zuidhelling van de Sierra de Almijara, zo’n tien minuten rijden boven Nerja. Slenter ’s ochtends door de witte straatjes met hun Moorse verleden, voordat de dagjesmensen komen. Onderaan het dorp ligt El Ingenio, de oude suikerrietfabriek. Trek een andere dag vanuit het dorp de bergen in, rijd naar zee of bezoek een andere plek in Andalusië. Na thuiskomst lopen jullie ’s avonds naar een restaurant.'],
+    sv: ['Frigiliana ligger på Sierra de Almijaras sydsluttning, ungefär tio minuter med bil ovanför Nerja. Strosa genom de vita gränderna med moriskt arv innan dagsbesökarna kommer. Längst ner i byn ligger El Ingenio, den gamla sockerrörsfabriken. En annan dag kan ni vandra från byn, åka ner till havet eller göra en utflykt i Andalusien. På kvällen är ni tillbaka och kan gå ut och äta till fots.']
+  } satisfies LocalizedTextList,
+  restaurantStory: {
+    en: 'Book a table above Frigiliana’s rooftops and stroll back through the lanes after dinner. If you spend the evening in Nerja, choose between creative cooking and a lively bar serving fresh fish. At weekends it’s worth booking a table at most places.',
+    de: 'Reserviert einen Tisch über den Dächern Frigilianas und schlendert nach dem Essen durch die Gassen zurück. Für einen Abend in Nerja gibt es kreative Küche oder frischen Fisch in einer lebhaften Bar. Am Wochenende lohnt sich fast überall eine Reservierung.',
+    es: 'Reservad una mesa sobre los tejados de Frigiliana y volved paseando por las calles después de cenar. Si pasáis la noche en Nerja, podéis elegir entre cocina creativa y un bar animado con pescado fresco. El fin de semana conviene reservar en casi todos los sitios.',
+    nl: 'Reserveer een tafel boven de daken van Frigiliana en slenter na het eten door de straatjes terug. Brengen jullie de avond in Nerja door, dan kunnen jullie kiezen voor creatieve gerechten of verse vis in een levendige bar. In het weekend is reserveren bijna overal verstandig.',
+    sv: 'Boka ett bord ovanför Frigilianas tak och strosa tillbaka genom gränderna efter middagen. I Nerja kan ni välja mellan kreativ matlagning och färsk fisk på en livlig bar. På helgerna lönar det sig att boka på de flesta ställen.'
+  } satisfies LocalizedText,
+  stayLead: {
+    en: 'After dinner in Frigiliana, walk back through the old village to Casa AMARA. Lounis, Zaid and Maha each have a terrace of their own with a hammock, outdoor shower and two loungers. Our little suite Farah is in the same house.',
+    de: 'Nach dem Abendessen in Frigiliana geht ihr durch die Altstadt zu Casa AMARA zurück. Bei Lounis, Zaid und Maha könnt ihr den Abend auf eurer eigenen Terrasse mit Hängematte, Außendusche und zwei Liegen ausklingen lassen. Unsere kleine Suite Farah liegt im selben Haus.',
+    es: 'Después de cenar en Frigiliana, volved por las calles del casco antiguo hasta Casa AMARA. Lounis, Zaid y Maha tienen cada uno una terraza privada con hamaca, ducha exterior y dos tumbonas. Farah, nuestra pequeña suite, está en la misma casa.',
+    nl: 'Na het eten in Frigiliana lopen jullie door de straatjes terug naar Casa AMARA. Lounis, Zaid en Maha hebben elk een eigen terras met hangmat, buitendouche en twee ligbedden. Onze kleine suite Farah ligt in hetzelfde huis.',
+    sv: 'Efter middagen i Frigiliana går ni genom gamla byn tillbaka till Casa AMARA. Lounis, Zaid och Maha har varsin terrass med hängmatta, utedusch och två solstolar. Vår lilla svit Farah ligger i samma hus.'
+  } satisfies LocalizedText
+};
+
 export const experienceHubContent: Record<
   AmaraLanguage,
   ExperienceHubPageCopy
@@ -381,10 +412,8 @@ export const experienceHubContent: Record<
     hero: {
       kicker: 'Your days in Frigiliana',
       title: 'Experiences in Frigiliana',
-      subtitle: 'Morning in the village, later the hills or the sea.',
-      paragraphs: [
-        'Frigiliana sits on the southern slope of the Sierra de Almijara, ten minutes by car above Nerja: white lanes from Morisco times, the old sugar-cane factory El Ingenio at the foot of the village, walking routes from the front door and the sea down on the coast. Day visitors come through the middle of the day; early morning and evening, the village is yours. A day here is a choice between the lanes, the hills, the beach and one place in Andalusia, and almost every one ends at a table in the village.'
-      ],
+      subtitle: frigilianaExperienceEditorial.subtitle.en,
+      paragraphs: frigilianaExperienceEditorial.intro.en,
       exploreCta: 'See how the day could unfold'
     },
     sectionNav: {
@@ -395,7 +424,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'What we enjoy ourselves',
-      title: 'Five ways to spend a day in Frigiliana',
+      title: 'What to do in and around Frigiliana',
       intro:
         'Stay in the village, walk up into the hills, drive down to the sea, cross Andalusia for a day or leave the day open. Each fills a whole day, and all of them end back in the lanes.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -455,9 +484,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'When you feel like the sea',
-        title: 'Six beaches, all by car',
+        title: 'Six beaches around Nerja and Maro',
         text:
-          'From Frigiliana you drive down for every beach: the town beaches in Nerja are close, the coves near Maro a little further east. Sand or pebbles, chiringuito or quiet, a car park on the beach or a path down, that is what sets the six apart. In the evening you are back in the village and the car stays put.',
+          'Take the bus to Nerja and continue to the town beaches on foot or by taxi. A car is useful for the coves near Maro. Check seasonal access before setting off.',
         linkLabel: 'See which beach has sand, a chiringuito and a car park',
         imageAlt: 'Palm trees and the Mediterranean on Nerja’s coast'
       },
@@ -465,7 +494,7 @@ export const experienceHubContent: Record<
         kicker: 'Evenings in the village, lunch by the sea',
         title: 'Ten tables we like ourselves',
         text:
-          'A table above the roofs of Frigiliana, creative cooking in Nerja or fresh fish in a lively bar: three different evenings. In the village you walk there and back; at weekends a reservation is worth it almost everywhere.',
+          frigilianaExperienceEditorial.restaurantStory.en,
         linkLabel: 'Choose the table for the evening by terrace, setting and size of the room',
         imageAlt: 'Sunlit whitewashed lane in Frigiliana'
       },
@@ -548,7 +577,7 @@ export const experienceHubContent: Record<
     closing: {
       title: 'And in the evening, walk home through the old village.',
       lead:
-        'Lounis, Zaid and Maha have private terraces; Farah is our compact suite without one. We are happy to tell you honestly which stay has the details that matter to you.',
+        frigilianaExperienceEditorial.stayLead.en,
       availabilityCta: 'Check availability',
       staysCta: 'See the stays in Frigiliana'
     }
@@ -561,10 +590,8 @@ export const experienceHubContent: Record<
     hero: {
       kicker: 'Eure Tage in Frigiliana',
       title: 'Erlebnisse in Frigiliana',
-      subtitle: 'Morgens durchs Dorf, später in die Berge oder ans Meer.',
-      paragraphs: [
-        'Frigiliana liegt am Südhang der Sierra de Almijara, zehn Autominuten über Nerja: weiße Gassen aus moriskischer Zeit, die alte Zuckerrohrfabrik El Ingenio am unteren Dorfrand, Wanderwege ab Haustür und das Meer unten an der Küste. Tagsüber kommen die Ausflügler, früh am Morgen und abends gehört das Dorf euch. Ein Tag hier ist eine Wahl zwischen Gassen, Bergen, Strand und einem Ziel in Andalusien, und fast jeder endet an einem Tisch im Dorf.'
-      ],
+      subtitle: frigilianaExperienceEditorial.subtitle.de,
+      paragraphs: frigilianaExperienceEditorial.intro.de,
       exploreCta: 'So könnte euer Tag aussehen'
     },
     sectionNav: {
@@ -575,7 +602,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'Was wir selbst gerne machen',
-      title: 'Fünf Arten, einen Tag in Frigiliana zu verbringen',
+      title: 'Was ihr in und um Frigiliana unternehmen könnt',
       intro:
         'Im Dorf bleiben, hinauf in die Berge, hinunter ans Meer, einmal quer durch Andalusien oder ein Tag ohne Ziel. Jede Art füllt einen ganzen Tag, und alle enden abends wieder in den Gassen.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -634,9 +661,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'Wenn euch nach Meer ist',
-        title: 'Sechs Strände, alle mit dem Auto',
+        title: 'Sechs Strände rund um Nerja und Maro',
         text:
-          'Von Frigiliana fahrt ihr für jeden Strand hinunter: In Nerja liegen die Stadtstrände nah, zu den Buchten bei Maro geht es ein Stück weiter nach Osten. Sand oder Kies, Chiringuito oder Stille, Parkplatz am Strand oder ein Pfad hinunter, das unterscheidet die sechs. Abends seid ihr zurück im Dorf und lasst das Auto stehen.',
+          'Zu den Stadtstränden in Nerja kommt ihr mit dem Bus, danach geht ihr zu Fuß oder nehmt ein Taxi. Für die Buchten bei Maro ist ein Auto praktisch. Prüft die saisonale Zufahrt vor der Fahrt.',
         linkLabel: 'Sehen, welcher Strand Sand, Chiringuito und Parkplatz hat',
         imageAlt: 'Palmen und Mittelmeer an der Küste von Nerja'
       },
@@ -644,7 +671,7 @@ export const experienceHubContent: Record<
         kicker: 'Abends im Dorf, mittags am Meer',
         title: 'Zehn Tische, die wir selbst mögen',
         text:
-          'Ein Tisch über den Dächern Frigilianas, kreative Küche in Nerja oder fangfrischer Fisch in einer lebhaften Bar: drei verschiedene Abende. Im Dorf geht ihr zu Fuß hin und zurück; am Wochenende lohnt sich fast überall eine Reservierung.',
+          frigilianaExperienceEditorial.restaurantStory.de,
         linkLabel: 'Nach Terrasse, Lage und Raumgröße den Tisch für den Abend wählen',
         imageAlt: 'Sonnige weiße Altstadtgasse in Frigiliana'
       },
@@ -727,7 +754,7 @@ export const experienceHubContent: Record<
     closing: {
       title: 'Und am Ende wieder nach Hause durch die Altstadt.',
       lead:
-        'Lounis, Zaid und Maha haben jeweils eine private Terrasse mit Außendusche, Hängematte und zwei Liegen. Farah ist unsere kompakte Suite ohne private Terrasse. Wir sagen euch gern ehrlich, welche Unterkunft die Details hat, die euch wichtig sind.',
+        frigilianaExperienceEditorial.stayLead.de,
       availabilityCta: 'Verfügbarkeit prüfen',
       staysCta: 'Unterkünfte in Frigiliana ansehen'
     }
@@ -740,10 +767,8 @@ export const experienceHubContent: Record<
     hero: {
       kicker: 'Vuestros días en Frigiliana',
       title: 'Experiencias en Frigiliana',
-      subtitle: 'Por la mañana el pueblo; después, la montaña o el mar.',
-      paragraphs: [
-        'Frigiliana está en la ladera sur de la Sierra de Almijara, a diez minutos en coche por encima de Nerja: calles blancas de origen morisco, la antigua fábrica de caña de azúcar El Ingenio en la parte baja del pueblo, senderos que empiezan en la puerta de casa y el mar abajo, en la costa. De día llegan los visitantes; a primera hora y por la noche el pueblo es vuestro. Un día aquí es elegir entre las calles, la montaña, la playa y un destino de Andalucía, y casi todos terminan en una mesa del pueblo.'
-      ],
+      subtitle: frigilianaExperienceEditorial.subtitle.es,
+      paragraphs: frigilianaExperienceEditorial.intro.es,
       exploreCta: 'Así podría ser vuestro día'
     },
     sectionNav: {
@@ -754,7 +779,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'Lo que también nos gusta hacer',
-      title: 'Cinco maneras de pasar un día en Frigiliana',
+      title: 'Qué hacer en Frigiliana y sus alrededores',
       intro:
         'Quedarse en el pueblo, subir a la montaña, bajar al mar, cruzar Andalucía por un día o dejar el día sin plan. Cada una llena un día entero, y todas terminan de noche en las calles.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -813,9 +838,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'Cuando apetece el mar',
-        title: 'Seis playas, todas en coche',
+        title: 'Seis playas entre Nerja y Maro',
         text:
-          'Desde Frigiliana bajáis en coche a cualquier playa: las de Nerja quedan cerca, las calas de Maro un poco más al este. Arena o grava, chiringuito o silencio, aparcamiento en la playa o un sendero de bajada: eso distingue a las seis. Por la noche estáis de vuelta en el pueblo y el coche se queda aparcado.',
+          'Para las playas urbanas, podéis ir en autobús hasta Nerja y seguir a pie o en taxi. Para las calas de Maro resulta práctico ir en coche. Consultad antes las normas de acceso de la temporada.',
         linkLabel: 'Ver qué playa tiene arena, chiringuito y aparcamiento',
         imageAlt: 'Palmeras y mar Mediterráneo en la costa de Nerja'
       },
@@ -823,7 +848,7 @@ export const experienceHubContent: Record<
         kicker: 'Noches en el pueblo, almuerzos junto al mar',
         title: 'Diez mesas que nos gustan a nosotros',
         text:
-          'Una mesa sobre los tejados de Frigiliana, cocina creativa en Nerja o pescado fresco en un bar animado: tres noches distintas. En el pueblo vais y volvéis andando; los fines de semana conviene reservar casi en todas partes.',
+          frigilianaExperienceEditorial.restaurantStory.es,
         linkLabel: 'Elegir la mesa de la noche por terraza, ubicación y tamaño del local',
         imageAlt: 'Calle blanca de Frigiliana iluminada por el sol'
       },
@@ -906,7 +931,7 @@ export const experienceHubContent: Record<
     closing: {
       title: 'Y por la noche, volvéis a casa por el casco antiguo.',
       lead:
-        'Lounis, Zaid y Maha tienen terraza privada; Farah es nuestra suite compacta sin terraza. Os diremos con sinceridad qué alojamiento tiene los detalles que más os importan.',
+        frigilianaExperienceEditorial.stayLead.es,
       availabilityCta: 'Consultar disponibilidad',
       staysCta: 'Ver los alojamientos en Frigiliana'
     }
@@ -919,10 +944,8 @@ export const experienceHubContent: Record<
     hero: {
       kicker: 'Jullie dagen in Frigiliana',
       title: 'Ervaringen in Frigiliana',
-      subtitle: 'In de ochtend het dorp, daarna de bergen of de zee.',
-      paragraphs: [
-        'Frigiliana ligt op de zuidhelling van de Sierra de Almijara, tien minuten rijden boven Nerja: witte straatjes met een Moors verleden, de oude suikerrietfabriek El Ingenio onderaan het dorp, wandelroutes vanaf de voordeur en de zee beneden aan de kust. Overdag komen de dagjesmensen; vroeg in de ochtend en ’s avonds is het dorp van jullie. Een dag hier is kiezen tussen de straatjes, de bergen, het strand en één plek in Andalusië, en bijna elke dag eindigt aan een tafel in het dorp.'
-      ],
+      subtitle: frigilianaExperienceEditorial.subtitle.nl,
+      paragraphs: frigilianaExperienceEditorial.intro.nl,
       exploreCta: 'Zo kan jullie dag eruitzien'
     },
     sectionNav: {
@@ -933,7 +956,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'Wat wij zelf graag doen',
-      title: 'Vijf manieren om een dag in Frigiliana door te brengen',
+      title: 'Wat jullie in en rond Frigiliana kunnen doen',
       intro:
         'In het dorp blijven, de bergen in, naar zee, één dag dwars door Andalusië of een dag zonder plan. Elke manier vult een hele dag, en allemaal eindigen ze ’s avonds weer in de straatjes.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -992,9 +1015,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'Als jullie zin hebben in zee',
-        title: 'Zes stranden, allemaal met de auto',
+        title: 'Zes stranden rond Nerja en Maro',
         text:
-          'Vanuit Frigiliana rijden jullie voor elk strand naar beneden: de stadsstranden van Nerja liggen dichtbij, de baaien bij Maro een stukje verder naar het oosten. Zand of kiezels, chiringuito of stilte, parkeren op het strand of een pad naar beneden, dat maakt het verschil tussen de zes. ’s Avonds zijn jullie terug in het dorp en blijft de auto staan.',
+          'Neem voor de stadsstranden de bus naar Nerja en ga verder te voet of met een taxi. Voor de baaien bij Maro is een auto handig. Controleer vooraf de toegangsregels voor het seizoen.',
         linkLabel: 'Zie welk strand zand, een chiringuito en een parkeerplaats heeft',
         imageAlt: 'Palmbomen en de Middellandse Zee aan de kust van Nerja'
       },
@@ -1002,7 +1025,7 @@ export const experienceHubContent: Record<
         kicker: '’s Avonds in het dorp, ’s middags aan zee',
         title: 'Tien tafels die wij zelf goed vinden',
         text:
-          'Een tafel boven de daken van Frigiliana, creatieve keuken in Nerja of verse vis in een levendige bar: drie verschillende avonden. In het dorp lopen jullie heen en terug; in het weekend loont reserveren bijna overal.',
+          frigilianaExperienceEditorial.restaurantStory.nl,
         linkLabel: 'Kies de tafel voor de avond op terras, ligging en grootte van de zaak',
         imageAlt: 'Zonnige witte straat in Frigiliana'
       },
@@ -1085,7 +1108,7 @@ export const experienceHubContent: Record<
     closing: {
       title: 'En ’s avonds lopen jullie door de oude kern naar huis.',
       lead:
-        'Lounis, Zaid en Maha hebben een privéterras; Farah is onze compacte suite zonder terras. We vertellen jullie graag eerlijk welk verblijf de details heeft die belangrijk voor jullie zijn.',
+        frigilianaExperienceEditorial.stayLead.nl,
       availabilityCta: 'Beschikbaarheid checken',
       staysCta: 'Bekijk de verblijven in Frigiliana'
     }
@@ -1098,10 +1121,8 @@ export const experienceHubContent: Record<
     hero: {
       kicker: 'Era dagar i Frigiliana',
       title: 'Upplevelser i Frigiliana',
-      subtitle: 'Byn på morgonen, sedan bergen eller havet.',
-      paragraphs: [
-        'Frigiliana ligger på Sierra de Almijaras sydsluttning, tio minuter med bil ovanför Nerja: vita gränder med moriskt arv, den gamla sockerrörsfabriken El Ingenio i byns nedre del, vandringsleder från ytterdörren och havet nere vid kusten. På dagen kommer dagsbesökarna; tidigt på morgonen och på kvällen är byn er. En dag här är ett val mellan gränderna, bergen, stranden och en plats i Andalusien, och nästan varje dag slutar vid ett bord i byn.'
-      ],
+      subtitle: frigilianaExperienceEditorial.subtitle.sv,
+      paragraphs: frigilianaExperienceEditorial.intro.sv,
       exploreCta: 'Så kan er dag se ut'
     },
     sectionNav: {
@@ -1112,7 +1133,7 @@ export const experienceHubContent: Record<
     },
     editorial: {
       kicker: 'Det vi själva gärna gör',
-      title: 'Fem sätt att tillbringa en dag i Frigiliana',
+      title: 'Att göra i och omkring Frigiliana',
       intro:
         'Stanna i byn, gå upp i bergen, åk ner till havet, korsa Andalusien för en dag eller lämna dagen öppen. Varje sätt fyller en hel dag, och alla slutar på kvällen i gränderna igen.',
       featuredIds: ['restaurants', 'hiking', 'beaches']
@@ -1171,9 +1192,9 @@ export const experienceHubContent: Record<
       },
       beaches: {
         kicker: 'När ni längtar efter havet',
-        title: 'Sex stränder, alla med bil',
+        title: 'Sex stränder kring Nerja och Maro',
         text:
-          'Från Frigiliana kör ni ner till varje strand: stadsstränderna i Nerja ligger nära, vikarna vid Maro en bit längre österut. Sand eller grus, chiringuito eller stillhet, parkering vid stranden eller en stig ner, det skiljer de sex åt. På kvällen är ni tillbaka i byn och bilen får stå.',
+          'Till stadsstränderna tar ni bussen till Nerja och fortsätter till fots eller med taxi. Till vikarna vid Maro är bil praktiskt. Kolla vilka tillträdesregler som gäller för säsongen.',
         linkLabel: 'Se vilken strand som har sand, chiringuito och parkering',
         imageAlt: 'Palmer och Medelhavet vid Nerjas kust'
       },
@@ -1181,7 +1202,7 @@ export const experienceHubContent: Record<
         kicker: 'Kvällar i byn, luncher vid havet',
         title: 'Tio bord som vi själva gillar',
         text:
-          'Ett bord över Frigilianas tak, kreativt kök i Nerja eller nyfångad fisk i en livlig bar: tre olika kvällar. I byn går ni dit och hem till fots; på helger lönar det sig att boka nästan överallt.',
+          frigilianaExperienceEditorial.restaurantStory.sv,
         linkLabel: 'Välj kvällens bord efter terrass, läge och lokalens storlek',
         imageAlt: 'Solbelyst vit gata i Frigiliana'
       },
@@ -1264,7 +1285,7 @@ export const experienceHubContent: Record<
     closing: {
       title: 'Och på kvällen går ni hem genom gamla byn.',
       lead:
-        'Lounis, Zaid och Maha har privata terrasser; Farah är vår kompakta svit utan terrass. Vi berättar gärna ärligt vilket boende som har detaljerna som betyder mest för er.',
+        frigilianaExperienceEditorial.stayLead.sv,
       availabilityCta: 'Se tillgänglighet',
       staysCta: 'Se boendena i Frigiliana'
     }

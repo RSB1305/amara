@@ -88,7 +88,6 @@ const closingCtaLinks: EditorialClosingCtaLink[] = [
               {copy.sections.evidenceSource[currentLang]}
             </a>
           </p>
-          <p class="am-text-body text-subtle">{copy.sections.summaryBodyOne[currentLang]}</p>
         </EditorialSplit>
   </AmaraSection>
 
@@ -102,8 +101,9 @@ const closingCtaLinks: EditorialClosingCtaLink[] = [
         <div class="grid gap-[clamp(2rem,4vw,3rem)] lg:grid-cols-3">
           {copy.reviews.map((review) => (
             <article class="border border-on-surface/5 bg-surface-container-lowest p-[clamp(2rem,3vw,2.5rem)]">
-              <p class="am-text-caption mb-6 text-muted">{review.meta[currentLang]}</p>
-              <p class="am-text-body text-strong">&ldquo;{review.copy[currentLang]}&rdquo;</p>
+              <h3 class="am-text-subtitle mb-4 text-on-surface">{review.theme[currentLang]}</h3>
+              <blockquote class="am-text-body text-strong">&ldquo;{review.copy[currentLang]}&rdquo;</blockquote>
+              <p class="am-text-caption mt-5 text-muted">{review.meta[currentLang]}</p>
             </article>
           ))}
         </div>
@@ -113,14 +113,14 @@ const closingCtaLinks: EditorialClosingCtaLink[] = [
       <div class="mx-auto max-w-[900px]">
         <AmaraSectionIntro
           title={copy.sections.mentionsTitle[currentLang]}
-          note={copy.sections.mentionsNote[currentLang]}
           variant="centered"
         />
 
         <div class="border-t-2 border-on-surface">
-          {copy.proofPoints[currentLang].map((item) => (
-            <div class="grid border-b border-on-surface/10 py-[1.8rem]">
-              <p class="am-text-body m-0 text-strong"><InlineEmphasis text={item} /></p>
+          {copy.proofPoints.map(({ title, copy: detail }) => (
+            <div class="grid gap-2 border-b border-on-surface/10 py-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-6">
+              <h3 class="am-text-body font-bold text-on-surface">{title[currentLang]}</h3>
+              <p class="am-text-body m-0 text-on-surface-variant">{detail[currentLang]}</p>
             </div>
           ))}
         </div>

@@ -44,11 +44,11 @@ export const guestGuidePreviewContent = {
     sv: 'Er AMARA-vistelse i {destination}'
   } satisfies LocalizedText,
   subtitle: {
-    en: 'A thoughtful guide to settle in, find your way and enjoy {destination} with ease.',
-    de: 'Ein Guide zum Ankommen, Zurechtfinden und Genießen von {destination} — ganz entspannt.',
-    es: 'Una guía para instalaros, orientaros y disfrutar de {destination} con calma.',
-    nl: 'Een gids om aan te komen, je weg te vinden en {destination} ontspannen te genieten.',
-    sv: 'En guide för att landa, hitta rätt och njuta av {destination} i lugn och ro.'
+    en: 'Find the details for your accommodation and our tips for {destination}.',
+    de: 'Hier findet ihr Infos zu eurer Unterkunft und unsere Tipps für {destination}.',
+    es: 'Aquí tenéis los datos de vuestro alojamiento y nuestras recomendaciones para {destination}.',
+    nl: 'Hier staan de gegevens van jullie verblijf en onze tips voor {destination}.',
+    sv: 'Här hittar ni information om ert boende och våra tips för {destination}.'
   } satisfies LocalizedText,
   cards: [
     {
