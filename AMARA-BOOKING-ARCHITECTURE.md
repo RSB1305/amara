@@ -297,6 +297,13 @@ to or from Tarifa, require an explicit search. A failed check never justifies wi
 the destination. Editing the trip cancels pending suggestions and clears their prices.
 A card opens the localized rental page for a fresh quote before checkout.
 
+After the same decline, guests can explicitly check dates for the original rental.
+Shift both dates together by one to three days in either direction, keeping the party
+and number of nights. Reuse the calendar's occupied-night and stay-rule checks, then
+request current quotes nearest first. Show at most two confirmed totals. Leave the
+original trip intact until a guest selects a date range. Selection starts a fresh
+quote through the normal rental calendar. Trip changes cancel outstanding checks.
+
 ### Migration principle
 
 A future provider migration should ideally change only:

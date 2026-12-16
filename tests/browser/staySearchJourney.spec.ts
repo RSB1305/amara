@@ -558,6 +558,30 @@ test('mobile finder uses one month and results stay in a single column without o
     'href', searchUrl('all', futureIso(50), futureIso(57)).slice(ORIGIN.length)
   );
   expect(checks).toHaveLength(beforeTarifa + 1);
+
+  // Only an explicit request checks other dates for the original rental.
+  rejected.delete('tarifa');
+  await page.getByRole('button', { name: 'Check other dates for Family & Surf' }).click();
+  const options = page.locator('[data-am-flexible-options] li');
+  await expect(options).toHaveCount(2);
+  await expect(options.first()).toContainText('865');
+  await expect(page.locator('[data-am-booking-arrival]')).toHaveValue(futureIso(50));
+  await expect(page.locator('[data-am-booking-departure]')).toHaveValue(futureIso(57));
+  await expect(page.locator('[data-am-booking-checkout]')).toBeHidden();
+  const shifted = checks.slice(beforeTarifa + 1);
+  expect(shifted.every(url => url.searchParams.get('stay') === 'tarifa')).toBe(true);
+  expect(shifted.filter(url => url.pathname.endsWith('/quote'))
+    .map(url => url.searchParams.get('arrival')).sort()).toEqual([futureIso(49), futureIso(51)]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(MOBILE.width);
+
+  const beforeChoice = checks.length;
+  await options.last().getByRole('button').click();
+  await expect(page.locator('[data-am-booking-result]')).toHaveAttribute('data-state', 'available');
+  expect(checks).toHaveLength(beforeChoice + 1);
+  expect(checks[beforeChoice].searchParams.get('arrival')).toBe(futureIso(51));
+  expect(checks[beforeChoice].searchParams.get('departure')).toBe(futureIso(58));
+  expect(checks[beforeChoice].searchParams.get('adults')).toBe('2');
+  await expect(options).toHaveCount(0);
 });
 
 test('all five utility routes are noindex and localized without starting a search', async ({ page }) => {
