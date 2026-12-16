@@ -124,6 +124,7 @@ const panelPhoto = requireRouteImage('frigiliana.experience.old-town.ceramic-pan
       paragraphs={[t(copy.hero.paragraphs[0])]}
       imageSrc={heroImage}
       imageAlt={heroAlt}
+      imageCaption={requireRouteImage('frigiliana.experience.old-town.ceramic-panels', 'hero', currentLang).caption}
       focalPoint="50% 45%"
       role="spoke"
       topic="old-town"
@@ -138,7 +139,7 @@ const panelPhoto = requireRouteImage('frigiliana.experience.old-town.ceramic-pan
     <section id="context" class="scroll-mt-28 bg-surface-white px-6 py-20 md:px-12 md:py-28">
       <div class="mx-auto max-w-screen-2xl">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <AmaraMediaFrame role="split" mobileFullBleed class="am-bleed-start lg:col-span-6">
+          <AmaraMediaFrame role="split" caption={panelPhoto.caption} mobileFullBleed class="am-bleed-start lg:col-span-6">
             <AmaraImage {...panelPhoto} profile="gallery" class="aspect-[3/4] w-full object-cover" mediaRole="split" />
           </AmaraMediaFrame>
           <div class="am-overlap-start bg-surface-white lg:col-span-6">

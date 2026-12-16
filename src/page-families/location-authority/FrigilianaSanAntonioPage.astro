@@ -74,6 +74,14 @@ const heroAlt = t({
   sv: 'Den barocka tegelpilasterfasaden på Iglesia de San Antonio de Padua i Frigiliana, med biskopsvapnet ovanför den valvformade porten'
 });
 const photos = routeImages('frigiliana.experience.old-town.san-antonio', 'gallery', currentLang);
+
+const heroCaption = {
+  en: "The façade of San Antonio de Padua",
+  de: "Die Fassade von San Antonio de Padua",
+  es: "La fachada de San Antonio de Padua",
+  nl: "De gevel van San Antonio de Padua",
+  sv: "Fasaden på San Antonio de Padua"
+} as const;
 ---
 
 <LocationAuthorityLayout
@@ -100,6 +108,7 @@ const photos = routeImages('frigiliana.experience.old-town.san-antonio', 'galler
       paragraphs={[t(copy.hero.paragraphs[0])]}
       imageSrc={heroImage}
       imageAlt={heroAlt}
+      imageCaption={heroCaption[currentLang]}
       focalPoint="50% 40%"
       role="spoke"
       topic="old-town"

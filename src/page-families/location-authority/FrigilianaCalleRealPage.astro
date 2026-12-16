@@ -52,6 +52,14 @@ const heroAlt = t({
   nl: 'Een man op een muildier met draagmanden in een witgekalkt straatje van de lagere oude kern van Frigiliana',
   sv: 'En man på en mulåsna med bärkorgar i en vitkalkad gränd i Frigilianas nedre gamla stan'
 });
+
+const heroCaption = {
+  en: "By mule through the lower old town",
+  de: "Mit dem Maultier durch die Unterstadt",
+  es: "En mulo por la parte baja del casco antiguo",
+  nl: "Met de muilezel door het lager gelegen deel van het dorp",
+  sv: "Med mula genom de nedre kvarteren i gamla stan"
+} as const;
 ---
 
 <LocationAuthorityLayout
@@ -78,6 +86,7 @@ const heroAlt = t({
       paragraphs={[t(copy.hero.paragraphs[0])]}
       imageSrc={heroImage}
       imageAlt={heroAlt}
+      imageCaption={heroCaption[currentLang]}
       focalPoint="50% 45%"
       role="spoke"
       topic="old-town"

@@ -29,6 +29,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: zona abierta de salón y comedor",
         nl: "AMARA Family & Surf: open woon- en eetgedeelte",
         sv: "AMARA Family & Surf: öppen vardags- och matplats"
+      },
+      caption: {
+        en: "Open living and dining area",
+        de: "Offener Wohn- und Essbereich",
+        es: "Zona abierta de salón y comedor",
+        nl: "Open woon- en eetgedeelte",
+        sv: "Öppen vardags- och matplats"
       }
     },
     {
@@ -41,6 +48,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: cocina completamente equipada",
         nl: "AMARA Family & Surf: volledig uitgeruste keuken",
         sv: "AMARA Family & Surf: fullt utrustat kök"
+      },
+      caption: {
+        en: "Fully equipped kitchen",
+        de: "Voll ausgestattete Küche",
+        es: "Cocina completamente equipada",
+        nl: "Volledig uitgeruste keuken",
+        sv: "Fullt utrustat kök"
       }
     },
     {
@@ -53,6 +67,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: espacio para guardar material de surf y playa",
         nl: "AMARA Family & Surf: opbergruimte voor surf- en strandspullen",
         sv: "AMARA Family & Surf: förvaring för surf- och strandutrustning"
+      },
+      caption: {
+        en: "Storage area for surf and beach equipment",
+        de: "Stauraum für Surf- und Strandausrüstung",
+        es: "Espacio para guardar material de surf y playa",
+        nl: "Opbergruimte voor surf- en strandspullen",
+        sv: "Förvaring för surf- och strandutrustning"
       }
     },
     {
@@ -65,6 +86,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: acogedora zona de estar con obras de arte",
         nl: "AMARA Family & Surf: comfortabele zithoek met kunstwerken",
         sv: "AMARA Family & Surf: bekväm vardagsdel med konst"
+      },
+      caption: {
+        en: "The sofa beneath the large painting",
+        de: "Die Sofaecke unter dem großen Wandbild",
+        es: "El sofá bajo el cuadro grande",
+        nl: "De bank onder het grote schilderij",
+        sv: "Soffan under den stora tavlan"
       }
     },
     {
@@ -77,6 +105,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: salón abierto con escalera a la planta superior",
         nl: "AMARA Family & Surf: open woonruimte met trap naar de bovenverdieping",
         sv: "AMARA Family & Surf: öppen vardagsdel med trappa till övervåningen"
+      },
+      caption: {
+        en: "Open living area with stairs to the upper floor",
+        de: "Offener Wohnbereich mit Treppe ins Obergeschoss",
+        es: "Salón abierto con escalera a la planta superior",
+        nl: "Open woonruimte met trap naar de bovenverdieping",
+        sv: "Öppen vardagsdel med trappa till övervåningen"
       }
     },
     {
@@ -89,6 +124,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: cocina con comedor contiguo",
         nl: "AMARA Family & Surf: keuken met aangrenzende eethoek",
         sv: "AMARA Family & Surf: kök med intilliggande matplats"
+      },
+      caption: {
+        en: "Kitchen and adjoining dining area",
+        de: "Küche mit angrenzendem Essbereich",
+        es: "Cocina con comedor contiguo",
+        nl: "Keuken met aangrenzende eethoek",
+        sv: "Kök med intilliggande matplats"
       }
     },
     {
@@ -101,6 +143,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: dormitorio independiente con litera y estanterías abiertas",
         nl: "AMARA Family & Surf: aparte slaapkamer met stapelbed en open planken",
         sv: "AMARA Family & Surf: separat sovrum med våningssäng och öppna hyllor"
+      },
+      caption: {
+        en: "Separate bedroom with a bunk bed and open shelving",
+        de: "Separates Schlafzimmer mit Etagenbett und offenen Regalen",
+        es: "Dormitorio independiente con litera y estanterías abiertas",
+        nl: "Aparte slaapkamer met stapelbed en open planken",
+        sv: "Separat sovrum med våningssäng och öppna hyllor"
       }
     },
     {
@@ -113,6 +162,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: baño con ducha a ras de suelo",
         nl: "AMARA Family & Surf: badkamer met inloopdouche",
         sv: "AMARA Family & Surf: badrum med dusch utan tröskel"
+      },
+      caption: {
+        en: "Bathroom with a walk-in shower",
+        de: "Badezimmer mit bodengleicher Dusche",
+        es: "Baño con ducha a ras de suelo",
+        nl: "Badkamer met inloopdouche",
+        sv: "Badrum med dusch utan tröskel"
       }
     },
     {
@@ -125,6 +181,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: acogedora zona de estar con obras de arte",
         nl: "AMARA Family & Surf: comfortabele zithoek met kunstwerken",
         sv: "AMARA Family & Surf: bekväm vardagsdel med konst"
+      },
+      caption: {
+        en: "From the dining table to the sofa",
+        de: "Vom Esstisch zur Sofaecke",
+        es: "Del comedor al rincón del sofá",
+        nl: "Van de eettafel naar de zithoek",
+        sv: "Från matbordet till soffan"
       }
     },
     {
@@ -137,6 +200,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: cocina abierta con barra de desayuno",
         nl: "AMARA Family & Surf: open keuken met ontbijtbar",
         sv: "AMARA Family & Surf: öppet kök med frukostbar"
+      },
+      caption: {
+        en: "Open kitchen with breakfast bar",
+        de: "Offene Küche mit Frühstückstheke",
+        es: "Cocina abierta con barra de desayuno",
+        nl: "Open keuken met ontbijtbar",
+        sv: "Öppet kök med frukostbar"
       }
     },
     {
@@ -149,6 +219,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: acogedora zona de estar con obras de arte",
         nl: "AMARA Family & Surf: comfortabele zithoek met kunstwerken",
         sv: "AMARA Family & Surf: bekväm vardagsdel med konst"
+      },
+      caption: {
+        en: "The stove under the stairs",
+        de: "Der Ofen unter der Treppe",
+        es: "La estufa bajo la escalera",
+        nl: "De kachel onder de trap",
+        sv: "Kaminen under trappan"
       }
     },
     {
@@ -161,6 +238,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: comedor con mesa y sillas",
         nl: "AMARA Family & Surf: eethoek met tafel en stoelen",
         sv: "AMARA Family & Surf: matplats med bord och stolar"
+      },
+      caption: {
+        en: "Dining area with table and chairs",
+        de: "Essbereich mit Tisch und Stühlen",
+        es: "Comedor con mesa y sillas",
+        nl: "Eethoek met tafel en stoelen",
+        sv: "Matplats med bord och stolar"
       }
     },
     {
@@ -173,6 +257,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: pasillo que conecta las estancias",
         nl: "AMARA Family & Surf: gang die de kamers met elkaar verbindt",
         sv: "AMARA Family & Surf: hall som förbinder rummen"
+      },
+      caption: {
+        en: "Hallway connecting the rooms",
+        de: "Flur zwischen den Räumen",
+        es: "Pasillo que conecta las estancias",
+        nl: "Gang die de kamers met elkaar verbindt",
+        sv: "Hall som förbinder rummen"
       }
     },
     {
@@ -185,6 +276,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: baño con ducha a ras de suelo",
         nl: "AMARA Family & Surf: badkamer met inloopdouche",
         sv: "AMARA Family & Surf: badrum med dusch utan tröskel"
+      },
+      caption: {
+        en: "Bathroom with glass shower and countertop basin",
+        de: "Bad mit Glasdusche und Aufsatzwaschbecken",
+        es: "Baño con ducha acristalada y lavabo sobre encimera",
+        nl: "Badkamer met glazen douchewand en opzetwastafel",
+        sv: "Badrum med duschvägg i glas och ovanpåliggande handfat"
       }
     },
     {
@@ -197,6 +295,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: balcón privado con vistas hacia el mar",
         nl: "AMARA Family & Surf: privébalkon met uitzicht richting zee",
         sv: "AMARA Family & Surf: privat balkong med utsikt mot havet"
+      },
+      caption: {
+        en: "Private balcony with views towards the sea",
+        de: "Privater Balkon mit Blick in Richtung Meer",
+        es: "Balcón privado con vistas hacia el mar",
+        nl: "Privébalkon met uitzicht richting zee",
+        sv: "Privat balkong med utsikt mot havet"
       }
     },
     {
@@ -209,6 +314,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: piscina exterior comunitaria del complejo",
         nl: "AMARA Family & Surf: gemeenschappelijk buitenzwembad van het complex",
         sv: "AMARA Family & Surf: gemensam utomhuspool i bostadsområdet"
+      },
+      caption: {
+        en: "Shared outdoor pool in the residential complex",
+        de: "Gemeinschaftlicher Außenpool der Wohnanlage",
+        es: "Piscina exterior comunitaria del complejo",
+        nl: "Gemeenschappelijk buitenzwembad van het complex",
+        sv: "Gemensam utomhuspool i bostadsområdet"
       }
     },
     {
@@ -221,6 +333,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: zona de estar con televisor de pantalla plana",
         nl: "AMARA Family & Surf: zithoek met flatscreen-tv",
         sv: "AMARA Family & Surf: vardagsdel med platt-TV"
+      },
+      caption: {
+        en: "Living area with flat-screen TV",
+        de: "Wohnbereich mit Flachbildfernseher",
+        es: "Zona de estar con televisor de pantalla plana",
+        nl: "Zithoek met flatscreen-tv",
+        sv: "Vardagsdel med platt-TV"
       }
     },
     {
@@ -233,6 +352,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: salón abierto con escalera a la planta superior",
         nl: "AMARA Family & Surf: open woonruimte met trap naar de bovenverdieping",
         sv: "AMARA Family & Surf: öppen vardagsdel med trappa till övervåningen"
+      },
+      caption: {
+        en: "The open staircase in the living area",
+        de: "Die offene Treppe im Wohnbereich",
+        es: "La escalera abierta del salón",
+        nl: "De open trap in de woonkamer",
+        sv: "Den öppna trappan i vardagsrummet"
       }
     },
     {
@@ -245,6 +371,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: comedor con mesa y sillas",
         nl: "AMARA Family & Surf: eethoek met tafel en stoelen",
         sv: "AMARA Family & Surf: matplats med bord och stolar"
+      },
+      caption: {
+        en: "A dining nook framed by plants and paintings",
+        de: "Essplatz zwischen Pflanzen und Bildern",
+        es: "Un rincón para comer entre plantas y cuadros",
+        nl: "Een eethoek met planten en schilderijen",
+        sv: "Matplats med växter och tavlor"
       }
     },
     {
@@ -257,6 +390,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: dormitorio doble luminoso",
         nl: "AMARA Family & Surf: lichte tweepersoonsslaapkamer",
         sv: "AMARA Family & Surf: ljust dubbelrum"
+      },
+      caption: {
+        en: "Bright double bedroom",
+        de: "Helles Doppelzimmer",
+        es: "Dormitorio doble luminoso",
+        nl: "Lichte tweepersoonsslaapkamer",
+        sv: "Ljust dubbelrum"
       }
     },
     {
@@ -264,11 +404,18 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
       id: 'photo-21',
       src: '/images/amara-tarifa/amara-tarifa-apartment21.webp',
       alt: {
-        en: "AMARA Family & Surf: double bedroom with built-in storage",
-        de: "AMARA Family & Surf: Doppelzimmer mit Einbauschränken",
-        es: "AMARA Family & Surf: dormitorio doble con armarios empotrados",
-        nl: "AMARA Family & Surf: tweepersoonsslaapkamer met ingebouwde kastruimte",
-        sv: "AMARA Family & Surf: dubbelrum med inbyggd förvaring"
+        en: "AMARA Family & Surf – Open wardrobe with wooden shelves",
+        de: "AMARA Family & Surf – Offene Garderobe mit Holzregalen",
+        es: "AMARA Family & Surf – Armario abierto con estantes de madera",
+        nl: "AMARA Family & Surf – Open kledingkast met houten planken",
+        sv: "AMARA Family & Surf – Öppen garderob med hyllor i trä"
+      },
+      caption: {
+        en: "Open wardrobe with wooden shelves",
+        de: "Offene Garderobe mit Holzregalen",
+        es: "Armario abierto con estantes de madera",
+        nl: "Open kledingkast met houten planken",
+        sv: "Öppen garderob med hyllor i trä"
       }
     },
     {
@@ -276,11 +423,18 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
       id: 'photo-22',
       src: '/images/amara-tarifa/amara-tarifa-apartment22.webp',
       alt: {
-        en: "AMARA Family & Surf: entrance from the apartment onto the private balcony",
-        de: "AMARA Family & Surf: Ausgang vom Apartment auf den privaten Balkon",
-        es: "AMARA Family & Surf: salida del apartamento al balcón privado",
-        nl: "AMARA Family & Surf: uitgang van het appartement naar het privébalkon",
-        sv: "AMARA Family & Surf: utgång från lägenheten till den privata balkongen"
+        en: "AMARA Family & Surf – A colourful portrait in the hallway",
+        de: "AMARA Family & Surf – Farbiges Porträt im Flur",
+        es: "AMARA Family & Surf – Un retrato lleno de color en el pasillo",
+        nl: "AMARA Family & Surf – Een kleurrijk portret in de gang",
+        sv: "AMARA Family & Surf – Ett färgstarkt porträtt i hallen"
+      },
+      caption: {
+        en: "A colourful portrait in the hallway",
+        de: "Farbiges Porträt im Flur",
+        es: "Un retrato lleno de color en el pasillo",
+        nl: "Een kleurrijk portret in de gang",
+        sv: "Ett färgstarkt porträtt i hallen"
       }
     },
     {
@@ -293,6 +447,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: vista sobre la piscina comunitaria hacia el Atlántico",
         nl: "AMARA Family & Surf: uitzicht over het gemeenschappelijke zwembad richting de Atlantische Oceaan",
         sv: "AMARA Family & Surf: utsikt över den gemensamma poolen mot Atlanten"
+      },
+      caption: {
+        en: "View across the shared pool towards the Atlantic",
+        de: "Blick über den Gemeinschaftspool in Richtung Atlantik",
+        es: "Vista sobre la piscina comunitaria hacia el Atlántico",
+        nl: "Uitzicht over het gemeenschappelijke zwembad richting de Atlantische Oceaan",
+        sv: "Utsikt över den gemensamma poolen mot Atlanten"
       }
     },
     {
@@ -305,6 +466,13 @@ export const laAmaraFamilyAndSurfImages = defineRouteImages({
         es: "AMARA Family & Surf: entrada con espacio de almacenaje abierto",
         nl: "AMARA Family & Surf: entree met open opbergruimte",
         sv: "AMARA Family & Surf: entré med öppen förvaring"
+      },
+      caption: {
+        en: "Entrance area with open storage",
+        de: "Eingangsbereich mit offener Aufbewahrung",
+        es: "Entrada con espacio de almacenaje abierto",
+        nl: "Entree met open opbergruimte",
+        sv: "Entré med öppen förvaring"
       }
     }
   ]

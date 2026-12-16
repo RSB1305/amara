@@ -14,7 +14,13 @@ export const staysWeddingAnniversaryImages = defineRouteImages({
         nl: "Een stel lacht tijdens het eten op een Andalusisch terras",
         sv: "Ett par skrattar vid middagen på en andalusisk terrass"
       },
-      caption: aiGeneratedImageCaption
+      caption: {
+        en: `Dinner on an Andalusian terrace · ${aiGeneratedImageCaption.en}`,
+        de: `Abendessen auf einer andalusischen Terrasse · ${aiGeneratedImageCaption.de}`,
+        es: `Una cena en una terraza andaluza · ${aiGeneratedImageCaption.es}`,
+        nl: `Diner op een Andalusisch terras · ${aiGeneratedImageCaption.nl}`,
+        sv: `Middag på en andalusisk terrass · ${aiGeneratedImageCaption.sv}`
+      }
     },
     {
       role: 'og',
@@ -30,6 +36,13 @@ export const staysWeddingAnniversaryImages = defineRouteImages({
         es: "Ducha exterior y azulejos artesanales en la terraza privada de AMARA Zaid",
         nl: "Buitendouche en handgemaakte tegels op het privéterras van AMARA Zaid",
         sv: "Utedusch och handgjort kakel på AMARA Zaids privata terrass"
+      },
+      caption: {
+        en: "The outdoor shower on the terrace at AMARA Zaid",
+        de: "Die Außendusche auf der Terrasse von AMARA Zaid",
+        es: "La ducha exterior de la terraza de AMARA Zaid",
+        nl: "De buitendouche op het terras van AMARA Zaid",
+        sv: "Uteduschen på terrassen på AMARA Zaid"
       }
     }
   ]

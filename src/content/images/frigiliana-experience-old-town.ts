@@ -14,7 +14,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         sv: "Blå dörr och blomkrukor mot en vit vägg i Frigiliana"
       },
       takenAt: "2026-10-14",
-      width: 1800
+      width: 1800,
+      caption: {
+        en: "A blue front door in Frigiliana’s old town",
+        de: "Eine blaue Haustür in Frigilianas Altstadt",
+        es: "Una puerta azul en el casco antiguo de Frigiliana",
+        nl: "Een blauwe voordeur in de oude kern van Frigiliana",
+        sv: "En blå port i Frigilianas gamla kvarter"
+      }
     },
     {
       role: "gallery",
@@ -70,7 +77,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Blå trädörr med mörka beslag under träbjälkar i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "Blue wood beneath timber beams",
+        de: "Blaues Holz unter alten Balken",
+        es: "Madera azul bajo las vigas",
+        nl: "Blauw hout onder de balken",
+        sv: "Blått trä under takbjälkarna"
+      }
     },
     {
       "role": "split",
@@ -84,7 +98,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Mintgrön pardörr med flagnande färg och dekorativa järngaller i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "Ornate ironwork against mint green",
+        de: "Filigranes Eisen vor Mintgrün",
+        es: "Rejas labradas sobre verde menta",
+        nl: "Sierlijk ijzerwerk tegen mintgroen",
+        sv: "Sirligt järnsmide mot mintgrönt"
+      }
     },
     {
       "role": "split",
@@ -98,7 +119,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Trädörr med synlig ådring, mörka spikhuvuden och två dörrkläppar i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "Twin knockers on a wooden door",
+        de: "Zwei Türklopfer auf gemasertem Holz",
+        es: "Dos aldabas sobre madera veteada",
+        nl: "Twee kloppers op een houten deur",
+        sv: "Två dörrkläppar på ådrat trä"
+      }
     },
     {
       "role": "split",
@@ -112,7 +140,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Turkos dörr med ringkläpp mellan två terrakottakrukor i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "Turquoise between two terracotta pots",
+        de: "Türkis zwischen zwei Terrakottatöpfen",
+        es: "Turquesa entre dos macetas de barro",
+        nl: "Turkoois tussen twee terracottapotten",
+        sv: "Turkost mellan två terrakottakrukor"
+      }
     },
     {
       "role": "split",
@@ -126,7 +161,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Ockragul dörr med handformad dörrkläpp och en växtkruka i solljuset i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "A hand-shaped knocker",
+        de: "Ein Türklopfer in Form einer Hand",
+        es: "Una aldaba en forma de mano",
+        nl: "Een deurklopper in de vorm van een hand",
+        sv: "En dörrkläpp formad som en hand"
+      }
     },
     {
       "role": "split",
@@ -140,7 +182,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Starkt rosa pardörr med svängda svarta järngaller och mässingsfärgade knoppar i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "Black iron scrolls against pink",
+        de: "Schwarze Eisenschwünge auf Pink",
+        es: "Volutas de hierro negro sobre rosa",
+        nl: "Zwart krulwerk op een roze deur",
+        sv: "Svarta järnslingor mot rosa"
+      }
     },
     {
       "role": "split",
@@ -154,7 +203,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Honungsbrun pardörr med speglar och ringkläpp i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "Honey-coloured wood and a ring knocker",
+        de: "Honigfarbenes Holz mit Ringklopfer",
+        es: "Madera color miel y aldaba de anilla",
+        nl: "Honingkleurig hout met een ringklopper",
+        sv: "Honungsfärgat trä med dörring"
+      }
     },
     {
       "role": "split",
@@ -168,7 +224,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Mörkblå pardörr med små speglar och handformad dörrkläpp i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "Small panels in deep blue",
+        de: "Kleine Kassetten in Dunkelblau",
+        es: "Pequeños cuarterones en azul oscuro",
+        nl: "Kleine panelen in donkerblauw",
+        sv: "Små speglar i mörkblått"
+      }
     },
     {
       "role": "split",
@@ -182,7 +245,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Ljusgrå dörr med rektangulära glasrutor ovanför trappsteg med växter i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "Steps up to a pale grey glazed door",
+        de: "Stufen zur hellgrauen Glastür",
+        es: "Peldaños hacia una puerta acristalada de color gris claro",
+        nl: "Treden naar een lichtgrijze deur met glas",
+        sv: "Trappsteg upp till en ljusgrå glasdörr"
+      }
     },
     {
       "role": "split",
@@ -196,7 +266,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Salviagrön pardörr med glasrutor och ett olivträd i kruka i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "An olive tree by a sage-green door",
+        de: "Ein Olivenbäumchen vor Salbeigrün",
+        es: "Un olivo junto a una puerta verde salvia",
+        nl: "Een olijfboompje bij een saliegroene deur",
+        sv: "Ett olivträd vid en salviagrön dörr"
+      }
     },
     {
       "role": "split",
@@ -210,7 +287,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Ljusgrön trädörr och en vägglucka i samma färg ovanför två trappsteg i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "A door and hatch in matching green",
+        de: "Tür und Klappe in demselben Grün",
+        es: "Puerta y postigo del mismo verde",
+        nl: "Deur en luik in dezelfde tint groen",
+        sv: "Dörr och lucka i samma gröna nyans"
+      }
     },
     {
       "role": "split",
@@ -224,7 +308,14 @@ export const frigilianaExperienceOldTownImages = defineRouteImages({
         "sv": "Ljust mintgrön pardörr med speglar bredvid en hängande växt i Frigiliana"
       },
       "takenAt": "2026-10-14",
-      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px"
+      "sizes": "(max-width: 495px) calc(100vw - 3rem), 448px",
+      "caption": {
+        en: "Double doors in pale mint green",
+        de: "Eine Doppeltür in hellem Mintgrün",
+        es: "Puerta de dos hojas en verde menta claro",
+        nl: "Een dubbele deur in licht mintgroen",
+        sv: "En dubbeldörr i ljust mintgrönt"
+      }
     }
   ]
 });

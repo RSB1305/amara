@@ -65,6 +65,7 @@ interface Props {
   seo: AmaraAuthoringSeo;
   heroImage?: ImageMetadata;
   heroAlt?: string;
+  heroCaption?: string;
   heroFocalPoint?: string;
 }
 
@@ -76,6 +77,7 @@ const {
   seo,
   heroImage,
   heroAlt = '',
+  heroCaption,
   heroFocalPoint = '50% 50%'
 } = Astro.props;
 
@@ -132,6 +134,7 @@ const visitFacts = copy.visitFacts?.items.map((item) => ({ label: t(item.label),
         paragraphs={[t(copy.hero.paragraphs[0])]}
         imageSrc={heroImage}
         imageAlt={heroAlt}
+        imageCaption={heroCaption}
         focalPoint={heroFocalPoint}
         role="spoke"
         topic="old-town"

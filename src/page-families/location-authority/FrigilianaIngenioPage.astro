@@ -81,6 +81,28 @@ const labels = {
   wildlife: t({ en: 'Wildlife in the village', de: 'Wildtiere im Dorf', es: 'Fauna en el pueblo', nl: 'Wilde dieren in het dorp', sv: 'Vilda djur i byn' })
 };
 const nightPhoto = requireRouteImage('frigiliana.experience.old-town.ingenio', 'night', currentLang);
+
+const historicCaption = {
+  en: "An early photograph of the El Ingenio sugar mill",
+  de: "Eine historische Aufnahme des Zuckerwerks El Ingenio",
+  es: "Fotografía histórica del antiguo ingenio azucarero",
+  nl: "Een oude foto van de suikerfabriek El Ingenio",
+  sv: "Ett äldre foto av sockerbruket El Ingenio"
+} as const;
+const factoryCaption = {
+  en: "The entrance to the Nuestra Señora del Carmen factory",
+  de: "Der Eingang zur Fabrik Nuestra Señora del Carmen",
+  es: "La entrada a la fábrica Nuestra Señora del Carmen",
+  nl: "De ingang van de fabriek Nuestra Señora del Carmen",
+  sv: "Ingången till fabriken Nuestra Señora del Carmen"
+} as const;
+const ibexCaption = {
+  en: "Two ibex on the roof of El Ingenio",
+  de: "Zwei Steinböcke auf dem Dach von El Ingenio",
+  es: "Dos cabras monteses en el tejado de El Ingenio",
+  nl: "Twee steenbokken op het dak van El Ingenio",
+  sv: "Två stenbockar på taket till El Ingenio"
+} as const;
 ---
 
 <LocationAuthorityLayout
@@ -107,6 +129,7 @@ const nightPhoto = requireRouteImage('frigiliana.experience.old-town.ingenio', '
       paragraphs={[t(copy.hero.paragraphs[0])]}
       imageSrc={heroImage}
       imageAlt={heroAlt}
+      imageCaption={requireRouteImage('frigiliana.experience.old-town.ingenio', 'hero', currentLang).caption}
       focalPoint="50% 45%"
       role="spoke"
       topic="old-town"
@@ -137,7 +160,7 @@ const nightPhoto = requireRouteImage('frigiliana.experience.old-town.ingenio', '
     <section id="palace-or-factory" class="scroll-mt-28 bg-surface-white px-6 py-20 md:px-12 md:py-28">
       <div class="mx-auto max-w-screen-2xl">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <AmaraMediaFrame role="gallery" mobileFullBleed class="am-bleed-start lg:col-span-6">
+          <AmaraMediaFrame caption={historicCaption[currentLang]} role="gallery" mobileFullBleed class="am-bleed-start lg:col-span-6">
             <AmaraImage src={historicImage} alt={historicAlt} profile="gallery" class="h-full w-full object-cover" mediaRole="gallery" focalPoint="50% 50%" />
           </AmaraMediaFrame>
           <div class="am-overlap-start bg-surface-white lg:col-span-6">
@@ -180,7 +203,7 @@ const nightPhoto = requireRouteImage('frigiliana.experience.old-town.ingenio', '
             facadeColumns.map((column) => (
               <article>
                 <AmaraMediaFrame role="gallery">
-                  <AmaraImage src={column.image} alt={column.alt} profile="gallery" class="h-full w-full object-cover" mediaRole="gallery" focalPoint="50% 45%" />
+                  <AmaraImage captionContext="card" src={column.image} alt={column.alt} profile="gallery" class="h-full w-full object-cover" mediaRole="gallery" focalPoint="50% 45%" />
                 </AmaraMediaFrame>
                 <h3 class="am-text-functional-heading mt-5 text-on-surface">{column.title}</h3>
                 <p class="am-text-body mt-3 leading-relaxed text-on-surface-variant">{column.text}</p>
@@ -209,7 +232,7 @@ const nightPhoto = requireRouteImage('frigiliana.experience.old-town.ingenio', '
               }
             </div>
           </div>
-          <AmaraMediaFrame role="gallery" mobileFullBleed class="am-bleed-end order-1 lg:order-2 lg:col-span-6">
+          <AmaraMediaFrame caption={factoryCaption[currentLang]} role="gallery" mobileFullBleed class="am-bleed-end order-1 lg:order-2 lg:col-span-6">
             <AmaraImage src={factoryImage} alt={factoryAlt} profile="gallery" class="h-full w-full object-cover" mediaRole="gallery" focalPoint="50% 50%" />
           </AmaraMediaFrame>
         </div>
@@ -219,7 +242,7 @@ const nightPhoto = requireRouteImage('frigiliana.experience.old-town.ingenio', '
     <section id="ibex" class="scroll-mt-28 bg-surface-white px-6 py-20 md:px-12 md:py-28">
       <div class="mx-auto max-w-screen-2xl">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <AmaraMediaFrame role="panorama" mobileFullBleed class="am-bleed-start lg:col-span-7">
+          <AmaraMediaFrame caption={ibexCaption[currentLang]} role="panorama" mobileFullBleed class="am-bleed-start lg:col-span-7">
             <AmaraImage src={ibexImage} alt={ibexAlt} profile="gallery" class="h-full w-full object-cover" mediaRole="panorama" focalPoint="50% 35%" />
           </AmaraMediaFrame>
           <div class="am-overlap-start bg-surface-white lg:col-span-5">

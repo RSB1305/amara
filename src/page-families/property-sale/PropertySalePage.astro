@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import { resolveLocale } from '../../types/content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
@@ -32,6 +33,35 @@ const propertySaleBrandLabels: Record<AmaraLanguage, string> = {
 const enquiryHref = resolveOptionalLink('property_sale_enquiry', currentLang, {
   suppressMissing: true
 });
+
+const terraceCaption = {
+  en: "The terrace at AMARA Zaid",
+  de: "Die Terrasse von AMARA Zaid",
+  es: "La terraza de AMARA Zaid",
+  nl: "Het terras van AMARA Zaid",
+  sv: "Terrassen på AMARA Zaid"
+} as const;
+const kitchenCaption = {
+  en: "The outdoor kitchen at AMARA Maha",
+  de: "Die Außenküche von AMARA Maha",
+  es: "La cocina exterior de AMARA Maha",
+  nl: "De buitenkeuken van AMARA Maha",
+  sv: "Uteköket på AMARA Maha"
+} as const;
+const interiorCaption = {
+  en: "Exposed brickwork inside Casa AMARA",
+  de: "Freigelegtes Mauerwerk in Casa AMARA",
+  es: "Ladrillo visto en el interior de Casa AMARA",
+  nl: "Zichtbaar metselwerk in Casa AMARA",
+  sv: "Synligt tegel i Casa AMARA"
+} as const;
+const bathroomCaption = {
+  en: "Handmade tiles in the bathroom",
+  de: "Handgefertigte Fliesen im Bad",
+  es: "Azulejos artesanales en el baño",
+  nl: "Handgemaakte tegels in de badkamer",
+  sv: "Handgjorda kakelplattor i badrummet"
+} as const;
 ---
 
 <BaseLayout
@@ -74,17 +104,20 @@ const enquiryHref = resolveOptionalLink('property_sale_enquiry', currentLang, {
           </div>
         </div>
 
-        <figure class="am-mobile-full-bleed mt-12 aspect-[16/9] max-h-[720px] overflow-hidden bg-surface-container-low">
-          <AmaraImage
-            src={propertySaleImages.hero}
-            alt={page.hero.imageAlt}
-            profile="hero"
-            sizes="(max-width: 639px) 100vw, (max-width: 767px) calc(100vw - 3rem), (max-width: 1535px) calc(100vw - 6rem), 1440px"
-            class="h-full w-full object-cover"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
+        <figure class="am-mobile-full-bleed mt-12">
+          <div class="aspect-[16/9] max-h-[720px] overflow-hidden bg-surface-container-low">
+            <AmaraImage
+              src={propertySaleImages.hero}
+              alt={page.hero.imageAlt}
+              profile="hero"
+              sizes="(max-width: 639px) 100vw, (max-width: 767px) calc(100vw - 3rem), (max-width: 1535px) calc(100vw - 6rem), 1440px"
+              class="h-full w-full object-cover"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <PhotoCaption class="max-md:px-6">{terraceCaption[currentLang]}</PhotoCaption>
         </figure>
       </AmaraSection>
 
@@ -144,16 +177,19 @@ const enquiryHref = resolveOptionalLink('property_sale_enquiry', currentLang, {
           </div>
 
           <div>
-            <figure class="am-mobile-full-bleed aspect-[16/10] overflow-hidden bg-surface-container-low">
-              <AmaraImage
-                src={propertySaleImages.position}
-                alt={page.position.imageAlt}
-                profile="gallery"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) calc(100vw - 3rem), 52vw"
-                class="h-full w-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
+            <figure class="am-mobile-full-bleed">
+              <div class="aspect-[16/10] overflow-hidden bg-surface-container-low">
+                <AmaraImage
+                  src={propertySaleImages.position}
+                  alt={page.position.imageAlt}
+                  profile="gallery"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) calc(100vw - 3rem), 52vw"
+                  class="h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <PhotoCaption class="max-md:px-6">{kitchenCaption[currentLang]}</PhotoCaption>
             </figure>
             <dl class="grid gap-4 mt-7">
               {
@@ -178,16 +214,19 @@ const enquiryHref = resolveOptionalLink('property_sale_enquiry', currentLang, {
         dataComponent="property-sale-restoration"
       >
         <div class="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
-          <figure class="am-mobile-full-bleed aspect-[16/10] overflow-hidden bg-surface-container-low">
-            <AmaraImage
-              src={propertySaleImages.restoration}
-              alt={page.restoration.imageAlt}
-              profile="gallery"
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) calc(100vw - 3rem), 56vw"
-              class="h-full w-full object-cover"
-              loading="lazy"
-              decoding="async"
-            />
+          <figure class="am-mobile-full-bleed">
+            <div class="aspect-[16/10] overflow-hidden bg-surface-container-low">
+              <AmaraImage
+                src={propertySaleImages.restoration}
+                alt={page.restoration.imageAlt}
+                profile="gallery"
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) calc(100vw - 3rem), 56vw"
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <PhotoCaption class="max-md:px-6">{interiorCaption[currentLang]}</PhotoCaption>
           </figure>
           <div>
             <p class="text-on-surface-variant am-text-label">
@@ -255,16 +294,19 @@ const enquiryHref = resolveOptionalLink('property_sale_enquiry', currentLang, {
               }
             </div>
           </div>
-          <figure class="am-mobile-full-bleed aspect-[4/5] overflow-hidden bg-surface-container-low">
-            <AmaraImage
-              src={propertySaleImages.amenities}
-              alt={page.amenities.imageAlt}
-              profile="gallery"
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) calc(100vw - 3rem), 44vw"
-              class="h-full w-full object-cover"
-              loading="lazy"
-              decoding="async"
-            />
+          <figure class="am-mobile-full-bleed">
+            <div class="aspect-[4/5] overflow-hidden bg-surface-container-low">
+              <AmaraImage
+                src={propertySaleImages.amenities}
+                alt={page.amenities.imageAlt}
+                profile="gallery"
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) calc(100vw - 3rem), 44vw"
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <PhotoCaption class="max-md:px-6">{bathroomCaption[currentLang]}</PhotoCaption>
           </figure>
         </div>
       </AmaraSection>

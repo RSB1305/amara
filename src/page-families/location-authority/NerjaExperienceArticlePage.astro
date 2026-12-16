@@ -51,6 +51,14 @@ const footerHighlights: LabeledLink[] = isCaves
       { token: 'nerja_where_to_stay', label: content.related.links[1].label }
     ];
 const photos = isCaves ? [] : routeImages('nerja.experience.balcon-de-europa', 'gallery', currentLang);
+
+const vrCaption = {
+  en: "The virtual reality experience at the Cueva de Nerja",
+  de: "Mit der VR-Brille in der Cueva de Nerja",
+  es: "Realidad virtual en la Cueva de Nerja",
+  nl: "De VR-ervaring bij de Cueva de Nerja",
+  sv: "VR-upplevelsen vid Cueva de Nerja"
+} as const;
 ---
 
 <LocationAuthorityLayout
@@ -105,7 +113,7 @@ const photos = isCaves ? [] : routeImages('nerja.experience.balcon-de-europa', '
  class="scroll-mt-32 bg-surface px-6 py-20 md:px-12 md:py-28"
  >
         <div class="mx-auto grid max-w-screen-2xl items-center gap-12 lg:grid-cols-12 lg:gap-20">
-          <AmaraMediaFrame role="split" class="lg:col-span-5">
+          <AmaraMediaFrame role="split" caption={vrCaption[currentLang]} class="lg:col-span-5">
             <AmaraImage
               src="/images/nerja/nerja-cave-VR.jpeg"
               alt={personal.imageAlt}

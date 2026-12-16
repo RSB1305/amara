@@ -14,6 +14,13 @@ export const tarifaKitesurfingImages = defineRouteImages({
         es: "Kitesurfista en el aire bajo un cielo azul frente a Tarifa",
         nl: "Kitesurfer in de lucht onder een blauwe hemel voor Tarifa",
         sv: "Kitesurfare i luften under blå himmel utanför Tarifa"
+      },
+      caption: {
+        en: "High above the water off Tarifa",
+        de: "Hoch über dem Wasser vor Tarifa",
+        es: "Un salto sobre el mar en Tarifa",
+        nl: "Hoog boven het water bij Tarifa",
+        sv: "Högt över vattnet utanför Tarifa"
       }
     },
     {
@@ -48,6 +55,13 @@ export const tarifaKitesurfingImages = defineRouteImages({
         es: "Kitesurfista en pleno salto sobre el agua frente a Tarifa",
         nl: "Kitesurfer midden in een sprong boven het water voor Tarifa",
         sv: "Kitesurfare mitt i ett hopp över vattnet utanför Tarifa"
+      },
+      caption: {
+        en: "A jump off the coast of Tarifa",
+        de: "Ein Sprung vor der Küste von Tarifa",
+        es: "Un salto frente a la costa de Tarifa",
+        nl: "Een sprong voor de kust van Tarifa",
+        sv: "Ett hopp utanför Tarifas kust"
       }
     },
     {

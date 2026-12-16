@@ -13,6 +13,13 @@ export const tarifaKitesurfingEquipmentImages = defineRouteImages({
         es: "Una cometa Airush Lithium amarilla sobre agua turquesa en Tarifa",
         nl: "Een gele Airush Lithium-kite boven turquoise water bij Tarifa",
         sv: "En gul Airush Lithium-kite över turkost vatten vid Tarifa"
+      },
+      caption: {
+        en: "A yellow Airush Lithium off Tarifa",
+        de: "Ein gelber Airush Lithium vor Tarifa",
+        es: "Una cometa Airush Lithium amarilla en Tarifa",
+        nl: "Een gele Airush Lithium bij Tarifa",
+        sv: "En gul Airush Lithium utanför Tarifa"
       }
     },
     {
@@ -46,6 +53,13 @@ export const tarifaKitesurfingEquipmentImages = defineRouteImages({
         es: "Tienda de kite con cometas Core en la pared, una fila de tablas Vaerial y un perchero de ropa",
         nl: "Kiteshop met Core-kites aan de wand, een rij Vaerial-boards en een kledingrek",
         sv: "Kitebutik med Core-kites på väggen, en rad Vaerial-brädor och en klädställning"
+      },
+      caption: {
+        en: "Core kites and Vaerial boards in the shop",
+        de: "Core-Kites und Vaerial-Boards im Shop",
+        es: "Cometas Core y tablas Vaerial en la tienda",
+        nl: "Core-kites en Vaerial-boards in de shop",
+        sv: "Core-kites och Vaerial-brädor i butiken"
       }
     },
     {
@@ -59,6 +73,13 @@ export const tarifaKitesurfingEquipmentImages = defineRouteImages({
         es: "Cometas Airush embolsadas en estanterías de madera y, al lado, dos twintips Vaerial en la pared",
         nl: "Ingepakte Airush-kites op houten schappen, ernaast twee Vaerial-twintips aan de muur",
         sv: "Packade Airush-kites på trähyllor, bredvid två Vaerial-twintips på väggen"
+      },
+      caption: {
+        en: "Airush kites and two Vaerial twin tips",
+        de: "Airush-Kites und zwei Vaerial-Twintips",
+        es: "Cometas Airush y dos tablas twin tip de Vaerial",
+        nl: "Airush-kites en twee Vaerial-twintips",
+        sv: "Airush-kites och två twintipbrädor från Vaerial"
       }
     },
     {
@@ -72,6 +93,13 @@ export const tarifaKitesurfingEquipmentImages = defineRouteImages({
         es: "Rincón de la tienda de kite: una bolsa Airush y una tabla Vaerial en la pared, con cometas Core en las estanterías del fondo",
         nl: "Hoek van de kiteshop: een Airush-tas en een Vaerial-board aan de muur, met Core-kites op de schappen erachter",
         sv: "Hörn i kitebutiken: en Airush-väska och en Vaerial-bräda på väggen, med Core-kites på hyllorna bakom"
+      },
+      caption: {
+        en: "A corner of the kite shop",
+        de: "Eine Ecke im Kiteshop",
+        es: "Un rincón de la tienda de kitesurf",
+        nl: "Een hoek van de kiteshop",
+        sv: "Ett hörn i kitebutiken"
       }
     },
     {
@@ -85,6 +113,13 @@ export const tarifaKitesurfingEquipmentImages = defineRouteImages({
         es: "Una twintip Vaerial con fijaciones blancas flotando en el agua",
         nl: "Een Vaerial-twintip met witte bindingen drijvend op het water",
         sv: "En Vaerial-twintip med vita bindningar som flyter på vattnet"
+      },
+      caption: {
+        en: "A Vaerial twin tip on the water",
+        de: "Ein Vaerial-Twintip auf dem Wasser",
+        es: "Una tabla twin tip de Vaerial en el agua",
+        nl: "Een Vaerial-twintip op het water",
+        sv: "En twintipbräda från Vaerial på vattnet"
       }
     },
     {
@@ -98,6 +133,13 @@ export const tarifaKitesurfingEquipmentImages = defineRouteImages({
         es: "La parte inferior de una tabla Vaerial en pleno salto, con cometas sobre agua turquesa y colinas en el horizonte",
         nl: "De onderkant van een Vaerial-board in een sprong, met kites boven turquoise water en heuvels aan de horizon",
         sv: "Undersidan av en Vaerial-bräda i ett hopp, med kites över turkost vatten och kullar vid horisonten"
+      },
+      caption: {
+        en: "A Vaerial board from below in mid-jump",
+        de: "Das Vaerial-Board im Sprung von unten",
+        es: "La base de una tabla Vaerial en pleno salto",
+        nl: "De onderkant van een Vaerial-board tijdens een sprong",
+        sv: "Undersidan av en Vaerial-bräda mitt i ett hopp"
       }
     },
     {
@@ -111,6 +153,13 @@ export const tarifaKitesurfingEquipmentImages = defineRouteImages({
         es: "Un kiter caminando por la arena con una tabla Vaerial bajo el brazo",
         nl: "Een kiter loopt met een Vaerial-board onder de arm over het zand",
         sv: "En kiter går över sanden med en Vaerial-bräda under armen"
+      },
+      caption: {
+        en: "Crossing the beach with a Vaerial board",
+        de: "Mit dem Vaerial-Board über den Strand",
+        es: "Por la playa con una tabla Vaerial",
+        nl: "Met een Vaerial-board over het strand",
+        sv: "Över stranden med en Vaerial-bräda"
       }
     },
     {

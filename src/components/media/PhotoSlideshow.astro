@@ -30,20 +30,20 @@ const labels = {
   role="group"
   aria-labelledby={labelledby}
 >
-  <div class="relative aspect-[3/4]" data-am-photo-stage>
+  <div class="grid" data-am-photo-stage>
     {photos.map((photo, index) => (
       <div
-        class="am-photo-slide absolute inset-0"
+        class="am-photo-slide col-start-1 row-start-1 min-w-0"
         data-am-photo-slide
         data-active={String(index === 0)}
         aria-hidden={index !== 0}
       >
-        <AmaraMediaFrame role="split" class="h-full">
+        <AmaraMediaFrame role="split" caption={photo.caption}>
           <AmaraImage
             {...photo}
             sizes={imageSizes}
             profile="gallery"
-            class="h-full w-full object-cover"
+            class="aspect-[3/4] w-full object-cover"
             mediaRole="split"
           />
         </AmaraMediaFrame>

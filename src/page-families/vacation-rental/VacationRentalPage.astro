@@ -469,8 +469,8 @@ const heroImage = visibleImages[0];
 const preferredSecondaryPhoto = routeImage(rental.slug, editorial.secondaryPhotoId, currentLang);
 const preferredSecondaryIndex = visibleImages.findIndex((src) => src === preferredSecondaryPhoto?.src);
 const secondaryImageIndex = preferredSecondaryIndex > 0 ? preferredSecondaryIndex : 1;
-const imageAlts = routeImages(rental.slug, 'gallery', currentLang).map((image) => image.alt);
-const secondaryImageAlt = imageAlts[secondaryImageIndex] ?? t(rental.imageAlt);
+const galleryPhotos = routeImages(rental.slug, 'gallery', currentLang);
+const secondaryImageAlt = galleryPhotos[secondaryImageIndex]?.alt ?? t(rental.imageAlt);
 const secondaryImageDescription = secondaryImageAlt.replace(`${rental.name}: `, '');
 // The live booking module owns the conversion path. Page-level calls to action
 // hand over to it in place; the external booking site stays available as the
@@ -529,7 +529,7 @@ const contextDestination: DestinationId | undefined =
   <AmaraPageShell family="vacation-rental" class={isFamilySurf ? 'am-tarifa-surface' : undefined}>
       <StayHero
         imageSrc={heroImage}
-        imageAlt={imageAlts[0] ?? t(rental.imageAlt)}
+        imageAlt={galleryPhotos[0]?.alt ?? t(rental.imageAlt)}
         secondaryImageSrc={visibleImages[secondaryImageIndex]}
         secondaryImageAlt={secondaryImageAlt}
         secondaryImageLabel={`${t(ui.openPhotoLabel)}: ${secondaryImageDescription}`}
@@ -579,7 +579,7 @@ const contextDestination: DestinationId | undefined =
         <h2 id="rental-gallery-title" class="am-text-subtitle text-on-surface">
           {t(ui.galleryTitle as LocalizedText)}
         </h2>
-        <RentalPhotoGallery images={rental.images} alts={imageAlts} lang={currentLang} />
+        <RentalPhotoGallery photos={galleryPhotos} lang={currentLang} />
       </AmaraSection>
 
       <AmaraSection labelledby="rental-facts-title">
@@ -776,6 +776,7 @@ const contextDestination: DestinationId | undefined =
                   rel="noopener noreferrer"
                 >
                   <AmaraImage
+                    captionContext="logo"
                     class="h-24 w-24 object-contain sm:h-28 sm:w-28"
                     src="/images/tarifa/tarifa-surf-club-logo.webp"
                     alt={familySurfContent.surf.logoAlt}

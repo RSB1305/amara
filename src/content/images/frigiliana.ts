@@ -15,7 +15,14 @@ export const frigilianaImages = defineRouteImages({
       },
       takenAt: "2026-10-14",
       width: 2400,
-      sizes: "(max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) 60vw, 35vw"
+      sizes: "(max-width: 767px) calc(100vw - 3rem), (max-width: 1023px) 60vw, 35vw",
+      caption: {
+        en: "Frigiliana between the mountains and the sea",
+        de: "Frigiliana zwischen den Bergen und dem Meer",
+        es: "Frigiliana entre la sierra y el mar",
+        nl: "Frigiliana tussen de bergen en de zee",
+        sv: "Frigiliana mellan bergen och havet"
+      }
     },
     {
       role: "og",

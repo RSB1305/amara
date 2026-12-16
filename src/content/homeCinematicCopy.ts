@@ -898,7 +898,7 @@ export const cinematicHostClosing: CopyRow = {
 
 export const cinematicHostSignature: CopyRow = {
   en: 'Robert, your host',
-  de: 'Robert – euer Gastgeber',
+  de: 'Robert, euer Gastgeber',
   es: 'Robert, vuestro anfitrión',
   nl: 'Robert, jullie gastheer',
   sv: 'Robert, er värd'

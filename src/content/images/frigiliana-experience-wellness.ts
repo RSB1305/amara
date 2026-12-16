@@ -13,6 +13,13 @@ export const frigilianaExperienceWellnessImages = defineRouteImages({
         es: "Dos huéspedes en camillas de masaje al aire libre bajo una pérgola con vistas a la montaña cerca de Frigiliana",
         nl: "Twee gasten op massagetafels in de buitenlucht onder een pergola met bergzicht bij Frigiliana",
         sv: "Två gäster på massagebänkar utomhus under en pergola med utsikt över bergen nära Frigiliana"
+      },
+      caption: {
+        en: "A massage under the pergola overlooking the mountains",
+        de: "Massage unter der Pergola mit Blick auf die Berge",
+        es: "Masaje bajo la pérgola con vistas a la sierra",
+        nl: "Massage onder de pergola met uitzicht op de bergen",
+        sv: "Massage under pergolan med utsikt mot bergen"
       }
     },
     {
