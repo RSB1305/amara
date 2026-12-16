@@ -38,7 +38,7 @@ const controlLabelClasses = [
   class:list={[
     'am-stay-search relative z-[3]',
     variant === 'home'
-      ? 'mx-auto w-[min(100%-3rem,70rem)] -mt-8 bg-surface p-4 md:-mt-8 md:p-5'
+      ? 'row-span-2 mx-auto w-[min(100%-3rem,70rem)] bg-surface p-4 md:p-5'
       : 'bg-surface-container-low p-5 md:p-7'
   ]}
   aria-label={t(staySearchCopy.eyebrow)}
@@ -237,9 +237,6 @@ const controlLabelClasses = [
     border-radius: var(--radius-editorial);
   }
 
-  /* A drop shadow made the finder read as a card pasted onto the hero. A
-     hairline keeps it part of the page while the negative margin still ties it
-     to the image above. */
   .am-stay-search[data-am-stay-search-variant='home'] {
     border-radius: var(--radius-overlay);
     border: 1px solid var(--color-outline-variant);
