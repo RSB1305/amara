@@ -1,5 +1,6 @@
 ---
 import { ChevronDown } from '@lucide/astro';
+import ContextNavigationLabel from './ContextNavigationLabel.astro';
 import LocationGuideIcon, { type LocationGuideIconName } from '../location/LocationGuideIcon.astro';
 import type { ContextNavigationGroup, ContextNavigationItem } from './ContextNavigation.astro';
 
@@ -87,7 +88,7 @@ const isBranchPage = (branch: BranchItem) => branch.id === activeBranchId && !ac
           class="am-text-nav-context inline-flex min-h-9 items-center pl-2.5 pr-1 text-on-surface-variant transition-colors hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 xl:min-h-10 xl:pl-3"
           data-am-context-branch-link
         >
-          {branch.label}
+          <ContextNavigationLabel item={branch} />
         </a>
         <details
           class="am-destination-disclosure relative"

@@ -14,6 +14,8 @@ export interface ContextNavigationItem {
   id: string;
   href?: string;
   label: string;
+  compactLabel?: string;
+  mobileLabel?: string;
   status?: 'live' | 'future';
 }
 
@@ -23,6 +25,8 @@ export interface ContextNavigationGroup {
   label: string;
 }
 
+import { Heart } from '@lucide/astro';
+import ContextNavigationLabel from './ContextNavigationLabel.astro';
 import DestinationBranchSwitcher from './DestinationBranchSwitcher.astro';
 import GroupedContextNavigation from './GroupedContextNavigation.astro';
 import DestinationContextDisclosures from './DestinationContextDisclosures.astro';
@@ -122,11 +126,14 @@ const hasSimpleItemNavigation =
                 const isAmaraHome = index === 0 && breadcrumb.label.trim().toUpperCase() === 'AMARA';
                 const breadcrumbLabel = isAmaraHome ? (
                   <>
-                    <span
-                      class="text-on-surface"
-                      aria-hidden="true"
+                    <Heart
                       data-am-context-home-mark
-                    >&#x2665;&#xFE0E;</span>
+                      class="inline-block align-middle text-primary"
+                      size={15}
+                      stroke-width={1.6}
+                      fill="none"
+                      aria-hidden="true"
+                    />
                     <span class="sr-only">AMARA</span>
                   </>
                 ) : breadcrumb.label;
@@ -215,7 +222,7 @@ const hasSimpleItemNavigation =
             'flex items-center gap-x-0.5 gap-y-1',
             wrapItems
               ? 'flex-wrap xl:flex-nowrap xl:justify-end'
-              : '-mx-1 flex-nowrap overflow-x-auto overscroll-x-contain xl:justify-end xl:overflow-visible'
+              : 'flex-nowrap overflow-x-auto overscroll-x-contain'
           ]}
         >
           {
@@ -234,6 +241,7 @@ const hasSimpleItemNavigation =
                   {isLiveItem ? (
                     <a
                       href={item.href}
+                      title={item.mobileLabel ? item.label : undefined}
                       aria-current={isActiveItem ? 'page' : undefined}
                       class:list={[
                         'inline-flex min-h-8 items-center border-b px-2 am-text-nav-context transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25',
@@ -242,14 +250,14 @@ const hasSimpleItemNavigation =
                           : 'border-transparent text-on-surface hover:border-primary/45'
                       ]}
                     >
-                      {item.label}
+                      <ContextNavigationLabel item={item} />
                     </a>
                   ) : (
                     <span
                       aria-disabled="true"
                       class="inline-flex min-h-8 items-center px-2 am-text-nav-context text-muted"
                     >
-                      {item.label}
+                      <ContextNavigationLabel item={item} />
                     </span>
                   )}
                 </li>
