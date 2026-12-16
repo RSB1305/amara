@@ -750,6 +750,10 @@
   color: var(--color-primary);
 }
 
+[data-am-navigation] .am-nav-mobile__booking-links {
+  margin-block-start: clamp(0.75rem, 3vw, 1.5rem);
+}
+
 [data-am-navigation] .am-nav-mobile__cta {
   width: 100%;
   margin-top: 2rem;
@@ -1055,14 +1059,23 @@ html.am-nav-lock {
     column-gap: 1rem;
   }
 
+  /* The 25rem destinations panel clears the left gutter when centered from 1104px. */
+  [data-am-navigation][data-am-navigation-booking-links] .am-nav__group:first-child .am-nav__dropdown {
+    margin-inline-start: max(0px, 1104px - 100vw);
+  }
+
   [data-am-navigation][data-am-navigation-booking-links] .am-nav__rail {
     column-gap: 0.8rem;
+  }
+
+  [data-am-navigation][data-am-navigation-booking-links] .am-nav__slot--experience-access {
+    padding-left: 1rem;
   }
 }
 
 @media (min-width: 1024px) {
   [data-am-navigation] .am-nav__booking-links {
-    margin-inline-start: clamp(0.5rem, 0.9vw, 1rem);
+    margin-inline-start: clamp(1.25rem, 7vw - 3.25rem, 5rem);
   }
 
   [data-am-navigation] .am-nav-mobile {
