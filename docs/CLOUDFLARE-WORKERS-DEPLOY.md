@@ -25,7 +25,9 @@ npm run preview
 
 The canonical origin stays the same on staging. The checks cover dependency advisories,
 types, contracts, Astro output, local workerd tests with synthetic provider data and
-dry runs for both targets. The browser suite runs separately in GitHub Actions.
+dry runs for both targets. The local `check:ci` command runs `ci:source` and
+`ci:site` in order. GitHub Actions splits the browser suite across two isolated
+runners so each can use port 4322. Both must pass the required `browser` check.
 For daily authoring, `npm run dev` starts Astro with the internal tools.
 
 A normal `npm run build` audits the Astro output in `dist/`, packages public files
@@ -39,21 +41,25 @@ build output out of artifacts, caches and logs.
 1. Keep the existing staging Access policy in force and disable version previews.
    Restrict the production GitHub environment to `main` and staging to `staging`.
    Protect both branches and require the build and browser jobs for pull requests.
-2. Set `CLOUDFLARE_ACCOUNT_ID` as a variable and `CLOUDFLARE_API_TOKEN` as a
-   secret in each GitHub environment. Use the intended account and scoped Workers
-   Scripts edit permission. No DNS edit permission is needed. The deploy step
-   alone receives these credentials.
+2. Set `CLOUDFLARE_ACCOUNT_ID` as a variable or secret and `CLOUDFLARE_API_TOKEN`
+   as a secret in each GitHub environment. The variable takes precedence.
+   Use the intended account and scoped Workers Scripts edit permission.
+   No DNS edit permission is needed. The deploy step alone receives the values.
 3. Manage `LODGIFY_API_KEY`, `AEMET_API_KEY` and `AMARA_EXPERIENCE_SESSION_SECRET`
    directly on each Worker. Use separate staging credentials. Without provider
    keys, staging intentionally fails closed. Preserve the production session
    secret across releases. Local test values belong in ignored `.dev.vars` files.
 4. Use the [Check workflow](../.github/workflows/check.yml) as the sole release trigger.
-   Pull requests test without deploying. A push to either release branch or a
-   manual run on that branch waits for both jobs. The deploy job rebuilds the
-   tested commit privately, runs its Worker tests, checks the branch tip and
-   the target bindings, then runs Wrangler with `--keep-vars`. A missing
-   credential stops the release. Run Check manually on the current branch tip
-   after correcting the setting. Do not configure a second Workers Builds trigger.
+   Pull requests run both parts of `check:ci` and the browser suite without
+   accessing a deployment environment. A push or manual run on a release branch
+   first checks that both Cloudflare settings are present. This step only sees
+   presence flags and cannot validate the token's permissions. If a setting is
+   missing, correct it and run Check on the current branch tip.
+5. On a release, `ci:source` and the browser suite run in parallel. Once both
+   pass, the deploy job runs `ci:site` to build once, test that Worker and run
+   both Wrangler dry runs. It checks the branch tip and target bindings, then
+   publishes the same files with `--keep-vars`. Keep the build on this runner.
+   Do not configure a second Workers Builds trigger.
 
 ## Acceptance and rollback
 

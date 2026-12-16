@@ -15,7 +15,40 @@ env:
   PUBLIC_SITE_URL: https://amara-lodging.es
 
 jobs:
+  # Only the two release branches may access an environment. This job has
+  # no checkout and passes only presence flags to the runner.
+  preflight:
+    if: >-
+      github.repository == 'RSB1305/amara' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+      deployment: false
+    steps:
+      - name: Check Cloudflare configuration before starting the build
+        env:
+          HAS_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID != '' || secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+          HAS_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          missing=0
+          if [ "$HAS_ACCOUNT_ID" != true ]; then
+            echo "::error::Set CLOUDFLARE_ACCOUNT_ID in the GitHub environment."
+            missing=1
+          fi
+          if [ "$HAS_API_TOKEN" != true ]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN in the GitHub environment."
+            missing=1
+          fi
+          exit "$missing"
+
   build:
+    needs: preflight
+    # PRs and non-release manual runs skip preflight and still run all checks.
+    if: ${{ !cancelled() && (needs.preflight.result == 'success' || needs.preflight.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,9 +62,18 @@ jobs:
 
       - run: npm ci
 
-      - run: npm run check:ci
+      - run: npm run ci:source
+      - if: needs.preflight.result == 'skipped'
+        run: npm run ci:site
 
-  browser:
+  browser-shard:
+    needs: preflight
+    if: ${{ !cancelled() && (needs.preflight.result == 'success' || needs.preflight.result == 'skipped') }}
+    # Each runner has its own checkout and Astro server on port 4322.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
@@ -48,17 +90,23 @@ jobs:
 
       - run: npm ci
 
-      # The browser smoke test exercises native dialog behaviour with real
-      # keyboard and pointer input, including the backdrop dismissal path.
-      - run: npm run test:browser
+      - run: npm run test:browser -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
         timeout-minutes: 10
 
+  # Preserve the required browser status even if one of the shards fails.
+  browser:
+    needs: [preflight, browser-shard]
+    if: ${{ !cancelled() && needs.preflight.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Require every browser shard to pass
+        run: test "${{ needs.browser-shard.result }}" = success
+
   deploy:
-    needs: [build, browser]
-    if: >-
-      github.repository == 'RSB1305/amara' &&
-      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
-      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
+    needs: [preflight, build, browser]
+    if: success() && needs.preflight.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
@@ -73,11 +121,10 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      # Rebuild the tested SHA in this job. The private guide bundle must never
-      # become a downloadable Actions artifact in this public repository.
+      # Build once and test the exact files we deploy. The private guide
+      # bundle must never become a downloadable artifact or cache entry.
       - run: npm ci
-      - run: npm run build
-      - run: npm run test:workers
+      - run: npm run ci:site
       - name: Deploy the current branch tip to its existing Worker
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
