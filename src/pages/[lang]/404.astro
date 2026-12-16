@@ -1,0 +1,13 @@
+---
+import NotFound from '../404.astro';
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '../../lib/routeOwnership';
+
+// Cloudflare serves the nearest 404.html. The unprefixed page covers Spanish.
+export function getStaticPaths() {
+  return SUPPORTED_LANGUAGES
+    .filter((lang) => lang !== DEFAULT_LANGUAGE)
+    .map((lang) => ({ params: { lang }, props: { lang } }));
+}
+---
+
+<NotFound lang={Astro.props.lang} />
