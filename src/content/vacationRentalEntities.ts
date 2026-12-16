@@ -210,14 +210,25 @@ const frigilianaAddress = {
   }
 };
 
+// Regional registration codes from the Junta de Andalucía (OpenRTA, 2026-12-16).
+// The four Casa AMARA units share one establishment registration.
+export const regionalLicenses = {
+  frigiliana: 'A/MA/01767',
+  nerja: 'VUT/MA/19212',
+  tarifa: 'VUT/CA/17038'
+} as const;
+
 function withLicense(
   license: string,
   features: VacationRentalAmenityFeature[]
-): VacationRentalAmenityFeature[] {
-  return [
-    ...features,
-    { name: 'licenseNum', value: `Andalusia: ${license}` }
-  ];
+): Pick<VacationRentalEntity, 'license' | 'amenityFeatures'> {
+  return {
+    license,
+    amenityFeatures: [
+      ...features,
+      { name: 'licenseNum', value: `Andalusia: ${license}` }
+    ]
+  };
 }
 
 export const familySurfPoolSeasonNote: LocalizedText = {
@@ -240,7 +251,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     shortName: 'Farah',
     additionalType: 'VacationRental',
     accommodationType: 'EntirePlace',
-    license: 'A/MA/01767',
     ...frigilianaAddress,
     bedrooms: 1,
     bathrooms: 1,
@@ -357,7 +367,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     },
     images: routeImageSources('la-amara-farah', 'gallery'),
     imageAlt: routeImageAltText('la-amara-farah', 'card'),
-    amenityFeatures: withLicense('A/MA/01767', [
+    ...withLicense(regionalLicenses.frigiliana, [
       { name: 'wifi', value: true },
       { name: 'internetType', value: 'Free' },
       { name: 'ac', value: true },
@@ -380,7 +390,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     shortName: 'Lounis',
     additionalType: 'Apartment',
     accommodationType: 'EntirePlace',
-    license: 'A/MA/01767',
     ...frigilianaAddress,
     bedrooms: 1,
     bathrooms: 1,
@@ -498,7 +507,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     },
     images: routeImageSources('la-amara-lounis', 'gallery'),
     imageAlt: routeImageAltText('la-amara-lounis', 'card'),
-    amenityFeatures: withLicense('A/MA/01767', [
+    ...withLicense(regionalLicenses.frigiliana, [
       { name: 'wifi', value: true },
       { name: 'internetType', value: 'Free' },
       { name: 'ac', value: true },
@@ -528,7 +537,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     shortName: 'Zaid',
     additionalType: 'Apartment',
     accommodationType: 'EntirePlace',
-    license: 'A/MA/01767',
     ...frigilianaAddress,
     bedrooms: 1,
     bathrooms: 1,
@@ -646,7 +654,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     },
     images: routeImageSources('la-amara-zaid', 'gallery'),
     imageAlt: routeImageAltText('la-amara-zaid', 'card'),
-    amenityFeatures: withLicense('A/MA/01767', [
+    ...withLicense(regionalLicenses.frigiliana, [
       { name: 'wifi', value: true },
       { name: 'internetType', value: 'Free' },
       { name: 'ac', value: true },
@@ -675,7 +683,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     shortName: 'Maha',
     additionalType: 'Apartment',
     accommodationType: 'EntirePlace',
-    license: 'A/MA/01767',
     ...frigilianaAddress,
     bedrooms: 1,
     bathrooms: 1,
@@ -793,7 +800,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     },
     images: routeImageSources('la-amara-maha', 'gallery'),
     imageAlt: routeImageAltText('la-amara-maha', 'card'),
-    amenityFeatures: withLicense('A/MA/01767', [
+    ...withLicense(regionalLicenses.frigiliana, [
       { name: 'wifi', value: true },
       { name: 'internetType', value: 'Free' },
       { name: 'ac', value: true },
@@ -822,7 +829,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     shortName: 'Playa',
     additionalType: 'Apartment',
     accommodationType: 'EntirePlace',
-    license: 'VFT/MA/19212',
     street: 'Calle Castilla Perez 60',
     city: 'Nerja',
     zip: '29780',
@@ -952,7 +958,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     },
     images: routeImageSources('la-amara-playa', 'gallery'),
     imageAlt: routeImageAltText('la-amara-playa', 'card'),
-    amenityFeatures: withLicense('VFT/MA/19212', [
+    ...withLicense(regionalLicenses.nerja, [
       { name: 'wifi', value: true },
       { name: 'internetType', value: 'Free' },
       { name: 'ac', value: true },
@@ -979,7 +985,6 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     shortName: 'Family & Surf',
     additionalType: 'House',
     accommodationType: 'EntirePlace',
-    license: 'VFT/CA/17038',
     street: 'Calle Mar Adriatico 29',
     city: 'Tarifa',
     zip: '11380',
@@ -1114,7 +1119,7 @@ export const vacationRentalEntities: VacationRentalEntity[] = [
     poolSeasonNote: familySurfPoolSeasonNote,
     images: routeImageSources('la-amara-family-and-surf', 'gallery'),
     imageAlt: routeImageAltText('la-amara-family-and-surf', 'card'),
-    amenityFeatures: withLicense('VFT/CA/17038', [
+    ...withLicense(regionalLicenses.tarifa, [
       { name: 'wifi', value: true },
       { name: 'internetType', value: 'Free' },
       { name: 'ac', value: true },

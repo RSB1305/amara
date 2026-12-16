@@ -23,14 +23,16 @@ Für alle Unterkünfte gilt einheitlich: Haustiere sind nicht erlaubt. Diese Reg
 
 ### Aktueller Datenstand aus der Website
 
-| Unterkunft | Adresse | Registrierung | Max. Gäste | Reguläre Zeiten | Haustiere |
-|---|---|---:|---:|---|---|
-| AMARA Farah | Calle Chorruelo 5, 29788 Frigiliana, Andalusien, Spanien | A/MA/01767 | 2 | 15:00 / 11:00 | nicht erlaubt |
-| AMARA Lounis | Calle Chorruelo 5, 29788 Frigiliana, Andalusien, Spanien | A/MA/01767 | 2 | 15:00 / 11:00 | nicht erlaubt |
-| AMARA Zaid | Calle Chorruelo 5, 29788 Frigiliana, Andalusien, Spanien | A/MA/01767 | 2 | 15:00 / 11:00 | nicht erlaubt |
-| AMARA Maha | Calle Chorruelo 5, 29788 Frigiliana, Andalusien, Spanien | A/MA/01767 | 2 | 15:00 / 11:00 | nicht erlaubt |
-| AMARA Playa | Calle Castilla Perez 60, 29780 Nerja, Andalusien, Spanien | VFT/MA/19212 | 2 | 15:00 / 11:00 | nicht erlaubt |
-| AMARA Family & Surf | Calle Mar Adriatico 29, 11380 Tarifa, Andalusien, Spanien | VFT/CA/17038 | 4 | 15:00 / 11:00 | nicht erlaubt |
+Für `[REGISTRIERUNGSNUMMER]` die aktuelle regionale Lizenz für den angegebenen Ort aus [regionalLicenses](../../src/content/vacationRentalEntities.ts) übernehmen. Die Ortsnamen in der Tabelle dienen nur zum Nachschlagen. Lodgify übernimmt Änderungen an der Website nicht automatisch.
+
+| Unterkunft | Adresse | Lizenzschlüssel | Max. Gäste | Reguläre Zeiten | Haustiere |
+|---|---|---|---:|---|---|
+| AMARA Farah | Calle Chorruelo 5, 29788 Frigiliana, Andalusien, Spanien | `frigiliana` | 2 | 15:00 / 11:00 | nicht erlaubt |
+| AMARA Lounis | Calle Chorruelo 5, 29788 Frigiliana, Andalusien, Spanien | `frigiliana` | 2 | 15:00 / 11:00 | nicht erlaubt |
+| AMARA Zaid | Calle Chorruelo 5, 29788 Frigiliana, Andalusien, Spanien | `frigiliana` | 2 | 15:00 / 11:00 | nicht erlaubt |
+| AMARA Maha | Calle Chorruelo 5, 29788 Frigiliana, Andalusien, Spanien | `frigiliana` | 2 | 15:00 / 11:00 | nicht erlaubt |
+| AMARA Playa | Calle Castilla Perez 60, 29780 Nerja, Andalusien, Spanien | `nerja` | 2 | 15:00 / 11:00 | nicht erlaubt |
+| AMARA Family & Surf | Calle Mar Adriatico 29, 11380 Tarifa, Andalusien, Spanien | `tarifa` | 4 | 15:00 / 11:00 | nicht erlaubt |
 
 Vor der Übernahme in Lodgify sind Anschriften, Registrierungsnummern und Belegung noch einmal gegen den aktuellen operativen Stand zu prüfen.
 
