@@ -1,11 +1,11 @@
 ---
 document_id: AMARA-GOV-005
 title: AMARA Governance, Execution & Documentation Lifecycle
-version: 5.9.0
+version: 5.10.0
 status: ACTIVE
 authority_class: GOVERNING CONTRACT
 effective_from: 2026-08-14
-last_modified: 2026-09-14T09:56:51+02:00
+last_modified: 2026-12-16T09:16:39Z
 canonical_path: /docs/standards/05_AMARA_Governance_Execution_and_Documentation_Lifecycle_V5.md
 supersedes:
   - AMARA Governance & Execution Standard V4.2
@@ -27,6 +27,7 @@ decision_refs:
   - DR-EXEC-003
   - DR-EXEC-010
   - DR-EXEC-011
+  - DR-PLATFORM-002
   - DR-BOOT-001
 ---
 
@@ -254,7 +255,11 @@ Every discovered workstream is classified as **included**, **waiting** or **inte
 
 All included, committed and validated work is integrated from current `origin/main` into one temporary release branch. Conflicts are resolved and the release validation runs there once. The release then uses one intentional branch push, one pull request and one merge. `git push --all` is never an integration mechanism: it publishes refs but neither combines their contents nor establishes readiness. Uncommitted, dirty or unfinished work is never silently absorbed.
 
-After merge, completed task worktrees are removed and merged task branches are deleted locally and remotely. Persistent implementation branches require a concrete continuing purpose. Cloudflare and CI branch controls should exclude ordinary worker branches and reserve automatic preview deployment for the intentional release branch where the connected platform permits it.
+After merge, completed task worktrees are removed and merged task branches are deleted locally and remotely. Persistent implementation branches require a concrete continuing purpose.
+
+**Cloudflare Workers is the sole deployment platform (DR-PLATFORM-002).** The [Check workflow](../../.github/workflows/check.yml) tests pull requests without creating a hosted preview. Only a push to a release branch or a manual run on that branch can deploy its current tip after the build and browser jobs pass. The `staging` branch publishes to the Access-protected staging Worker and `main` publishes to the production Worker. A release to one branch leaves the other unchanged.
+
+Use the [Workers runbook](../CLOUDFLARE-WORKERS-DEPLOY.md) for review URLs, verification and rollback. Cloudflare Pages production and preview builds remain disabled. Retained Pages deployments are historical snapshots only.
 
 The normal parallel sequence is:
 
@@ -444,3 +449,4 @@ Project attachments/PDFs are not activation gates.
 | 5.7.0 | 2026-08-28T07:08:21+02:00 | Required one dedicated branch and worktree per parallel implementation task, reserved the primary `main` worktree for control/integration, added remote Codex Cloud handoff requirements and established a centralized release inventory that classifies every visible workstream before one integrated push/PR/merge. | DR-EXEC-011, DR-EXEC-010, DR-EXEC-007 | this revision |
 | 5.8.0 | 2026-08-29T06:45:33+02:00 | Made a dedicated remote branch and open pull request mandatory for every Codex Cloud implementation, prohibited manual artifact-transfer fallbacks and established standing authorization for the single handoff push/PR while retaining separate merge and deployment control. | DR-EXEC-011, DR-EXEC-006, DR-EXEC-007 | this revision |
 | 5.9.0 | 2026-09-14T09:56:51+02:00 | Required task-bound worktree, Git directory, branch and HEAD verification before every mutation and commit; unexpected identity changes stop writes without automatic reassignment. Extended isolation to observed parallel work and distinguished the agent gate from installed technical enforcement. | DR-EXEC-011 | this revision |
+| 5.10.0 | 2026-12-16T09:16:39Z | Replaced the preview deployment guidance with the Workers release rules for staging and production. | DR-PLATFORM-002, DR-EXEC-011 | this revision |

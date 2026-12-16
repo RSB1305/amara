@@ -7,6 +7,8 @@ Astro renders the website at build time. Cloudflare Workers Static Assets serves
 public documents directly. One Worker handles booking, weather and guest access.
 Lodgify still owns the final checkout.
 
+[Staging · Cloudflare Access](https://amara-lodging-migration-staging.rob-boehmer.workers.dev/en) · [Production](https://amara-lodging.es/en) · [Workers runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md)
+
 ## Setup
 
 Requires Node 24 (`.nvmrc` pins the version).
@@ -119,19 +121,10 @@ The repository has a focused automated test suite plus the build gate:
 - `check-image-policy` — responsive image delivery, in source and in `dist`
 - `postbuild.mjs` — structured data audit and SEO title policy assertions
 
-Because `prebuild` runs the production typecheck and policy checks, a commit that
-breaks any of them fails the build. `.github/workflows/check.yml` additionally runs
-the tools typecheck, both test layers and `npm run build` on every push and pull
-request, so a failure is visible before it reaches the deployment path.
-
-Locally: run `npm run check` for the fast production preflight, `npm test` for the
-focused automated suite, and `npm run build` for rendering and postbuild audits.
-CI runs all three scopes on a clean install.
-
-The internal tools are excluded from `npm run typecheck` because they are dev-only
-surfaces with their own conventions. `npm run typecheck:tools` checks them against
-the same strict settings and currently passes with zero errors. It remains separate
-from the fast production check, but CI enforces it on every push and pull request.
+Run `npm run check` for a local preflight. The [Check workflow](.github/workflows/check.yml)
+covers the dev-only tools typecheck, browser suite, Worker integration tests
+and Wrangler dry runs for both targets. Pull requests run checks without
+publishing a preview.
 
 ## Internal tools
 
@@ -156,10 +149,20 @@ owned by `AMARA-BOOKING-ARCHITECTURE.md`.
 
 ## Deployment
 
-Staging and production use the same [Worker](worker/index.mjs) and
-[Wrangler configuration](wrangler.jsonc). The staging branch targets the
-Access-protected staging Worker. Main targets the production Worker on
-`amara-lodging.es`. Only `dist-workers/public/` is eligible for asset upload.
+**Cloudflare Workers Static Assets is the only deployment platform.** Both
+environments share the [Worker entry point](worker/index.mjs) and
+[Wrangler configuration](wrangler.jsonc).
+
+| Branch | Worker | Review the deployed site |
+| --- | --- | --- |
+| `staging` | `amara-lodging-migration-staging` | [Staging](https://amara-lodging-migration-staging.rob-boehmer.workers.dev/en) · sign in through Cloudflare Access |
+| `main` | `amara-lodging-workers` | [Production](https://amara-lodging.es/en) |
+
+A merge into either branch publishes to that environment alone after checks pass.
+Confirm the commit and the green `deploy` job in [GitHub Actions](https://github.com/RSB1305/amara/actions/workflows/check.yml).
+Cloudflare Pages builds are disabled. Old `pages.dev` links show frozen copies.
+
+Only `dist-workers/public/` is eligible for asset upload.
 Never publish `dist/`, the full `dist-workers/` tree or a local QA build.
 See the [deployment runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md) for the checks,
 credentials, branch rules and rollback. `public/_redirects` owns static redirects.

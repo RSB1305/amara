@@ -1,6 +1,8 @@
 # AMARA delivery on Cloudflare Workers
 
-Both branches use the [same Worker](../worker/index.mjs) and [asset rules](../wrangler.jsonc).
+**Effective 2026-12-16 · Workers only (DR-PLATFORM-002).** Use Cloudflare Workers
+Static Assets for staging and production. The two Workers share the
+[entry point](../worker/index.mjs) and [asset rules](../wrangler.jsonc).
 [ADR 001](adr/001-workers-static-assets.md) records the asset boundary.
 [PR 162](https://github.com/RSB1305/amara/pull/162) records the initial production cutover.
 
@@ -9,7 +11,13 @@ Both branches use the [same Worker](../worker/index.mjs) and [asset rules](../wr
 | `staging` | `staging` | `amara-lodging-migration-staging` | [Staging behind Cloudflare Access](https://amara-lodging-migration-staging.rob-boehmer.workers.dev/en) |
 | `main` | `production` | `amara-lodging-workers` | [Production](https://amara-lodging.es/en) |
 
-The migration name identifies the existing staging service with its Access policy.
+Use the staging URL above for reviews. The word `migration` is part of the active
+Worker name. Bookmark the Worker URL. Access login links expire.
+For the German homepage, replace `/en` with `/de` on either host.
+
+Each branch publishes independently. Verify the branch tip, the successful
+`deploy` job and the Worker version before sharing a release link.
+
 Keep both production Custom Domains, the www redirect, DNS, email and the independent
 Lodgify checkout unchanged. Control these in Cloudflare separately from application releases.
 
@@ -75,8 +83,19 @@ build output out of artifacts, caches and logs.
   **the same Worker** in Cloudflare Deployments. Recheck the affected path.
   Keep DNS and the other environment unchanged. Revert the faulty source
   change before the next release.
-- After confirming the Worker versions and routes, disable production and
-  preview builds for both historical Pages projects, `amara-staging` and
-  `amara-lodging-live`. Preserve the last known deployments until separately
-  retired. The Astro build refuses `CF_PAGES=1` so old webhooks cannot publish
-  a partial static site. This guard cannot disable a dashboard integration.
+
+## Retired Cloudflare Pages projects
+
+Production and preview builds were disabled on **both** Pages projects on
+2026-12-16. Keep them disabled. Preserve the existing deployments as historical
+fallbacks. They receive no branch updates and are unsuitable for acceptance tests.
+
+| Former Pages host | Retained deployment | Current target |
+| --- | --- | --- |
+| `amara-staging.pages.dev` | `5fbf6329` | Staging Worker behind Cloudflare Access |
+| `amara-lodging-live.pages.dev` | `c17bcd06` | Production Worker on `amara-lodging.es` |
+
+Never publish through Pages or restore Pages Functions. If a new Pages build
+appears, check the project build settings in Cloudflare. Keep the
+`CF_PAGES=1` build guard in place. For a failed release, roll back the affected
+Worker as described above.

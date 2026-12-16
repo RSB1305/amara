@@ -27,7 +27,7 @@ Sektionen auf `LocationModule` (Gutter und Flächen in der flush gesetzten Autor
 
 62 Schlüssel nativ neu formuliert; keine Sprache stellt AEMET mehr als Forecast-Quelle des Live-Briefings dar. Paritätstest grün.
 
-### Stufe 4 — Open-Meteo-Gateway (erledigt, Live-Abruf steht aus)
+### Stufe 4 — Open-Meteo-Gateway (durch Stufe 12 abgelöst)
 
 `weather-gateway/open-meteo-kite.mjs` und `functions/api/weather/tarifa-kite.js`, Endpunkt `/api/weather/tarifa-kite`, nach dem Cloudflare-Muster der AEMET-Anbindung (Key aus der Umgebung, Edge-Cache, Key nie im Client).
 
@@ -37,7 +37,7 @@ Sektionen auf `LocationModule` (Gutter und Flächen in der flush gesetzten Autor
 - Fällt das Wellenmodell aus, bleibt das Windbriefing stehen; der Payload weist `marine.status = unavailable` aus. Fällt das Wettermodell aus: 503 ohne Pseudo-Werte.
 - Contract-Tests in `tests/contracts/weatherGateway.test.ts` (Normalisierung, Teilausfall, Fehlerfall, Key-Schutz).
 
-**Offen für den Betrieb:** `OPEN_METEO_API_KEY` als Server-Secret in Cloudflare Pages setzen (kommerzielles Open-Meteo-Abo; Customer-Hosts `customer-api` / `customer-marine-api`). Beim ersten Live-Abruf prüfen, dass `dwd_ewam` für die Meerenge Werte liefert; sonst liefert die Seite ehrlich „Wellenmodell ohne Werte“.
+**Betriebsstand vom 16.12.2026** — Seit Stufe 12 nutzt das Kite-Briefing AEMET. Die früheren Angaben zu Pages Functions sind historisch. Heute laufen die Wetterrouten ausschließlich im [Worker](../../worker/index.mjs). Der Schlüssel `AEMET_API_KEY` gehört in die jeweilige [Workers-Umgebung](../CLOUDFLARE-WORKERS-DEPLOY.md).
 
 ### Stufe 5 — Live-Briefing und Erklärschicht (erledigt)
 
@@ -111,7 +111,7 @@ Entscheidung: kein Open-Meteo-Abo; die kostenlose Open-Meteo-API ist nicht-komme
 | Datei | Rolle |
 |---|---|
 | `weather-gateway/aemet-kite.mjs` | Neues Gateway: zweistufiger OpenData-Abruf beider Produkte, km/h → kn, Kompass → Grad, Himmelscodes → Kategorien, Ortszeit mit Offset, Strandprodukt optional; ersetzt `open-meteo-kite.mjs` |
-| `functions/api/weather/tarifa-kite.js` | Route auf das neue Gateway, Schlüssel `AEMET_API_KEY` |
+| `worker/index.mjs` | Route `/api/weather/tarifa-kite` zum AEMET-Gateway |
 | `src/content/tarifaKiteBriefingContent.ts` | Satzbibliothek neu: fünf Zeilen (Wind, Trend, Wasser, Himmel, Amtlich), Himmels- und Wellenbegriffe, Ausblick morgen, in fünf Sprachen |
 | `src/components/location/KiteBriefingPanel.astro` | Panel neu nach dem freigegebenen Muster: Jetzt-Zeile, fünf Zeilen, Tabelle der nächsten sechs Stunden, Morgen-Zeile, Prüfsatz, Attribution; liest zusätzlich den Warnendpunkt |
 | `tests/contracts/weatherGateway.test.ts` | Open-Meteo-Tests ersetzt durch neun AEMET-Kite-Tests (Normalisierung, Strand, Zwei-Schritt-Download, Ausfall Strand, Fail-closed, Cache) |
@@ -180,4 +180,3 @@ Gegenstück zum Cluster-Band oben: `src/components/experience/KitePartnerLogoBan
 - Hub-Hero: Board-Foto `tarifa-kite-board-sand.webp` (Quelle `_DCS1448_Sebastian_Lang.jpg`, Fotograf laut Dateiname Sebastian Lang, Einsatz auf Anweisung des Operators vom 03.09.2026). Schriftliche Freigabe des Fotografen noch nicht dokumentiert; vor dem Release nachtragen.
 - Release: PR #66 am 03.09.2026 per Merge-Commit `b945d1c` auf `main`, CI grün (Build-Job mit 127 Kontrakttests, Browser-Job mit 84 Tests), Staging-Deployment `a2788303` live.
 - AEMET-Warnblock: Live-Test bestanden am 03.09.2026 auf Staging. `/api/weather/tarifa-warnings` antwortet 200 mit Zone 611104 „Estrecho“, Area-Code 61 wird akzeptiert, das Archivformat wird gelesen; zum Testzeitpunkt 0 aktive Meldung(en). Damit ist der offene Punkt aus Stufe 6 geschlossen.
-- Open-Meteo entfällt (Stufe 12); der Kite-Endpunkt läuft nach dem nächsten Release über AEMET mit dem vorhandenen Schlüssel.
