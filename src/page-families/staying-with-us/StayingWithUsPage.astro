@@ -4,6 +4,7 @@ import { requireRouteImage } from '../../lib/images/routeImages';
 import SustainabilityBand from '../../components/editorial/SustainabilityBand.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
 import EditorialHostProfile from '../../components/editorial/EditorialHostProfile.astro';
+import InlineHeart from '../../components/text/InlineHeart.astro';
 import TrustFamilyClosing from '../../components/trust/TrustFamilyClosing.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
 import { completedStaysLabel, superhostLabel, travellerReviewAwardLabel } from '../../content/reviewEvidence';
@@ -99,7 +100,7 @@ const heroCtaLinks = page.hero.ctaLinks
       contextLinks={hostLinks}
       stats={hostStats}
     >
-      <span slot="titleDecoration" class="italic text-primary" aria-hidden="true">&nbsp;❤︎</span>
+      <InlineHeart slot="titleDecoration" class="text-primary" />
       <figure slot="snapshot" class="mx-auto w-full max-w-[400px] lg:max-w-none">
         <AmaraImage
           src={hostSnapshot.src}

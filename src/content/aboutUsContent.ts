@@ -534,7 +534,7 @@ export const aboutUsContent: AboutUsContent = {
       {
         id: 'interests',
         label: { en: 'My interests', de: 'Dafür begeistere ich mich', es: 'Mis aficiones', nl: 'Mijn interesses', sv: 'Mina intressen' },
-        value: { en: 'Cycling, skateboarding and cars', de: 'Radfahren, Skateboarden und Autos', es: 'La bici, el monopatín y los coches', nl: 'Fietsen, skateboarden en auto’s', sv: 'Cykling, skateboard och bilar' }
+        value: { en: 'Kitesurfing, cycling, the sea and the mountains', de: 'Kitesurfen, Radfahren, das Meer und Berge', es: 'El kitesurf, la bici, el mar y la montaña', nl: 'Kitesurfen, fietsen, de zee en de bergen', sv: 'Kitesurfing, cykling, havet och bergen' }
       },
       {
         id: 'dogs',
