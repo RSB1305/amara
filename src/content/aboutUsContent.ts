@@ -1,6 +1,7 @@
 import type { LocalizedText, LocalizedTextList } from '../types/content';
 import type { LinkToken } from '../lib/linkResolver';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
+import { globalNavLabels } from '../components/navigation/globalNavigationContent';
 import { airbnbRatingLabel, airbnbReviewEvidence } from './reviewEvidence';
 import { trustLabels } from './trustLabels';
 
@@ -170,8 +171,8 @@ export const aboutUsContent: AboutUsContent = {
       label: trustLabels.faq_general
     },
     {
-      token: 'instagram',
-      label: { en: 'Instagram', de: 'Instagram', es: 'Instagram', nl: 'Instagram', sv: 'Instagram' }
+      token: 'amara_experience',
+      label: globalNavLabels.amaraExperience
     }
   ],
   hero: {
