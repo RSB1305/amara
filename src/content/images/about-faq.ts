@@ -13,6 +13,13 @@ export const aboutFaqImages = defineRouteImages({
         es: 'Estanterías abiertas de madera en la entrada de AMARA Family & Surf, en Tarifa',
         nl: 'Open houten rekken in de entree van AMARA Family & Surf in Tarifa',
         sv: 'Öppna trähyllor i entrén till AMARA Family & Surf i Tarifa'
+      },
+      caption: {
+        en: "The entrance to AMARA Family & Surf in Tarifa",
+        de: "Der Eingang von AMARA Family & Surf in Tarifa",
+        es: "La entrada de AMARA Family & Surf en Tarifa",
+        nl: "De ingang van AMARA Family & Surf in Tarifa",
+        sv: "Entrén till AMARA Family & Surf i Tarifa"
       }
     }
   ]

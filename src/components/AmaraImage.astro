@@ -23,6 +23,8 @@ interface Props {
   avifQuality?: number;
   preferAvif?: boolean;
   mediaRole?: AmaraMediaRole;
+  /** A labelled or functional use that does not need a standalone photo caption. */
+  captionContext?: 'card' | 'profile' | 'logo' | 'award' | 'preview' | 'diagram' | 'section';
   focalPoint?: string;
 }
 
@@ -41,6 +43,7 @@ const {
   avifQuality,
   preferAvif = false,
   mediaRole,
+  captionContext,
   focalPoint
 } = Astro.props;
 
@@ -77,6 +80,7 @@ const avif = preferAvif
       decoding={decoding}
       fetchpriority={fetchpriority}
       data-am-media-image={mediaRole}
+      data-am-caption-context={captionContext}
       style={focalPoint ? `object-position: ${focalPoint}` : undefined}
     />
   </picture>
@@ -94,6 +98,7 @@ const avif = preferAvif
     decoding={decoding}
     fetchpriority={fetchpriority}
     data-am-media-image={mediaRole}
+    data-am-caption-context={captionContext}
     style={focalPoint ? `object-position: ${focalPoint}` : undefined}
   />
 )}

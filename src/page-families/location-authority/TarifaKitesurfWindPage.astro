@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
 import AmaraActionLink from '../../components/actions/AmaraActionLink.astro';
 import EditorialByline from '../../components/editorial/EditorialByline.astro';
@@ -85,6 +86,7 @@ const calloutClass = 'am-text-label am-text-label--sm mr-2.5 inline-grid h-5 w-5
     <KiteClusterNav lang={currentLang} currentId="wind" />
 
     <LocationGuideHero
+      imageCaption={hero.caption}
       eyebrow={content.hero.eyebrow}
       title={content.hero.title}
       subtitle={content.hero.subtitle}
@@ -110,7 +112,7 @@ const calloutClass = 'am-text-label am-text-label--sm mr-2.5 inline-grid h-5 w-5
           fetchpriority="high"
         />
         <a href="#heute" class="absolute inset-x-[10%] top-[8%] block bg-surface p-0.5 shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60" aria-label={content.hero.stickerLabel} data-am-hero-sticker>
-          <AmaraImage src={stickerImage.src} alt={stickerImage.alt} profile="gallery" width={1040} widths={[520, 780, 1040]} sizes="(max-width: 1023px) 80vw, 30vw" class="block h-auto w-full" quality={92} avifQuality={82} />
+          <AmaraImage captionContext="preview" src={stickerImage.src} alt={stickerImage.alt} profile="gallery" width={1040} widths={[520, 780, 1040]} sizes="(max-width: 1023px) 80vw, 30vw" class="block h-auto w-full" quality={92} avifQuality={82} />
         </a>
       </div>
     </LocationGuideHero>
@@ -145,7 +147,7 @@ const calloutClass = 'am-text-label am-text-label--sm mr-2.5 inline-grid h-5 w-5
             <p class="am-text-body mt-4 leading-relaxed text-inverted-on-surface/80"><InlineEmphasis text={content.today.windguru.text} /></p>
           </div>
           <div class="mt-8 overflow-x-auto bg-surface p-2" role="region" aria-label={windguruImage.alt} tabindex="0">
-            <AmaraImage src={windguruImage.src} alt={windguruImage.alt} profile="gallery" width={1150} widths={[768, 1150]} sizes="(max-width: 1023px) 48rem, 72rem" class="block h-auto w-full min-w-[48rem]" quality={90} avifQuality={80} />
+            <AmaraImage captionContext="diagram" src={windguruImage.src} alt={windguruImage.alt} profile="gallery" width={1150} widths={[768, 1150]} sizes="(max-width: 1023px) 48rem, 72rem" class="block h-auto w-full min-w-[48rem]" quality={90} avifQuality={80} />
           </div>
           <figcaption class="am-text-caption mt-3 max-w-3xl normal-case tracking-normal text-inverted-on-surface/70">{windguruImage.caption} · {windguruImage.credit}</figcaption>
           <AmaraActionLink href={content.today.windguru.linkHref} variant="secondary" inverse external class="mt-7 inline-flex">{content.today.windguru.linkLabel}</AmaraActionLink>
@@ -443,7 +445,7 @@ const calloutClass = 'am-text-label am-text-label--sm mr-2.5 inline-grid h-5 w-5
     {/* PARTNER — AMARA × Tarifa Surf Club: die drei Vorteile und Marks Material-Satz */}
     <LocationModule id="tarifa-surf-club" labelledby="tarifa-surf-club-title" surface="tint" spacing="compact" data-am-topic="partner">
       <div class="mx-auto max-w-screen-2xl">
-        <div class="grid gap-10 lg:grid-cols-12 lg:gap-20">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-20">
           <div class="lg:col-span-6">
             <KiteChapterHead id="tarifa-surf-club-title" label={content.partner.eyebrow} title={content.partner.title} subtitle={content.partner.subtitle} icon="private-transfer" />
             <p class="am-text-body mt-6 max-w-3xl leading-relaxed text-on-surface-variant">{content.partner.intro}</p>
@@ -456,14 +458,14 @@ const calloutClass = 'am-text-label am-text-label--sm mr-2.5 inline-grid h-5 w-5
               ))}
             </div>
             <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={contactHref} target="_blank" rel="noopener noreferrer" class="am-btn am-btn--primary justify-center">{content.partner.contactLabel}</a>
-              <a href={content.partner.partnerHref} target="_blank" rel="noopener noreferrer" class="am-btn am-btn--secondary justify-center">{content.partner.partnerLabel}</a>
+              <a href={contactHref} target="_blank" rel="noopener noreferrer" class="am-btn am-btn--primary justify-center whitespace-normal">{content.partner.contactLabel}</a>
+              <a href={content.partner.partnerHref} target="_blank" rel="noopener noreferrer" class="am-btn am-btn--secondary justify-center whitespace-normal">{content.partner.partnerLabel}</a>
             </div>
           </div>
           <div class="lg:col-span-6">
             <figure class="m-0">
               <AmaraImage src={partnerImage.src} alt={partnerImage.alt} profile="hero" width={1200} widths={[480, 720, 960, 1200]} sizes="(max-width: 1023px) 100vw, 48vw" class="aspect-video w-full object-cover" />
-              <figcaption class="am-text-caption mt-4 normal-case tracking-normal text-muted">{partnerImage.caption}</figcaption>
+              <PhotoCaption>{partnerImage.caption}</PhotoCaption>
             </figure>
             <KiteVoice id={content.partner.voice.quote.id} name={content.partner.voice.name} role={content.partner.voice.role} lead={content.partner.voice.quote.lead} paragraphs={content.partner.voice.quote.paragraphs} imageSrc={markImage.src} imageAlt={markImage.alt} focalPoint="50% 25%" class="mt-8" />
           </div>

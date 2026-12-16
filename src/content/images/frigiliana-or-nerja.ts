@@ -13,6 +13,13 @@ export const frigilianaOrNerjaImages = defineRouteImages({
         es: "Casas blancas y callejuelas de Frigiliana con vistas hacia la costa",
         nl: "Witte huizen en steegjes in Frigiliana met uitzicht richting de kust",
         sv: "Vita hus och gränder i Frigiliana med utsikt mot kusten"
+      },
+      caption: {
+        en: "Looking towards the coast from Frigiliana",
+        de: "Von Frigiliana zur Küste",
+        es: "Vistas hacia la costa desde Frigiliana",
+        nl: "Uitzicht op de kust vanuit Frigiliana",
+        sv: "Utsikt mot kusten från Frigiliana"
       }
     }
   ]

@@ -12,6 +12,13 @@ export const aboutAmenitiesImages = defineRouteImages({
         es: 'La cocina abierta y la mesa puesta en AMARA Playa, en Nerja',
         nl: 'De open keuken en gedekte eettafel van AMARA Playa in Nerja',
         sv: 'Det öppna köket och det dukade matbordet hos AMARA Playa i Nerja'
+      },
+      caption: {
+        en: "The kitchen and dining area at AMARA Playa",
+        de: "Küche und Essplatz in AMARA Playa",
+        es: "La cocina y el comedor de AMARA Playa",
+        nl: "De keuken en eethoek van AMARA Playa",
+        sv: "Köket och matplatsen på AMARA Playa"
       }
     },
     {

@@ -13,6 +13,13 @@ export const nerjaExperienceImages = defineRouteImages({
         es: "Palmeras bajo la arcada blanca del Balcón de Europa en Nerja",
         nl: "Palmen onder de witte arcade van de Balcón de Europa in Nerja",
         sv: "Palmer under den vita arkaden vid Balcón de Europa i Nerja"
+      },
+      caption: {
+        en: "Palms and arches at the Balcón de Europa",
+        de: "Palmen und Arkaden am Balcón de Europa",
+        es: "Palmeras y arcos en el Balcón de Europa",
+        nl: "Palmen en bogen bij het Balcón de Europa",
+        sv: "Palmer och valv vid Balcón de Europa"
       }
     },
     {

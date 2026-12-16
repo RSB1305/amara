@@ -13,6 +13,13 @@ export const frigilianaExperienceOldTownCeramicPanelsImages = defineRouteImages(
         es: 'Panel de cerámica pintado a mano en el casco antiguo de Frigiliana con una escena de la historia morisca',
         nl: 'Handbeschilderd keramisch paneel in de oude kern van Frigiliana met een scène uit de Moriskse geschiedenis',
         sv: 'Handmålad keramikpanel i Frigilianas gamla stan med en scen ur den moriskiska historien'
+      },
+      caption: {
+        en: "The story of the Moriscos on painted tiles",
+        de: "Die Geschichte der Morisken auf bemalten Fliesen",
+        es: "La historia de los moriscos en azulejos pintados",
+        nl: "Het verhaal van de morisken op beschilderde tegels",
+        sv: "Moriskernas historia på målade kakelplattor"
       }
     },
     {
@@ -27,7 +34,14 @@ export const frigilianaExperienceOldTownCeramicPanelsImages = defineRouteImages(
         nl: "Keramisch paneel met een scène en verzen uit de Moorse geschiedenis van Frigiliana",
         sv: "Keramikpanel med en scen och verser ur Frigilianas moriska historia"
       },
-      takenAt: "2026-10-14"
+      takenAt: "2026-10-14",
+      caption: {
+        en: "A scene and its verses on a tiled panel",
+        de: "Bild und Verse auf einer Keramiktafel",
+        es: "Escena y versos en un panel de azulejos",
+        nl: "Een tafereel met verzen op een tegelpaneel",
+        sv: "En scen och verser på en kakeltavla"
+      }
     }
   ]
 });

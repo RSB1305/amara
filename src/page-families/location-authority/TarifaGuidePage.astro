@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import InlineEmphasis from '../../components/text/InlineEmphasis.astro';
 import tarifaSurfClubTeamImage from '../../assets/images/content/tarifa/tarifa-surf-club-team.webp';
 import AmaraImage from '../../components/AmaraImage.astro';
@@ -350,14 +351,15 @@ const footerHighlights: LabeledLink[] = [
 
       <section class="bg-surface-container-low px-6 py-20 md:px-12 md:py-28">
         <div class="mx-auto grid max-w-screen-2xl overflow-hidden bg-surface lg:grid-cols-2">
-          <figure class="am-mobile-full-bleed min-h-[360px] bg-surface-container-high lg:min-h-[560px]">
+          <figure class="am-mobile-full-bleed flex min-h-[360px] flex-col lg:min-h-[560px]">
             <AmaraImage
               src={stayImage.src}
               alt={stayImage.alt}
               profile="hero"
-              class="h-full w-full object-cover"
+              class="min-h-0 grow w-full object-cover"
               sizes="(max-width: 1023px) 100vw, 50vw"
             />
+            <PhotoCaption class="px-6 pb-3">{stayImage.caption}</PhotoCaption>
           </figure>
           <div class="flex flex-col justify-center p-8 md:p-14 lg:p-16">
             <h2 class="am-text-title text-balance text-on-surface">{locationCopy.amara.title}</h2>
@@ -406,6 +408,7 @@ const footerHighlights: LabeledLink[] = [
       paragraphs={[t(topicContent.hero.lead)]}
       imageSrc={topicHeroMedia!.src}
       imageAlt={topicHeroMedia!.alt}
+      imageCaption={topicHeroMedia && 'caption' in topicHeroMedia ? topicHeroMedia.caption : undefined}
       imageWidth={topicHeroMedia!.width}
       topic={content.id}
       byline={{
@@ -653,14 +656,15 @@ const footerHighlights: LabeledLink[] = [
       availabilityLabel={t(ui.availability)}
       hasVisual
     >
-      <figure slot="visual" class="am-mobile-full-bleed min-h-[360px] bg-surface-container-high lg:min-h-[560px]">
+      <figure slot="visual" class="am-mobile-full-bleed flex min-h-[360px] flex-col lg:min-h-[560px]">
         <AmaraImage
           src={stayImage.src}
           alt={stayImage.alt}
           profile="hero"
-          class="h-full w-full object-cover"
+          class="min-h-0 grow w-full object-cover"
           sizes="(max-width: 1023px) 100vw, 50vw"
         />
+        <PhotoCaption class="px-6 pb-3">{stayImage.caption}</PhotoCaption>
       </figure>
     </AuthorityStayBridge>
   </article>

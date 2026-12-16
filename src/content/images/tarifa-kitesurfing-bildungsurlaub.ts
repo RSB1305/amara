@@ -12,6 +12,13 @@ export const tarifaKitesurfingBildungsurlaubImages = defineRouteImages({
         es: "Un miembro del Tarifa Surf Club con un longboard en la playa de Tarifa",
         nl: "Een lid van de Tarifa Surf Club met een longboard op het strand van Tarifa",
         sv: "En medlem i Tarifa Surf Club med en longboard på stranden i Tarifa"
+      },
+      caption: {
+        en: "With a longboard on Tarifa beach",
+        de: "Mit dem Longboard am Strand von Tarifa",
+        es: "Con el longboard en la playa de Tarifa",
+        nl: "Met het longboard op het strand van Tarifa",
+        sv: "Med longboard på stranden i Tarifa"
       }
     },
     {

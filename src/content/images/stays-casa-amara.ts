@@ -12,6 +12,13 @@ export const staysCasaAmaraImages = defineRouteImages({
         es: "Gran terraza con sombra de Casa AMARA Maha en Frigiliana",
         nl: "Groot schaduwrijk terras van Casa AMARA Maha in Frigiliana",
         sv: "Stor skuggig terrass vid Casa AMARA Maha i Frigiliana"
+      },
+      caption: {
+        en: "A shady spot on the terrace at AMARA Maha",
+        de: "Im Schatten auf der Terrasse von AMARA Maha",
+        es: "Un rincón a la sombra en la terraza de AMARA Maha",
+        nl: "Een schaduwplek op het terras van AMARA Maha",
+        sv: "En plats i skuggan på terrassen på AMARA Maha"
       }
     },
     {
@@ -72,6 +79,13 @@ export const staysCasaAmaraImages = defineRouteImages({
         es: "Escalera exterior y puerta de conexión entre las terrazas de Zaid y Maha en Casa AMARA",
         nl: "Buitentrap en afsluitbare verbinding tussen de terrassen van Zaid en Maha in Casa AMARA",
         sv: "Utomhustrappa och låsbar förbindelse mellan terrasserna vid Zaid och Maha i Casa AMARA"
+      },
+      caption: {
+        en: "The steps between the terraces at Zaid and Maha",
+        de: "Die Treppe zwischen den Terrassen von Zaid und Maha",
+        es: "La escalera entre las terrazas de Zaid y Maha",
+        nl: "De trap tussen de terrassen van Zaid en Maha",
+        sv: "Trappan mellan terrasserna på Zaid och Maha"
       }
     },
     {
@@ -84,6 +98,13 @@ export const staysCasaAmaraImages = defineRouteImages({
         es: "Fachada blanca de Casa AMARA en el casco antiguo de Frigiliana",
         nl: "Witte gevel van Casa AMARA in de oude kern van Frigiliana",
         sv: "Vit fasad på Casa AMARA i Frigilianas gamla stad"
+      },
+      caption: {
+        en: "Casa AMARA on Calle Chorruelo",
+        de: "Casa AMARA in der Calle Chorruelo",
+        es: "Casa AMARA en la calle Chorruelo",
+        nl: "Casa AMARA aan de Calle Chorruelo",
+        sv: "Casa AMARA på Calle Chorruelo"
       }
     }
   ]

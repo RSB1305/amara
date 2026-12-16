@@ -6,9 +6,10 @@ import { resolveAmaraImageSource } from '../../lib/images/amaraImageRegistry';
 import { ui } from '../../content/vacationRentalPageContent';
 import type { AmaraLanguage } from '../../types/seo';
 
+import type { ResolvedRouteImage } from '../../lib/images/routeImages';
+
 interface Props {
-  images: string[];
-  alts: string[];
+  photos: ResolvedRouteImage[];
   lang: AmaraLanguage;
 }
 
@@ -82,18 +83,18 @@ const copy: Record<AmaraLanguage, GalleryCopy> = {
   }
 };
 
-const { images, alts, lang } = Astro.props;
+const { photos, lang } = Astro.props;
 const labels = copy[lang];
 // A curated preview, not the full set: every additional inline photo costs DOM,
 // page length and a decode on scroll, while the lightbox already carries all of
 // them and loads only the photo actually being viewed.
-const previewImages = images.slice(1, 6);
-const previewAlts = alts.slice(1, 6);
+const previewImages = photos.slice(1, 6);
 
 // These URLs are generated at build time but are not assigned to the lightbox image
 // until it opens. The browser therefore downloads only requested photos.
 const lightboxImages = await Promise.all(
-  images.map(async (src, index) => {
+  photos.map(async ({ src, alt, caption }) => {
+    if (!caption?.trim()) throw new Error(`Missing gallery caption for ${src} (${lang})`);
     const optimized = await getImage({
       src: resolveAmaraImageSource(src),
       widths: [720, 1200, 1920],
@@ -105,7 +106,8 @@ const lightboxImages = await Promise.all(
     return {
       src: optimized.src,
       srcSet: optimized.srcSet.attribute,
-      alt: alts[index] ?? ''
+      alt,
+      caption
     };
   })
 );
@@ -134,11 +136,11 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
         data-am-rental-photo-open
         data-am-photo-index={index + 1}
         aria-haspopup="dialog"
-        aria-label={`${ui.openPhotoLabel[lang]}: ${previewAlts[index] ?? labels.photo}`}
+        aria-label={`${ui.openPhotoLabel[lang]}: ${image.alt}`}
       >
         <AmaraImage
-          src={image}
-          alt={previewAlts[index] ?? ''}
+          src={image.src}
+          alt={image.alt}
           profile="gallery"
           sizes="(max-width: 639px) 88vw, (max-width: 1023px) 50vw, 33vw"
           class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -158,7 +160,7 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
     >
       <Images class="h-7 w-7 text-primary transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" stroke-width={1.4} aria-hidden="true" />
       <span class="am-text-label">{labels.viewAll}</span>
-      <span class="am-text-body text-on-surface-variant">{images.length} {labels.photos}</span>
+      <span class="am-text-body text-on-surface-variant">{photos.length} {labels.photos}</span>
     </button>
   </div>
 </div>
@@ -182,14 +184,17 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
     </header>
 
     <div class="am-rental-gallery-stage" data-am-gallery-stage>
-      <img
-        class="am-rental-gallery-image"
-        data-am-gallery-image
-        alt=""
-        srcset=""
-        sizes="100vw"
-        decoding="async"
-      />
+      <figure class="flex max-h-full min-w-0 flex-col items-center">
+        <img
+          class="am-rental-gallery-image"
+          data-am-gallery-image
+          alt=""
+          srcset=""
+          sizes="100vw"
+          decoding="async"
+        />
+        <figcaption class="am-text-caption mt-3 shrink-0 text-center text-white" data-am-gallery-caption aria-live="polite"></figcaption>
+      </figure>
 
       <button
         type="button"
@@ -218,6 +223,7 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
     src: string;
     srcSet: string;
     alt: string;
+    caption: string;
   }
 
   interface LightboxData {
@@ -234,13 +240,14 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
     if (!dialog || !dataNode || dialog.dataset.amGalleryReady === 'true') return;
 
     const image = dialog.querySelector<HTMLImageElement>('[data-am-gallery-image]');
+    const caption = dialog.querySelector<HTMLElement>('[data-am-gallery-caption]');
     const counter = dialog.querySelector<HTMLElement>('[data-am-gallery-counter]');
     const stage = dialog.querySelector<HTMLElement>('[data-am-gallery-stage]');
     const closeButton = dialog.querySelector<HTMLButtonElement>('[data-am-gallery-close]');
     const previousButton = dialog.querySelector<HTMLButtonElement>('[data-am-gallery-previous]');
     const nextButton = dialog.querySelector<HTMLButtonElement>('[data-am-gallery-next]');
     const openers = document.querySelectorAll<HTMLButtonElement>('[data-am-rental-photo-open]');
-    if (!image || !counter || !stage || !closeButton || !previousButton || !nextButton || openers.length === 0) return;
+    if (!image || !caption || !counter || !stage || !closeButton || !previousButton || !nextButton || openers.length === 0) return;
 
     const gallery = JSON.parse(dataNode.textContent ?? '{}') as LightboxData;
     if (!Array.isArray(gallery.images) || gallery.images.length === 0) return;
@@ -271,6 +278,7 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
       image.srcset = current.srcSet;
       image.src = current.src;
       image.alt = current.alt;
+      caption.textContent = current.caption;
       counter.textContent = `${currentIndex + 1} / ${gallery.images.length}`;
       preloadNextImage();
     };
@@ -370,6 +378,7 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
   .am-rental-gallery-image {
     display: block;
     width: auto;
+    min-height: 0;
     max-width: min(88rem, 100%);
     height: auto;
     max-height: 100%;

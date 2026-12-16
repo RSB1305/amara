@@ -29,6 +29,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: dormitorio doble luminoso",
         nl: "AMARA Farah: lichte tweepersoonsslaapkamer",
         sv: "AMARA Farah: ljust dubbelrum"
+      },
+      caption: {
+        en: "Double bed and gallery wall in the suite",
+        de: "Doppelbett und Bilderwand in der Suite",
+        es: "Cama doble y pared de cuadros en la suite",
+        nl: "Tweepersoonsbed en fotowand in de suite",
+        sv: "Dubbelsäng och tavelvägg i sviten"
       }
     },
     {
@@ -41,6 +48,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: lavabo y espejo en el baño",
         nl: "AMARA Farah: wastafel en spiegel in de badkamer",
         sv: "AMARA Farah: handfat och spegel i badrummet"
+      },
+      caption: {
+        en: "Washbasin and mirror in the bathroom",
+        de: "Waschbecken und Spiegel im Badezimmer",
+        es: "Lavabo y espejo en el baño",
+        nl: "Wastafel en spiegel in de badkamer",
+        sv: "Handfat och spegel i badrummet"
       }
     },
     {
@@ -53,6 +67,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: dormitorio doble luminoso",
         nl: "AMARA Farah: lichte tweepersoonsslaapkamer",
         sv: "AMARA Farah: ljust dubbelrum"
+      },
+      caption: {
+        en: "The green door seen from the bed",
+        de: "Blick vom Bett zur grünen Tür",
+        es: "La puerta verde vista desde la cama",
+        nl: "De groene deur gezien vanaf het bed",
+        sv: "Den gröna dörren sedd från sängen"
       }
     },
     {
@@ -65,6 +86,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: baño con ducha a ras de suelo",
         nl: "AMARA Farah: badkamer met inloopdouche",
         sv: "AMARA Farah: badrum med dusch utan tröskel"
+      },
+      caption: {
+        en: "Bathroom with a walk-in shower",
+        de: "Badezimmer mit bodengleicher Dusche",
+        es: "Baño con ducha a ras de suelo",
+        nl: "Badkamer met inloopdouche",
+        sv: "Badrum med dusch utan tröskel"
       }
     },
     {
@@ -77,6 +105,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: zona de café y té con encimera, frigorífico y cafetera",
         nl: "AMARA Farah: kleine kitchenette met werkblad, koelkast en koffiezetapparaat",
         sv: "AMARA Farah: pentry med arbetsbänk, kylskåp och kaffebryggare"
+      },
+      caption: {
+        en: "Tea kitchen with worktop, refrigerator and coffee maker",
+        de: "Teeküche mit Arbeitsfläche, Kühlschrank und Kaffeemaschine",
+        es: "Zona de café y té con encimera, frigorífico y cafetera",
+        nl: "Kleine kitchenette met werkblad, koelkast en koffiezetapparaat",
+        sv: "Pentry med arbetsbänk, kylskåp och kaffebryggare"
       }
     },
     {
@@ -89,6 +124,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: dormitorio doble luminoso",
         nl: "AMARA Farah: lichte tweepersoonsslaapkamer",
         sv: "AMARA Farah: ljust dubbelrum"
+      },
+      caption: {
+        en: "The wooden door framed by exposed brick",
+        de: "Die Holztür zwischen freigelegten Ziegeln",
+        es: "La puerta de madera entre ladrillos vistos",
+        nl: "De houten deur tussen de bakstenen muren",
+        sv: "Trädörren mellan synliga tegelväggar"
       }
     },
     {
@@ -101,6 +143,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: entrada encalada con ladrillo visto",
         nl: "AMARA Farah: witgekalkte entree met zichtbare baksteen",
         sv: "AMARA Farah: vitkalkad entré med synligt tegel"
+      },
+      caption: {
+        en: "Whitewashed entrance hall with exposed brick",
+        de: "Weiß getünchter Eingangsbereich mit freigelegtem Ziegel",
+        es: "Entrada encalada con ladrillo visto",
+        nl: "Witgekalkte entree met zichtbare baksteen",
+        sv: "Vitkalkad entré med synligt tegel"
       }
     },
     {
@@ -113,6 +162,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: puerta de entrada histórica de madera",
         nl: "AMARA Farah: historische houten voordeur",
         sv: "AMARA Farah: historisk entrédörr i trä"
+      },
+      caption: {
+        en: "Historic wooden entrance door",
+        de: "Historische Eingangstür aus Holz",
+        es: "Puerta de entrada histórica de madera",
+        nl: "Historische houten voordeur",
+        sv: "Historisk entrédörr i trä"
       }
     },
     {
@@ -125,6 +181,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: entrada encalada con ladrillo visto",
         nl: "AMARA Farah: witgekalkte entree met zichtbare baksteen",
         sv: "AMARA Farah: vitkalkad entré med synligt tegel"
+      },
+      caption: {
+        en: "From the entrance to the tiled steps",
+        de: "Vom Eingang zur gefliesten Treppe",
+        es: "Desde la entrada hacia la escalera de azulejos",
+        nl: "Van de ingang naar de betegelde trap",
+        sv: "Från entrén till den kaklade trappan"
       }
     },
     {
@@ -137,6 +200,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: entrada encalada con ladrillo visto",
         nl: "AMARA Farah: witgekalkte entree met zichtbare baksteen",
         sv: "AMARA Farah: vitkalkad entré med synligt tegel"
+      },
+      caption: {
+        en: "The lit alcove in the entrance hall",
+        de: "Die beleuchtete Nische im Eingangsbereich",
+        es: "La hornacina iluminada de la entrada",
+        nl: "De verlichte nis in de hal",
+        sv: "Den upplysta nischen i entrén"
       }
     },
     {
@@ -149,6 +219,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: fachada encalada de Casa AMARA en el casco antiguo de Frigiliana",
         nl: "AMARA Farah: witgekalkte gevel van Casa AMARA in de oude kern van Frigiliana",
         sv: "AMARA Farah: vitkalkad fasad på Casa AMARA i Frigilianas gamla stad"
+      },
+      caption: {
+        en: "Whitewashed Casa AMARA facade in Frigiliana old town",
+        de: "Weiß getünchte Fassade der Casa AMARA in Frigilianas Altstadt",
+        es: "Fachada encalada de Casa AMARA en el casco antiguo de Frigiliana",
+        nl: "Witgekalkte gevel van Casa AMARA in de oude kern van Frigiliana",
+        sv: "Vitkalkad fasad på Casa AMARA i Frigilianas gamla stad"
       }
     },
     {
@@ -161,6 +238,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: Casa AMARA en una calle encalada del casco antiguo",
         nl: "AMARA Farah: Casa AMARA in een witgekalkt straatje in de oude kern",
         sv: "AMARA Farah: Casa AMARA på en vitkalkad gata i gamla stan"
+      },
+      caption: {
+        en: "Casa AMARA on a whitewashed old-town street",
+        de: "Casa AMARA in einer weiß getünchten Altstadtgasse",
+        es: "Casa AMARA en una calle encalada del casco antiguo",
+        nl: "Casa AMARA in een witgekalkt straatje in de oude kern",
+        sv: "Casa AMARA på en vitkalkad gata i gamla stan"
       }
     },
     {
@@ -173,6 +257,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: caja de llaves para la entrada autónoma",
         nl: "AMARA Farah: sleutelkluis voor zelf inchecken",
         sv: "AMARA Farah: nyckelbox för självincheckning"
+      },
+      caption: {
+        en: "Key safe for self check-in",
+        de: "Schlüsseltresor für den Self Check-in",
+        es: "Caja de llaves para la entrada autónoma",
+        nl: "Sleutelkluis voor zelf inchecken",
+        sv: "Nyckelbox för självincheckning"
       }
     },
     {
@@ -185,6 +276,13 @@ export const laAmaraFarahImages = defineRouteImages({
         es: "AMARA Farah: instrucciones de entrada autónoma junto a la caja de llaves",
         nl: "AMARA Farah: instructies voor zelf inchecken naast de sleutelkluis",
         sv: "AMARA Farah: instruktioner för självincheckning intill nyckelboxen"
+      },
+      caption: {
+        en: "Self check-in instructions beside the key safe",
+        de: "Self-Check-in-Anleitung neben dem Schlüsseltresor",
+        es: "Instrucciones de entrada autónoma junto a la caja de llaves",
+        nl: "Instructies voor zelf inchecken naast de sleutelkluis",
+        sv: "Instruktioner för självincheckning intill nyckelboxen"
       }
     }
   ]

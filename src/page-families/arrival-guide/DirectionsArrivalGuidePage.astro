@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import {
   BusFront,
   CarFront,
@@ -162,6 +163,48 @@ const c = {
 };
 const arrivalTipParagraphs = c.arrivalTip.text.split('\n\n');
 const busIntro = c.arrivalByBus.text.split('\n\n')[0];
+
+const entranceCaption = {
+  en: "The green front door at Calle Chorruelo 5",
+  de: "Die grüne Haustür in der Calle Chorruelo 5",
+  es: "La puerta verde del número 5 de la calle Chorruelo",
+  nl: "De groene voordeur aan de Calle Chorruelo 5",
+  sv: "Den gröna porten på Calle Chorruelo 5"
+} as const;
+const routeCaption = {
+  en: "Walking to Casa AMARA from Avenida Carlos Cano 42",
+  de: "Zu Fuß von der Avenida Carlos Cano 42 zu Casa AMARA",
+  es: "A pie desde la avenida Carlos Cano 42 hasta Casa AMARA",
+  nl: "Te voet van Avenida Carlos Cano 42 naar Casa AMARA",
+  sv: "Till fots från Avenida Carlos Cano 42 till Casa AMARA"
+} as const;
+const playaCaption = {
+  en: "The living room at AMARA Playa in Nerja",
+  de: "Das Wohnzimmer von AMARA Playa in Nerja",
+  es: "El salón de AMARA Playa en Nerja",
+  nl: "De woonkamer van AMARA Playa in Nerja",
+  sv: "Vardagsrummet på AMARA Playa i Nerja"
+} as const;
+const arrivalCaption = {
+  en: "The palm-lined square by Torrecilla beach",
+  de: "Der Platz mit Palmen am Strand von Torrecilla",
+  es: "La plaza con palmeras junto a la playa de la Torrecilla",
+  nl: "Het plein met palmen bij Playa Torrecilla",
+  sv: "Torget med palmer vid stranden Torrecilla"
+} as const;
+const tarifaCaption = {
+  en: "Across the pool at La Marina towards the Atlantic",
+  de: "Blick über den Pool von La Marina zum Atlantik",
+  es: "Vista de la piscina de La Marina con el Atlántico al fondo",
+  nl: "Uitzicht over het zwembad van La Marina naar de Atlantische Oceaan",
+  sv: "Utsikt över poolen i La Marina mot Atlanten"
+} as const;
+
+const photoCaptions = {
+  frigiliana: { hero: entranceCaption, route: routeCaption },
+  nerja: { hero: playaCaption, route: arrivalCaption },
+  tarifa: { hero: tarifaCaption, route: tarifaCaption }
+}[destination];
 ---
 
 <BaseLayout
@@ -210,17 +253,20 @@ const busIntro = c.arrivalByBus.text.split('\n\n')[0];
           )}
         </div>
 
-        <figure class="am-mobile-full-bleed mt-8 aspect-[16/9] max-h-[720px] overflow-hidden bg-surface-container-low md:mt-10">
-          <AmaraImage
-            src={variant.heroImage}
-            alt={destination === 'frigiliana' ? ui.heroAlt[currentLang] : c.header.title}
-            profile="hero"
-            sizes="(max-width: 639px) 100vw, (max-width: 767px) calc(100vw - 3rem), (max-width: 1535px) calc(100vw - 6rem), 1440px"
-            class="h-full w-full object-cover"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
+        <figure class="am-mobile-full-bleed mt-8 md:mt-10">
+          <div class="aspect-[16/9] max-h-[720px] overflow-hidden bg-surface-container-low">
+            <AmaraImage
+              src={variant.heroImage}
+              alt={destination === 'frigiliana' ? ui.heroAlt[currentLang] : photoCaptions.hero[currentLang]}
+              profile="hero"
+              sizes="(max-width: 639px) 100vw, (max-width: 767px) calc(100vw - 3rem), (max-width: 1535px) calc(100vw - 6rem), 1440px"
+              class="h-full w-full object-cover"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <PhotoCaption class="max-md:px-6">{photoCaptions.hero[currentLang]}</PhotoCaption>
         </figure>
 
         <div class="mt-8 max-w-4xl md:mt-10">
@@ -369,17 +415,17 @@ const busIntro = c.arrivalByBus.text.split('\n\n')[0];
 
       <AmaraSection labelledby="arrival-map-title" dataComponent="arrival-guide-map">
         <div class="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center">
-          <figure class="am-mobile-full-bleed overflow-hidden bg-surface-container-low md:mx-0 md:w-full">
+          <figure class="am-mobile-full-bleed overflow-hidden md:mx-0 md:w-full">
             <button
               type="button"
-              class="group block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
+              class="group block w-full cursor-zoom-in overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary"
               data-am-map-open
               aria-haspopup="dialog"
               aria-label={destination === 'frigiliana' ? ui.expandMap[currentLang] : c.sidebar.mapTitle[currentLang]}
             >
               <AmaraImage
                 src={variant.routeImage}
-                alt={destination === 'frigiliana' ? c.sidebar.mapTitle[currentLang] : c.header.title}
+                alt={destination === 'frigiliana' ? c.sidebar.mapTitle[currentLang] : photoCaptions.route[currentLang]}
                 profile="gallery"
                 sizes="(max-width: 1023px) 100vw, 60vw"
                 class="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -387,6 +433,7 @@ const busIntro = c.arrivalByBus.text.split('\n\n')[0];
                 decoding="async"
               />
             </button>
+            <PhotoCaption class="max-md:px-6">{photoCaptions.route[currentLang]}</PhotoCaption>
           </figure>
 
           <div>
@@ -585,7 +632,7 @@ const busIntro = c.arrivalByBus.text.split('\n\n')[0];
 
       <AmaraImage
         src={variant.routeImage}
-        alt={destination === 'frigiliana' ? c.sidebar.mapTitle[currentLang] : c.header.title}
+        alt={destination === 'frigiliana' ? c.sidebar.mapTitle[currentLang] : photoCaptions.route[currentLang]}
         profile="gallery"
         sizes="90vw"
         class="h-auto w-full"

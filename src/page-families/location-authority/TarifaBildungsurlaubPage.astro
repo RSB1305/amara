@@ -114,6 +114,7 @@ const labelClass = 'block text-on-surface-variant am-text-label am-text-label--s
     <KiteClusterNav lang={currentLang} currentId="education" />
 
     <LocationGuideHero
+      imageCaption={heroImage.caption}
       eyebrow={hero.eyebrow}
       title={hero.title}
       subtitle={hero.subtitle}
@@ -284,6 +285,7 @@ const labelClass = 'block text-on-surface-variant am-text-label am-text-label--s
                   return (
                     <figure class="border-t border-border-subtle bg-surface-container-low/60 px-5 pb-7 pt-6">
                       <AmaraImage
+                        captionContext="profile"
                         src={portrait.src}
                         alt={portrait.alt}
                         profile="card"

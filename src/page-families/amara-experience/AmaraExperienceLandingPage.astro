@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
   BadgeCheck,
@@ -47,6 +48,14 @@ const benefitIcons = {
   walk: Footprints,
   together: Heart,
   'day-trip': MapPin,
+} as const;
+
+const coastCaption = {
+  en: "Nerja’s coastline from above",
+  de: "Nerjas Küste aus der Luft",
+  es: "La costa de Nerja a vista de pájaro",
+  nl: "De kust van Nerja van bovenaf",
+  sv: "Nerjas kust från ovan"
 } as const;
 ---
 
@@ -155,19 +164,22 @@ const benefitIcons = {
 
     <AmaraSection family="experience" dataComponent="amara-experience-host-note">
       <div class="mx-auto grid max-w-screen-2xl items-center gap-12 lg:grid-cols-12 lg:gap-16 xl:gap-24">
-        <div class="overflow-hidden bg-surface-container-low lg:col-span-6">
-          <AmaraImage
+        <figure class="lg:col-span-6">
+          <div class="overflow-hidden bg-surface-container-low">
+            <AmaraImage
             src={coastImage}
             alt={copy.imageAlts.coast}
             profile="hero"
             width={1200}
             widths={[480, 720, 960, 1200]}
             sizes="(max-width: 1023px) calc(100vw - 3rem), 48vw"
-            class="aspect-[4/5] h-full w-full object-cover sm:aspect-[3/2] lg:aspect-[4/5]"
+            class="aspect-[4/5] w-full object-cover sm:aspect-[3/2] lg:aspect-[4/5]"
             loading="lazy"
             preferAvif
           />
-        </div>
+          </div>
+          <PhotoCaption>{coastCaption[currentLang]}</PhotoCaption>
+        </figure>
         <div class="max-w-[62ch] lg:col-span-5 lg:col-start-8">
           <p class="am-text-eyebrow mb-5 text-primary">{copy.hostEyebrow}</p>
           <h2 class="am-text-title text-on-surface">{copy.hostTitle}</h2>

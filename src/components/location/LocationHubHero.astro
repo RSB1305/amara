@@ -12,6 +12,7 @@ interface Props {
   accent?: string;
   imageSrc: ImageMetadata | string;
   imageAlt: string;
+  imageCaption?: string;
   imageWidth?: number;
   imageSizes?: string;
   byline?: AmaraHeroByline;
@@ -25,6 +26,7 @@ const {
   accent,
   imageSrc,
   imageAlt,
+  imageCaption,
   imageWidth,
   imageSizes,
   byline
@@ -39,6 +41,7 @@ const {
   accent={accent}
   imageSrc={imageSrc}
   imageAlt={imageAlt}
+  imageCaption={imageCaption}
   imageWidth={imageWidth}
   imageSizes={imageSizes}
   role="hub"

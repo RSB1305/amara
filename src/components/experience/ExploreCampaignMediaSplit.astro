@@ -8,10 +8,11 @@ interface Props {
   paragraphs: string[];
   image: ImageMetadata | string;
   imageAlt: string;
+  imageCaption?: string;
   imageSide?: 'start' | 'end';
 }
 
-const { title, paragraphs, image, imageAlt, imageSide = 'end' } = Astro.props;
+const { title, paragraphs, image, imageAlt, imageCaption, imageSide = 'end' } = Astro.props;
 const mediaClass = imageSide === 'end' ? 'lg:col-span-6 lg:col-start-7' : 'lg:col-span-6 lg:col-start-1 lg:row-start-1';
 ---
 
@@ -20,7 +21,7 @@ const mediaClass = imageSide === 'end' ? 'lg:col-span-6 lg:col-start-7' : 'lg:co
     <h2 class="am-text-title text-on-surface">{title}</h2>
     <div class="mt-8 space-y-5"><slot>{paragraphs.map((paragraph) => <p class="am-text-body leading-relaxed text-on-surface-variant">{paragraph}</p>)}</slot></div>
   </div>
-  <AmaraMediaFrame role="gallery" class={mediaClass}>
+  <AmaraMediaFrame role="gallery" caption={imageCaption} class={mediaClass}>
     <AmaraImage src={image} alt={imageAlt} profile="gallery" loading="lazy" decoding="async" />
   </AmaraMediaFrame>
 </div>

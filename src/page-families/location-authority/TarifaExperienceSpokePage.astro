@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import InlineEmphasis from '../../components/text/InlineEmphasis.astro';
 import Navigation from '../../components/Navigation.astro';
 import ExperienceArticleHero from '../../components/experience/ExperienceArticleHero.astro';
@@ -135,7 +136,7 @@ const galleryColsClass = ({ 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3' } as Record
                   class="aspect-[4/3] w-full rounded-sm object-cover"
                 />
                 {image.caption && (
-                  <figcaption class="am-text-caption mt-3 normal-case tracking-normal text-on-surface-variant">{image.caption}</figcaption>
+                  <PhotoCaption>{image.caption}</PhotoCaption>
                 )}
               </figure>
             ))}
@@ -242,7 +243,7 @@ const galleryColsClass = ({ 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3' } as Record
                 sizes="(max-width: 767px) calc(100vw - 3rem), 768px"
                 class="aspect-[3/2] w-full rounded-sm object-cover"
               />
-              <figcaption class="am-text-caption mt-3 normal-case tracking-normal text-on-surface-variant">
+              <PhotoCaption>
                 {editorialImage.caption}
                 {photoCredit && (
                   <a
@@ -252,7 +253,7 @@ const galleryColsClass = ({ 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3' } as Record
                     class="text-muted underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary"
                   >{photoCredit.label}</a>
                 )}
-              </figcaption>
+              </PhotoCaption>
             </figure>
           )}
           <ul class="mt-10 max-w-2xl border-t border-border-subtle">

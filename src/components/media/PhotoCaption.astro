@@ -1,0 +1,9 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+<figcaption class:list={['am-text-caption mt-3 text-on-surface-variant', className]} data-am-photo-caption>
+  <slot />
+</figcaption>

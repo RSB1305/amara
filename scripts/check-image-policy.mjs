@@ -1,3 +1,4 @@
+import { photoCaptionErrors } from '../src/lib/images/photoCaptionPolicy.ts';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative, resolve, sep } from 'node:path';
@@ -273,6 +274,7 @@ function main() {
   for (const file of htmlFiles) {
     const html = readFileSync(file, 'utf8');
     const displayPath = relative(projectRoot, file);
+    for (const error of photoCaptionErrors(html)) distErrors.push(`${displayPath} ${error}`);
 
     for (const match of html.matchAll(/<img\b[^>]*>/g)) {
       const tag = match[0];

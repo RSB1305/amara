@@ -13,6 +13,13 @@ export const tarifaKitesurfingSchoolImages = defineRouteImages({
         es: "Un kitesurfista ejecutando un truco strapless sobre el agua",
         nl: "Een kitesurfer die een strapless boardtrick maakt boven het water",
         sv: "En kitesurfare som gör ett strapless brädtrick över vattnet"
+      },
+      caption: {
+        en: "A strapless trick off Tarifa",
+        de: "Ein Strapless-Trick vor Tarifa",
+        es: "Una maniobra de strapless en Tarifa",
+        nl: "Een strapless trick bij Tarifa",
+        sv: "Ett strapless-trick utanför Tarifa"
       }
     },
     {
@@ -46,6 +53,13 @@ export const tarifaKitesurfingSchoolImages = defineRouteImages({
         es: "Dos kiters con neopreno celebrando en la playa; uno sostiene en alto la barra de la cometa",
         nl: "Twee kiters in wetsuits juichen op het strand, een van hen houdt de bar van de kite omhoog",
         sv: "Två kiters i våtdräkt jublar på stranden, en håller kitens bar högt"
+      },
+      caption: {
+        en: "Back on the beach after a session",
+        de: "Zurück am Strand nach der Session",
+        es: "De vuelta en la playa después de la sesión",
+        nl: "Terug op het strand na de sessie",
+        sv: "Tillbaka på stranden efter passet"
       }
     },
     {
@@ -59,6 +73,13 @@ export const tarifaKitesurfingSchoolImages = defineRouteImages({
         es: "Alguien clava en la arena la bandera roja de la escuela de kite de Tarifa Surf Club",
         nl: "De rode kiteschoolvlag van Tarifa Surf Club wordt in het zand gezet",
         sv: "Tarifa Surf Clubs röda kiteskoleflagga sätts ner i sanden"
+      },
+      caption: {
+        en: "The kite school’s red flag",
+        de: "Die rote Flagge der Kiteschule",
+        es: "La bandera roja de la escuela de kitesurf",
+        nl: "De rode vlag van de kiteschool",
+        sv: "Kiteskolans röda flagga"
       }
     },
     {

@@ -19,6 +19,14 @@ const heroAlt = {
   nl: 'De Fuente Vieja in Frigiliana: een bakstenen boogfontein met het verweerde wapen van de graven boven drie tuiten die in een stenen trog lopen',
   sv: 'Fuente Vieja i Frigiliana: en tegelbågsbrunn med grevarnas nötta vapen ovanför tre pipar som rinner ner i ett stentråg'
 }[currentLang];
+
+const heroCaption = {
+  en: "The brick arch of the Fuente Vieja",
+  de: "Der Ziegelbogen der Fuente Vieja",
+  es: "El arco de ladrillo de la Fuente Vieja",
+  nl: "De bakstenen boog van de Fuente Vieja",
+  sv: "Tegelvalvet vid Fuente Vieja"
+} as const;
 ---
 
 <OldTownSpokeBody
@@ -29,5 +37,6 @@ const heroAlt = {
   seo={frigilianaFuenteViejaSeo}
   heroImage={heroImage}
   heroAlt={heroAlt}
+  heroCaption={heroCaption[currentLang]}
   heroFocalPoint="50% 45%"
 />

@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import InlineEmphasis from '../../components/text/InlineEmphasis.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
 import AmaraMediaFrame from '../../components/media/AmaraMediaFrame.astro';
@@ -102,7 +103,7 @@ const parishHref = 'https://diocesismalaga.es/parroquias/145/san-antonio-de-padu
     />
 
     <AmaraSection dataComponent="wedding-village">
-      <ExploreCampaignMediaSplit title={copy.village.title} paragraphs={copy.village.paragraphs} image={villageImage.src} imageAlt={villageImage.alt}>
+      <ExploreCampaignMediaSplit title={copy.village.title} paragraphs={copy.village.paragraphs} image={villageImage.src} imageAlt={villageImage.alt} imageCaption={villageImage.caption}>
         {copy.village.paragraphs.map((paragraph) => <p class="am-text-body leading-relaxed text-on-surface-variant"><InlineEmphasis text={paragraph} /></p>)}
       </ExploreCampaignMediaSplit>
     </AmaraSection>
@@ -118,16 +119,17 @@ const parishHref = 'https://diocesismalaga.es/parroquias/145/san-antonio-de-padu
         </h2>
 
         <div class="mt-14 grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-6">
+          <figure class="lg:col-span-6">
             <AmaraImage
               src={houseImage.src}
               alt={houseImage.alt}
               profile="gallery"
-              class="aspect-[4/3] h-full w-full object-cover"
+              class="aspect-[4/3] w-full object-cover"
               loading="lazy"
               decoding="async"
             />
-          </div>
+            <PhotoCaption>{houseImage.caption}</PhotoCaption>
+          </figure>
           <div class="max-w-2xl lg:col-span-5 lg:col-start-8">
             <h3 id="wedding-church-title" class="am-text-subtitle text-on-surface">
               {copy.nearChurch.title}
@@ -150,7 +152,7 @@ const parishHref = 'https://diocesismalaga.es/parroquias/145/san-antonio-de-padu
 
         <div id="church-photos" class="mx-auto mt-12 grid max-w-4xl scroll-mt-28 gap-8 sm:grid-cols-2" role="group" aria-labelledby="wedding-church-title">
           {churchPhotos.map((photo) => (
-            <AmaraMediaFrame role="split" class="self-start">
+            <AmaraMediaFrame role="split" caption={photo.caption} class="self-start">
               <AmaraImage {...photo} profile="gallery" class="aspect-[3/4] w-full object-cover" mediaRole="split" />
             </AmaraMediaFrame>
           ))}
@@ -206,16 +208,17 @@ const parishHref = 'https://diocesismalaga.es/parroquias/145/san-antonio-de-padu
             {copy.prepare.note}
           </p>
         </div>
-        <div class="lg:col-span-6 lg:col-start-7">
+        <figure class="lg:col-span-6 lg:col-start-7">
           <AmaraImage
             src={prepareImage.src}
             alt={prepareImage.alt}
             profile="gallery"
-            class="aspect-[4/3] h-full w-full object-cover"
+            class="aspect-[4/3] w-full object-cover"
             loading="lazy"
             decoding="async"
           />
-        </div>
+          <PhotoCaption>{prepareImage.caption}</PhotoCaption>
+        </figure>
       </div>
     </AmaraSection>
 

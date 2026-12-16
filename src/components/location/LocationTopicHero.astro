@@ -13,6 +13,7 @@ interface Props {
   accent?: string;
   imageSrc?: ImageMetadata | string;
   imageAlt?: string;
+  imageCaption?: string;
   imageWidth?: number;
   imageSizes?: string;
   actions?: AmaraHeroStyledAction[];
@@ -28,6 +29,7 @@ const {
   accent,
   imageSrc,
   imageAlt,
+  imageCaption,
   imageWidth,
   imageSizes,
   actions = [],
@@ -51,6 +53,7 @@ if (!hasVisualSlot && (!imageSrc || !imageAlt)) {
   accent={accent}
   imageSrc={imageSrc}
   imageAlt={imageAlt}
+  imageCaption={imageCaption}
   imageWidth={imageWidth}
   imageSizes={imageSizes}
   role="spoke"

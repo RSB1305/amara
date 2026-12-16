@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../media/PhotoCaption.astro';
 // Native <details>/<summary> + Tailwind `group-open:` — same no-JS technique as FaqAccordion.astro.
 import GuestGuideIcon from './GuestGuideIcon.astro';
 import AmaraImage from '../AmaraImage.astro';
@@ -94,13 +95,13 @@ const mapLabel = `${title} — Google Maps`;
     {image && (
       <figure class="am-ios-figure">
         <AmaraImage src={image.src} alt={image.alt} profile="gallery" mediaRole="utility" />
-        {image.caption && <figcaption class="am-muted">{image.caption}</figcaption>}
+        {image.caption && <PhotoCaption>{image.caption}</PhotoCaption>}
       </figure>
     )}
     {images && images.map((img) => (
       <figure class="am-ios-figure">
         <AmaraImage src={img.src} alt={img.alt} profile="gallery" mediaRole="utility" />
-        {img.caption && <figcaption class="am-muted">{img.caption}</figcaption>}
+        {img.caption && <PhotoCaption>{img.caption}</PhotoCaption>}
       </figure>
     ))}
     {video && video.src && (

@@ -19,6 +19,13 @@ export const nerjaExperienceNightlifeImages = defineRouteImages({
         es: "Terrazas en la plaza junto al Balcón de Europa llenándose bajo los balcones decorados",
         nl: "Terrassen op het plein bij de Balcón de Europa die vollopen onder de sierlijke balkons",
         sv: "Uteserveringar på torget vid Balcón de Europa som fylls under de utsmyckade balkongerna"
+      },
+      caption: {
+        en: "Terraces by the Balcón de Europa",
+        de: "Terrassen am Balcón de Europa",
+        es: "Terrazas junto al Balcón de Europa",
+        nl: "Terrasjes bij het Balcón de Europa",
+        sv: "Uteserveringar vid Balcón de Europa"
       }
     },
     {
@@ -32,6 +39,13 @@ export const nerjaExperienceNightlifeImages = defineRouteImages({
         es: "Palmeras y el edificio blanco de arcos en la plaza junto al Balcón de Europa",
         nl: "Palmen en het witte gebouw met bogen op het plein bij de Balcón de Europa",
         sv: "Palmer och den vita byggnaden med valv på torget vid Balcón de Europa"
+      },
+      caption: {
+        en: "White arches at the Balcón de Europa",
+        de: "Die weißen Bögen am Balcón de Europa",
+        es: "Los arcos blancos del Balcón de Europa",
+        nl: "De witte bogen bij het Balcón de Europa",
+        sv: "De vita valven vid Balcón de Europa"
       }
     }
   ],

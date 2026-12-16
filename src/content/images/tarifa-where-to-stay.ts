@@ -13,6 +13,13 @@ export const tarifaWhereToStayImages = defineRouteImages({
         es: "Salón de AMARA Family & Surf en La Marina, Tarifa",
         nl: "Woonruimte van AMARA Family & Surf in La Marina, Tarifa",
         sv: "Vardagsrum på AMARA Family & Surf i La Marina, Tarifa"
+      },
+      caption: {
+        en: "The living area at AMARA Family & Surf",
+        de: "Der Wohnbereich von AMARA Family & Surf",
+        es: "La zona de estar de AMARA Family & Surf",
+        nl: "De zithoek van AMARA Family & Surf",
+        sv: "Sällskapsdelen på AMARA Family & Surf"
       }
     }
   ]

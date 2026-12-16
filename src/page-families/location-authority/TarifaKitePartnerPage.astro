@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
 import AmaraActionLink from '../../components/actions/AmaraActionLink.astro';
 import EditorialByline from '../../components/editorial/EditorialByline.astro';
@@ -75,6 +76,7 @@ const pathIcons: Record<string, LocationGuideIconName> = {
     <KiteClusterNav lang={currentLang} currentId="partner" />
 
     <LocationGuideHero
+      imageCaption={hero.caption}
       eyebrow={content.hero.eyebrow}
       title={content.hero.title}
       subtitle={content.hero.subtitle}
@@ -115,7 +117,7 @@ const pathIcons: Record<string, LocationGuideIconName> = {
             <section class="min-w-0 bg-surface px-6 py-7 md:px-8 md:py-8" aria-labelledby={`partner-${card.id}`} data-am-partner={card.id}>
               <div class="flex items-center gap-5">
                 {card.id === 'club' ? (
-                  <AmaraImage src="/images/tarifa/tarifa-surf-club-logo.webp" alt={branding.logoAlt} profile="card" class="h-14 w-14 object-contain md:h-16 md:w-16" width={192} widths={[96, 192]} sizes="64px" />
+                  <AmaraImage captionContext="logo" src="/images/tarifa/tarifa-surf-club-logo.webp" alt={branding.logoAlt} profile="card" class="h-14 w-14 object-contain md:h-16 md:w-16" width={192} widths={[96, 192]} sizes="64px" />
                 ) : (
                   <span class="inline-flex h-14 w-14 flex-col items-center justify-center text-center md:h-16 md:w-16" aria-hidden="true">
                     <span class="font-headline italic text-xl tracking-tighter text-on-surface">AMARA</span>
@@ -190,7 +192,7 @@ const pathIcons: Record<string, LocationGuideIconName> = {
             {content.season.paragraphs.map((paragraph) => <p class="am-text-body max-w-3xl leading-relaxed text-on-surface-variant">{paragraph}</p>)}
           </div>
           <figure class="mt-8 flex items-start gap-5 bg-surface px-6 py-6" data-am-voice="robert">
-            <AmaraImage src={robertPortrait} alt={content.season.quote.name} profile="card" width={192} widths={[96, 144, 192]} sizes="4rem" class="h-16 w-16 shrink-0 rounded-full object-cover" focalPoint="50% 32%" />
+            <AmaraImage captionContext="profile" src={robertPortrait} alt={content.season.quote.name} profile="card" width={192} widths={[96, 144, 192]} sizes="4rem" class="h-16 w-16 shrink-0 rounded-full object-cover" focalPoint="50% 32%" />
             <div class="min-w-0">
               <blockquote class="m-0"><p class="am-text-subtitle leading-relaxed text-on-surface">{content.season.quote.text}</p></blockquote>
               <figcaption class="am-text-label am-text-label--sm mt-3 text-primary">— {content.season.quote.name} · {content.season.quote.role}</figcaption>
@@ -208,6 +210,7 @@ const pathIcons: Record<string, LocationGuideIconName> = {
           {galleryImages.map((image) => (
             <figure class="m-0">
               <AmaraImage src={image.src} alt={image.alt} profile="hero" width={900} widths={[360, 540, 720, 900]} sizes="(max-width: 767px) 100vw, 30vw" class="aspect-[4/3] w-full object-cover" focalPoint={image.focalPoint} />
+              <PhotoCaption>{image.caption}</PhotoCaption>
             </figure>
           ))}
         </div>
@@ -267,11 +270,11 @@ const pathIcons: Record<string, LocationGuideIconName> = {
       <div class="mx-auto grid max-w-screen-2xl items-center gap-12 lg:grid-cols-12 lg:gap-20">
         <figure class="lg:col-span-5">
           <AmaraImage src={storyImage.src} alt={storyImage.alt} profile="hero" class="aspect-video w-full object-cover" widths={[480, 720, 960, 1200]} sizes="(max-width: 1023px) 100vw, 42vw" />
-          <figcaption class="am-text-caption mt-4 normal-case tracking-normal text-muted">{storyImage.caption}</figcaption>
+          <PhotoCaption>{storyImage.caption}</PhotoCaption>
         </figure>
         <div class="lg:col-span-7">
           <div class="flex items-center gap-5">
-            <AmaraImage src="/images/tarifa/tarifa-surf-club-logo.webp" alt={branding.logoAlt} profile="card" class="h-16 w-16 object-contain md:h-20 md:w-20" width={192} widths={[96, 192]} sizes="80px" />
+            <AmaraImage captionContext="logo" src="/images/tarifa/tarifa-surf-club-logo.webp" alt={branding.logoAlt} profile="card" class="h-16 w-16 object-contain md:h-20 md:w-20" width={192} widths={[96, 192]} sizes="80px" />
             <p class="am-text-eyebrow text-primary">{content.story.eyebrow}</p>
           </div>
           <h2 id="story-title" class="am-text-title mt-6 max-w-3xl text-balance text-on-surface">{content.story.title}</h2>

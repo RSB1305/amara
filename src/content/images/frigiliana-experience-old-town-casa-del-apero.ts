@@ -14,7 +14,14 @@ export const frigilianaExperienceOldTownCasaDelAperoImages = defineRouteImages({
         sv: "Innergård och trägallerier i Casa del Apero"
       },
       takenAt: "2026-10-14",
-      width: 2400
+      width: 2400,
+      caption: {
+        en: "The courtyard at Casa del Apero",
+        de: "Der Innenhof der Casa del Apero",
+        es: "El patio de la Casa del Apero",
+        nl: "De binnenplaats van de Casa del Apero",
+        sv: "Innergården i Casa del Apero"
+      }
     }
   ]
 });

@@ -1,4 +1,5 @@
 ---
+import PhotoCaption from '../media/PhotoCaption.astro';
 // Panorama hero: the `authority-panorama` variant of the Location/Experience hero
 // family (DR-DESIGN-020). The photograph runs edge to edge; the copy panel rises into
 // it from the page's leading edge on wide viewports and simply follows it on phones.
@@ -16,6 +17,7 @@ interface Props {
   paragraphs?: string[];
   imageSrc: ImageMetadata | string;
   imageAlt: string;
+  imageCaption?: string;
   focalPoint?: string;
   family?: Extract<AmaraHeroFamily, 'location' | 'experience'>;
   role?: 'hub' | 'spoke';
@@ -31,6 +33,7 @@ const {
   paragraphs = [],
   imageSrc,
   imageAlt,
+  imageCaption,
   focalPoint = '50% 50%',
   family = 'location',
   role = 'hub',
@@ -43,16 +46,19 @@ const hasMetaSlot = Astro.slots.has('meta');
 ---
 
 <header {...heroAttributes} class="am-panorama-hero" data-am-panorama-hero>
-  <AmaraImage
-    src={imageSrc}
-    alt={imageAlt}
-    profile="hero"
-    class="am-panorama-hero__image w-full object-cover"
-    loading="eager"
-    decoding="async"
-    fetchpriority="high"
-    focalPoint={focalPoint}
-  />
+  <figure>
+    <AmaraImage
+      src={imageSrc}
+      alt={imageAlt}
+      profile="hero"
+      class="am-panorama-hero__image w-full object-cover"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      focalPoint={focalPoint}
+    />
+    <PhotoCaption class="px-6 md:px-12 lg:ml-auto lg:w-[30%] lg:pl-0 lg:text-right">{imageCaption}</PhotoCaption>
+  </figure>
   <div class="mx-auto max-w-screen-2xl px-6 md:px-12">
     <div class:list={['am-panorama-hero__panel', panelSurface === 'white' ? 'bg-surface-white' : 'bg-surface']}>
       <p class="am-text-eyebrow text-primary">{eyebrow}</p>
