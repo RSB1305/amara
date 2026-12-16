@@ -1,0 +1,55 @@
+name: Live visual check
+
+# Report on the public production site independently of the deployment itself.
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    if: >-
+      github.repository == 'RSB1305/amara' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    container:
+      # Match the browser suite in check.yml and the locked Playwright version.
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --init --ipc=host
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check public pages on mobile and desktop
+        env:
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: node scripts/live-visual.mjs
+      - name: Keep public screenshots even if a layout check failed
+        if: ${{ !cancelled() }}
+        id: pictures
+        uses: actions/upload-artifact@v7
+        with:
+          name: amara-live-${{ github.run_id }}-${{ github.run_attempt }}
+          path: output/live-visual/*.jpg
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Link screenshots in the report
+        if: ${{ !cancelled() && steps.pictures.outputs.artifact-url }}
+        env:
+          ARTIFACT_URL: ${{ steps.pictures.outputs.artifact-url }}
+        run: printf '[Screenshots herunterladen (ZIP, 14 Tage verfügbar)](%s)\n' "$ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"
