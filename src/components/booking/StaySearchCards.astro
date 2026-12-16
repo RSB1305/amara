@@ -60,7 +60,36 @@ const cards = rentals.flatMap((rental) => {
     margin-top: 1.25rem;
   }
 
-  .am-stay-results-grid .am-apartment-card[hidden] {
+  .am-stay-results-grid .am-apartment-card:has([data-am-stay-result-price-wrap]:not([hidden])) {
+    gap: 0.875rem;
+  }
+
+  .am-stay-results-grid .am-apartment-card:has([data-am-stay-result-price-wrap]:not([hidden])) .am-apartment-card__figure {
+    aspect-ratio: 16 / 9;
+  }
+
+  .am-stay-results-grid .am-apartment-card__title {
+    min-height: 0;
+  }
+
+  .am-stay-results-grid [data-am-stay-result-price-wrap]:not([hidden]) {
+    margin-top: 0;
+    padding-top: 0;
+    border: 0;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  .am-stay-results-grid .am-apartment-card__description {
+    order: 1;
+  }
+
+  .am-stay-results-grid .am-apartment-card__cta-wrap {
+    order: 2;
+  }
+
+  .am-stay-results-grid .am-apartment-card[hidden],
+  .am-stay-results-grid [data-am-stay-result-price-wrap][hidden] {
     display: none;
   }
 
@@ -93,6 +122,13 @@ const cards = rentals.flatMap((rental) => {
   @media (min-width: 48rem) {
     .am-stay-results-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-am-alternatives-grid] .am-apartment-card:only-child {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      align-items: start;
     }
   }
 

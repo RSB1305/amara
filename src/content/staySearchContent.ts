@@ -57,9 +57,9 @@ export const staySearchCopy = {
   chooseDepartureHelp: localized({ en: 'Now choose a departure, up to 45 nights after arrival.', de: 'Wählt jetzt eine Abreise, höchstens 45 Nächte nach der Anreise.', es: 'Ahora elegid una salida, hasta 45 noches después de la llegada.', nl: 'Kies nu een vertrek, maximaal 45 nachten na aankomst.', sv: 'Välj nu avresa, högst 45 nätter efter ankomst.' }),
   minimumStayHelp: localized({
     en: 'Minimum stay from this arrival: {count} nights. Earliest possible departure: {departure}.',
-    de: 'Mindestaufenthalt ab dieser Anreise: {count} Nächte. Früheste mögliche Abreise: {departure}.',
-    es: 'Estancia mínima desde esta llegada: {count} noches. Primera salida posible: {departure}.',
-    nl: 'Minimumverblijf vanaf deze aankomst: {count} nachten. Vroegst mogelijke vertrekdatum: {departure}.',
+    de: 'Bei dieser Anreise bleibt ihr mindestens {count} Nächte. Früheste Abreise am {departure}.',
+    es: 'Si llegáis ese día, la estancia mínima es de {count} noches. Podéis salir a partir del {departure}.',
+    nl: 'Bij aankomst op deze dag blijven jullie minimaal {count} nachten. Vertrek kan vanaf {departure}.',
     sv: 'Om ni anländer den här dagen behöver ni boka minst {count} nätter. Tidigaste möjliga avresa är den {departure}.'
   }),
   minimumStayViolation: localized({
@@ -88,18 +88,18 @@ export const staySearchCopy = {
     sv: 'kan inte väljas som avresa'
   }),
   minimumStayDeparture: localized({
-    en: 'minimum stay not reached; select for details',
-    de: 'Mindestaufenthalt noch nicht erreicht; für Details auswählen',
-    es: 'no se alcanza la estancia mínima; seleccionad para ver los detalles',
-    nl: 'minimumverblijf nog niet bereikt; selecteer voor uitleg',
-    sv: 'minsta vistelse har inte uppnåtts; välj för mer information'
+    en: 'Too early to check out. Select for the minimum stay.',
+    de: 'Für die Abreise zu früh. Auswählen, um den Mindestaufenthalt zu erfahren.',
+    es: 'Es demasiado pronto para salir. Seleccionad el día para ver la estancia mínima.',
+    nl: 'Te vroeg voor vertrek. Selecteer de dag voor de minimale verblijfsduur.',
+    sv: 'För tidigt för avresa. Välj dagen för att se minsta antal nätter.'
   }),
   stayContinuityDeparture: localized({
-    en: 'no single stay covers the full period; select for details',
-    de: 'keine einzelne Unterkunft deckt den gesamten Zeitraum ab; für Details auswählen',
-    es: 'ningún alojamiento cubre todo el periodo; seleccionad para ver los detalles',
-    nl: 'geen enkel verblijf dekt de volledige periode; selecteer voor uitleg',
-    sv: 'inget enskilt boende täcker hela perioden; välj för mer information'
+    en: 'No single place is free for the whole stay. Select for details.',
+    de: 'Keine Unterkunft ist durchgehend frei. Auswählen für weitere Informationen.',
+    es: 'No hay ningún alojamiento libre para toda la estancia. Seleccionad el día para ver los detalles.',
+    nl: 'Geen enkel verblijf is de hele periode vrij. Selecteer de dag voor meer informatie.',
+    sv: 'Inget boende är ledigt hela perioden. Välj dagen för mer information.'
   }),
   selectedArrival: localized({
     en: 'selected arrival', de: 'gewählte Anreise', es: 'llegada seleccionada',
@@ -134,6 +134,19 @@ export const staySearchCopy = {
     es: 'Elegid vuestras fechas y consultad cuáles de los seis alojamientos AMARA están disponibles y cuánto cuesta la estancia en total.',
     nl: 'Kies jullie reisdata en bekijk welke van onze zes AMARA-verblijven beschikbaar zijn en wat jullie verblijf in totaal kost.',
     sv: 'Välj era resedatum och se vilka av våra sex AMARA-boenden som är lediga och vad vistelsen kostar totalt.'
+  }),
+  oneAvailable: localized({
+    en: 'One place is available', de: 'Eine Unterkunft ist für euch frei',
+    es: 'Hay un alojamiento disponible', nl: 'Er is één verblijf vrij', sv: 'Ett boende är ledigt'
+  }),
+  severalAvailable: localized({
+    en: '{count} places are available', de: '{count} Unterkünfte sind für euch frei',
+    es: 'Hay {count} alojamientos disponibles', nl: 'Er zijn {count} verblijven vrij',
+    sv: '{count} boenden är lediga'
+  }),
+  editTrip: localized({
+    en: 'Change trip details', de: 'Reisedaten ändern', es: 'Modificar la búsqueda',
+    nl: 'Reisgegevens wijzigen', sv: 'Ändra sökning'
   }),
   availableResultsTitle: localized({
     en: 'Available stays', de: 'Verfügbare Unterkünfte', es: 'Alojamientos disponibles',

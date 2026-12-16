@@ -50,19 +50,26 @@ const seo: AmaraAuthoringSeo = {
 
 <BaseLayout seo={seo} pageLang={currentLang} footerHighlights={footerHighlights} pageFamily="stay-search-results" navigationLanguageToken="stay_search_results">
   <AmaraPageShell family="stay-search-results" dataLang={currentLang}>
-    <AmaraSection variant="hero" labelledby="stay-search-title">
+    <AmaraSection variant="hero" labelledby="stay-search-title" data-am-search-header="">
       <div class="max-w-3xl">
-        <p class="am-text-eyebrow text-primary">{t(staySearchCopy.resultsEyebrow)}</p>
-        <h1 id="stay-search-title" class="am-text-title am-text-title--answer mt-4 text-on-surface">
+        <p data-am-search-intro class="am-text-eyebrow text-primary">{t(staySearchCopy.resultsEyebrow)}</p>
+        <h1 id="stay-search-title" aria-live="polite" class="am-text-title am-text-title--answer mt-4 text-on-surface">
           {t(staySearchCopy.resultsTitle)}
         </h1>
-        <p class="am-text-body mt-4 max-w-2xl text-on-surface-variant">
+        <p data-am-search-intro class="am-text-body mt-4 max-w-2xl text-on-surface-variant">
           {t(staySearchCopy.resultsLead)}
         </p>
       </div>
 
-      <div class="mt-8">
+      <div hidden data-am-search-trip class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
+        <p class="am-text-body text-on-surface-variant" data-am-stay-search-summary></p>
+        <button type="button" class="am-link min-h-11" data-am-search-edit
+          aria-controls="stay-search-editor" aria-expanded="false">{t(staySearchCopy.editTrip)}</button>
+      </div>
+      <div id="stay-search-editor" class="mt-6">
         <StaySearchFinder lang={currentLang} action={action} variant="results" />
+      </div>
+      <div data-am-search-benefits>
         <p class="am-text-caption mt-4 max-w-2xl text-on-surface-variant">
           {t(staySearchCopy.directBookingNote)}{' '}
           <a class="am-link" href={directBookingBenefitsHref}>
@@ -79,14 +86,11 @@ const seo: AmaraAuthoringSeo = {
         data-am-stay-search-language={staySearchLocale[currentLang]}
         data-am-stay-search-copy={JSON.stringify(copy)}
       >
-        <div class="max-w-3xl border-b border-border-subtle pb-7">
-          <p class="am-text-body text-on-surface-variant" data-am-stay-search-summary></p>
-          <p class="am-text-body mt-4 text-on-surface" role="status" aria-live="polite" data-am-stay-search-state>
-            {t(staySearchCopy.invalidSearch)}
-          </p>
-        </div>
+        <p class="am-text-body text-on-surface empty:hidden" role="status" data-am-stay-search-state>
+          {t(staySearchCopy.invalidSearch)}
+        </p>
 
-        <div class="mt-8 border border-border-subtle bg-surface-container-low p-5" hidden data-am-stay-search-warning>
+        <div class="mb-6 border border-border-subtle bg-surface-container-low p-5" hidden data-am-stay-search-warning>
           <p class="am-text-body text-on-surface">{t(staySearchCopy.partialError)}</p>
         </div>
 
@@ -103,7 +107,7 @@ const seo: AmaraAuthoringSeo = {
           </div>
         </div>
 
-        <div class="mt-10 max-w-2xl border-t border-border-subtle pt-7" hidden data-am-stay-search-empty>
+        <div class="max-w-2xl" hidden data-am-stay-search-empty role="status">
           <p class="am-text-body text-on-surface" data-am-stay-search-empty-copy></p>
           <a
             class="am-btn am-btn--secondary mt-6"
@@ -118,6 +122,17 @@ const seo: AmaraAuthoringSeo = {
     </AmaraSection>
   </AmaraPageShell>
 </BaseLayout>
+
+<style is:global>
+  [data-am-search-header]:has([data-am-search-trip]:not([hidden])) {
+    padding-block: 1.5rem;
+  }
+
+  [data-am-stay-search-results][data-submitted] [data-am-stay-search-available],
+  [data-am-stay-search-results][data-submitted] [data-am-stay-search-grid] {
+    margin-top: 0;
+  }
+</style>
 
 <script>
   import { enhanceStaySearchResults } from '../../scripts/staySearchResults';

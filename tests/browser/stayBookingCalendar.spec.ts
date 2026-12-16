@@ -249,7 +249,10 @@ test('desktop calendar loads only on open, enforces stay rules and quotes a vali
     'data-am-booking-restriction',
     'minimum-stay'
   );
-  await expect(dayButton(page, futureIso(4))).toHaveAttribute('aria-label', /available/);
+  await expect(dayButton(page, futureIso(4))).toHaveAttribute('aria-label', /Too early to check out/);
+  await expect(dayButton(page, futureIso(4))).not.toHaveAttribute('aria-label', /available/i);
+  await expect(page.locator('[data-am-booking-calendar-status]')).toContainText('Earliest possible departure');
+  await expect(page.locator('[data-am-booking-calendar-status]')).not.toContainText('{departure}');
   await expect(
     dayButton(page, futureIso(4)).locator('.am-booking-calendar__day-number')
   ).toHaveCSS('text-decoration-line', 'none');
@@ -282,6 +285,9 @@ test('desktop calendar loads only on open, enforces stay rules and quotes a vali
     'available'
   );
   await expect(page.locator('[data-am-booking-price]')).toContainText('866');
+  await expect(page.locator('[data-am-decision-price]')).toContainText('866');
+  await expect(page.locator('[data-am-stay-sticky-price]')).toContainText('866');
+  await expect(page.locator('[data-am-stay-sticky-price-label]')).toHaveText('Total price · 3 nights');
   await expect(page.locator('[data-am-booking-checkout]')).toHaveAttribute(
     'href',
     new RegExp('/api/booking/checkout\\?stay=maha&lang=en&arrival=' + arrival + '&departure=' + futureIso(6) + '&adults=2&currency=EUR')
@@ -299,6 +305,8 @@ test('desktop calendar loads only on open, enforces stay rules and quotes a vali
   await expect(page.locator('[data-am-booking-departure]')).toHaveValue('');
   await expect(page.locator('[data-am-booking-result]')).toBeHidden();
 
+  await expect(page.locator('[data-am-stay-sticky-price-label]')).toHaveText('');
+  await expect(page.locator('[data-am-decision-price]')).not.toContainText('866');
   const publicMarkup = await page.content();
   expect(publicMarkup).not.toContain('408325');
   expect(publicMarkup).not.toContain('474288');
@@ -391,6 +399,19 @@ test('mobile quote closes the calendar and reveals the booking button', async ({
   await expect(checkout).toBeVisible();
   await expect(checkout).toBeInViewport();
   await expect(checkout).toHaveText('Jetzt buchen');
+  const sticky = page.locator('[data-am-stay-sticky-cta]');
+  await expect(sticky).toBeHidden();
+  const heroPrice = page.locator('[data-am-decision-price]');
+  await heroPrice.scrollIntoViewIfNeeded();
+  await expect(heroPrice).toBeInViewport();
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expect(sticky).toBeInViewport();
+  await expect(sticky.locator('[data-am-stay-sticky-price-label]')).toHaveText('Gesamtpreis · 1 Nacht');
+  await expect(sticky.locator('[data-am-stay-sticky-price]')).toHaveText(
+    await page.locator('[data-am-booking-price]').innerText()
+  );
+  expect(await sticky.locator('[data-am-stay-sticky-action]').getAttribute('href')).toBe(await checkout.getAttribute('href'));
+  expect(await sticky.evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(MOBILE.width);
 });
 
 test('calendar and quote failures stay generic and never retry automatically', async ({ page }) => {

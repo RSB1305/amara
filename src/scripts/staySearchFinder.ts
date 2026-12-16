@@ -588,9 +588,6 @@ export function enhanceStaySearchFinders() {
           hasAvailableDay(value) && !isSelectable && isMinimumStayViolation(value);
         const explainsStayContinuity = !unresolved && selectionMode === 'departure' &&
           value > arrival.value && hasAvailableDay(value) && !isSelectable && !explainsMinimumStay;
-        const availableForMode = selectionMode === 'departure'
-          ? isSelectedArrival || isSelectable || explainsMinimumStay || explainsStayContinuity
-          : hasAvailableDay(value);
         button.type = 'button';
         button.className = 'am-booking-calendar__day';
         button.dataset.amBookingDay = value;
@@ -607,22 +604,11 @@ export function enhanceStaySearchFinders() {
         button.disabled = !isSelectable && !explainsMinimumStay && !explainsStayContinuity;
         button.setAttribute('aria-disabled', String(button.disabled));
         if (loading) button.setAttribute('aria-busy', 'true');
-        const availabilityLabel = availableForMode
-          ? isSelectedArrival
-            ? [copy.availableDay, copy.selectedArrival].join(', ')
-            : canRestartArrival(value)
-              ? [copy.availableDay, copy.newArrivalDay].join(', ')
-            : !isSelectable && selectionMode === 'departure'
-              ? [
-                  copy.availableDay,
-                  explainsMinimumStay
-                    ? copy.minimumStayDeparture
-                    : explainsStayContinuity
-                      ? copy.stayContinuityDeparture
-                      : copy.invalidDeparture
-                ].join(', ')
-              : copy.availableDay
-          : copy.unavailableDay;
+        let availabilityLabel = isSelectable ? copy.availableDay : copy.unavailableDay;
+        if (isSelectedArrival) availabilityLabel = copy.selectedArrival;
+        else if (canRestartArrival(value)) availabilityLabel = copy.newArrivalDay;
+        else if (explainsMinimumStay) availabilityLabel = copy.minimumStayDeparture;
+        else if (explainsStayContinuity) availabilityLabel = copy.stayContinuityDeparture;
         const price = !unresolved && selectionMode !== 'departure' && hasAvailableDay(value)
           ? priceDetails(value)
           : undefined;

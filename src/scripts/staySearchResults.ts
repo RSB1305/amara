@@ -19,7 +19,14 @@ export function enhanceStaySearchResults() {
     root.dataset.amStaySearchEnhanced = 'true';
     const copy = JSON.parse(root.dataset.amStaySearchCopy || '{}') as ResultsCopy;
     const language = root.dataset.amStaySearchLanguage || 'en-GB';
-    const summary = root.querySelector<HTMLElement>('[data-am-stay-search-summary]');
+    const header = document.querySelector<HTMLElement>('[data-am-search-header]')!;
+    const title = header.querySelector<HTMLElement>('#stay-search-title')!;
+    const titleClass = title.className;
+    const trip = header.querySelector<HTMLElement>('[data-am-search-trip]')!;
+    const summary = trip.querySelector<HTMLElement>('[data-am-stay-search-summary]');
+    const edit = trip.querySelector<HTMLButtonElement>('[data-am-search-edit]')!;
+    const editor = header.querySelector<HTMLElement>('#stay-search-editor')!;
+    const benefits = header.querySelector<HTMLElement>('[data-am-search-benefits]')!;
     const state = root.querySelector<HTMLElement>('[data-am-stay-search-state]');
     const warning = root.querySelector<HTMLElement>('[data-am-stay-search-warning]');
     const available = root.querySelector<HTMLElement>('[data-am-stay-search-available]');
@@ -37,10 +44,27 @@ export function enhanceStaySearchResults() {
     const controller = new AbortController();
     const { signal } = controller;
 
+    const setSubmitted = (submitted: boolean) => {
+      root.toggleAttribute('data-submitted', submitted);
+      header.querySelectorAll<HTMLElement>('[data-am-search-intro]').forEach(el => { el.hidden = submitted; });
+      title.className = submitted ? 'am-text-subtitle text-on-surface' : titleClass;
+      title.textContent = copy.resultsTitle;
+      resultsHeading.classList.toggle('sr-only', submitted);
+      trip.hidden = !submitted;
+      editor.hidden = submitted;
+      edit.setAttribute('aria-expanded', String(!editor.hidden));
+      (submitted ? root : header).append(benefits);
+    };
+    edit.addEventListener('click', () => {
+      editor.hidden = !editor.hidden;
+      edit.setAttribute('aria-expanded', String(!editor.hidden));
+    });
+
     // Each submitted search owns a document. Edits invalidate its entire batch,
     // including slow replies and candidates still waiting in the queue.
     const preview = (choice: BookingSelection) => {
       controller.abort();
+      if (!trip.hidden) setSubmitted(false);
       summary.textContent = '';
       empty.hidden = warning.hidden = allLink.hidden = true;
       state.textContent = choice.departure ? copy.checkSelection : copy.destinationStaysPrompt;
@@ -68,16 +92,18 @@ export function enhanceStaySearchResults() {
       return;
     }
 
-    const formatDate = (value: string) => new Intl.DateTimeFormat(language, {
-      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
-    }).format(new Date(value + 'T00:00:00.000Z'));
+    setSubmitted(true);
+    const dateFormat = new Intl.DateTimeFormat(language, {
+      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+    });
     const countLabel = (key: 'night' | 'nights' | 'guest' | 'guestsPlural', count: number) =>
       copy[key].replace('{count}', String(count));
     const nights = nightsBetween(input.arrival, input.departure);
     const selectedDestinationLabel = destinationLabel(input.destination);
     summary.textContent = [
       selectedDestinationLabel,
-      formatDate(input.arrival) + ' – ' + formatDate(input.departure),
+      dateFormat.formatRange(new Date(input.arrival), new Date(input.departure)),
+      countLabel(nights === 1 ? 'night' : 'nights', nights),
       countLabel(input.guests === 1 ? 'guest' : 'guestsPlural', input.guests)
     ].join(' · ');
     state.textContent = copy.loading;
@@ -88,15 +114,10 @@ export function enhanceStaySearchResults() {
     const success: HTMLElement[] = [];
     const technical: HTMLElement[] = [];
 
-    const cardSummary = [
-      formatDate(input.arrival) + ' – ' + formatDate(input.departure),
-      countLabel(nights === 1 ? 'night' : 'nights', nights),
-      countLabel(input.guests === 1 ? 'guest' : 'guestsPlural', input.guests)
-    ].join(' · ');
     const checkCandidate = async (card: HTMLElement) => {
       if (signal.aborted) return;
       try {
-        if (await fillStayCard(card, input, language, cardSummary, signal)) success.push(card);
+        if (await fillStayCard(card, input, language, '', signal)) success.push(card);
       } catch {
         if (!signal.aborted) technical.push(card);
       }
@@ -109,7 +130,11 @@ export function enhanceStaySearchResults() {
       // fails, the single error below is clearer than two technical messages.
       warning.hidden = technical.length === 0 || success.length === 0;
       available.hidden = success.length === 0;
-      if (success.length > 0) return;
+      if (success.length > 0) {
+        title.textContent = success.length === 1 ? copy.oneAvailable :
+          copy.severalAvailable.replace('{count}', String(success.length));
+        return;
+      }
       empty.hidden = false;
       if (technical.length > 0) {
         emptyCopy.textContent = copy.searchError;

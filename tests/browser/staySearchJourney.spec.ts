@@ -305,6 +305,8 @@ test('finder explains a broken stay range and resets for a new arrival', async (
     'data-am-booking-restriction',
     'stay-continuity'
   );
+  await expect(invalidDepartureButton).not.toHaveAttribute('aria-label', /Available/);
+  await expect(invalidDepartureButton).toHaveAttribute('aria-label', /No single place/);
   await validDepartureButton.hover();
   await expect(page.locator('[data-range="middle"]')).not.toHaveCount(0);
   await invalidDepartureButton.hover();
@@ -353,6 +355,11 @@ test('candidate sets issue only availability plus quotes with controlled destina
     await page.goto(searchUrl(destination, arrival, departure));
     const cards = destination === 'all' ? 6 : 1;
     await expect(page.locator('[data-am-stay-result]:visible')).toHaveCount(cards);
+    await expect(page.locator('#stay-search-title')).toHaveText(
+      cards === 1 ? 'One place is available' : '6 places are available'
+    );
+    await expect(page.locator('[data-am-stay-search-summary]')).toContainText('45 nights');
+    await expect(page.locator('[data-am-stay-result-price]:visible').first()).toBeInViewport();
     expect(requests).toHaveLength(expected);
     for (const request of requests) {
       if (request.pathname.endsWith('/availability')) expect(request.searchParams.get('end')).toBe(futureIso(64));
@@ -465,6 +472,9 @@ test('result handoff preserves provider-neutral search state and primes the stay
   expect(requests).toHaveLength(beforeCompare + 1);
   await page.locator('[data-am-search-resume]').click();
   await expect(page.locator('[data-am-stay-result="tarifa"]')).toBeVisible();
+  await expect(page.locator('[data-am-stay-search-form]')).toBeHidden();
+  await page.getByRole('button', { name: 'Change trip details' }).click();
+  await expect(page.locator('[data-am-stay-search-arrival]')).toHaveValue(arrival);
   await page.locator('[data-am-select-menu="destination"] [data-am-select-menu-trigger]').click();
   await page.locator('[data-am-select-menu-option="nerja"]').click();
   await expect(page).toHaveURL(searchUrl('nerja', arrival, departure));
@@ -536,6 +546,7 @@ test('mobile finder uses one month and results stay in a single column without o
   await expect(maha).toBeVisible();
   await expect(suggestions.locator('[data-am-stay-result]')).toHaveCount(1);
   await expect(maha.locator('[data-am-stay-result-price]')).toContainText('799');
+  await expect(page.getByRole('heading', { name: 'For your original dates' })).toBeVisible();
   expect(checks.some(url => ['playa', 'tarifa'].includes(url.searchParams.get('stay')!))).toBe(false);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(MOBILE.width);
   await maha.locator('[data-am-stay-booking-link]').click();
@@ -565,6 +576,9 @@ test('mobile finder uses one month and results stay in a single column without o
   const options = page.locator('[data-am-flexible-options] li');
   await expect(options).toHaveCount(2);
   await expect(options.first()).toContainText('865');
+  await expect(options.first()).toContainText('7 nights');
+  await expect(page.locator('[data-am-flexible-help]')).toBeHidden();
+  await expect(page.locator('[data-am-original-dates]')).toBeHidden();
   await expect(page.locator('[data-am-booking-arrival]')).toHaveValue(futureIso(50));
   await expect(page.locator('[data-am-booking-departure]')).toHaveValue(futureIso(57));
   await expect(page.locator('[data-am-booking-checkout]')).toBeHidden();
