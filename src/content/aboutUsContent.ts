@@ -186,11 +186,11 @@ export const aboutUsContent: AboutUsContent = {
       sv: 'Om AMARA'
     },
     lead: {
-      en: 'The little courtyard at Lounis is part of the house in Frigiliana where AMARA began. Today that house has three apartments and a compact suite called Farah. Our other two places are Playa, near the beach in Nerja, and Family & Surf, overlooking the Atlantic in Tarifa. We look after all six with our local team, ready for your time away together.',
-      de: 'Der kleine Innenhof von Lounis gehört zu dem Haus in Frigiliana, in dem für uns alles anfing. Heute gibt es dort drei Apartments und die kleine Suite Farah. Hinzu kommen Playa in Nerja am Meer und Family & Surf in Tarifa mit Blick auf den Atlantik. Gemeinsam mit unserem Team vor Ort kümmern wir uns um alle sechs Unterkünfte für eure Zeit zu zweit.',
-      es: 'El patio de Lounis forma parte de la casa de Frigiliana donde empezó nuestra historia. Hoy la casa alberga tres apartamentos y una pequeña suite, Farah. También os recibimos en Playa, junto al mar en Nerja, y en Family & Surf, con vistas al Atlántico en Tarifa. Junto con nuestro equipo local cuidamos de los seis alojamientos pensando en vuestros días en pareja.',
-      nl: 'De patio van Lounis hoort bij het huis in Frigiliana waar het voor ons allemaal begon. Nu zijn er in dat huis drie appartementen en een kleine suite, Farah. Playa ligt in Nerja vlak bij zee en vanuit Family & Surf in Tarifa kijken jullie uit over de Atlantische Oceaan. Samen met ons team ter plaatse zorgen we op alle zes plekken voor een fijne tijd met z’n tweeën.',
-      sv: 'Den lilla innergården på Lounis hör till huset i Frigiliana där allt började för oss. I dag rymmer huset tre lägenheter och den lilla sviten Farah. Playa ligger nära havet i Nerja och från Family & Surf i Tarifa ser ni ut över Atlanten. Tillsammans med vårt team på plats tar vi hand om alla sex boenden så att ni kan rå om varandra.'
+      en: 'Sometimes the best part of a holiday is sitting outside together after dinner and losing track of time as you talk. The two chairs in the little courtyard at Lounis are just the spot for that. AMARA began here in Frigiliana, in a house that’s now home to three apartments and a small suite called Farah. Together with our local team, we also welcome guests in Nerja and Tarifa.',
+      de: 'Manchmal ist das Schönste am Urlaub die Stunde nach dem Abendessen, wenn man noch zu zweit draußen sitzt und sich verquatscht. Im kleinen Innenhof von Lounis stehen dafür zwei Stühle. Der Hof gehört zu dem Haus in Frigiliana, in dem für uns alles anfing. Heute gibt es dort drei Apartments und die kleine Suite Farah. Auch in Nerja und Tarifa heißen wir euch gemeinsam mit unserem Team willkommen.',
+      es: 'A veces, lo mejor de las vacaciones es esa sobremesa al aire libre, cuando se os pasa el tiempo charlando después de cenar. Para eso están las dos sillas del patio de Lounis. En esa casa de Frigiliana empezó nuestra historia. Hoy hay tres apartamentos y una pequeña suite, Farah. Junto con nuestro equipo también os recibimos en Nerja y en Tarifa.',
+      nl: 'Soms is het mooiste moment van de vakantie zo’n avond waarop jullie na het eten buiten blijven napraten en de tijd helemaal vergeten. De twee stoelen op de kleine patio van Lounis zijn daar geknipt voor. In dit huis in Frigiliana begon het voor ons. Nu zijn er drie appartementen en een kleine suite, Farah. Samen met ons team ontvangen we jullie ook in Nerja en Tarifa.',
+      sv: 'Ibland är det bästa med semestern att sitta kvar ute efter middagen, bara ni två, och prata tills ni glömmer bort tiden. På den lilla innergården på Lounis står två stolar för just sådana kvällar. Det var här i huset i Frigiliana som allt började för oss. I dag finns här tre lägenheter och en liten svit som heter Farah. Tillsammans med vårt team tar vi också emot er i Nerja och Tarifa.'
     },
     ctaLinks: [
       {
@@ -431,52 +431,52 @@ export const aboutUsContent: AboutUsContent = {
     imageAlt: { en: 'Robert, your host at AMARA', de: 'Robert, euer Gastgeber bei AMARA', es: 'Robert, vuestro anfitrión en AMARA', nl: 'Robert, jullie gastheer bij AMARA', sv: 'Robert, er värd på AMARA' },
     contactLabel: { en: 'Write to me', de: 'Schreibt mir', es: 'Escribidme', nl: 'Mail me gerust', sv: 'Skriv till mig' },
     contact: {
-      en: 'You can write to me in English, German or Spanish. If you book directly with us, I answer your messages myself, usually within an hour.',
-      de: 'Ihr könnt mir auf Deutsch, Englisch oder Spanisch schreiben. Wenn ihr direkt bei uns bucht, antworte ich euch persönlich, meist innerhalb einer Stunde.',
-      es: 'Podéis escribirme en español, alemán o inglés. Si reserváis directamente con nosotros, os contesto yo mismo, por lo general en menos de una hora.',
-      nl: 'Jullie kunnen me in het Duits, Engels of Spaans schrijven. Als jullie rechtstreeks bij ons boeken, antwoord ik zelf, meestal binnen een uur.',
-      sv: 'Ni kan skriva till mig på tyska, engelska eller spanska. Bokar ni direkt hos oss svarar jag själv, oftast inom en timme.'
+      en: 'If you’re wondering which place would suit you best, tell me a little about how you’d like to spend your time here. You can write to me in English, German or Spanish. If you book directly with us, I reply personally, usually within an hour.',
+      de: 'Wenn ihr noch überlegt, welcher Ort zu euch passt, erzählt mir gern, wie ihr euch eure Tage hier vorstellt. Ihr könnt mir auf Deutsch, Englisch oder Spanisch schreiben. Bei Direktbuchungen antworte ich euch persönlich, meist innerhalb einer Stunde.',
+      es: 'Si dudáis entre varios sitios, contadme cómo os gustaría pasar estos días. Podéis escribirme en español, alemán o inglés. Si reserváis directamente con nosotros, os contesto yo mismo, por lo general en menos de una hora.',
+      nl: 'Twijfelen jullie nog welke plek het beste bij jullie past? Vertel me gerust wat jullie hier graag zouden doen. Jullie kunnen me in het Duits, Engels of Spaans schrijven. Als jullie rechtstreeks bij ons boeken, antwoord ik zelf, meestal binnen een uur.',
+      sv: 'Funderar ni på vilken plats som passar er bäst? Berätta gärna hur ni vill tillbringa dagarna här. Ni kan skriva till mig på tyska, engelska eller spanska. Bokar ni direkt hos oss svarar jag själv, oftast inom en timme.'
     },
     paragraphs: {
       en: [
-        'In 2020, my girlfriend at the time and I were driving to Tarifa. We wanted to see some of Andalusia’s white villages along the way. Frigiliana was meant to be a quick stop.',
-        'I fell in love with the way the whitewashed houses climb the hillside, one above the other, with narrow flights of steps winding between them. It’s hard to put into words how beautiful it all looks in the evening light, or how much at peace I feel there.',
-        'That very week, a house in the old quarter came up for sale. I bought it before we left. We started restoring the house in the middle of the pandemic and finished in 2022. In the oldest part of the house we uncovered Moorish stonework and the original floor tiles. We kept both, and you can still see them in Lounis.',
-        'While the work was going on, we often stayed in an apartment in Nerja. When I found out it was for sale too, I bought it. In May 2021, while the house in Frigiliana was still a building site, we welcomed our very first guests in Nerja. One of my favourite things about Nerja is sitting down at a bar in the evening, ordering a beer and seeing which tapa comes with it.',
-        'And Tarifa? To me, it’s still the most beautiful place in the world. There’s nowhere I’d rather go kitesurfing. My friend Mark founded Tarifa Surf Club, and we can put you in touch with him for lessons or equipment.',
-        'I also work as a freelance management consultant and divide my time between Munich, Garmisch-Partenkirchen and Andalusia. I’m there regularly to make sure everything is ready for you.'
+        'We were on our way to Tarifa in 2020 when we stopped in Frigiliana. We’d planned to see a few of Andalusia’s white villages and only meant to stay a little while.',
+        'If you asked me what made me fall in love with Frigiliana, I’d take you for a walk through the old quarter at dusk. The whitewashed houses rise up the hillside, one above the other, with narrow flights of steps winding between them. It’s hard to put into words how beautiful they are in the last light of the day, or how peaceful it feels to be there.',
+        'Between 2020 and 2022, we restored a house on one of those lanes. In the oldest part of the house we uncovered Moorish stonework and the original floor tiles. We were able to keep both. You still walk on those same tiles at Lounis today.',
+        'In Nerja, I was a guest before I was a host. We often stayed at Playa while the work was going on in Frigiliana. In May 2021, we welcomed our very first guests in that same apartment.',
+        'One of my favourite things about Nerja is settling in at a bar in the evening, ordering a beer and seeing which tapa comes with it.',
+        'And Tarifa? It’s still the most beautiful place in the world to me, especially when I’m out on the water with my kite. If you’d like to try kitesurfing or hire some gear, I’d be happy to put you in touch with my friend Mark at Tarifa Surf Club.'
       ],
       de: [
-        '2020 war ich mit meiner damaligen Freundin auf dem Weg nach Tarifa. Wir wollten unterwegs ein paar der weißen Dörfer Andalusiens sehen. Frigiliana war eigentlich nur als kurzer Zwischenstopp gedacht.',
-        'Ich habe mich auf Anhieb in die Architektur des Ortes verliebt. Die weißen Häuser schmiegen sich an den Hang, eines über dem anderen. Dazwischen winden sich schmale Treppengassen. Wie schön das alles im Abendlicht ist und wie viel Ruhe und Frieden ich dort empfinde, kann ich kaum in Worte fassen.',
-        'Genau in dieser Woche stand ein Haus in der Altstadt zum Verkauf. Noch bevor wir weiterfuhren, hatte ich es gekauft. Das war mitten in der Pandemie. Die Restaurierung dauerte bis 2022. Im ältesten Teil des Hauses haben wir maurisches Mauerwerk und die ursprünglichen Bodenfliesen freigelegt und erhalten. Beides könnt ihr heute in Lounis sehen.',
-        'Während der Bauarbeiten haben wir oft in einer Wohnung in Nerja übernachtet. Als ich erfuhr, dass auch sie zum Verkauf stand, habe ich sie gekauft. So kam es, dass wir im Mai 2021 unsere ersten Gäste in Nerja begrüßt haben. Am liebsten setze ich mich dort abends in eine Bar, bestelle ein Bier und lasse mich überraschen, welche Tapa es dazu gibt.',
-        'Und Tarifa? Für mich bis heute der schönste Ort der Welt. Nirgendwo gehe ich lieber kitesurfen. Mein Freund Mark hat den Tarifa Surf Club gegründet. Wenn ihr einen Kurs machen oder Material ausleihen möchtet, stellen wir gerne den Kontakt her.',
-        'Neben AMARA arbeite ich als selbstständiger Unternehmensberater und pendle zwischen München, Garmisch-Partenkirchen und Andalusien. Ich bin regelmäßig in den Unterkünften und kümmere mich persönlich darum, dass dort alles stimmt.'
+        '2020 waren wir auf dem Weg nach Tarifa. Wir wollten uns unterwegs ein paar der weißen Dörfer Andalusiens anschauen und in Frigiliana nur kurz anhalten.',
+        'Wenn ihr mich fragt, warum mir gerade dieses Dorf so ans Herz gewachsen ist, würde ich euch am liebsten auf einen Abendspaziergang durch die Altstadt mitnehmen. Die weißen Häuser schmiegen sich an den Hang, eines über dem anderen. Dazwischen winden sich schmale Treppengassen. Wie schön das im letzten Licht des Tages aussieht und wie friedlich es dann dort ist, kann ich kaum beschreiben.',
+        'Von 2020 bis 2022 haben wir ein Haus in einer dieser Gassen restauriert. Im ältesten Teil kamen maurisches Mauerwerk und die ursprünglichen Bodenfliesen zum Vorschein. Beides konnten wir erhalten. Über diese Fliesen geht ihr heute in Lounis.',
+        'In Nerja war ich zuerst selbst Gast. Während der Bauarbeiten haben wir oft in der Ferienwohnung Playa übernachtet. Und genau dort haben wir im Mai 2021 unsere allerersten Gäste begrüßt.',
+        'Abends sitze ich dort gern in einer Tapasbar. Ich bestelle ein Bier und lasse mich überraschen, welche Tapa es diesmal dazu gibt.',
+        'Und Tarifa? Für mich ist das bis heute der schönste Ort der Welt, besonders wenn ich mit dem Kite auf dem Wasser bin. Wenn ihr das Kitesurfen ausprobieren oder euch Material ausleihen möchtet, bringe ich euch gern mit meinem Freund Mark vom Tarifa Surf Club in Kontakt.'
       ],
       es: [
-        'En 2020 iba en coche a Tarifa con mi pareja de entonces. Queríamos conocer algunos de los pueblos blancos de Andalucía y en Frigiliana pensábamos parar solo un rato.',
-        'Me enamoré de esas casas encaladas que van trepando por la ladera, una encima de otra, y de las estrechas escaleras que serpentean entre ellas. Me cuesta explicar lo bonito que es el pueblo a la luz del atardecer y la paz que siento allí a esa hora.',
-        'Justo esa semana se vendía una casa en el casco antiguo. La compré antes de irnos, en plena pandemia. La restauración duró hasta 2022. En la parte más antigua de la casa sacamos a la luz los muros de mampostería morisca y el suelo de baldosas originales. Los conservamos y hoy podéis verlos en Lounis.',
-        'Mientras duraron las obras solíamos alojarnos en un apartamento en Nerja. Al enterarme de que también estaba en venta, lo compré. Y así fue como recibimos a nuestros primeros huéspedes en Nerja en mayo de 2021. Lo que más me gusta al caer la tarde es sentarme en un bar, pedir una caña y ver qué tapa me ponen.',
-        '¿Y Tarifa? Para mí sigue siendo el lugar más bonito del mundo. En ningún sitio disfruto tanto del kitesurf como allí. Mi amigo Mark fundó Tarifa Surf Club. Si queréis dar clases o alquilar material, os ponemos en contacto con él.',
-        'Además de ocuparme de AMARA, trabajo por cuenta propia como consultor de empresas. Reparto mi tiempo entre Múnich, Garmisch-Partenkirchen y Andalucía. Visito los alojamientos con frecuencia y me encargo personalmente de que todo esté a punto.'
+        'En 2020 íbamos camino de Tarifa. Nos apetecía conocer algunos de los pueblos blancos de Andalucía y en Frigiliana pensábamos parar solo un rato.',
+        'Si me preguntáis por qué le tengo tanto cariño a este pueblo, me encantaría llevaros a dar un paseo por el casco antiguo al atardecer. Las casas encaladas trepan por la ladera, una encima de otra, y entre ellas serpentean las estrechas calles escalonadas. Me cuesta explicar lo bonito que está el pueblo con las últimas luces del día y la paz que se respira a esa hora.',
+        'Entre 2020 y 2022 restauramos una casa en una de esas calles. En la parte más antigua salieron a la luz unos muros de mampostería morisca y las baldosas originales. Pudimos conservar ambas cosas. Si os alojáis en Lounis, pisaréis esas mismas baldosas.',
+        'En Nerja, antes de ser anfitrión, fui huésped. Mientras duraron las obras en Frigiliana nos alojamos muchas veces en el apartamento Playa. Y allí mismo, en mayo de 2021, recibimos a nuestros primeros huéspedes.',
+        'Uno de mis pequeños placeres en Nerja es sentarme en un bar al caer la tarde, pedir una caña y ver qué tapa me ponen.',
+        '¿Y Tarifa? Para mí sigue siendo el lugar más bonito del mundo, sobre todo cuando estoy en el agua haciendo kitesurf. Si os apetece probarlo o alquilar material, os pongo en contacto con mi amigo Mark, de Tarifa Surf Club.'
       ],
       nl: [
-        'In 2020 reed ik met mijn toenmalige vriendin naar Tarifa. Onderweg wilden we een paar van de witte dorpen van Andalusië zien. In Frigiliana zouden we maar even stoppen.',
-        'Ik was meteen weg van de witgekalkte huizen die tegen de heuvel zijn gebouwd, het ene boven het andere, met smalle trappen die ertussendoor slingeren. Ik kan bijna niet beschrijven hoe mooi het dorp is in het avondlicht en hoe ik er dan helemaal tot rust kom.',
-        'Uitgerekend die week stond er een huis te koop in de oude dorpskern. Nog voor we vertrokken, had ik het gekocht. Het was midden in de pandemie. De restauratie duurde tot 2022. In het oudste deel van het huis legden we Moors metselwerk en de originele vloertegels bloot. We hebben beide behouden en jullie kunnen ze nog altijd zien in Lounis.',
-        'Tijdens de verbouwing logeerden we vaak in een appartement in Nerja. Toen dat ook te koop bleek te staan, heb ik het gekocht. Zo ontvingen we onze eerste gasten in mei 2021 in Nerja. Daar ga ik ’s avonds het liefst in een bar zitten. Ik bestel een biertje en laat me verrassen door de tapa die ik erbij krijg.',
-        'En Tarifa? Voor mij nog altijd de mooiste plek ter wereld. Nergens ga ik liever kitesurfen. Mijn vriend Mark heeft Tarifa Surf Club opgericht. Als jullie les willen nemen of materiaal willen huren, brengen we jullie graag met hem in contact.',
-        'Naast mijn werk voor AMARA ben ik zelfstandig organisatieadviseur. Ik verdeel mijn tijd tussen München, Garmisch-Partenkirchen en Andalusië. Ik kom er regelmatig en zorg er zelf voor dat alles in orde is.'
+        'In 2020 waren we onderweg naar Tarifa. We wilden graag een paar van de witte dorpen van Andalusië zien. In Frigiliana zouden we maar even stoppen.',
+        'Als jullie me vragen waarom ik zo verknocht ben aan dit dorp, zou ik jullie het liefst ’s avonds meenemen voor een wandeling door de oude straatjes. De witgekalkte huizen liggen boven elkaar tegen de helling, met smalle trapstraatjes ertussen. Ik kan bijna niet beschrijven hoe mooi dat is in het laatste avondlicht en hoeveel rust ik daar dan vind.',
+        'Van 2020 tot 2022 hebben we in een van die straatjes een huis gerestaureerd. In het oudste deel kwamen Moors metselwerk en de oorspronkelijke vloertegels tevoorschijn. Gelukkig konden we zowel het metselwerk als de tegels behouden. In Lounis lopen jullie nu nog over diezelfde tegels.',
+        'In Nerja was ik eerst zelf te gast. Tijdens de verbouwing in Frigiliana logeerden we vaak in appartement Playa. En uitgerekend daar ontvingen we in mei 2021 onze allereerste gasten.',
+        'Wat ik in Nerja graag doe? ’s Avonds in een bar gaan zitten, een biertje bestellen en me laten verrassen door de tapa die ik erbij krijg.',
+        'En Tarifa? Voor mij is het nog altijd de mooiste plek op aarde, zeker als ik er met mijn kite op het water ben. Willen jullie een keer kitesurfen of materiaal huren, dan breng ik jullie graag in contact met mijn vriend Mark van Tarifa Surf Club.'
       ],
       sv: [
-        'År 2020 var jag och min dåvarande flickvän på väg till Tarifa med bil. Vi ville se några av Andalusiens vita byar på vägen. I Frigiliana hade vi bara tänkt stanna en liten stund.',
-        'Jag föll direkt för de vitkalkade husen som klättrar uppför sluttningen, det ena ovanför det andra, och de smala trapporna som slingrar sig fram mellan dem. Det är svårt att sätta ord på hur vacker byn är i kvällsljuset och vilket lugn jag känner där när dagen går mot sitt slut.',
-        'Just den veckan var ett hus i gamla stan till salu. Jag köpte det innan vi åkte vidare, mitt under pandemin. Vi restaurerade huset fram till 2022. I den äldsta delen av huset tog vi fram moriskt murverk och de ursprungliga golvplattorna. Vi bevarade båda och än i dag kan ni se dem i Lounis.',
-        'Medan arbetet pågick bodde vi ofta i en lägenhet i Nerja. När jag fick veta att den också var till salu köpte jag den. Så kom det sig att vi tog emot våra allra första gäster i Nerja i maj 2021. Där avslutar jag helst dagen med att slå mig ner på en bar, beställa en öl och se vilken tapa jag får till.',
-        'Och Tarifa? För mig är det fortfarande världens vackraste plats. Jag kitesurfar allra helst där. Min vän Mark grundade Tarifa Surf Club. Vill ni ta lektioner eller hyra utrustning förmedlar vi gärna kontakten.',
-        'Vid sidan av AMARA arbetar jag som fristående managementkonsult. Jag delar min tid mellan München, Garmisch-Partenkirchen och Andalusien. Jag besöker boendena regelbundet och ser själv till att allt är i ordning.'
+        'År 2020 var vi på väg till Tarifa. Vi ville se några av Andalusiens vita byar på vägen och hade bara tänkt stanna till en kort stund i Frigiliana.',
+        'Om ni frågar mig varför jag har fäst mig så vid just den här byn skulle jag helst vilja ta med er på en kvällspromenad genom de gamla kvarteren. De vitkalkade husen ligger tätt ovanför varandra på sluttningen. Mellan dem slingrar sig smala gränder med trappor. Det är svårt att sätta ord på hur vackert det är i det sista kvällsljuset och vilket lugn jag känner där då.',
+        'Mellan 2020 och 2022 restaurerade vi ett hus vid en av gränderna. I den äldsta delen av huset hittade vi moriskt murverk och de ursprungliga golvplattorna. Vi kunde bevara båda delarna. I Lounis går ni än i dag på just de plattorna.',
+        'I Nerja var jag själv gäst innan jag blev värd. Medan vi arbetade med huset i Frigiliana bodde vi ofta i lägenheten Playa. Och det var just där vi tog emot våra allra första gäster i maj 2021.',
+        'En av de saker jag tycker mest om i Nerja är att slå mig ner på en bar på kvällen, beställa en öl och se vilken tapa jag får till.',
+        'Och Tarifa? För mig är det fortfarande den vackraste platsen i världen, särskilt när jag är ute på vattnet och kitesurfar. Om ni vill prova på eller hyra utrustning sätter jag er gärna i kontakt med min vän Mark på Tarifa Surf Club.'
       ]
     },
     links: [
@@ -517,11 +517,11 @@ export const aboutUsContent: AboutUsContent = {
       {
         title: { en: 'Our local team', de: 'Unser Team vor Ort', es: 'Nuestro equipo local', nl: 'Ons team ter plaatse', sv: 'Vårt team på plats' },
         copy: {
-          en: 'We’ve worked with the same local partners since our very first guests arrived. They know all six places inside out and take care of the cleaning, laundry and maintenance.',
-          de: 'Schon als unsere ersten Gäste ankamen, war unser heutiges Team dabei. Unsere Partner vor Ort kennen jede Unterkunft bis ins Detail und kümmern sich um Reinigung, Wäsche und Instandhaltung.',
-          es: 'Desde que recibimos a los primeros huéspedes trabajamos con el mismo equipo local. Conoce cada alojamiento al detalle y se ocupa de la limpieza, la colada y el mantenimiento.',
-          nl: 'Al sinds onze eerste gasten werken we met dezelfde mensen ter plaatse. Zij kennen alle zes de plekken door en door en zorgen voor de schoonmaak, de was en het onderhoud.',
-          sv: 'Vi har arbetat med samma personer på plats sedan våra första gäster kom. De känner varje boende utan och innan och sköter städning, tvätt och underhåll.'
+          en: 'We’re grateful to the people who’ve worked with us locally since we welcomed our first guests. They know each place inside out and take care of the cleaning, laundry and maintenance.',
+          de: 'Seit wir unsere ersten Gäste begrüßt haben, arbeiten wir mit denselben Menschen vor Ort zusammen. Sie kennen jede Unterkunft und kümmern sich um Reinigung, Wäsche und Instandhaltung. Dafür sind wir ihnen sehr dankbar.',
+          es: 'Desde que llegaron nuestros primeros huéspedes contamos con las mismas personas en cada lugar. Conocen cada alojamiento al detalle y se encargan de la limpieza, la colada y el mantenimiento. Les estamos muy agradecidos.',
+          nl: 'We zijn de mensen die al vanaf het begin met ons samenwerken erg dankbaar. Ze kennen elk verblijf door en door en zorgen voor de schoonmaak, de was en het onderhoud.',
+          sv: 'Vi är tacksamma för att vi har fått arbeta med samma människor på plats sedan våra första gäster kom. De känner varje boende utan och innan och sköter städning, tvätt och underhåll.'
         }
       },
       {
