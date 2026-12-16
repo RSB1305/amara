@@ -2,12 +2,12 @@
 /**
  * EditorialHostProfile
  *
- * Split portrait + bio with stats and optional slot (e.g. team grid).
+ * Host portrait, personal details and first-person account.
  */
 import AmaraImage from '../AmaraImage.astro';
-import InlineEmphasis from '../text/InlineEmphasis.astro';
 
 export interface EditorialHostStat {
+  id: string;
   label: string;
   value: string;
 }
@@ -25,12 +25,9 @@ interface Props {
   stats: EditorialHostStat[];
   /** Anchor target, so other pages can deep-link to the host profile. */
   id?: string;
-  /** First-person paragraphs, rendered between the role and the stats. */
   intro?: string[];
   /** Calm contextual continuations after the personal account. */
   contextLinks?: EditorialHostLink[];
-  /** Keeps the person visually present beside a longer first-person account. */
-  stickyMedia?: boolean;
 }
 
 const {
@@ -41,65 +38,60 @@ const {
   stats,
   id,
   intro = [],
-  contextLinks = [],
-  stickyMedia = false
+  contextLinks = []
 } = Astro.props;
 ---
 
 <div
   id={id}
   class:list={[
-    'grid grid-cols-1 gap-10 items-start lg:grid-cols-[4fr_6fr] lg:gap-[clamp(4rem,8vw,8rem)]',
-    { 'scroll-mt-[104px] lg:scroll-mt-[112px]': id }
+    'grid grid-cols-1 items-start gap-y-8 lg:grid-rows-[auto_1fr] lg:grid-cols-[4fr_6fr] lg:gap-x-[clamp(4rem,8vw,8rem)]',
+    { 'scroll-mt-44': id }
   ]}
 >
-  <div class:list={[
-    'am-mobile-full-bleed am-mobile-full-bleed--fluid w-full max-w-[400px] mx-auto lg:mx-0 lg:max-w-none',
-    stickyMedia && 'lg:sticky lg:top-28'
-  ]}>
-    <div class="aspect-[4/5] bg-surface-container-low overflow-hidden flex items-center justify-center">
-      <AmaraImage
-        src={imageSrc}
-        alt={imageAlt}
-        profile="card"
-        class="w-full h-full object-cover"
-        loading="lazy"
-        decoding="async"
-        preferAvif
-      />
-    </div>
-  </div>
-  <div>
+  <header class="lg:col-start-2">
     <h2 class="am-text-title">{title}</h2>
     <p class="am-kicker mt-4 mb-0">{role}</p>
-    {
-      intro.length > 0 && (
-        <div class="grid gap-5 mt-8">
-          {intro.map((paragraph) => (
-            <p class="am-text-body text-subtle leading-relaxed m-0"><InlineEmphasis text={paragraph} /></p>
-          ))}
+  </header>
+  <div class="min-w-0 lg:col-start-1 lg:row-start-1 lg:row-span-2">
+    <div class="am-mobile-full-bleed am-mobile-full-bleed--fluid mx-auto max-w-[400px] lg:max-w-none">
+      <div class="aspect-[4/5] bg-surface-container-low overflow-hidden">
+        <AmaraImage
+          src={imageSrc}
+          alt={imageAlt}
+          profile="card"
+          class="w-full h-full object-cover"
+          loading="lazy"
+          decoding="async"
+          preferAvif
+        />
+      </div>
+    </div>
+    <dl class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+      {stats.map((stat) => (
+        <div>
+          <dt class="am-text-label text-on-surface/70 mb-1">{stat.label}</dt>
+          <dd
+            class:list={['text-on-surface m-0', stat.id === 'motto' ? 'am-text-subtitle' : 'am-text-body']}
+            lang={stat.id === 'motto' ? 'en' : undefined}
+          >{stat.value}</dd>
         </div>
-      )
-    }
-    {
-      contextLinks.length > 0 && (
-        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-          {contextLinks.map((link) => (
-            <a class="am-cta-link" href={link.href}>{link.label}</a>
-          ))}
-        </div>
-      )
-    }
-    <dl class="grid grid-cols-2 gap-x-8 gap-y-12 my-12 pb-12 border-b border-on-surface/10">
-      {
-        stats.map((stat) => (
-          <div>
-            <dt class="am-text-label text-on-surface/70 mb-2">{stat.label}</dt>
-            <dd class="am-text-body text-on-surface m-0">{stat.value}</dd>
-          </div>
-        ))
-      }
+      ))}
     </dl>
+  </div>
+  <div class="min-w-0 max-w-[65ch] lg:col-start-2">
+    <div class="grid gap-5">
+      {intro.map((paragraph) => (
+        <p class="am-text-body text-subtle m-0">{paragraph}</p>
+      ))}
+    </div>
     <slot />
+    {contextLinks.length > 0 && (
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+        {contextLinks.map((link) => (
+          <a class="am-cta-link" href={link.href}>{link.label}</a>
+        ))}
+      </div>
+    )}
   </div>
 </div>

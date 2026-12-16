@@ -5,7 +5,7 @@ import SustainabilityBand from '../../components/editorial/SustainabilityBand.as
 import EditorialHostProfile from '../../components/editorial/EditorialHostProfile.astro';
 import TrustFamilyClosing from '../../components/trust/TrustFamilyClosing.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
-import InlineEmphasis from '../../components/text/InlineEmphasis.astro';
+import { completedStaysLabel, superhostLabel, travellerReviewAwardLabel } from '../../content/reviewEvidence';
 import { getAboutUsPageData } from '../../content/aboutUsContent';
 import { createAmaraImage } from '../../lib/images/amaraImageProfiles';
 import { resolveOptionalLink } from '../../lib/linkResolver';
@@ -37,11 +37,17 @@ const philosophyLinks =
 
 const hostStats =
   content.host.stats?.map((stat) => ({
+    id: stat.id,
     label: stat.label[currentLang],
     value: stat.value[currentLang]
   })) ?? [];
 
-const hostIntro = content.host.paragraphs?.map((paragraph) => paragraph[currentLang]) ?? [];
+const hostEvidence = [
+  completedStaysLabel[currentLang],
+  superhostLabel[currentLang],
+  content.host.rating[currentLang],
+  travellerReviewAwardLabel[currentLang]
+];
 
 const hostLinks =
   content.host.links
@@ -55,8 +61,6 @@ const closingCtaLinks = content.closingCta.links.map((link) => ({
   token: link.token,
   label: link.label[currentLang]
 }));
-
-const closingParagraphs = content.closingCta.paragraphs?.map((paragraph) => paragraph[currentLang]) ?? [];
 
 const heroCtaLinks = page.hero.ctaLinks
   .map((link) => {
@@ -82,8 +86,44 @@ const heroCtaLinks = page.hero.ctaLinks
   }}
 >
   <AmaraSection>
-    <div class="grid grid-cols-1 gap-[clamp(3rem,8vw,8rem)] md:grid-cols-[1.2fr_1.8fr]">
-      <div class="relative self-start md:sticky md:top-8">
+    <EditorialHostProfile
+      id="host"
+      imageSrc="/images/robert-amara-host.jpg"
+      imageAlt={content.host.imageAlt[currentLang]}
+      title={content.host.title?.[currentLang] ?? ''}
+      role={content.host.role[currentLang]}
+      intro={content.host.paragraphs?.[currentLang]}
+      contextLinks={hostLinks}
+      stats={hostStats}
+    >
+      <div class="mt-8 grid gap-2">
+        <p class="am-text-body text-subtle m-0">{content.host.contact[currentLang]}</p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="am-text-label text-on-surface-variant">{content.host.contactLabel[currentLang]}</span>
+          <a class="am-inline-link" href="mailto:hola@amara-lodging.es">hola@amara-lodging.es</a>
+        </div>
+      </div>
+    </EditorialHostProfile>
+  </AmaraSection>
+
+  <AmaraSection>
+    <h2 class="am-text-title text-on-surface">{content.host.subtitle?.[currentLang]}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10">
+      {content.host.teamItems?.map((item) => (
+        <div>
+          <h3 class="am-text-functional-heading text-on-surface mb-2">{item.title[currentLang]}</h3>
+          <p class="am-text-body text-subtle m-0">{item.copy[currentLang]}</p>
+        </div>
+      ))}
+    </div>
+    <ul class="mt-10 flex flex-wrap gap-x-8 gap-y-3 list-none p-0 am-kicker text-subtle">
+      {hostEvidence.map((item) => <li>{item}</li>)}
+    </ul>
+  </AmaraSection>
+
+  <AmaraSection>
+    <div class="grid grid-cols-1 gap-8 md:gap-[clamp(3rem,8vw,8rem)] md:grid-cols-[1.2fr_1.8fr]">
+      <div class="self-start">
         <h2 class="am-text-title text-on-surface">{content.philosophy.title?.[currentLang] ?? ''}</h2>
         <div class="am-mobile-full-bleed am-mobile-full-bleed--fluid mt-10 w-full max-w-[400px] mx-auto lg:mx-0 lg:max-w-none">
           <div class="aspect-[4/5] w-full overflow-hidden bg-surface-container-low">
@@ -102,20 +142,12 @@ const heroCtaLinks = page.hero.ctaLinks
         </div>
       </div>
       <div class="flex max-w-[65ch] flex-col gap-6">
-        <p class="am-text-subtitle text-on-surface mb-8">
+        <p class="am-text-subtitle text-on-surface m-0">
           {content.philosophy.lead?.[currentLang]}
         </p>
-        {content.philosophy.paragraphs
-          ?.filter((paragraph) => paragraph[currentLang].trim() !== '')
-          .map((paragraph) => (
-            <p class="am-text-body text-subtle">{paragraph[currentLang]}</p>
-          ))}
-        <h3 class="am-text-subtitle mt-6 font-normal text-on-surface mb-4">{content.philosophy.subtitle?.[currentLang]}<span aria-hidden="true"> ❤︎</span></h3>
-        {content.philosophy.items
-          ?.filter((item) => item.copy[currentLang].trim() !== '')
-          .map((item) => (
-            <p class="am-text-body text-subtle"><InlineEmphasis text={item.copy[currentLang]} /></p>
-          ))}
+        {content.philosophy.paragraphs?.[currentLang].map((paragraph) => (
+          <p class="am-text-body text-subtle m-0">{paragraph}</p>
+        ))}
         {philosophyLinks.length > 0 && (
           <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             {philosophyLinks.map((link, index) => (
@@ -130,52 +162,20 @@ const heroCtaLinks = page.hero.ctaLinks
     </div>
   </AmaraSection>
 
-  <AmaraSection>
-      <EditorialHostProfile
-        id="host"
-        imageSrc="/images/robert-amara-host.jpg"
-        imageAlt={content.host.imageAlt[currentLang]}
-        title={content.host.title?.[currentLang] ?? ''}
-        role={content.host.role[currentLang]}
-        intro={hostIntro}
-        contextLinks={hostLinks}
-        stickyMedia
-        stats={hostStats}
-      >
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label={content.host.contactLabel[currentLang]}>
-          <span class="am-text-label text-on-surface-variant">
-            {content.host.contactLabel[currentLang]}:
-          </span>
-          <a class="am-inline-link" href="mailto:hola@amara-lodging.es">hola@amara-lodging.es</a>
-        </div>
-        <div class="pt-12">
-          <h3 class="am-text-subtitle font-normal text-on-surface mb-4">{content.host.subtitle?.[currentLang]}</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-8">
-            {content.host.teamItems?.map((item) => (
-              <div>
-                <h4 class="am-text-body font-bold text-on-surface mb-2 m-0">{item.title[currentLang]}</h4>
-                <p class="am-text-body text-subtle m-0">{item.copy[currentLang]}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </EditorialHostProfile>
-  </AmaraSection>
+  <SustainabilityBand
+    title={content.sustainability.title?.[currentLang] ?? ''}
+    subtitle={content.sustainability.subtitle?.[currentLang] ?? ''}
+    lead={content.sustainability.lead?.[currentLang] ?? ''}
+    listColumns={sustainabilityListColumns}
+  />
 
-      <SustainabilityBand
-        title={content.sustainability.title?.[currentLang] ?? ''}
-        subtitle={content.sustainability.subtitle?.[currentLang] ?? ''}
-        lead={content.sustainability.lead?.[currentLang] ?? ''}
-        listColumns={sustainabilityListColumns}
-      />
-
-      <TrustFamilyClosing
-        family="trust-content"
-        title={content.closingCta.title?.[currentLang] ?? ''}
-        lead={content.closingCta.lead?.[currentLang] ?? ''}
-        paragraphs={closingParagraphs}
-        note={content.closingCta.note?.[currentLang]}
-        links={closingCtaLinks}
-        lang={currentLang}
-      />
+  <TrustFamilyClosing
+    family="trust-content"
+    title={content.closingCta.title?.[currentLang] ?? ''}
+    lead={content.closingCta.lead?.[currentLang] ?? ''}
+    paragraphs={content.closingCta.paragraphs?.[currentLang]}
+    note={content.closingCta.note?.[currentLang]}
+    links={closingCtaLinks}
+    lang={currentLang}
+  />
 </TrustPageLayout>
