@@ -267,10 +267,19 @@ export function enhanceStayBookingCalendars() {
     const alternativeError = element<HTMLElement>(alternatives, '[data-am-alternatives-error]')!;
     const otherPlaces = element<HTMLAnchorElement>(alternatives, '[data-am-alternatives-all]')!;
     const searchPath = otherPlaces.pathname;
+    const flexibleCheck = element<HTMLButtonElement>(alternatives, '[data-am-flexible-check]')!;
+    const flexibleStatus = element<HTMLElement>(alternatives, '[data-am-flexible-status]')!;
+    const flexibleOptions = element<HTMLUListElement>(alternatives, '[data-am-flexible-options]')!;
+    const optionTemplate = element<HTMLTemplateElement>(alternatives, '[data-am-flexible-option]')!;
     let alternativeRequest: AbortController | undefined;
 
     const clearAlternatives = () => {
       alternativeRequest?.abort();
+      flexibleOptions.replaceChildren();
+      flexibleStatus.textContent = '';
+      flexibleCheck.hidden = false;
+      flexibleCheck.removeAttribute('aria-disabled');
+      flexibleCheck.removeAttribute('aria-busy');
       alternatives.hidden = true;
       alternativeGrid.replaceChildren();
       alternativeError.hidden = otherPlaces.hidden = true;
@@ -278,14 +287,16 @@ export function enhanceStayBookingCalendars() {
       alternativeStatus.textContent = '';
     };
 
+    const tripSummary = (arrival: string, departure: string, guests: number) => [
+      formatDate(arrival) + ' – ' + formatDate(departure),
+      nightLabel(nightsBetween(arrival, departure)), guestLabel(guests)
+    ].join(' · ');
+
     const findAlternatives = async (arrival: string, departure: string, guests: number) => {
       alternativeRequest = new AbortController();
       const { signal } = alternativeRequest;
       const trip = { arrival, departure, guests };
-      const description = [
-        formatDate(arrival) + ' – ' + formatDate(departure),
-        nightLabel(nightsBetween(arrival, departure)), guestLabel(guests)
-      ].join(' · ');
+      const description = tripSummary(arrival, departure, guests);
       const groups = alternatives.querySelectorAll<HTMLTemplateElement>('[data-am-alternative-group]');
       alternatives.hidden = false;
       alternativeStatus.textContent = groups.length ? copy.checkingAlternatives : '';
@@ -373,10 +384,11 @@ export function enhanceStayBookingCalendars() {
       announceStickyBookingState({ state: 'idle' });
     };
 
-    const fetchJson = async (path: string, searchParams: URLSearchParams) => {
+    const fetchJson = async (path: string, searchParams: URLSearchParams, signal?: AbortSignal) => {
       const response = await fetch(path + '?' + searchParams.toString(), {
         method: 'GET',
         credentials: 'same-origin',
+        signal,
         headers: { Accept: 'application/json' }
       });
       let payload: Record<string, unknown>;
@@ -422,6 +434,62 @@ export function enhanceStayBookingCalendars() {
       );
     };
 
+    const loadDays = async (
+      window: { start: string; end: string }, days: Map<string, CalendarDay>, signal?: AbortSignal
+    ) => {
+      const params = new URLSearchParams({ stay, start: window.start, end: window.end });
+      const [availability, rates] = await Promise.all([
+        fetchJson('/api/booking/availability', params, signal),
+        fetchJson('/api/booking/rates', params, signal)
+      ]);
+      const expectedDates = Array.from(
+        { length: nightsBetween(window.start, window.end) + 1 },
+        (_, index) => addDays(window.start, index)
+      );
+      const availabilityDays = availability.days as
+        | Array<{ date?: string; available?: boolean }>
+        | undefined;
+      const rateDays = rates.days as
+        | Array<{ date?: string; currency?: string; options?: unknown[] }>
+        | undefined;
+      const availabilityValid =
+        availability.stay === stay &&
+        availability.start === window.start &&
+        availability.end === window.end &&
+        Array.isArray(availabilityDays) &&
+        availabilityDays.length === expectedDates.length &&
+        availabilityDays.every(
+          (day, index) =>
+            day.date === expectedDates[index] && typeof day.available === 'boolean'
+        );
+      const ratesValid =
+        rates.stay === stay &&
+        rates.start === window.start &&
+        rates.end === window.end &&
+        Array.isArray(rateDays) &&
+        rateDays.length === expectedDates.length &&
+        rateDays.every(
+          (day, index) =>
+            day.date === expectedDates[index] &&
+            typeof day.currency === 'string' &&
+            Array.isArray(day.options) &&
+            day.options.every(validRateOption)
+        );
+      if (!availabilityValid || !ratesValid || !availabilityDays || !rateDays) {
+        throw new Error('Booking gateway calendar contract failed.');
+      }
+
+      expectedDates.forEach((value, index) => {
+        const availabilityDay = availabilityDays[index];
+        const rateDay = rateDays[index];
+        days.set(value, {
+          available: availabilityDay.available === true,
+          currency: rateDay.currency || '',
+          options: (rateDay.options || []).filter(validRateOption)
+        });
+      });
+    };
+
     const loadMonth = async (date: Date) => {
       const key = monthKey(date);
       const existing = monthCache.get(key);
@@ -436,58 +504,8 @@ export function enhanceStayBookingCalendars() {
       const loading: CacheEntry = { state: 'loading' };
       monthCache.set(key, loading);
       renderCalendar();
-      const params = new URLSearchParams({ stay, start: window.start, end: window.end });
       try {
-        const [availability, rates] = await Promise.all([
-          fetchJson('/api/booking/availability', params),
-          fetchJson('/api/booking/rates', params)
-        ]);
-        const expectedDates = Array.from(
-          { length: nightsBetween(window.start, window.end) + 1 },
-          (_, index) => addDays(window.start, index)
-        );
-        const availabilityDays = availability.days as
-          | Array<{ date?: string; available?: boolean }>
-          | undefined;
-        const rateDays = rates.days as
-          | Array<{ date?: string; currency?: string; options?: unknown[] }>
-          | undefined;
-        const availabilityValid =
-          availability.stay === stay &&
-          availability.start === window.start &&
-          availability.end === window.end &&
-          Array.isArray(availabilityDays) &&
-          availabilityDays.length === expectedDates.length &&
-          availabilityDays.every(
-            (day, index) =>
-              day.date === expectedDates[index] && typeof day.available === 'boolean'
-          );
-        const ratesValid =
-          rates.stay === stay &&
-          rates.start === window.start &&
-          rates.end === window.end &&
-          Array.isArray(rateDays) &&
-          rateDays.length === expectedDates.length &&
-          rateDays.every(
-            (day, index) =>
-              day.date === expectedDates[index] &&
-              typeof day.currency === 'string' &&
-              Array.isArray(day.options) &&
-              day.options.every(validRateOption)
-          );
-        if (!availabilityValid || !ratesValid || !availabilityDays || !rateDays) {
-          throw new Error('Booking gateway calendar contract failed.');
-        }
-
-        expectedDates.forEach((value, index) => {
-          const availabilityDay = availabilityDays[index];
-          const rateDay = rateDays[index];
-          dayData.set(value, {
-            available: availabilityDay.available === true,
-            currency: rateDay.currency || '',
-            options: (rateDay.options || []).filter(validRateOption)
-          });
-        });
+        await loadDays(window, dayData);
         const ready: CacheEntry = { state: 'ready' };
         monthCache.set(key, ready);
         return ready;
@@ -549,19 +567,20 @@ export function enhanceStayBookingCalendars() {
       );
     };
 
-    const canSelectDeparture = (value: string) => {
-      const arrival = arrivalInput.value;
+    const allowsStay = (arrival: string, value: string, days: Map<string, CalendarDay>) => {
       if (!arrival || value <= arrival || value > latest) return false;
       const nights = nightsBetween(arrival, value);
       if (!Number.isInteger(nights) || nights < 1 || nights > MAX_NIGHTS) return false;
       for (let index = 0; index < nights; index += 1) {
-        const night = dayData.get(addDays(arrival, index));
+        const night = days.get(addDays(arrival, index));
         if (!night || night.available !== true) return false;
       }
       return (
-        dayData.get(arrival)?.options.some((option) => stayOptionAllows(option, nights)) === true
+        days.get(arrival)?.options.some((option) => stayOptionAllows(option, nights)) === true
       );
     };
+
+    const canSelectDeparture = (value: string) => allowsStay(arrivalInput.value, value, dayData);
 
     const canRestartArrival = (value: string) =>
       selectionMode === 'departure' &&
@@ -870,6 +889,44 @@ export function enhanceStayBookingCalendars() {
       });
     };
 
+    const fetchQuote = async (arrival: string, departure: string, guests: number, signal?: AbortSignal) => {
+      const params = new URLSearchParams({
+        stay,
+        lang: language,
+        arrival,
+        departure,
+        adults: String(guests),
+        children: '0',
+        pets: '0'
+      });
+      const quote = await fetchJson('/api/booking/quote', params, signal);
+      const quoteGuests = quote.guests as
+        | { adults?: number; children?: number; pets?: number }
+        | undefined;
+      if (
+        quote.stay !== stay ||
+        quote.arrival !== arrival ||
+        quote.departure !== departure ||
+        quoteGuests?.adults !== guests ||
+        quoteGuests.children !== 0 ||
+        quoteGuests.pets !== 0 ||
+        typeof quote.currency !== 'string' ||
+        !Number.isFinite(quote.grossTotal)
+      ) {
+        throw new Error('Booking gateway quote contract failed.');
+      }
+      const formattedPrice = new Intl.NumberFormat(language, {
+        style: 'currency',
+        currency: quote.currency,
+      }).format(Number(quote.grossTotal));
+      return { quote, formattedPrice };
+    };
+
+    const unavailableQuote = (error: unknown) => {
+      const failure = error as BookingRequestError;
+      return failure.status === 409 && failure.code === 'quote_unavailable';
+    };
+
     // Restored dates have no local month data. The gateway must still confirm them.
     const requestQuote = async (restored = false) => {
       if (exceedsCapacity()) {
@@ -890,40 +947,11 @@ export function enhanceStayBookingCalendars() {
       form.setAttribute('aria-busy', 'true');
       showState({ state: 'loading', title: copy.loading, body: '', detail: '' });
       try {
-        const params = new URLSearchParams({
-          stay,
-          lang: language,
-          arrival,
-          departure,
-          adults: String(guests),
-          children: '0',
-          pets: '0'
-        });
-        const quote = await fetchJson('/api/booking/quote', params);
-        const quoteGuests = quote.guests as
-          | { adults?: number; children?: number; pets?: number }
-          | undefined;
-        if (
-          quote.stay !== stay ||
-          quote.arrival !== arrival ||
-          quote.departure !== departure ||
-          quoteGuests?.adults !== guests ||
-          quoteGuests.children !== 0 ||
-          quoteGuests.pets !== 0 ||
-          typeof quote.currency !== 'string' ||
-          !Number.isFinite(quote.grossTotal)
-        ) {
-          throw new Error('Booking gateway quote contract failed.');
-        }
+        const { quote, formattedPrice } = await fetchQuote(arrival, departure, guests);
         if (
           generation !== quoteGeneration ||
           [arrivalInput.value, departureInput.value, Number(guestsInput.value)].join('|') !== signature
         ) return;
-        const formattedPrice = new Intl.NumberFormat(language, {
-          style: 'currency',
-          currency: quote.currency,
-        }).format(Number(quote.grossTotal));
-        const nights = nightsBetween(arrival, departure);
         const handoffUrl = buildCheckoutHandoffUrl({
           stay,
           lang: language as AmaraLanguage,
@@ -936,14 +964,7 @@ export function enhanceStayBookingCalendars() {
         showState({
           state: 'available',
           title: copy.available,
-          body:
-            formatDate(arrival) +
-            ' – ' +
-            formatDate(departure) +
-            ' · ' +
-            nightLabel(nights) +
-            ' · ' +
-            guestLabel(guests),
+          body: tripSummary(arrival, departure, guests),
           priceText: formattedPrice,
           detail: copy.quoteNote,
           checkoutHref
@@ -952,8 +973,7 @@ export function enhanceStayBookingCalendars() {
       } catch (error) {
         if (generation !== quoteGeneration) return;
         quoteSignature = '';
-        const requestError = error as BookingRequestError;
-        if (requestError.status === 409 && requestError.code === 'quote_unavailable') {
+        if (unavailableQuote(error)) {
           showState({
             state: 'unavailable',
             title: copy.unavailable,
@@ -974,6 +994,94 @@ export function enhanceStayBookingCalendars() {
         if (generation === quoteGeneration) form.removeAttribute('aria-busy');
       }
     };
+
+    const addDateOption = (
+      arrival: string, departure: string, guests: number, total: string, signal: AbortSignal
+    ) => {
+      const row = optionTemplate.content.cloneNode(true) as DocumentFragment;
+      const label = tripSummary(arrival, departure, guests);
+      element(row, '[data-am-flexible-summary]')!.textContent = label;
+      element(row, '[data-am-flexible-total]')!.textContent = total;
+      const select = element<HTMLButtonElement>(row, 'button')!;
+      select.setAttribute('aria-label', [copy.flexibleSelect, label, copy.totalPrice, total].join(' · '));
+      select.addEventListener('click', () => {
+        if (signal.aborted) return;
+        closeCalendar(false);
+        arrivalInput.value = arrival;
+        departureInput.min = addDays(arrival, 1);
+        departureInput.value = departure;
+        selectionMode = 'complete';
+        hoverDate = calendarFeedback = '';
+        updateTriggerValues();
+        saveChoice();
+        // Only a new quote for the guest's choice can enable checkout.
+        void requestQuote(true);
+        result.focus({ preventScroll: true });
+        result.scrollIntoView({ block: 'center' });
+      });
+      flexibleOptions.append(row);
+    };
+
+    flexibleCheck.addEventListener('click', async () => {
+      const signal = alternativeRequest?.signal;
+      if (!signal || signal.aborted || flexibleCheck.hasAttribute('aria-busy')) return;
+      const guests = Number(guestsInput.value);
+      const candidates = [-1, 1, -2, 2, -3, 3].map(offset => ({
+        arrival: addDays(arrivalInput.value, offset),
+        departure: addDays(departureInput.value, offset)
+      })).filter(trip => validRange(trip.arrival, trip.departure));
+      flexibleCheck.setAttribute('aria-disabled', 'true');
+      flexibleCheck.setAttribute('aria-busy', 'true');
+      flexibleOptions.replaceChildren();
+      flexibleStatus.textContent = copy.flexibleLoading;
+      try {
+        // Check the overlapping nights once, without changing the open calendar or the trip.
+        const days = new Map<string, CalendarDay>();
+        if (!candidates.length) {
+          flexibleStatus.textContent = copy.invalidDates;
+          return;
+        }
+        const starts = candidates.map(trip => trip.arrival).sort();
+        const nights = nightsBetween(arrivalInput.value, departureInput.value);
+        const lastNight = addDays(starts[starts.length - 1], nights - 1);
+        for (let start = starts[0]; start <= lastNight; start = addDays(start, MAX_NIGHTS)) {
+          const end = addDays(start, MAX_NIGHTS - 1);
+          await loadDays({ start, end: end < lastNight ? end : lastNight }, days, signal);
+          if (signal.aborted) return;
+        }
+        const eligible = candidates.filter(trip => allowsStay(trip.arrival, trip.departure, days));
+        const limit = 2;
+        let failed = false;
+        while (eligible.length && flexibleOptions.childElementCount < limit && !failed) {
+          const batch = eligible.splice(0, Math.min(CONCURRENCY, limit - flexibleOptions.childElementCount));
+          const prices = await Promise.allSettled(batch.map(trip =>
+            fetchQuote(trip.arrival, trip.departure, guests, signal)
+          ));
+          if (signal.aborted) return;
+          prices.forEach((price, index) => {
+            if (price.status === 'rejected') {
+              if (!unavailableQuote(price.reason)) failed = true;
+              return;
+            }
+            const { arrival, departure } = batch[index];
+            addDateOption(arrival, departure, guests, price.value.formattedPrice, signal);
+          });
+        }
+        flexibleStatus.textContent = failed ? copy.flexibleError :
+          flexibleOptions.childElementCount ? copy.flexibleFound : copy.flexibleEmpty;
+        if (!failed) {
+          if (document.activeElement === flexibleCheck) flexibleStatus.focus({ preventScroll: true });
+          flexibleCheck.hidden = true;
+        }
+      } catch {
+        if (!signal.aborted) flexibleStatus.textContent = copy.flexibleError;
+      } finally {
+        if (!signal.aborted) {
+          flexibleCheck.removeAttribute('aria-disabled');
+          flexibleCheck.removeAttribute('aria-busy');
+        }
+      }
+    });
 
     alternatives.querySelector('[data-am-alternatives-dates]')?.addEventListener('click', () => {
       void openCalendar('arrival', arrivalTrigger);

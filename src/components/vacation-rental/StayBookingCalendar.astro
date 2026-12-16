@@ -165,6 +165,52 @@ const copy = {
     nl: 'We konden niet alle alternatieven controleren. Probeer het later nog eens.',
     sv: 'Vi kunde inte kontrollera alla alternativ. Försök igen lite senare.'
   },
+  flexibleTitle: {
+    en: 'Set on staying at {stay}?',
+    de: 'Ihr möchtet am liebsten in {stay} übernachten?',
+    es: '¿Os hace especial ilusión alojaros en {stay}?',
+    nl: 'Verblijven jullie het liefst in {stay}?',
+    sv: 'Vill ni helst bo i {stay}?'
+  },
+  flexibleHelp: {
+    en: 'If your dates are flexible, we can check for the same length of stay starting up to three days earlier or later.',
+    de: 'Wir können für euch prüfen, ob ihr bis zu drei Tage früher oder später anreisen und genauso lange bleiben könnt.',
+    es: 'Podemos mirar si hay sitio para el mismo número de noches llegando hasta tres días antes o después.',
+    nl: 'We kunnen kijken of jullie tot drie dagen eerder of later kunnen aankomen en even lang kunnen blijven.',
+    sv: 'Vi kan se om ni kan komma upp till tre dagar tidigare eller senare och stanna lika länge.'
+  },
+  flexibleCheck: {
+    en: 'Check other dates for {stay}', de: 'Andere Termine für {stay} prüfen',
+    es: 'Buscar otras fechas para {stay}', nl: 'Andere data voor {stay} bekijken',
+    sv: 'Se andra datum för {stay}'
+  },
+  flexibleLoading: {
+    en: 'We’re checking dates and prices…', de: 'Wir prüfen Termine und Preise …',
+    es: 'Estamos consultando fechas y precios…', nl: 'We kijken welke data vrij zijn en wat jullie verblijf kost…',
+    sv: 'Vi kollar lediga datum och priser …'
+  },
+  flexibleFound: {
+    en: 'Available dates for {stay}', de: 'Freie Termine für {stay}',
+    es: 'Fechas disponibles en {stay}', nl: 'Beschikbare data voor {stay}', sv: 'Lediga datum för {stay}'
+  },
+  flexibleEmpty: {
+    en: 'We couldn’t find a stay of the same length within three days of your arrival date.',
+    de: 'Auch bei einer Anreise bis zu drei Tage früher oder später ist {stay} für diese Reisedauer leider nicht frei.',
+    es: 'Tampoco hay disponibilidad para el mismo número de noches si llegáis hasta tres días antes o después.',
+    nl: 'Ook als jullie tot drie dagen eerder of later aankomen, is {stay} helaas niet vrij voor hetzelfde aantal nachten.',
+    sv: 'Tyvärr finns det ingen ledig period med lika många nätter om ni kommer upp till tre dagar tidigare eller senare.'
+  },
+  flexibleError: {
+    en: 'We couldn’t check every date. Please try again in a moment.',
+    de: 'Wir konnten nicht alle Termine prüfen. Bitte versucht es gleich noch einmal.',
+    es: 'No hemos podido comprobar todas las fechas. Volved a intentarlo en unos instantes.',
+    nl: 'We konden niet alle data controleren. Probeer het zo nog eens.',
+    sv: 'Vi kunde inte kontrollera alla datum. Försök igen om en liten stund.'
+  },
+  flexibleSelect: {
+    en: 'Use these dates', de: 'Diesen Zeitraum wählen', es: 'Elegir estas fechas',
+    nl: 'Deze data kiezen', sv: 'Välj de här datumen'
+  },
   changeDates: {
     en: 'Choose different dates', de: 'Andere Reisedaten wählen', es: 'Elegir otras fechas',
     nl: 'Andere data kiezen', sv: 'Välj andra datum'
@@ -458,6 +504,7 @@ const titleId = `${bookingKey}-booking-calendar-title`;
       <div
         class="am-stay-booking-calendar__result mt-6 border border-border-subtle bg-surface p-5"
         role="status"
+        tabindex="-1"
         aria-live="polite"
         hidden
         data-am-booking-result
@@ -495,6 +542,24 @@ const titleId = `${bookingKey}-booking-calendar-title`;
     />
 
     <div hidden data-am-alternatives class="mt-8">
+      <div class="mb-8 max-w-3xl">
+        <h3 class="am-text-title text-on-surface">{clientCopy.flexibleTitle}</h3>
+        <p class="am-text-body mt-2 text-on-surface-variant">{clientCopy.flexibleHelp}</p>
+        <button type="button" class="am-link mt-3 min-h-11 text-start" data-am-flexible-check>{clientCopy.flexibleCheck}</button>
+        <p class="am-text-body mt-3 text-on-surface-variant empty:hidden" role="status" tabindex="-1" data-am-flexible-status></p>
+        <template data-am-flexible-option>
+          <li class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="am-text-body text-on-surface" data-am-flexible-summary></p>
+              <p class="am-text-caption text-on-surface-variant">
+                {t(copy.totalPrice)} <strong class="am-text-body text-on-surface" data-am-flexible-total></strong>
+              </p>
+            </div>
+            <AmaraActionButton variant="secondary">{t(copy.flexibleSelect)}</AmaraActionButton>
+          </li>
+        </template>
+        <ul class="mt-4 grid gap-5 empty:hidden" data-am-flexible-options></ul>
+      </div>
       <p class="am-text-body text-on-surface-variant" role="status" data-am-alternatives-status></p>
       {groups.map(group => (
         <template data-am-alternative-group={group.title}>
