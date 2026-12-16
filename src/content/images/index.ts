@@ -1,3 +1,5 @@
+import { magazineImages } from './about-magazine';
+import { southernSpainImages } from './about-magazine-southern-spain';
 import { aboutImages } from './about';
 import { amaraExperienceImages } from './amara-experience';
 import { aboutReviewsImages } from './about-reviews';
@@ -67,6 +69,8 @@ import { tarifaWhereToStayImages } from './tarifa-where-to-stay';
 import { tarifaImages } from './tarifa';
 
 const sets: readonly RouteImageSet[] = [
+  magazineImages,
+  southernSpainImages,
   aboutImages,
   amaraExperienceImages,
   aboutReviewsImages,

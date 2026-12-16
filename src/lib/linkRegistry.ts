@@ -46,6 +46,8 @@ export const linkRegistry = {
      */
     book: buildOwnedLinks('stays.search'),
     about: buildOwnedLinks('about'),
+    amara_magazine: buildOwnedLinks('about.magazine'),
+    southern_spain_itinerary: buildOwnedLinks('about.magazine.southern-spain'),
     amenities: buildOwnedLinks('about.amenities'),
     arrival_guide: buildOwnedLinks('frigiliana.directions'),
     nerja_arrival_guide: buildOwnedLinks('nerja.directions'),

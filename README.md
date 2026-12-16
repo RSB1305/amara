@@ -167,6 +167,10 @@ Never publish `dist/`, the full `dist-workers/` tree or a local QA build.
 See the [deployment runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md) for the checks,
 credentials, branch rules and rollback. `public/_redirects` owns static redirects.
 
+## AMARA Magazine
+
+[Editorial strategy and market-specific keywords](docs/features/AMARA_MAGAZIN_STRATEGIE.md) · [Keyword research by country](docs/features/AMARA_MAGAZIN_KEYWORDS.csv)
+
 ## Working conventions
 
 `AGENTS.md` is the operating contract for day-to-day work: change classes, what
