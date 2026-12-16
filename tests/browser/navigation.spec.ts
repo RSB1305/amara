@@ -133,7 +133,9 @@ test('the header exposes three calm desktop groups with the Guest Guide inside A
 
   await triggers.nth(2).click();
   const aboutLinks = page.locator('#am-nav-dropdown-aboutAmara a');
-  await expect(aboutLinks.nth(0).locator('.am-nav__dropdown-item-title')).toHaveText('About us');
+  await expect(triggers.nth(2)).toHaveText('About us');
+  await expect(aboutLinks.nth(0).locator('.am-nav__dropdown-item-title')).toHaveText('Our story');
+  await expect(aboutLinks.nth(0)).toHaveAttribute('href', resolveLink('about', 'en'));
   await expect(aboutLinks.nth(1).locator('.am-nav__dropdown-item-title')).toHaveText('AMARA Guest Guide');
   await expect(aboutLinks.locator('.am-nav__item-title-icon[aria-hidden="true"]')).toHaveCount(6);
   await expect(aboutLinks.locator('.lucide-gift')).toHaveCount(1);
@@ -521,24 +523,21 @@ test('the contextual scroll contract covers location and experience hubs and spo
   }
 });
 
-test('the AMARA breadcrumb mark stays a black text heart on mobile', async ({ page }) => {
+test('the AMARA home link uses an outline heart and mobile context links keep their captions', async ({ page }) => {
   await page.setViewportSize(MOBILE_VIEWPORT);
-  await openPage(page, '/de/frigiliana');
+  await openPage(page, resolveLink('about', 'de'));
 
-  const mark = page.locator('[data-am-context-home-mark]');
-  await expect(mark).toBeVisible();
+  const breadcrumb = page.locator('[data-am-context-breadcrumb-row]');
+  const home = breadcrumb.getByRole('link', { name: 'AMARA' });
+  await expect(home).toHaveAttribute('href', resolveLink('home', 'de'));
+  await expect(home.locator('svg.lucide-heart[aria-hidden="true"]')).toHaveAttribute('fill', 'none');
+  await expect(breadcrumb).toHaveText('AMARA / Unsere Geschichte');
 
-  const presentation = await mark.evaluate((element) => ({
-    codePoints: Array.from(element.textContent ?? '', (character) => character.codePointAt(0)),
-    color: getComputedStyle(element).color,
-    onSurfaceColor: getComputedStyle(document.documentElement)
-      .getPropertyValue('--color-on-surface')
-      .trim()
-  }));
-
-  expect(presentation.codePoints).toEqual([0x2665, 0xfe0e]);
-  expect(presentation.color).toBe('rgb(27, 28, 26)');
-  expect(presentation.onSurfaceColor).toBe('#1b1c1a');
+  const rail = page.locator('[data-am-context-scroll-rail]');
+  await expect(rail.locator('a')).toHaveText(['Bewertungen', 'Vorteile', 'Komfort', 'FAQ'], { useInnerText: true });
+  await expect(rail.locator('a svg[aria-hidden="true"]')).toHaveCount(4);
+  expect(await rail.evaluate((row) => row.scrollWidth <= row.clientWidth)).toBe(true);
+  await expect(rail.locator('a').first()).toHaveCSS('flex-direction', 'column');
 });
 
 test('the availability context stays concise and separates its mobile link rail', async ({ page }) => {
@@ -634,6 +633,8 @@ test('the destination branch labels link to the town and experience hubs', async
   const experienceLink = root.locator('[data-am-context-branch-group="experience"] > a');
   const locationDisclosure = root.locator('[data-am-context-branch="location"]');
 
+  await expect(locationLink.locator('.lucide-map-pin')).toBeVisible();
+  await expect(experienceLink.locator('.lucide-compass')).toBeVisible();
   await expect(locationLink).toHaveText('Frigiliana');
   await expect(locationLink).toHaveAttribute('href', resolveLink('location_frigiliana', 'de'));
   await expect(experienceLink).toHaveText('Erlebnisse');

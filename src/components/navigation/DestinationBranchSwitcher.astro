@@ -1,4 +1,6 @@
 ---
+import ContextNavigationLabel from './ContextNavigationLabel.astro';
+
 /** Crawlable destination-level switch between location and experience hubs. */
 interface BranchItem {
   id: string;
@@ -32,7 +34,7 @@ const { activeId, ariaLabel, items } = Astro.props;
                 : 'border-transparent text-on-surface-variant hover:border-outline hover:text-on-surface'
             ]}
           >
-            {item.label}
+            <ContextNavigationLabel item={item} />
           </a>
         </li>
       );

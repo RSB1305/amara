@@ -1,0 +1,20 @@
+---
+import type { ContextNavigationItem } from './ContextNavigation.astro';
+import { contextIcons } from './navigationIcons';
+
+interface Props {
+  item: Pick<ContextNavigationItem, 'id' | 'label' | 'compactLabel' | 'mobileLabel'>;
+}
+
+const { item } = Astro.props;
+const Icon = contextIcons[item.id];
+---
+
+{Icon && <Icon class="am-context-icon" size={14} stroke-width={1.5} aria-hidden="true" />}
+{item.mobileLabel ? (
+  <>
+    <span class="am-context-full">{item.label}</span>
+    <span class="am-context-compact">{item.compactLabel}</span>
+    <span class="am-context-mobile">{item.mobileLabel}</span>
+  </>
+) : item.label}

@@ -6,14 +6,14 @@
 import ContextNavigation, {
   type ContextNavigationItem
 } from './ContextNavigation.astro';
-import { trustLabels, trustSectionLabels } from '../../content/trustLabels';
+import { trustLabels } from '../../content/trustLabels';
 import {
   getDestinationBranchNavigation,
   type DestinationId
 } from '../../lib/location/destinationBranchNavigation';
 import { getDestinationContextGroups } from '../../lib/location/destinationContextNavigation';
-import { availabilityBookingLabels } from './globalNavigationContent';
-import { resolveLink } from '../../lib/linkResolver';
+import { availabilityBookingLabels, shortContextLabels as short, storyLabels } from './globalNavigationContent';
+import { resolveLink, type LinkToken } from '../../lib/linkResolver';
 import type { AmaraLanguage } from '../../types/seo';
 
 interface Props {
@@ -165,16 +165,12 @@ const navLabelForPage =
   : isAmenities ? trustLabels.amenities[lang]
   : isFaq ? trustLabels.faq_general[lang]
   : isStaySearchResults ? availabilityBookingLabels[lang]
-  : isAbout ? trustLabels.about[lang]
+  : isAbout ? storyLabels[lang]
   : isLegalNotice ? trustLabels.legal_notice[lang]
   : isBookingStayTerms ? trustLabels.booking_stay_terms[lang]
   : undefined;
 
-const breadcrumbSection = isTrustFamilyPage
-  ? trustSectionLabels[lang]
-  : isStay && !isCollection
-    ? copy.stays
-    : copy.discover;
+const breadcrumbSection = isStay && !isCollection ? copy.stays : copy.discover;
 
 const resolvedBreadcrumbTitle =
   navLabelForPage || breadcrumbTitleOverride?.trim() || cleanPageTitle || breadcrumbSection;
@@ -182,23 +178,27 @@ const breadcrumbSectionHref = isStay && breadcrumbTitleOverride
   ? resolveLink('romantic_hideaways', lang)
   : undefined;
 
-const genericItems: ContextNavigationItem[] = [
-  { id: 'stays', href: resolveLink('romantic_hideaways', lang), label: copy.allStays },
-  { id: 'amenities', href: resolveLink('amenities', lang), label: copy.amenities },
-  { id: 'reviews', href: resolveLink('reviews_hub', lang), label: copy.reviews },
-  { id: 'faq', href: resolveLink('faq_general', lang), label: copy.faq }
+// Keep link identity and the icon key in sync with the global menu.
+const item = (
+  id: LinkToken,
+  label: string,
+  compactLabel?: string,
+  mobileLabel?: string
+): ContextNavigationItem => ({ id, href: resolveLink(id, lang), label, compactLabel, mobileLabel });
+
+const genericItems = [
+  item('romantic_hideaways', copy.allStays),
+  item('amenities', copy.amenities),
+  item('reviews_hub', copy.reviews),
+  item('faq_general', copy.faq)
 ];
 
-const trustItems: ContextNavigationItem[] = [
-  { id: 'about', href: resolveLink('about', lang), label: trustLabels.about[lang] },
-  { id: 'reviews', href: resolveLink('reviews_hub', lang), label: trustLabels.reviews_hub[lang] },
-  {
-    id: 'direct-booking',
-    href: resolveLink('direct_booking_benefits', lang),
-    label: trustLabels.direct_booking_benefits[lang]
-  },
-  { id: 'amenities', href: resolveLink('amenities', lang), label: trustLabels.amenities[lang] },
-  { id: 'faq', href: resolveLink('faq_general', lang), label: trustLabels.faq_general[lang] }
+const trustItems = [
+  item('about', storyLabels[lang], storyLabels[lang], short.story[lang]),
+  item('reviews_hub', trustLabels.reviews_hub[lang], copy.reviews, short.reviews[lang]),
+  item('direct_booking_benefits', trustLabels.direct_booking_benefits[lang], short.direct[lang], short.benefits[lang]),
+  item('amenities', trustLabels.amenities[lang], copy.amenities, short.comfort[lang]),
+  item('faq_general', trustLabels.faq_general[lang], copy.faq, copy.faq)
 ];
 
 /**
@@ -224,11 +224,10 @@ const branchGroups = isStay && destination
 const activeId = items.find(
   (item) => item.href !== undefined && normalizePath(item.href) === currentPath
 )?.id;
-// The About page is the landing of the trust section, so its own name is the
-// section name; a separate section crumb above it would just repeat the label.
+// The menu already names the section. Keep the current page visible even on narrow screens.
 const breadcrumbs = isHome ? [] : [
   { label: 'AMARA', href: homeHref },
-  ...(!isLegalDocument && !isStaySearchResults && !isAbout && !isSitemap
+  ...(!isTrustFamilyPage && !isCollection && !isStaySearchResults && !isSitemap
     ? [{ label: breadcrumbSection, href: breadcrumbSectionHref }]
     : []),
   { label: resolvedBreadcrumbTitle }
