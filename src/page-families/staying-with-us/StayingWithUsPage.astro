@@ -2,6 +2,7 @@
 import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
 import { requireRouteImage } from '../../lib/images/routeImages';
 import SustainabilityBand from '../../components/editorial/SustainabilityBand.astro';
+import AmaraImage from '../../components/AmaraImage.astro';
 import EditorialHostProfile from '../../components/editorial/EditorialHostProfile.astro';
 import TrustFamilyClosing from '../../components/trust/TrustFamilyClosing.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
@@ -35,6 +36,8 @@ const philosophyLinks =
       return href ? { href, label: link.label[currentLang] } : null;
     })
     .filter((link): link is { href: string; label: string } => Boolean(link)) ?? [];
+
+const hostSnapshot = requireRouteImage('tarifa.kitesurfing', 'partnership', currentLang);
 
 const hostStats =
   content.host.stats?.map((stat) => ({
@@ -96,6 +99,17 @@ const heroCtaLinks = page.hero.ctaLinks
       contextLinks={hostLinks}
       stats={hostStats}
     >
+      <span slot="titleDecoration" class="italic text-primary" aria-hidden="true">&nbsp;❤︎</span>
+      <figure slot="snapshot" class="mx-auto w-full max-w-[400px] lg:max-w-none">
+        <AmaraImage
+          src={hostSnapshot.src}
+          alt={hostSnapshot.alt}
+          profile="card"
+          class="w-full h-auto"
+          sizes="(max-width: 1023px) min(100vw, 400px), (max-width: 1535px) 36vw, 512px"
+        />
+        {hostSnapshot.caption && <figcaption class="am-text-caption mt-2 text-subtle">{hostSnapshot.caption}</figcaption>}
+      </figure>
       <p class="am-text-body text-subtle mt-5 mb-0">{content.host.contact[currentLang]}</p>
       <div class="mt-5 break-inside-avoid">
         <p class="am-text-body text-subtle text-pretty m-0">{content.host.signOff.wish[currentLang]}</p>

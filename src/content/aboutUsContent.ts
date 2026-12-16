@@ -433,7 +433,7 @@ export const aboutUsContent: AboutUsContent = {
     title: {
       en: 'A warm welcome to AMARA',
       de: 'Herzlich willkommen bei AMARA',
-      es: '¡Bienvenidos a AMARA!',
+      es: 'Bienvenidos a AMARA',
       nl: 'Van harte welkom bij AMARA',
       sv: 'Varmt välkomna till AMARA'
     },
@@ -470,7 +470,8 @@ export const aboutUsContent: AboutUsContent = {
         'Between 2020 and 2022, we restored a house on one of those lanes. In the oldest part of the house we uncovered Moorish stonework and the original floor tiles. We were able to keep both. You still walk on those same tiles at Lounis today.',
         'In Nerja, I was a guest before I was a host. We often stayed at Playa while the work was going on in Frigiliana. In May 2021, we welcomed our very first guests in that same apartment.',
         'One of my favourite things about Nerja is settling in at a bar in the evening, ordering a beer and seeing which tapa comes with it.',
-        'And Tarifa? It’s still the most beautiful place in the world to me, especially when I’m out on the water with my kite. If you’d like to try kitesurfing or hire some gear, I’d be happy to put you in touch with my friend Mark at Tarifa Surf Club.'
+        'And Tarifa? It’s still the most beautiful place in the world to me, especially when I’m out on the water with my kite. Mark and Simone at Tarifa Surf Club taught me to kitesurf. Mark and I met at one of their kite camps and we’ve been close friends ever since. If you’d like a lesson or need to hire some gear, I’d be happy to put you in touch.',
+        'I can be a bit of a perfectionist, and our team in Spain likes to tease me about it. “Here come the police!” they say with a grin when I walk in. They mean me.'
       ],
       de: [
         '2020 waren wir auf dem Weg nach Tarifa. Wir wollten uns unterwegs ein paar der weißen Dörfer Andalusiens anschauen und in Frigiliana nur kurz anhalten.',
@@ -478,7 +479,8 @@ export const aboutUsContent: AboutUsContent = {
         'Von 2020 bis 2022 haben wir ein Haus in einer dieser Gassen restauriert. Im ältesten Teil kamen maurisches Mauerwerk und die ursprünglichen Bodenfliesen zum Vorschein. Beides konnten wir erhalten. Über diese Fliesen geht ihr heute in Lounis.',
         'In Nerja war ich zuerst selbst Gast. Während der Bauarbeiten haben wir oft in der Ferienwohnung Playa übernachtet. Und genau dort haben wir im Mai 2021 unsere allerersten Gäste begrüßt.',
         'Abends sitze ich dort gern in einer Tapasbar. Ich bestelle ein Bier und lasse mich überraschen, welche Tapa es diesmal dazu gibt.',
-        'Und Tarifa? Für mich ist das bis heute der schönste Ort der Welt, besonders wenn ich mit dem Kite auf dem Wasser bin. Wenn ihr das Kitesurfen ausprobieren oder euch Material ausleihen möchtet, bringe ich euch gern mit meinem Freund Mark vom Tarifa Surf Club in Kontakt.'
+        'Und Tarifa? Für mich ist das bis heute der schönste Ort der Welt, besonders wenn ich mit dem Kite auf dem Wasser bin. Kiten gelernt habe ich dort bei Mark und Simone vom Tarifa Surf Club. Mark und ich haben uns bei einem ihrer Kitecamps kennengelernt. Heute sind wir enge Freunde. Wenn ihr das Kitesurfen ausprobieren oder euch Material ausleihen möchtet, bringe ich euch gern mit den beiden in Kontakt.',
+        'Unser Team in Spanien nimmt meinen Hang zum Perfektionismus mit Humor. „Die Polizei kommt!“, heißt es mit einem Grinsen, wenn ich vorbeischaue. Gemeint bin ich.'
       ],
       es: [
         'En 2020 íbamos camino de Tarifa. Nos apetecía conocer algunos de los pueblos blancos de Andalucía y en Frigiliana pensábamos parar solo un rato.',
@@ -486,7 +488,8 @@ export const aboutUsContent: AboutUsContent = {
         'Entre 2020 y 2022 restauramos una casa en una de esas calles. En la parte más antigua salieron a la luz unos muros de mampostería morisca y las baldosas originales. Pudimos conservar ambas cosas. Si os alojáis en Lounis, pisaréis esas mismas baldosas.',
         'En Nerja, antes de ser anfitrión, fui huésped. Mientras duraron las obras en Frigiliana nos alojamos muchas veces en el apartamento Playa. Y allí mismo, en mayo de 2021, recibimos a nuestros primeros huéspedes.',
         'Uno de mis pequeños placeres en Nerja es sentarme en un bar al caer la tarde, pedir una caña y ver qué tapa me ponen.',
-        '¿Y Tarifa? Para mí sigue siendo el lugar más bonito del mundo, sobre todo cuando estoy en el agua haciendo kitesurf. Si os apetece probarlo o alquilar material, os pongo en contacto con mi amigo Mark, de Tarifa Surf Club.'
+        '¿Y Tarifa? Para mí sigue siendo el lugar más bonito del mundo, sobre todo cuando estoy en el agua haciendo kitesurf. Allí aprendí con Mark y Simone, de Tarifa Surf Club. A Mark lo conocí en uno de sus campamentos de kite y desde entonces somos muy amigos. Si os apetece probarlo o alquilar material, os pongo en contacto con ellos.',
+        'Soy un poco perfeccionista y el equipo que trabaja conmigo en España suele tomarme el pelo. «¡Que viene la policía!», dicen con una sonrisa cuando me ven llegar. La policía soy yo.'
       ],
       nl: [
         'In 2020 waren we onderweg naar Tarifa. We wilden graag een paar van de witte dorpen van Andalusië zien. In Frigiliana zouden we maar even stoppen.',
@@ -494,7 +497,8 @@ export const aboutUsContent: AboutUsContent = {
         'Van 2020 tot 2022 hebben we in een van die straatjes een huis gerestaureerd. In het oudste deel kwamen Moors metselwerk en de oorspronkelijke vloertegels tevoorschijn. Gelukkig konden we zowel het metselwerk als de tegels behouden. In Lounis lopen jullie nu nog over diezelfde tegels.',
         'In Nerja was ik eerst zelf te gast. Tijdens de verbouwing in Frigiliana logeerden we vaak in appartement Playa. En uitgerekend daar ontvingen we in mei 2021 onze allereerste gasten.',
         'Wat ik in Nerja graag doe? ’s Avonds in een bar gaan zitten, een biertje bestellen en me laten verrassen door de tapa die ik erbij krijg.',
-        'En Tarifa? Voor mij is het nog altijd de mooiste plek op aarde, zeker als ik er met mijn kite op het water ben. Willen jullie een keer kitesurfen of materiaal huren, dan breng ik jullie graag in contact met mijn vriend Mark van Tarifa Surf Club.'
+        'En Tarifa? Voor mij is het nog altijd de mooiste plek op aarde, zeker als ik er met mijn kite op het water ben. Ik heb er leren kitesurfen bij Mark en Simone van Tarifa Surf Club. Mark en ik leerden elkaar kennen op een van hun kitekampen en zijn sindsdien goede vrienden. Willen jullie het zelf eens proberen of materiaal huren, dan breng ik jullie graag met hen in contact.',
+        'Ik ben soms een beetje te precies. Daar plaagt ons team in Spanje me graag mee. ‘Daar komt de politie!’ zeggen ze met een grijns als ik binnenkom. En dan bedoelen ze mij.'
       ],
       sv: [
         'År 2020 var vi på väg till Tarifa. Vi ville se några av Andalusiens vita byar på vägen och hade bara tänkt stanna till en kort stund i Frigiliana.',
@@ -502,7 +506,8 @@ export const aboutUsContent: AboutUsContent = {
         'Mellan 2020 och 2022 restaurerade vi ett hus vid en av gränderna. I den äldsta delen av huset hittade vi moriskt murverk och de ursprungliga golvplattorna. Vi kunde bevara båda delarna. I Lounis går ni än i dag på just de plattorna.',
         'I Nerja var jag själv gäst innan jag blev värd. Medan vi arbetade med huset i Frigiliana bodde vi ofta i lägenheten Playa. Och det var just där vi tog emot våra allra första gäster i maj 2021.',
         'En av de saker jag tycker mest om i Nerja är att slå mig ner på en bar på kvällen, beställa en öl och se vilken tapa jag får till.',
-        'Och Tarifa? För mig är det fortfarande den vackraste platsen i världen, särskilt när jag är ute på vattnet och kitesurfar. Om ni vill prova på eller hyra utrustning sätter jag er gärna i kontakt med min vän Mark på Tarifa Surf Club.'
+        'Och Tarifa? För mig är det fortfarande den vackraste platsen i världen, särskilt när jag är ute på vattnet och kitesurfar. Det var där jag lärde mig kitesurfa hos Mark och Simone på Tarifa Surf Club. Mark och jag träffades på ett av deras kiteläger och har varit nära vänner sedan dess. Om ni vill prova på eller hyra utrustning sätter jag er gärna i kontakt med dem.',
+        'Jag är nog lite väl noggrann ibland. Det brukar gänget i Spanien skoja om. ”Nu kommer polisen!” säger de med ett leende när jag dyker upp. Det är mig de menar.'
       ]
     },
     links: [
@@ -522,9 +527,14 @@ export const aboutUsContent: AboutUsContent = {
         value: { en: 'Everest Base Camp', de: 'Zum Basislager am Mount Everest', es: 'Al campamento base del Everest', nl: 'Naar het basiskamp van de Mount Everest', sv: 'Till Mount Everests basläger' }
       },
       {
+        id: 'cooking',
+        label: { en: 'What I cook for friends', de: 'Was ich für Freunde koche', es: 'Lo que preparo cuando vienen amigos', nl: 'Wat ik voor vrienden kook', sv: 'När vänner kommer på middag' },
+        value: { en: 'Spaghetti alla carbonara', de: 'Spaghetti alla carbonara', es: 'Spaghetti alla carbonara', nl: 'Spaghetti alla carbonara', sv: 'Spaghetti alla carbonara' }
+      },
+      {
         id: 'interests',
-        label: { en: 'In my spare time', de: 'In meiner Freizeit', es: 'En mi tiempo libre', nl: 'In mijn vrije tijd', sv: 'På fritiden' },
-        value: { en: 'Cooking, cycling and skateboarding', de: 'Kochen, Radfahren und Skateboarden', es: 'Cocinar, ir en bici y montar en monopatín', nl: 'Koken, fietsen en skateboarden', sv: 'Laga mat, cykla och åka skateboard' }
+        label: { en: 'My interests', de: 'Dafür begeistere ich mich', es: 'Mis aficiones', nl: 'Mijn interesses', sv: 'Mina intressen' },
+        value: { en: 'Cycling, skateboarding and cars', de: 'Radfahren, Skateboarden und Autos', es: 'La bici, el monopatín y los coches', nl: 'Fietsen, skateboarden en auto’s', sv: 'Cykling, skateboard och bilar' }
       },
       {
         id: 'dogs',
