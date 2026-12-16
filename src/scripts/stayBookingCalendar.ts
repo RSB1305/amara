@@ -1,3 +1,4 @@
+import { startStaySearch, trackCheckout } from './analyticsConsent';
 import { buildCheckoutHandoffUrl } from '../lib/directBooking';
 import type { AmaraLanguage } from '../types/seo';
 import {
@@ -168,6 +169,7 @@ export function enhanceStayBookingCalendars() {
     let activeTrigger = arrivalTrigger;
     let hoverDate = '';
     let quoteSignature = '';
+    let activeOffer: { nights: number; value: number; currency: string } | undefined;
     let quoteGeneration = 0;
     let calendarFeedback = '';
 
@@ -258,6 +260,7 @@ export function enhanceStayBookingCalendars() {
       detail: string;
       checkoutHref?: string;
     }) => {
+      activeOffer = undefined;
       checkout.hidden = true;
       checkout.removeAttribute('href');
       result.hidden = false;
@@ -277,6 +280,7 @@ export function enhanceStayBookingCalendars() {
     };
 
     const clearResult = () => {
+      activeOffer = undefined;
       quoteGeneration += 1;
       form.removeAttribute('aria-busy');
       result.hidden = true;
@@ -788,9 +792,11 @@ export function enhanceStayBookingCalendars() {
         return;
       }
       const signature = [arrival, departure, guests].join('|');
-      if (quoteSignature === signature && result.dataset.state === 'available') return;
+      if (quoteSignature === signature && (result.dataset.state === 'available' || result.dataset.state === 'loading')) return;
       quoteSignature = signature;
       const generation = ++quoteGeneration;
+      const nights = nightsBetween(arrival, departure);
+      const received = startStaySearch(stay, nights, trustInput);
       form.setAttribute('aria-busy', 'true');
       showState({ state: 'loading', title: copy.loading, body: '', detail: '' });
       try {
@@ -827,7 +833,6 @@ export function enhanceStayBookingCalendars() {
           style: 'currency',
           currency: quote.currency,
         }).format(Number(quote.grossTotal));
-        const nights = nightsBetween(arrival, departure);
         const handoffUrl = buildCheckoutHandoffUrl({
           stay,
           lang: language as AmaraLanguage,
@@ -852,6 +857,8 @@ export function enhanceStayBookingCalendars() {
           detail: copy.quoteNote,
           checkoutHref
         });
+        activeOffer = { nights, currency: quote.currency, value: Number(quote.grossTotal) };
+        received();
         revealBookingResultOnMobile();
       } catch (error) {
         if (generation !== quoteGeneration) return;
@@ -877,6 +884,20 @@ export function enhanceStayBookingCalendars() {
         if (generation === quoteGeneration) form.removeAttribute('aria-busy');
       }
     };
+
+    const onCheckout = (event: MouseEvent) => {
+      const action = event.currentTarget;
+      if (!(action instanceof HTMLAnchorElement) || !action.hasAttribute('href') ||
+          action.hasAttribute('data-am-booking-open') || event.defaultPrevented ||
+          event.button > 1 || event.detail > 1 || !activeOffer || checkout.hidden ||
+          result.dataset.state !== 'available') return;
+      trackCheckout(stay, activeOffer, action !== checkout);
+    };
+    const sticky = document.querySelector<HTMLAnchorElement>('[data-am-stay-sticky-action]');
+    for (const action of [checkout, sticky]) {
+      action?.addEventListener('click', onCheckout);
+      action?.addEventListener('auxclick', onCheckout);
+    }
 
     arrivalTrigger.addEventListener('click', () => void openCalendar('arrival', arrivalTrigger));
     departureTrigger.addEventListener('click', () =>

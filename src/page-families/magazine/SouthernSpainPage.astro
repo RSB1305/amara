@@ -59,7 +59,7 @@ const chapters = [
         </div>
       </div>
       <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-4" aria-label={labels.itinerary}>
-        {chapters.map(([id, title]) => <a class="am-text-label hover:underline" href={'#' + id}>{title}</a>)}
+        {chapters.map(([id, title]) => <a class="am-text-label hover:underline" data-am-destination={id === 'frigiliana' || id === 'nerja' ? id : undefined} href={'#' + id}>{title}</a>)}
       </nav>
     </AmaraSection>
 
@@ -100,7 +100,7 @@ const chapters = [
           <h3 class="am-text-subtitle">{c.season}</h3>
           <p class="am-text-body leading-relaxed">{c.weather}</p>
           <p class="am-text-caption text-muted">AEMET · Sevilla · 1981–2010</p>
-          <a class="am-inline-link inline-block" href={link('nerja_weather')}>{c.coastalWeather} →</a>
+          <a class="am-inline-link inline-block" data-am-destination="nerja" href={link('nerja_weather')}>{c.coastalWeather} →</a>
           <p class="am-text-body leading-relaxed">{c.reserve}</p>
         </div>
       </div>
@@ -120,12 +120,12 @@ const chapters = [
         <div class="space-y-5">
           <h3 class="am-text-subtitle">{c.drive}</h3>
           <p class="am-text-body leading-relaxed">{c.car}</p>
-          <a class="am-inline-link inline-block" href={link('frigiliana_parking')}>{c.parking} →</a>
+          <a class="am-inline-link inline-block" data-am-destination="frigiliana" href={link('frigiliana_parking')}>{c.parking} →</a>
         </div>
         <div class="space-y-5">
           <h3 class="am-text-subtitle">{c.bus}</h3>
           <p class="am-text-body leading-relaxed">{c.transfer}</p>
-          <a class="am-inline-link inline-block" href={link('getting_to_frigiliana')}>{c.connection} →</a>
+          <a class="am-inline-link inline-block" data-am-destination="frigiliana" href={link('getting_to_frigiliana')}>{c.connection} →</a>
         </div>
       </div>
     </AmaraSection>
@@ -143,7 +143,7 @@ const chapters = [
       <div class="mx-auto max-w-3xl space-y-6">
         <p class="am-text-body leading-relaxed">{c.coffee}</p>
         <p class="am-text-body leading-relaxed">{c.stairs}</p>
-        <a class="am-inline-link inline-block" href={link('frigiliana_old_town')}>{c.oldWalk} →</a>
+        <a class="am-inline-link inline-block" data-am-destination="frigiliana" href={link('frigiliana_old_town')}>{c.oldWalk} →</a>
         <p class="am-text-body leading-relaxed">{c.food}</p>
       </div>
     </AmaraSection>
@@ -154,7 +154,7 @@ const chapters = [
           <p class="am-text-eyebrow text-primary">03 / Nerja</p>
           <h2 class="am-text-title text-balance" id="coast">{c.beach}</h2>
           {[c.cove, c.promenade, c.both].map(text => <p class="am-text-body leading-relaxed">{text}</p>)}
-          <a class="am-inline-link inline-block" href={link('nerja_beaches_authority')}>{c.sand} →</a>
+          <a class="am-inline-link inline-block" data-am-destination="nerja" href={link('nerja_beaches_authority')}>{c.sand} →</a>
           <h3 class="am-text-subtitle pt-4">{c.driveOn}</h3>
           <p class="am-text-body leading-relaxed">{c.uphill}</p>
         </div>
@@ -214,7 +214,7 @@ const chapters = [
       <div class="mx-auto max-w-3xl space-y-6">
         <h2 class="am-text-title text-balance" id="stay-title">{c.stay}</h2>
         <p class="am-text-body leading-relaxed">{c.choice}</p>
-        <a class="am-inline-link inline-block" href={link('nerja_vs_frigiliana')}>{c.compare} →</a>
+        <a class="am-inline-link inline-block" data-am-destination="comparison" href={link('nerja_vs_frigiliana')}>{c.compare} →</a>
       </div>
       <div class="my-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div class="space-y-5">
@@ -232,7 +232,7 @@ const chapters = [
       </div>
       <div class="flex flex-wrap justify-between gap-6">
         <a class="am-inline-link inline-block" href="#route">↑ {c.see}</a>
-        <a class="am-inline-link inline-block" href={link('book')}>{c.availability} →</a>
+        <a class="am-inline-link inline-block" data-am-availability-action href={link('book')}>{c.availability} →</a>
       </div>
     </AmaraSection>
   </AmaraPageShell>
