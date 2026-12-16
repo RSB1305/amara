@@ -7,6 +7,13 @@ type Fact = Parameters<typeof defineKnowledgeFacts>[0][number] & {
 
 export const southernSpainFacts = defineKnowledgeFacts([
   {
+    id: 'market.southern-spain.uk', subject: 'southern-spain', topic: 'itinerary',
+    statement: "London Gatwick to Málaga with a return from Málaga or Seville is a route combination to check.",
+    sourceIds: ["southern-spain-uk", "southern-spain-agp", "southern-spain-svq"],
+    status: 'verified', checkedAt: '2026-12-16', reviewAfter: '2027-03-01', volatility: 'high',
+    claimBoundary: "No frequency, specific date or coordinated itinerary implied."
+  },
+  {
     id: 'market.southern-spain.us-agp', subject: 'southern-spain', topic: 'itinerary',
     statement: "United plans seasonal nonstop service from Newark Liberty (EWR) to Málaga (AGP) in summer 2027.",
     sourceIds: ["southern-spain-us-1", "southern-spain-us-2", "southern-spain-us-3"],

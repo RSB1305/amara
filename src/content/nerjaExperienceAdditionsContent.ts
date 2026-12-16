@@ -569,6 +569,30 @@ const nerjaDayTripsPageContentCopy = {
           nl: 'Open de foodgids',
           sv: 'Öppna matguiden'
         } satisfies LocalizedText
+      },
+      {
+        "token": 'southern_spain_itinerary' as const,
+        "title": {
+          en: "Onward to Granada",
+          de: "Weiter nach Granada",
+          es: "Rumbo a Granada",
+          nl: "Verder naar Granada",
+          sv: "Vidare till Granada"
+        } satisfies LocalizedText,
+        "text": {
+          en: "If Granada is your next stop, spend your last morning in Nerja by the sea. We’d book the Alhambra for the following day.",
+          de: "Wenn ihr in Granada übernachtet, bleibt der letzte Morgen in Nerja fürs Meer. Die Alhambra würden wir für den nächsten Tag buchen.",
+          es: "Si vais a dormir en Granada, podéis pasar la última mañana junto al mar en Nerja. Reservaríamos la Alhambra para el día siguiente.",
+          nl: "Slapen jullie die avond in Granada? Dan kan de laatste ochtend in Nerja aan zee beginnen. Wij zouden het Alhambra voor de volgende dag boeken.",
+          sv: "Om ni övernattar i Granada kan ni tillbringa sista morgonen i Nerja vid havet. Vi skulle boka Alhambra till dagen därpå."
+        } satisfies LocalizedText,
+        "label": {
+          en: "From Málaga to Seville, day by day",
+          de: "Von Málaga nach Sevilla, Tag für Tag",
+          es: "De Málaga a Sevilla día a día",
+          nl: "Van Málaga naar Sevilla per dag",
+          sv: "Från Málaga till Sevilla dag för dag"
+        } satisfies LocalizedText
       }
     ]
   },

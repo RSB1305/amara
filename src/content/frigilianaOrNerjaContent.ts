@@ -1,3 +1,4 @@
+import type { LocalizedText } from '../types/content';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 
 export interface FrigilianaOrNerjaPageCopy {
@@ -692,3 +693,11 @@ export const frigilianaOrNerjaContent: Record<
     }
   }
 };
+
+export const itineraryLink = {
+  en: "How two or three nights here fit into a trip from Málaga to Seville",
+  de: "Wie zwei oder drei Nächte hier in eure Rundreise von Málaga nach Sevilla passen",
+  es: "Cómo encajar dos o tres noches aquí en la ruta de Málaga a Sevilla",
+  nl: "Hoe twee of drie nachten hier passen in een rondreis van Málaga naar Sevilla",
+  sv: "Så får ni in två eller tre nätter här på resan från Málaga till Sevilla"
+} satisfies LocalizedText;

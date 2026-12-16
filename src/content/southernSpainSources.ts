@@ -2,7 +2,7 @@ import { southernSpainSources, type SouthernSpainSourceId } from '../../knowledg
 import type { AmaraLanguage } from '../types/seo';
 
 const marketSources = {
-  en: ['southern-spain-us-1', 'southern-spain-us-2', 'southern-spain-mad', 'southern-spain-r-1', 'southern-spain-r-2'],
+  en: ['southern-spain-uk', 'southern-spain-us-1', 'southern-spain-us-2', 'southern-spain-mad', 'southern-spain-r-1', 'southern-spain-r-2'],
   de: ['southern-spain-de-1'],
   es: ['southern-spain-es-1', 'southern-spain-r-1', 'southern-spain-r-2'],
   nl: ['southern-spain-nl-1'],

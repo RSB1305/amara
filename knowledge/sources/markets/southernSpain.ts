@@ -23,6 +23,13 @@ export const southernSpainSources = defineKnowledgeSources([
     limitations: "Seasonal network evidence only. Recheck dates and direction before publication."
   },
   {
+    id: 'southern-spain-uk', title: "easyJet · London Gatwick, Málaga, Sevilla", publisher: 'easyjet.com',
+    url: "https://www.easyjet.com/en/flights-timetables",
+    sourceType: 'operator-provided', language: 'en', accessedAt: '2026-12-16', reuse: 'link-and-cite',
+    scope: "London Gatwick to Málaga and return from Málaga or Sevilla",
+    limitations: "Route pairs only. Check both flight dates separately."
+  },
+  {
     id: 'southern-spain-us-1', title: "United · EWR–AGP", publisher: 'united.com',
     url: "https://www.united.com/en/us/deals/flights-from-new-york-to-malaga",
     sourceType: 'operator-provided', language: 'en', accessedAt: '2026-12-16', reuse: 'link-and-cite',

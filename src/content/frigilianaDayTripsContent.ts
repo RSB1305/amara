@@ -52,7 +52,8 @@ export interface FrigilianaDayTripsPageCopy {
       text: string;
       linkToken:
         | 'frigiliana_beaches_authority'
-        | 'frigiliana_food_authority';
+        | 'frigiliana_food_authority'
+        | 'southern_spain_itinerary';
       linkLabel: string;
     }[];
   };
@@ -493,6 +494,30 @@ const frigilianaDayTripsContentCopy = {
           es: 'Ver la guía de restaurantes',
           nl: 'Bekijk de restaurantgids',
           sv: 'Se restaurangguiden'
+        } satisfies LocalizedText
+      },
+      {
+        "linkToken": 'southern_spain_itinerary' as const,
+        "title": {
+          en: "Two nights between cities",
+          de: "Zwei Nächte zwischen den Städten",
+          es: "Dos noches entre ciudades",
+          nl: "Twee nachten tussen de steden",
+          sv: "Två nätter mellan städerna"
+        } satisfies LocalizedText,
+        "text": {
+          en: "Between Málaga and Granada, two nights in Frigiliana leave a whole day for the village and the beach.",
+          de: "Zwei Nächte in Frigiliana lassen euch zwischen Málaga und Granada einen ganzen Tag für Dorf und Strand.",
+          es: "Entre Málaga y Granada, dos noches en Frigiliana os dejan un día entero para el pueblo y la playa.",
+          nl: "Met twee nachten in Frigiliana hebben jullie tussen Málaga en Granada een hele dag voor het dorp en het strand.",
+          sv: "På vägen från Málaga till Granada ger två nätter i Frigiliana en hel dag för byn och stranden."
+        } satisfies LocalizedText,
+        "linkLabel": {
+          en: "The coastal leg of our Andalusia itinerary",
+          de: "Die Küstenetappe unserer Andalusien-Rundreise",
+          es: "La etapa de costa de nuestra ruta por Andalucía",
+          nl: "De kustetappe van onze rondreis door Andalusië",
+          sv: "Kuststräckan på vår rundresa i Andalusien"
         } satisfies LocalizedText
       }
     ]

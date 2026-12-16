@@ -19,13 +19,13 @@ export const southernSpainSeo: AmaraAuthoringSeo = {
   languages: {
     en: {
       title: "Southern Spain Itinerary for 7, 10, or 14 Days | AMARA",
-      description: "Plan a southern Spain itinerary for 7, 10, or 14 days. Explore U.S. flight options, the Alhambra, and a stay in Frigiliana or Nerja on the way to Seville.",
+      description: "Travel from Málaga to Seville in 7, 10 or 14 days. See where to stay each night, when to visit the Alhambra and how to fit in the coast without changing hotels.",
       robots: 'index, follow',
       canonical: 'auto'
     },
     de: {
       title: "Andalusien-Rundreise ab Málaga in 7, 10 oder 14 Tagen | AMARA",
-      description: "Von Málaga über Frigiliana und Granada nach Sevilla. So plant ihr 7, 10 oder 14 Tage mit Mietwagen, Bahn und einem Tag am Meer.",
+      description: "Von Málaga über Frigiliana und Granada nach Sevilla. Eure Route für 7, 10 oder 14 Tage mit Übernachtungsorten, Mietwagen, Bahn und Zeit am Meer.",
       robots: 'index, follow',
       canonical: 'auto'
     },
@@ -52,14 +52,14 @@ export const southernSpainSeo: AmaraAuthoringSeo = {
 
 export const southernSpainContent = {
   subtitle: l(
-    "7, 10, or 14 days for two",
-    "7, 10 oder 14 Tage zu zweit",
-    "7, 10 o 14 días en pareja",
-    "Samen op pad in 7, 10 of 14 dagen",
-    "7, 10 eller 14 dagar för två"
+    "7, 10 or 14 days for two, from Málaga to Seville",
+    "7, 10 oder 14 Tage zu zweit von Málaga bis Sevilla",
+    "De Málaga a Sevilla en pareja en 7, 10 o 14 días",
+    "Samen van Málaga naar Sevilla in 7, 10 of 14 dagen",
+    "Från Málaga till Sevilla på 7, 10 eller 14 dagar för två"
   ),
   intro: l(
-    "For a first trip to Andalusia, we’d take ten days. Spend one night in Málaga, three in Frigiliana or Nerja, two in Granada, and three in Seville. Three nights here give you two very different mornings. On one, you’ll climb the steps of Frigiliana, one of the white villages of Andalusia. On the other, you can head down to the Mediterranean for a swim.",
+    "For a first trip to Andalusia, we’d take ten days. Spend one night in Málaga, three in Frigiliana or Nerja, two in Granada and three in Seville. Those three nights on the coast give you two full days without moving your bags. Walk the whitewashed lanes of Frigiliana one day and spend the next at the beach in Nerja. With two weeks, add a night each in Málaga and Granada and two in Córdoba.",
     "Für eure erste Andalusien-Rundreise empfehlen wir zehn Tage. Nach einer Nacht in Málaga bleibt ihr drei Nächte in Frigiliana oder Nerja, zwei in Granada und drei in Sevilla. So habt ihr einen ganzen Tag für die Gassen im weißen Dorf und einen zweiten fürs Meer. Bei zwei Wochen kommen zwei Nächte in Córdoba und je eine weitere Nacht in Málaga und Granada dazu.",
     "Para una primera ruta por Andalucía, os proponemos diez días. Pasad la primera noche en Málaga, tres en Frigiliana o Nerja, dos en Granada y tres en Sevilla. En la costa podéis dejar las maletas en un solo sitio. Así tenéis un día entero para recorrer el casco antiguo de Frigiliana y otro para bajar a la playa en Nerja. Con dos semanas, también podéis quedaros dos noches en Córdoba.",
     "Voor een eerste rondreis door Andalusië zouden we tien dagen uittrekken. Jullie slapen één nacht in Málaga, drie in Frigiliana of Nerja, twee in Granada en drie in Sevilla. Aan de kust kunnen de koffers drie nachten op dezelfde plek blijven. Zo hebben jullie een hele dag voor de straatjes van Frigiliana en een tweede voor het strand van Nerja. Met twee weken past ook Córdoba in de reis.",
@@ -87,11 +87,11 @@ export const southernSpainContent = {
     "Hur många dagar har ni?"
   ),
   first: l(
-    "Day 1 starts in Andalusia. For ten days, you could fly overnight from the U.S. on Friday, arrive Saturday and fly home nine nights later on Monday.",
-    "Tag 1 ist euer Ankunftstag in Andalusien. Mit zehn Tagen habt ihr neun Nächte vor Ort. Ein Gabelflug nach Málaga und zurück ab Sevilla spart die Rückfahrt an die Küste.",
-    "El día 1 es el de llegada a Andalucía. En diez días pasáis nueve noches fuera. Si vais en tren desde Madrid, podéis empezar en Málaga y terminar en Sevilla.",
-    "Dag 1 is de dag waarop jullie in Andalusië aankomen. Met tien dagen hebben jullie negen nachten. Als jullie vanuit Sevilla terugvliegen, hoeven jullie de laatste dag niet terug naar Málaga.",
-    "Dag 1 börjar när ni kommer till Andalusien. Tio dagar ger nio nätter på plats. Tiden för flyget hem avgör var ni får mest glädje av sista kvällen."
+    "Day one is the day you arrive in Andalusia. With just a week, go straight to the coast and split a day between the village and the beach. Flying home early from Málaga? Each plan shows how to move your last night there.",
+    "Tag eins ist euer Ankunftstag in Andalusien. Habt ihr eine Woche, fahrt ihr direkt an die Küste und verbindet Dorf und Strand an einem Tag. Für einen frühen Rückflug ab Málaga seht ihr unter jedem Plan, wie ihr die letzte Nacht dorthin verlegt.",
+    "El primer día es el de vuestra llegada a Andalucía. Si tenéis una semana, seguid hasta la costa y dedicad un mismo día al pueblo y a la playa. ¿Volvéis en un vuelo temprano desde Málaga? Al final de cada ruta os contamos cómo pasar allí la última noche.",
+    "De dag waarop jullie in Andalusië aankomen, telt als dag één. Met een week tijd reizen jullie meteen door naar de kust en combineren jullie dorp en strand op één dag. Vroeg terugvliegen vanaf Málaga? Onder elke route staat hoe jullie daar de laatste nacht kunnen doorbrengen.",
+    "Dag ett är dagen då ni kommer till Andalusien. Har ni en vecka åker ni direkt till kusten och hinner med både byn och stranden på samma dag. Går flyget hem tidigt från Málaga? Under varje resplan ser ni hur ni kan lägga sista natten där."
   ),
   days: l(
     "days",
@@ -135,33 +135,110 @@ export const southernSpainContent = {
     "Sevilla",
     "Sevilla"
   ),
-  depart: l(
-    "Departure",
-    "Abreise",
-    "Vuelta a casa",
-    "Terugreis",
-    "Hemresa"
+  lateTitle: l(
+    "Late arrival in Málaga",
+    "Späte Ankunft in Málaga",
+    "Llegada tarde a Málaga",
+    "Laat in Málaga",
+    "Sen ankomst till Málaga"
+  ),
+  earlyTitle: l(
+    "Early flight from Málaga",
+    "Früher Rückflug ab Málaga",
+    "Vuelo temprano desde Málaga",
+    "Vroege terugvlucht uit Málaga",
+    "Tidigt flyg från Málaga"
+  ),
+  earlyShort: l(
+    "Keep one night in Seville. After the Alcázar, skip Santa Cruz and take the train to Málaga for your last night. Leave from Málaga in the morning. This also works if you landed late.",
+    "Eine Nacht bleibt in Sevilla. Lasst Santa Cruz aus und fahrt nach dem Alcázar mit dem Zug zur letzten Nacht nach Málaga. Morgens fliegt ihr von dort zurück. Das passt auch bei später Ankunft am ersten Tag.",
+    "Os queda una noche en Sevilla. En vez de pasear por Santa Cruz, tomad el tren después del Alcázar y pasad la última noche en Málaga. Al día siguiente salís de allí. Podéis combinar este cambio con la llegada tardía.",
+    "Er blijft één nacht in Sevilla over. Sla Santa Cruz over en neem na het Alcázar de trein naar Málaga voor de laatste nacht. Vlieg de volgende ochtend vanuit Málaga terug. Dit kan ook als jullie laat aankomen.",
+    "Ni får en natt i Sevilla. Hoppa över Santa Cruz och ta tåget efter Alcázar för en sista natt i Málaga. Flyg hem därifrån nästa morgon. Det fungerar även om ni kom fram sent första dagen."
+  ),
+  earlyLong: l(
+    "Keep two nights in Seville. Trade the afternoon walk for the train to Málaga. Stay there overnight and fly out the next morning.",
+    "Zwei Nächte bleiben in Sevilla. Statt des Spaziergangs am Nachmittag nehmt ihr den Zug nach Málaga. Dort schlaft ihr und fliegt am nächsten Morgen zurück.",
+    "Os quedan dos noches en Sevilla. Cambiad el paseo de la tarde por el tren a Málaga. Dormid allí y volad a la mañana siguiente.",
+    "Jullie houden twee nachten in Sevilla. Neem in plaats van de middagwandeling de trein naar Málaga. Slaap daar en vlieg de volgende ochtend terug.",
+    "Ni får två nätter i Sevilla. Byt eftermiddagspromenaden mot tåget till Málaga. Sov där och flyg hem nästa morgon."
+  ),
+  trade: l(
+    "Is the coastal detour worth it?",
+    "Lohnt sich der Weg über die Küste?",
+    "¿Merece la pena pasar por la costa?",
+    "Is de omweg langs de kust de moeite waard?",
+    "Är omvägen längs kusten värd tiden?"
+  ),
+  direct: l(
+    "Straight to Granada · The train leaves more time for the cities. We’d do this if Córdoba matters more than a day by the sea.",
+    "Direkt nach Granada · Mit der Bahn bleibt mehr Zeit für die Städte. So würden wir fahren, wenn euch Córdoba wichtiger ist als ein Tag am Meer.",
+    "Directos a Granada · El tren deja más tiempo para las ciudades. Es lo que haríamos si os apetece más conocer Córdoba que pasar un día en la playa.",
+    "Rechtstreeks naar Granada · Met de trein houden jullie meer tijd over voor de steden. Zo zouden we reizen als Córdoba zwaarder weegt dan een dag aan zee.",
+    "Direkt till Granada · Tåget ger mer tid i städerna. Så skulle vi resa om Córdoba lockar mer än en dag vid havet."
+  ),
+  visit: l(
+    "Day stop · With bags in tow and a departure to catch, we’d pick one place for lunch and a walk.",
+    "Zwischenstopp · Mit Gepäck und festem Anschluss würden wir uns für einen Ort zum Mittagessen und Bummeln entscheiden.",
+    "De paso · Con las maletas y una hora de salida fija, elegiríamos un solo sitio para comer y pasear.",
+    "Tussenstop · Met bagage en een vaste vertrektijd zouden we op één plek lunchen en rondwandelen.",
+    "Ett kort stopp · Med väskor och en avgång att passa skulle vi välja en plats för lunch och en promenad."
+  ),
+  two: l(
+    "Two nights · One full day. Have lunch in Frigiliana, then head down to Nerja for the afternoon.",
+    "Zwei Nächte · Ein voller Tag. Mittagessen in Frigiliana, danach hinunter ans Meer nach Nerja.",
+    "Dos noches · Un día entero para comer en Frigiliana y bajar por la tarde a Nerja.",
+    "Twee nachten · Eén volle dag. Lunch in Frigiliana en ga ’s middags naar zee in Nerja.",
+    "Två nätter · En hel dag med lunch i Frigiliana och en eftermiddag i Nerja."
+  ),
+  three: l(
+    "Three nights · Unpack once. An extra morning by the sea means one less night for another stop.",
+    "Drei Nächte · Ihr packt einmal aus. Für den zusätzlichen Morgen am Meer entfällt eine Nacht an einem anderen Ort.",
+    "Tres noches · Deshacéis las maletas una vez. Ganáis una mañana junto al mar a cambio de una noche en otra ciudad.",
+    "Drie nachten · Eén keer uitpakken. Een extra ochtend aan zee kost jullie een nacht op een andere plek.",
+    "Tre nätter · Packa upp en gång. En extra morgon vid havet betyder en natt mindre någon annanstans."
+  ),
+  oldWalk: l(
+    "Where the old town climbs above Calle Real",
+    "Wo es von der Calle Real hinauf in die Altstadt geht",
+    "Por dónde subir desde la calle Real al Barribarto",
+    "Vanaf de Calle Real omhoog door de oude kern",
+    "Vägen från Calle Real upp i gamla stan"
+  ),
+  sand: l(
+    "Steps or promenade? Beach access in Nerja",
+    "Treppe oder Promenade? Die Strandzugänge in Nerja",
+    "¿Escaleras o paseo? Accesos a las playas de Nerja",
+    "Trap of boulevard? Zo komen jullie op het strand in Nerja",
+    "Trappa eller strandpromenad? Vägen ner till stränderna i Nerja"
+  ),
+  light: l(
+    "On the way up · Frigiliana",
+    "Auf dem Weg nach oben · Frigiliana",
+    "De subida · Frigiliana",
+    "Op weg naar boven · Frigiliana",
+    "På väg upp · Frigiliana"
+  ),
+  night: l(
+    "The same steps after dinner",
+    "Dieselbe Treppe nach dem Abendessen",
+    "La misma escalera después de cenar",
+    "Dezelfde trappen na het eten",
+    "Samma trappa efter middagen"
+  ),
+  coastalWeather: l(
+    "When is it warm enough for a beach day in Nerja?",
+    "Wann ist es in Nerja warm genug für einen Strandtag?",
+    "¿Cuándo apetece pasar el día en la playa en Nerja?",
+    "Wanneer is het in Nerja warm genoeg voor een stranddag?",
+    "När är det tillräckligt varmt för en stranddag i Nerja?"
   ),
   late: l(
-    "Arriving late? Spend the first night in Málaga and the second in the village or by the sea. You can fit both places into one day.",
-    "Bei später Ankunft bleibt ihr die erste Nacht in Málaga. Am zweiten Tag besucht ihr Dorf und Strand und schlaft in einem der beiden Orte.",
-    "Si llegáis tarde, pasad la primera noche en Málaga. Al día siguiente podéis ver el pueblo y la playa y dormir en uno de los dos sitios.",
-    "Komen jullie laat aan? Slaap de eerste nacht in Málaga. Op dag twee is er tijd voor het dorp en het strand. Overnacht in een van beide plaatsen.",
-    "Landar ni sent kan ni sova första natten i Málaga. Dag två hinner ni med både byn och stranden och kan sova på endera stället."
-  ),
-  ten: l(
-    "On day 2, pick up a rental car in Málaga. Spend day 3 in the village and day 4 at the beach, then drive to Granada on day 5.",
-    "Holt den Mietwagen an Tag 2 in Málaga ab. Tag 3 gehört dem Dorf, Tag 4 dem Strand. An Tag 5 geht es weiter nach Granada.",
-    "Recoged el coche en Málaga el día 2. Dedicad el día 3 al pueblo y el 4 a la playa. El día 5 salís hacia Granada.",
-    "Haal op dag 2 de huurauto op in Málaga. Op dag 3 hebben jullie tijd voor het dorp en op dag 4 voor het strand. Op dag 5 rijden jullie naar Granada.",
-    "Hämta hyrbilen i Málaga dag 2. Ägna dag 3 åt byn och dag 4 åt stranden. Dag 5 kör ni vidare till Granada."
-  ),
-  long: l(
-    "With the extra mornings you can go inside Málaga’s Alcazaba, climb into Granada’s Albaicín and stay in Córdoba for a full day between two evenings by the river.",
-    "Mit den zusätzlichen Vormittagen könnt ihr die Alcazaba in Málaga besichtigen und in Granada ins Albaicín hinaufsteigen. In Córdoba liegt ein ganzer Tag zwischen zwei Abenden am Fluss.",
-    "Con las mañanas extra podéis entrar en la Alcazaba de Málaga y subir al Albaicín de Granada. En Córdoba os queda un día entero entre dos tardes junto al río.",
-    "De extra ochtenden geven jullie tijd voor de Alcazaba in Málaga en het Albaicín in Granada. In Córdoba hebben jullie een hele dag tussen twee avonden aan de rivier.",
-    "Med ett par extra förmiddagar hinner ni besöka Alcazaba i Málaga och gå upp till Albaicín i Granada. I Córdoba får ni en hel dag mellan två kvällar vid floden."
+    "Spend the first night in Málaga and the second in Frigiliana or Nerja. The transfer cuts into your day. We’d choose a village lunch or a long swim. Continue to Granada as planned.",
+    "Verbringt die erste Nacht in Málaga, die zweite in Frigiliana oder Nerja. Die Fahrt von Málaga verkürzt euren Tag an der Küste. Entscheidet vorab, ob ihr lieber lange im Dorf essen oder ausgiebig baden möchtet. Danach geht es wie geplant nach Granada.",
+    "Dormid la primera noche en Málaga y la segunda en Frigiliana o Nerja. El traslado os deja menos tiempo. Nosotros elegiríamos entre comer con calma en el pueblo o pasar la tarde en la playa. Seguid a Granada como estaba previsto.",
+    "Slaap eerst in Málaga en de tweede nacht in Frigiliana of Nerja. Door de rit blijft er minder tijd over. Wij zouden kiezen voor een lange lunch in het dorp of een middag aan zee. Daarna blijft de reis naar Granada hetzelfde.",
+    "Sov först i Málaga och andra natten i Frigiliana eller Nerja. Resan tar en del av dagen. Vi skulle välja mellan en lång lunch i byn och en eftermiddag vid havet. Fortsätt till Granada som planerat."
   ),
   cta: l(
     "For the nights between Málaga and Granada, would you rather wake up in the village or by the sea?",
@@ -175,7 +252,7 @@ export const southernSpainContent = {
     "Eine Woche nur mit der Bahn? Mit je zwei Nächten in Málaga, Granada und Sevilla habt ihr in jeder Stadt einen vollen Tag. Die Küste hebt ihr euch fürs nächste Mal auf. Die Alhambra bleibt an Tag 4.",
     "¿Una semana solo en tren? Con dos noches en Málaga, dos en Granada y dos en Sevilla tenéis un día entero en cada ciudad. La costa queda para otro viaje y la Alhambra sigue el día 4.",
     "Een week met de trein? Met twee nachten in Málaga, Granada en Sevilla hebben jullie in elke stad een volle dag. Bewaar de kust voor een volgende reis. Het Alhambra staat nog steeds op dag 4.",
-    "En vecka med enbart tåg? Två nätter var i Málaga, Granada och Sevilla ger en hel dag i varje stad. Spara kusten till nästa resa. Alhambra ligger kvar på dag 4."
+    "En vecka med enbart tåg? Två nätter i vardera staden Málaga, Granada och Sevilla ger en hel dag i varje stad. Spara kusten till nästa resa. Alhambra ligger kvar på dag 4."
   ),
   map: l(
     "From Málaga to Seville",
@@ -206,44 +283,44 @@ export const southernSpainContent = {
     "Medelhavet"
   ),
   flight: l(
-    "Flying from the U.S.",
+    "Getting to Málaga",
     "Anreise aus Deutschland",
     "Cómo llegar desde España",
     "Vanuit Nederland",
     "Från Sverige"
   ),
   flyhead: l(
-    "Can you fly nonstop to Málaga?",
+    "Flying from the UK or further afield?",
     "Von wo fliegt ihr direkt nach Málaga?",
     "¿Os conviene llegar a Málaga en tren o en avión?",
     "Vanaf welke luchthavens vliegen jullie rechtstreeks naar Málaga?",
     "Varifrån i Sverige går det direktflyg till Málaga?"
   ),
   flytext: l(
-    "United plans seasonal nonstop flights for summer 2027 from Newark Liberty (EWR) to Málaga (AGP). If you’re leaving from the New York area, search for Newark specifically. We’d spend that first evening walking to the harbor for dinner.",
+    "From the UK, compare a return flight to Málaga with flying into Málaga and home from Seville. London Gatwick is one option for both legs. If the dates work, you keep your last evening in Triana.",
     "Nach Málaga (AGP) kommt ihr zum Beispiel ab Frankfurt (FRA), München (MUC), Berlin (BER), Düsseldorf (DUS), Hamburg (HAM) oder Memmingen (FMM) ohne Umstieg. Wenn ihr die erste Nacht in Málaga bleibt, würden wir den Mietwagen erst am nächsten Morgen für die Fahrt an die Küste abholen.",
     "Si salís de Madrid, el tren de alta velocidad os lleva de Atocha a Málaga María Zambrano. Desde Barcelona (BCN), Bilbao (BIO), Palma de Mallorca (PMI) o Santiago de Compostela (SCQ) tenéis vuelos directos a Málaga (AGP). Si llegáis en vuestro coche, podéis seguir la misma ruta desde allí.",
     "Vanaf Amsterdam Schiphol (AMS), Eindhoven (EIN) en Rotterdam The Hague Airport (RTM) vliegen jullie rechtstreeks naar Málaga (AGP). Na de eerste nacht in de stad zouden we de huurauto ophalen voor de rit naar Frigiliana of Nerja.",
     "Ni kan flyga direkt till Málaga (AGP) från Stockholm Arlanda (ARN), Stockholm Skavsta (NYO) och Göteborg Landvetter (GOT). Om ni söker flyg från Stockholm är det värt att titta på flygplatskoden. Det är två olika flygplatser."
   ),
   home: l(
-    "For other dates, try a multi-city search. Fly into Málaga and home from Seville (SVQ), allowing for connecting flights in both directions. That way you can spend your last afternoon in Triana.",
-    "Für den Rückflug lohnt sich ein Blick auf Sevilla (SVQ). Im Flugplan stehen unter anderem München, Berlin und Hamburg. Bei einem frühen Rückflug ab Málaga würden wir die letzte Nacht dorthin verlegen.",
-    "Si habéis venido en tren desde Madrid, podéis volver desde Sevilla Santa Justa sin pasar de nuevo por Málaga. Si vuestro vuelo sale temprano de Málaga, nosotros pasaríamos allí la última noche.",
+    "Flying into Madrid? Allow time to get from the airport to Atocha for the high-speed train to Málaga. If you land late, we’d spend the night in Madrid before day one.",
+    "Für den Rückflug ab Sevilla (SVQ) kommen je nach Flugtag etwa München, Berlin und Hamburg infrage. So spart ihr euch den Rückweg nach Málaga.",
+    "Si venís en tren desde Madrid, podéis alquilar un coche junto a María Zambrano para recorrer la costa, devolverlo en Granada y volver desde Sevilla Santa Justa a Madrid.",
     "Ook Sevilla (SVQ) heeft verbindingen met deze drie luchthavens. Als de vluchtdagen aansluiten, houden jullie de laatste middag in Sevilla vrij. Vliegen jullie vroeg terug vanaf Málaga, dan is het prettig om daar de laatste nacht te slapen.",
-    "Flyger ni hem tidigt från Málaga skulle vi ta tåget från Sevilla dagen före och sova sista natten i Málaga. På tiodagarsresan innebär det att ni lämnar Sevilla dag nio. Då får ni ändå tre nätter i Frigiliana eller Nerja."
+    "På en tiodagarsresa med tidigt flyg hem från Málaga skulle vi ta tåget dit kvällen före. Då kan ni ändå behålla alla tre nätterna i Frigiliana eller Nerja."
   ),
   via: l(
-    "What if you fly into Madrid?",
-    "Welche Flüge passen zu eurer Route?",
-    "El primer trayecto en tren",
+    "From the United States",
+    "Wie lange braucht ihr den Mietwagen?",
+    "Si venís en vuestro coche",
     "Heen en terug via verschillende luchthavens",
     "Vilken flygplats passar er bäst?"
   ),
   inbound: l(
-    "Nonstop flights to Madrid (MAD) leave from Boston (BOS), New York (JFK), Washington Dulles (IAD), Chicago O’Hare (ORD), Miami (MIA) and Los Angeles (LAX). Allow time to get to Atocha station for the high-speed train to Málaga. If you land late, add a night in Madrid before day 1.",
-    "Bei einem frühen Hinflug reicht der erste Abend für einen Spaziergang am Hafen. Landet ihr erst spät, könnt ihr die Altstadt am nächsten Morgen vor der Fahrt nach Frigiliana erkunden.",
-    "Si llegáis a Málaga María Zambrano a mediodía, tenéis la tarde para ir al puerto. Para la parte de costa, podéis recoger un coche de alquiler junto a la estación a la mañana siguiente.",
+    "Count the overnight flight separately. United plans seasonal nonstop flights from Newark (EWR) to Málaga (AGP) for summer 2027. For other dates, consider flying via Madrid. Allow for a connection on the way home from Seville.",
+    "Bei der Mietwagensuche lohnt sich der Vergleich zwischen der Rückgabe in Granada und einem Wagen für die ganze Reise. Nach Granada geht es auf unserer Route mit der Bahn weiter.",
+    "Podéis continuar en coche después de Granada y volver a casa desde Sevilla. Si preferís hacer las últimas etapas en tren, contad con el viaje de vuelta al aparcamiento donde hayáis dejado el coche.",
     "Vliegen jullie bijvoorbeeld heen vanaf Eindhoven en terug naar Schiphol? Als jullie de trein naar de luchthaven nemen, hoeft er aan het eind van de reis geen auto opgehaald te worden in Eindhoven.",
     "Om ni bor i Stockholm kan restiden till Arlanda och Skavsta skilja sig rejält. Räkna från ytterdörren när ni jämför avgångarna. Ett tidigare flyg kan ge er en hel kväll i Málaga."
   ),
@@ -255,28 +332,28 @@ export const southernSpainContent = {
     "När är det bäst att resa till Andalusien?"
   ),
   weather: l(
-    "For long walks in Seville, we’d go in April or October. Average daytime highs there are about 74°F in April, 97°F in July and 79°F in October. In July, spend the morning in the village, have lunch in the shade and save the beach for later.",
+    "We’d choose April or October for long walks in Seville. Average daytime highs there are about 23°C (74°F) in April, 36°C (97°F) in July and 26°C (79°F) in October. In July, save the village walk for the morning and the beach for later.",
     "Für lange Spaziergänge in Sevilla würden wir April oder Oktober wählen. Die mittleren Tageshöchstwerte liegen dort im April bei etwa 23 °C, im Juli bei 36 °C und im Oktober bei 26 °C. Im Juli würden wir vormittags ins Dorf gehen, im Schatten essen und erst später an den Strand fahren.",
     "Para pasear por Sevilla elegiríamos abril u octubre. Las máximas medias rondan los 23 °C en abril, los 36 °C en julio y los 26 °C en octubre. En julio, mejor recorrer el pueblo por la mañana, comer a la sombra y dejar la playa para la tarde.",
     "Voor lange wandelingen in Sevilla zouden we in april of oktober gaan. De gemiddelde maximumtemperatuur ligt daar rond 23 °C in april, 36 °C in juli en 26 °C in oktober. In juli zouden we ’s ochtends door het dorp lopen, in de schaduw lunchen en later naar het strand gaan.",
-    "För långa promenader i Sevilla skulle vi välja april eller oktober. Dygnets högsta temperatur är i snitt omkring 23 °C i april, 36 °C i juli och 26 °C i oktober. I juli passar byn bäst på förmiddagen, följd av lunch i skuggan och en sen eftermiddag på stranden."
+    "För långa promenader i Sevilla skulle vi välja april eller oktober. Dygnets högsta temperatur är i snitt omkring 23 °C i april, 36 °C i juli och 26 °C i oktober. På vintern skulle vi välja Nerja för promenader längs havet och låta vädret avgöra om det blir ett dopp."
   ),
   reserve: l(
     "While your dates are flexible, look for Alhambra tickets for your first full day in Granada. Moving the trip by a day can open up a better time slot.",
-    "Solange eure Daten flexibel sind, lohnt der Blick auf die Alhambra-Tickets für den ersten vollen Tag in Granada. Einen Tag später findet ihr vielleicht das passende Zeitfenster.",
+    "Solange eure Daten flexibel sind, lohnt der Blick auf die Alhambra-Tickets für den ersten vollen Tag in Granada. Vielleicht passt die Einlasszeit besser, wenn ihr die Reise um einen Tag verschiebt.",
     "Mientras tengáis margen de fechas, mirad las entradas de la Alhambra para el primer día completo en Granada. Mover el viaje un día puede daros más horarios.",
     "Kijk naar kaartjes voor het Alhambra voor de eerste volle dag in Granada zolang jullie reisdata nog flexibel zijn. Een dag opschuiven kan meer keuze geven.",
     "Titta på biljetter till Alhambra för första hela dagen i Granada medan resdatumen är flexibla. En dags förskjutning kan ge er fler tider att välja på."
   ),
   malaga: l(
-    "Your first evening in Málaga",
-    "Der erste Abend in Málaga",
-    "La primera tarde en Málaga",
-    "De eerste avond in Málaga",
-    "Första kvällen i Málaga"
+    "An evening in Málaga on the longer trips",
+    "Ein Abend in Málaga bei zehn oder vierzehn Tagen",
+    "Una tarde en Málaga en las rutas de diez y catorce días",
+    "Een avond in Málaga bij tien of veertien dagen",
+    "En kväll i Málaga på de längre resorna"
   ),
   port: l(
-    "After an overnight flight, it’s hard to say how much energy you’ll have left at dinner. Drop your bags and walk to Calle Alcazabilla. From the sidewalk you can see the stone seats of the Roman theater rise toward the Alcazaba walls.",
+    "If you’re spending your first night in Málaga, start on Calle Alcazabilla. From the pavement you can see the stone seats of the Roman theater rise toward the Alcazaba walls.",
     "Wie viel ihr am ersten Abend noch sehen wollt, merkt ihr am besten nach dem Kofferauspacken. In der Calle Alcazabilla könnt ihr schon vom Gehweg aus die steinernen Sitzreihen des römischen Theaters unterhalb der Alcazaba sehen.",
     "Con las maletas ya en el alojamiento, acercaos a la calle Alcazabilla. Desde la acera se ve cómo las gradas del teatro romano suben hacia las murallas de la Alcazaba.",
     "Laat de koffers achter en wandel naar de Calle Alcazabilla. Vanaf de stoep zien jullie de stenen rijen van het Romeinse theater oplopen naar de muren van de Alcazaba.",
@@ -297,7 +374,7 @@ export const southernSpainContent = {
     "Kustvägen till Frigiliana"
   ),
   car: l(
-    "We’d rent a car just from Málaga to Granada. Allow about an hour from the airport along the A-7. Turn uphill at Nerja. The village is about four miles inland. A one-way rental can cost extra, and you’ll walk uphill with your bags.",
+    "We’d rent a car just from Málaga to Granada. From Málaga Airport, allow about an hour to reach Frigiliana via the A-7. The village is about 6 km (4 miles) inland from Nerja. A one-way rental can cost extra, and you’ll walk uphill with your bags.",
     "Wir würden nur für Málaga bis Granada ein Auto mieten. Vom Flughafen fahrt ihr auf der A-7 rund eine Stunde. Bei Nerja geht es etwa sechs Kilometer bergauf ins Dorf. Bei Rückgabe in Granada kann eine Einweggebühr anfallen. Mit Gepäck geht es zu Fuß bergauf.",
     "Si alquiláis coche, lo aprovecharéis sobre todo entre Málaga y Granada. Desde el aeropuerto se tarda alrededor de una hora por la A-7. En Nerja os quedan unos seis kilómetros de subida. Devolverlo en Granada puede tener un suplemento. Con las maletas toca subir a pie.",
     "Een huurauto is vooral handig tussen Málaga en Granada. Reken vanaf het vliegveld op ongeveer een uur via de A-7. Bij Nerja is het nog zo’n zes kilometer omhoog. Inleveren in Granada kan extra kosten. Met de koffers lopen jullie bergop.",
@@ -319,7 +396,7 @@ export const southernSpainContent = {
   ),
   transfer: l(
     "Look for an ALSA bus from Málaga Airport to Nerja. Another option is the C1 train to María Zambrano and a bus from the station next door. Continue by taxi or village bus. Sundays and holidays have fewer departures.",
-    "ALSA fährt vom Flughafen Málaga nach Nerja. Alternativ nehmt ihr die C1 bis María Zambrano und den Bus am benachbarten Busbahnhof. Weiter geht es mit Taxi oder Dorfbus. Sonn- und feiertags fährt er seltener.",
+    "ALSA fährt vom Flughafen Málaga nach Nerja. Alternativ nehmt ihr die C1 bis María Zambrano und den Bus am benachbarten Busbahnhof. Weiter geht es mit Taxi oder Dorfbus. Sonn- und feiertags fährt der Dorfbus seltener.",
     "ALSA enlaza el aeropuerto de Málaga con Nerja. También podéis ir en la C1 hasta María Zambrano y tomar el autobús en la estación contigua. Para subir al pueblo hay taxi y autobús, con menos salidas los domingos y festivos.",
     "ALSA rijdt van de luchthaven van Málaga naar Nerja. Een andere optie is de C1 naar María Zambrano en de bus vanaf het station ernaast. Verder gaat het per taxi of dorpsbus. Op zon- en feestdagen rijdt die minder vaak.",
     "ALSA kör från Málagas flygplats till Nerja. Ni kan också ta C1 till María Zambrano och bussen från busstationen intill. Fortsätt med taxi eller bybuss. På söndagar och helgdagar går färre bussar."
@@ -382,7 +459,7 @@ export const southernSpainContent = {
   ),
   promenade: l(
     "For a long morning we’d walk west through town to Torrecilla Beach. The promenade runs right behind the sand, so one of you can slip off for coffee. If the water feels cold, keep walking toward El Chucho.",
-    "Für einen langen Vormittag würden wir nach Westen zur Playa Torrecilla gehen. Direkt hinter dem Strand verläuft die Promenade. Einer von euch kann schnell Kaffee holen. Ist das Wasser zu kalt, geht es zu Fuß weiter Richtung El Chucho.",
+    "Für einen langen Vormittag würden wir nach Westen zur Playa Torrecilla gehen. Direkt hinter dem Strand verläuft die Promenade. Von dort könnt ihr zwischendurch einen Kaffee holen. Ist das Wasser zu kalt, geht es zu Fuß weiter Richtung El Chucho.",
     "Para pasar la mañana entera iríamos hacia el oeste, a la playa de la Torrecilla. El paseo queda justo detrás, así que uno de los dos puede escaparse a por café. Si el agua está fría, seguid andando hacia El Chucho.",
     "Voor een lange ochtend lopen we westwaarts naar Torrecilla. De boulevard ligt direct achter het strand, dus een van jullie kan even koffie halen. Voelt het water koud, wandel dan verder naar El Chucho.",
     "För en hel förmiddag skulle vi gå västerut till Torrecilla. Strandpromenaden ligger precis bakom stranden så en av er kan smita i väg efter kaffe. Är vattnet kallt kan ni fortsätta till fots mot El Chucho."
@@ -444,18 +521,18 @@ export const southernSpainContent = {
     "Tiden på biljetten Alhambra General gäller inträdet till Nasridpalatsen. Räkna med promenaden från huvudentrén. Ta båda med den id-handling i original som ni använde vid köpet. Har ni en morgontid kan ni besöka Generalifes trädgårdar efteråt. Med en eftermiddagstid börjar ni där."
   ),
   cordoba: l(
-    "Córdoba after the day-trippers leave",
-    "Córdoba, wenn die Tagesgäste abreisen",
-    "Córdoba al caer la tarde",
-    "Córdoba als de dagjesmensen weg zijn",
-    "Córdoba när dagsbesökarna har åkt"
+    "Two weeks? Two evenings in Córdoba",
+    "Bei zwei Wochen bleibt Zeit für Córdoba",
+    "Dos tardes en Córdoba en la ruta de dos semanas",
+    "Twee avonden in Córdoba tijdens de reis van twee weken",
+    "Två kvällar i Córdoba på tvåveckorsresan"
   ),
   bridge: l(
-    "On the two-week trip, take the train from Granada to Córdoba on day 9. On your first evening, cross the Roman Bridge toward the Calahorra Tower and turn around. The stone arches lead your eye back across the Guadalquivir to the bell tower of the Mosque-Cathedral.",
-    "Bei zwei Wochen nehmt ihr an Tag 9 den Zug von Granada nach Córdoba. Geht am ersten Abend über die Römerbrücke zum Torre de la Calahorra und dreht euch um. Über die Steinbögen wandert der Blick zurück zum Glockenturm der Mezquita-Catedral am anderen Ufer des Guadalquivir.",
-    "En la ruta de dos semanas, el día 9 tomáis el tren de Granada a Córdoba. Al atardecer cruzad el puente romano hacia la torre de la Calahorra. Al volveros, los arcos de piedra os llevan la mirada al campanario de la Mezquita-Catedral al otro lado del Guadalquivir.",
-    "Op de reis van twee weken nemen jullie op dag 9 de trein van Granada naar Córdoba. Steek tegen de avond de Romeinse brug over naar de Calahorra-toren en kijk om. De stenen bogen leiden je blik over de Guadalquivir naar de klokkentoren van de Mezquita.",
-    "På tvåveckorsresan tar ni tåget från Granada till Córdoba dag 9. Gå över den romerska bron mot Calahorratornet på kvällen och vänd er om. Stenvalven leder blicken över Guadalquivir till moskékatedralens klocktorn."
+    "On your first evening in Córdoba, cross the Roman Bridge toward the Calahorra Tower and turn around. The stone arches lead your eye back across the Guadalquivir to the bell tower of the Mosque-Cathedral.",
+    "Geht am ersten Abend in Córdoba über die Römerbrücke zum Torre de la Calahorra und dreht euch um. Über die Steinbögen wandert der Blick zurück zum Glockenturm der Mezquita-Catedral am anderen Ufer des Guadalquivir.",
+    "La primera tarde en Córdoba, cruzad el puente romano hacia la torre de la Calahorra. Al volveros, los arcos de piedra os llevan la mirada al campanario de la Mezquita-Catedral al otro lado del Guadalquivir.",
+    "Steek op jullie eerste avond in Córdoba de Romeinse brug over naar de Calahorra-toren en kijk om. De stenen bogen leiden jullie blik over de Guadalquivir naar de klokkentoren van de Mezquita.",
+    "Gå över den romerska bron mot Calahorratornet första kvällen i Córdoba och vänd er om. Stenvalven leder blicken över Guadalquivir till moskékatedralens klocktorn."
   ),
   arches: l(
     "In the morning, stand among the red and white arches and take a few steps sideways. The columns line up, then slip apart. Let visiting hours decide when you have lunch. After a walk through the old Jewish quarter, there’s another evening by the river before the train to Seville.",
@@ -486,25 +563,25 @@ export const southernSpainContent = {
     "Ägna nästa förmiddag åt Real Alcázar. Titta upp vid katedralen. Den gamla minareten bär upp ett klocktorn från renässansen med en bronsfigur som vrider sig i vinden. Med tre nätter hinner ni efter lunch i Santa Cruz se de gamla ugnarna på keramikcentret i Triana."
   ),
   returnTitle: l(
-    "The flight back to the U.S.",
+    "The last night before you go home",
     "Die letzte Nacht vor dem Rückflug",
-    "La vuelta desde Sevilla",
+    "La última noche antes de volver",
     "De laatste nacht voor de terugvlucht",
     "Sista natten före hemresan"
   ),
   back: l(
-    "For a connecting flight home from Seville, the EA bus goes to the airport. Flying home early from Málaga or Madrid? We’d move the last night to your departure city and take the train there from Sevilla Santa Justa the day before.",
-    "Der EA-Bus fährt zum Flughafen Sevilla. Geht euer Flug früh ab Málaga, nehmt am Vortag den Zug von Sevilla Santa Justa nach Málaga María Zambrano. Von dort fährt die C1 zum Flughafen.",
-    "El EA llega al aeropuerto de Sevilla. Si volvéis a Madrid, el tren sale de Santa Justa. Para un vuelo temprano desde Málaga, viajad la víspera a Málaga María Zambrano. Allí sale la C1 al aeropuerto.",
-    "De EA-bus rijdt naar de luchthaven van Sevilla. Vertrekt jullie vlucht vroeg uit Málaga? Neem de dag ervoor de trein van Sevilla Santa Justa naar Málaga María Zambrano. Vanaf daar rijdt de C1 naar het vliegveld.",
-    "Buss EA går till Sevillas flygplats. Tåget till Málaga avgår från Sevilla Santa Justa. Från Málaga María Zambrano går pendeltåget C1 till flygplatsen."
+    "For a flight from Seville, take the EA bus. For an early flight from Málaga or Madrid, we’d take the train from Sevilla Santa Justa the day before and sleep in the city we’re flying from.",
+    "Ab Sevilla bringt euch der EA-Bus zum Flughafen. Fliegt ihr früh ab Málaga, nehmt am Vortag den Zug von Sevilla Santa Justa nach Málaga María Zambrano.",
+    "El EA os lleva al aeropuerto de Sevilla. Si volvéis a Madrid, el tren sale de Santa Justa. Para un vuelo temprano desde Málaga, viajad la víspera a Málaga María Zambrano.",
+    "Vanuit Sevilla brengt de EA-bus jullie naar de luchthaven. Vliegen jullie vroeg uit Málaga, neem dan de dag ervoor de trein van Sevilla Santa Justa naar Málaga María Zambrano.",
+    "EA-bussen går till flygplatsen i Sevilla. Flyger ni tidigt från Málaga tar ni tåget från Sevilla Santa Justa till Málaga María Zambrano dagen före."
   ),
   last: l(
-    "With a morning flight from Málaga, take the train back on day 6, 9 or 13. The C1 connects Málaga María Zambrano with the airport. On the weeklong trip you’ll have just one night in Seville, so we’d keep that morning for the Alcázar.",
-    "Dann verlasst ihr Sevilla an Tag 6, 9 oder 13. Bei einer Woche bleibt euch eine Nacht in Sevilla. Den Vormittag würden wir für den Alcázar freihalten.",
-    "En ese caso salís de Sevilla el día 6, 9 o 13. En una semana os queda una sola noche en Sevilla. Reservaríamos la mañana para el Alcázar.",
-    "Dan vertrekken jullie op dag 6, 9 of 13 uit Sevilla. Bij een week blijft er één nacht in Sevilla over. Houd die ochtend vrij voor het Alcázar.",
-    "På en vecka åker ni tillbaka dag 6 och får en natt i Sevilla. Spara förmiddagen till Alcázar. På två veckor kan ni vänta till dag 13 och behålla båda nätterna i Córdoba."
+    "In Málaga, the C1 train runs from María Zambrano to the airport. Allow time between the first train of the day and check-in for your flight.",
+    "In Málaga fährt die C1 ab María Zambrano zum Flughafen. Bei einem sehr frühen Flug ist die erste Abfahrt der C1 entscheidend.",
+    "En Málaga, la C1 sale de María Zambrano hacia el aeropuerto. Para los vuelos de primera hora conviene mirar a qué hora pasa el primer tren.",
+    "In Málaga rijdt de C1 van María Zambrano naar de luchthaven. Bij een vroege vlucht is de eerste vertrektijd van de C1 belangrijk.",
+    "I Málaga går pendeltåget C1 från María Zambrano till flygplatsen. Vid en tidig avgång spelar det första tågets avgångstid stor roll."
   ),
   source: l(
     "Where the details come from",
@@ -542,7 +619,7 @@ export const southernSpainContent = {
     "Casa AMARA ligger nära kyrkan San Antonio i Frigilianas gamla stad. På Maha kan ni äta frukost under solseglen på er egen terrass."
   ),
   playa: l(
-    "From AMARA Playa in Nerja it’s about 650 feet to Torrecilla Beach. Go for a swim before breakfast and have coffee on the balcony with a side view of the sea.",
+    "From AMARA Playa in Nerja it’s about 200 metres (650 feet) to Torrecilla Beach. Go for a swim before breakfast and have coffee on the balcony with a side view of the sea.",
     "Von AMARA Playa in Nerja geht ihr rund 200 Meter zum Strand Torrecilla. Nach dem ersten Bad trinkt ihr euren Kaffee auf dem Balkon mit seitlichem Meerblick.",
     "Desde AMARA Playa, en Nerja, hay unos 200 metros hasta la playa de la Torrecilla. Después del primer baño podéis tomar un café en el balcón con vistas laterales al mar.",
     "Van AMARA Playa in Nerja is het ongeveer 200 meter naar het strand van Torrecilla. Na een ochtendduik drinken jullie koffie op het balkon met zijdelings uitzicht op zee.",

@@ -1,29 +1,26 @@
 ---
 import type { Resolved } from '../../types/content';
+import type { AmaraLanguage } from '../../types/seo';
 import type { southernSpainContent } from '../../content/southernSpainContent';
+import { dayPlan, itineraries } from '../../content/southernSpainItinerary';
 
-interface Props { copy: Resolved<typeof southernSpainContent> }
-const { copy } = Astro.props;
-const stops = ['Málaga', copy.coast, 'Granada', 'Córdoba', copy.sev];
-const plans = [
-  { nights: [0, 2, 2, 0, 2], note: copy.late },
-  { nights: [1, 3, 2, 0, 3], note: copy.ten },
-  { nights: [2, 3, 3, 2, 3], note: copy.long }
-].map(({ nights, note }) => {
-  let day = 1;
-  const rows = nights.flatMap((count, i) => {
-    if (!count) return [];
-    const start = day;
-    day += count;
-    return [{ stop: stops[i], count, span: count === 1 ? start : start + '–' + (day - 1) }];
-  });
-  return { days: day, rows, note, alhambra: nights[0] + nights[1] + 2 };
+interface Props { copy: Resolved<typeof southernSpainContent>; lang: AmaraLanguage }
+const { copy, lang } = Astro.props;
+const stops = { malaga: 'Málaga', coast: copy.coast, granada: 'Granada', cordoba: 'Córdoba', seville: copy.sev };
+const plans = itineraries.map(ids => {
+  const rows = ids.map(id => dayPlan[id]);
+  const nights = rows.filter(row => row.stop).length;
+  return {
+    days: ids.length, nights, rows,
+    short: ids.includes('both'),
+    remaining: rows.filter(row => row.stop === 'seville').length - 1
+  };
 });
 ---
 
 <fieldset class="min-w-0">
   <legend class="am-text-subtitle mb-5">{copy.route}</legend>
-  <div class="flex flex-wrap gap-2">
+  <div class="choices flex flex-wrap gap-2">
     {plans.map(({ days }) => (
       <label class="cursor-pointer">
         <input class="peer sr-only" type="radio" name="duration" value={days}
@@ -34,41 +31,49 @@ const plans = [
       </label>
     ))}
   </div>
-  {plans.map(({ days, rows, alhambra, note }) => (
-    <div id={'plan-' + days} class="mt-7">
-      <table class="am-text-body w-full text-left">
-        <caption class="am-text-label mb-4 text-left">{days} {copy.days} · {days - 1} {copy.nights}</caption>
-        <thead class="am-text-caption text-muted">
-          <tr>
-            <th class="pb-3 pr-3" scope="col">{copy.day}</th>
-            <th class="pb-3" scope="col">{copy.sleep}</th>
-            <th class="pb-3 pl-3 text-right" scope="col">{copy.nights}</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-outline-variant">
-          {rows.map(row => (
-            <tr>
-              <th class="py-3 pr-3 font-normal" scope="row">{row.span}</th>
-              <td class="py-3">{row.stop}</td>
-              <td class="py-3 pl-3 text-right">{row.count}</td>
-            </tr>
-          ))}
-          <tr><th class="py-3 font-normal" scope="row">{days}</th><td colspan="2">{copy.depart}</td></tr>
-        </tbody>
-      </table>
-      <p class="am-text-label mt-6 text-primary">Alhambra · {copy.day} {alhambra}</p>
-      <p class="am-text-body mt-3 leading-relaxed">{note}</p>
+  {plans.map(({ days, rows, nights, short, remaining }) => (
+    <div id={'plan-' + days} class="plan mt-7">
+      <h3 class="am-text-subtitle text-primary">{days} {copy.days} · {nights} {copy.nights}</h3>
+      <ol class="divide-y divide-outline-variant mt-2">
+        {rows.map(({ stop, activity }, i) => (
+          <li class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 py-4">
+            <span class="am-text-label text-primary whitespace-nowrap">{copy.day} {i + 1}</span>
+            <div class="min-w-0">
+              <p class="am-text-body leading-relaxed print:leading-snug">{activity[lang]}</p>
+              {stop && <p class="am-text-caption mt-1 text-on-surface-variant">{copy.sleep} · {stops[stop]}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="variants bg-surface-container p-5 space-y-4">
+        {short && (
+          <div>
+            <h4 class="am-text-label">{copy.lateTitle}</h4>
+            <p class="am-text-body mt-2 leading-relaxed print:leading-snug">{copy.late}</p>
+          </div>
+        )}
+        <div>
+          <h4 class="am-text-label">{copy.earlyTitle} · {copy.day} {nights}</h4>
+          <p class="am-text-body mt-2 leading-relaxed print:leading-snug">{remaining === 1 ? copy.earlyShort : copy.earlyLong}</p>
+        </div>
+      </div>
     </div>
   ))}
 </fieldset>
 
 <style>
-  /* Browsers without :has and the print view display all three complete plans. */
-  @media screen {
-    fieldset:has([value="7"]:checked) > [id]:not(#plan-7),
-    fieldset:has([value="10"]:checked) > [id]:not(#plan-10),
-    fieldset:has([value="14"]:checked) > [id]:not(#plan-14) {
-      display: none;
-    }
+  /* Browsers without :has keep all three labelled plans, also on paper. */
+  fieldset:has([value="7"]:checked) > .plan:not(#plan-7),
+  fieldset:has([value="10"]:checked) > .plan:not(#plan-10),
+  fieldset:has([value="14"]:checked) > .plan:not(#plan-14) {
+    display: none;
+  }
+
+  @media print {
+    legend, .choices { display: none; }
+    .plan, ol { margin: 0; }
+    li, .variants { break-inside: avoid; padding-block: 0.15rem; }
+    .variants { padding: 0.5rem 0 0; }
+    h3 { break-after: avoid; }
   }
 </style>

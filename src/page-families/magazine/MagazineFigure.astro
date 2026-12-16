@@ -30,7 +30,7 @@ const sizes = format === 'wide'
         ? 'aspect-4/3 w-full object-cover md:aspect-2/1'
         : 'aspect-3/2 w-full object-cover'}
   />
-  <figcaption class="am-text-caption mt-3 flex flex-wrap justify-between gap-2 text-muted">
+  <figcaption class="am-text-caption mt-3 flex flex-wrap justify-between gap-2 text-on-surface-variant" data-am-photo-caption>
     {label && <span>{label}</span>}
     <span>{image.caption ?? image.credit}</span>
   </figcaption>

@@ -75,11 +75,11 @@ export const magazineContent = {
     "Snabbaste vägen från Málaga till Granada går genom inlandet. Vi följer kusten. Tre nätter mellan bergen och havet ger er tid att äta frukost på samma kafé två gånger."
   ),
   read: l(
-    "Read the cover story",
-    "Titelgeschichte lesen",
-    "Leer el reportaje",
-    "Lees het verhaal",
-    "Läs berättelsen"
+    "Explore the southern Spain itinerary",
+    "Zur Andalusien-Rundreise",
+    "Ver la ruta por Andalucía",
+    "Bekijk de rondreis door Andalusië",
+    "Se resplanen för Andalusien"
   ),
   chapters: l(
     "Inside this issue",

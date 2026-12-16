@@ -49,29 +49,29 @@ export const southernSpainImages = defineRouteImages({
     },
     {
       role: 'editorial',
-      id: 'breakfast',
-      src: '/images/magazine/fruehstueck.webp',
+      id: 'morning',
+      src: '/images/frigiliana/treppengasse-aufwaerts-2026.webp',
       alt: {
-        en: "Two cafés con leche at a café in a village lane",
-        de: "Zwei Milchkaffees in einer Dorfgasse",
-        es: "Dos cafés con leche en una calle del pueblo",
-        nl: "Twee kopjes koffie met melk in een dorpsstraatje",
-        sv: "Två koppar kaffe med mjölk i en gränd"
+        en: "Pebble steps between white houses in Frigiliana in daylight",
+        de: "Helle Hauswände und Kieselmosaike auf den Stufen in Frigiliana bei Tag",
+        es: "Escalera de cantos rodados entre casas blancas de Frigiliana de día",
+        nl: "Mozaïektrappen tussen de witte huizen van Frigiliana bij daglicht",
+        sv: "Trappa med stenmosaik mellan vita hus i Frigiliana i dagsljus"
       },
-      caption: aiGeneratedImageCaption
+      credit: 'AMARA'
     },
     {
       role: 'editorial',
       id: 'walk',
-      src: '/images/magazine/paar-in-der-gasse.webp',
+      src: '/images/frigiliana/treppengasse-nacht-2026.webp',
       alt: {
-        en: "Two travelers walking down a whitewashed lane",
-        de: "Ein Paar geht durch eine weiß getünchte Gasse",
-        es: "Una pareja pasea entre casas encaladas",
-        nl: "Een stel wandelt tussen witte huizen",
-        sv: "Ett par på promenad bland vitkalkade hus"
+        en: "Lamplight on the steps beside the green door in Frigiliana",
+        de: "Laternenlicht auf den Stufen vor der grünen Tür in Frigiliana",
+        es: "Escalones junto a la puerta verde a la luz de los faroles en Frigiliana",
+        nl: "De treden naast de groene deur in Frigiliana bij lantaarnlicht",
+        sv: "Lyktorna lyser upp trappan vid den gröna dörren i Frigiliana"
       },
-      caption: aiGeneratedImageCaption
+      credit: 'AMARA'
     },
     {
       role: 'editorial',
@@ -112,6 +112,19 @@ export const southernSpainImages = defineRouteImages({
         sv: "Giralda bakom ett apelsinträd i Sevilla"
       },
       caption: aiGeneratedImageCaption
+    },
+    {
+      role: 'editorial',
+      id: 'playa',
+      src: '/images/amara-playa/apartment/chaparril-12.webp',
+      alt: {
+        en: "The balcony at AMARA Playa with a side view of the sea",
+        de: "Balkon von AMARA Playa mit seitlichem Meerblick",
+        es: "Balcón de AMARA Playa con vistas laterales al mar",
+        nl: "Balkon van AMARA Playa met zijdelings zeezicht",
+        sv: "Balkongen på AMARA Playa med havet snett åt sidan"
+      },
+      credit: 'AMARA'
     },
     {
       role: 'editorial',

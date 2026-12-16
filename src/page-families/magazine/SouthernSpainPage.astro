@@ -64,17 +64,25 @@ const chapters = [
     </AmaraSection>
 
     <AmaraSection id="route" class="scroll-mt-32" labelledby="journey">
-      <div class="grid items-start gap-10 lg:grid-cols-2 lg:gap-20">
+      <div class="route-layout grid items-start gap-10 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16">
         <div>
           <h2 class="am-text-title text-balance" id="journey">{c.map}</h2>
           <p class="am-text-body my-6 max-w-prose leading-relaxed">{c.first}</p>
-          <RouteMap copy={c} />
+          <div class="print:hidden"><RouteMap copy={c} /></div>
         </div>
-        <Itinerary copy={c} />
-      </div>
-      <div class="mx-auto mt-14 max-w-3xl text-center">
-        <a class="am-text-quote text-balance text-primary hover:underline" href="#stay">{c.cta} <span aria-hidden="true">↓</span></a>
-        <p class="am-text-body mt-8 leading-relaxed">{c.rail}</p>
+        <div class="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          <Itinerary copy={c} lang={lang} />
+        </div>
+        <div class="space-y-6 print:hidden">
+          <h3 class="am-text-subtitle">{c.trade}</h3>
+          <ul class="divide-y divide-outline-variant">
+            {[c.direct, c.visit, c.two, c.three].map(item => (
+              <li class="am-text-body py-4 leading-relaxed">{item}</li>
+            ))}
+          </ul>
+          <p class="am-text-body leading-relaxed">{c.rail}</p>
+          <a class="am-inline-link inline-block" href="#stay">{c.cta} <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
     </AmaraSection>
 
@@ -92,6 +100,7 @@ const chapters = [
           <h3 class="am-text-subtitle">{c.season}</h3>
           <p class="am-text-body leading-relaxed">{c.weather}</p>
           <p class="am-text-caption text-muted">AEMET · Sevilla · 1981–2010</p>
+          <a class="am-inline-link inline-block" href={link('nerja_weather')}>{c.coastalWeather} →</a>
           <p class="am-text-body leading-relaxed">{c.reserve}</p>
         </div>
       </div>
@@ -128,11 +137,14 @@ const chapters = [
         <p class="am-text-quote mt-7 text-balance">{c.door}</p>
       </div>
       <div class="my-12 grid grid-cols-2 gap-4 md:gap-10">
-        <MagazineFigure image={image('breakfast')} format="portrait" />
-        <div class="mt-10 md:mt-20"><MagazineFigure image={image('walk')} format="portrait" /></div>
+        <MagazineFigure image={image('morning')} label={c.light} format="portrait" />
+        <div class="mt-10 md:mt-20"><MagazineFigure image={image('walk')} label={c.night} format="portrait" /></div>
       </div>
       <div class="mx-auto max-w-3xl space-y-6">
-        {[c.coffee, c.stairs, c.food].map(text => <p class="am-text-body leading-relaxed">{text}</p>)}
+        <p class="am-text-body leading-relaxed">{c.coffee}</p>
+        <p class="am-text-body leading-relaxed">{c.stairs}</p>
+        <a class="am-inline-link inline-block" href={link('frigiliana_old_town')}>{c.oldWalk} →</a>
+        <p class="am-text-body leading-relaxed">{c.food}</p>
       </div>
     </AmaraSection>
 
@@ -142,6 +154,7 @@ const chapters = [
           <p class="am-text-eyebrow text-primary">03 / Nerja</p>
           <h2 class="am-text-title text-balance" id="coast">{c.beach}</h2>
           {[c.cove, c.promenade, c.both].map(text => <p class="am-text-body leading-relaxed">{text}</p>)}
+          <a class="am-inline-link inline-block" href={link('nerja_beaches_authority')}>{c.sand} →</a>
           <h3 class="am-text-subtitle pt-4">{c.driveOn}</h3>
           <p class="am-text-body leading-relaxed">{c.uphill}</p>
         </div>
@@ -198,21 +211,20 @@ const chapters = [
     </AmaraSection>
 
     <AmaraSection id="stay" class="scroll-mt-32" labelledby="stay-title" pageEndFamily="experience" pageEndRole="next-action">
-      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div class="space-y-6">
-          <h2 class="am-text-title text-balance" id="stay-title">{c.stay}</h2>
-          <p class="am-text-body leading-relaxed">{c.choice}</p>
-          <a class="am-inline-link inline-block" href={link('nerja_vs_frigiliana')}>{c.compare} →</a>
-        </div>
-        <MagazineFigure image={image('maha')} label="Maha · Casa AMARA" />
+      <div class="mx-auto max-w-3xl space-y-6">
+        <h2 class="am-text-title text-balance" id="stay-title">{c.stay}</h2>
+        <p class="am-text-body leading-relaxed">{c.choice}</p>
+        <a class="am-inline-link inline-block" href={link('nerja_vs_frigiliana')}>{c.compare} →</a>
       </div>
       <div class="my-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div class="space-y-5">
+          <MagazineFigure image={image('maha')} label="Maha · Casa AMARA" />
           <h3 class="am-text-subtitle">Frigiliana</h3>
           <p class="am-text-body leading-relaxed">{c.maha}</p>
           <a class="am-inline-link inline-block" href={link('maha')}>{c.openMaha} →</a>
         </div>
         <div class="space-y-5">
+          <MagazineFigure image={image('playa')} label="AMARA Playa · Nerja" />
           <h3 class="am-text-subtitle">Nerja</h3>
           <p class="am-text-body leading-relaxed">{c.playa}</p>
           <a class="am-inline-link inline-block" href={link('playa')}>{c.openPlaya} →</a>
@@ -225,3 +237,20 @@ const chapters = [
     </AmaraSection>
   </AmaraPageShell>
 </BaseLayout>
+
+<style>
+  /* Print just the route and the selected itinerary, without site chrome. */
+  @media print {
+    :global(body:has([data-am-page="southern-spain-itinerary"]) > :not([data-am-interaction-root])),
+    :global([data-am-interaction-root]:has([data-am-page="southern-spain-itinerary"]) > :not(main)),
+    :global([data-am-page="southern-spain-itinerary"] .am-page-shell__frame > :not(#route)) {
+      display: none;
+    }
+    :global([data-am-interaction-root]:has([data-am-page="southern-spain-itinerary"])),
+    :global([data-am-page="southern-spain-itinerary"] #route) {
+      padding: 0;
+    }
+    .route-layout { display: block; }
+    .route-layout > div:first-child p { display: none; }
+  }
+</style>
