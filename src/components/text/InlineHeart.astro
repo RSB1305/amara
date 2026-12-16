@@ -1,0 +1,9 @@
+---
+import { Heart } from '@lucide/astro';
+
+interface Props {
+  class?: string;
+}
+---
+
+<span class:list={['whitespace-nowrap', Astro.props.class]} aria-hidden="true">&nbsp;<Heart class="inline-block align-middle [h2_&]:align-[-0.075em]" size="0.85em" stroke-width={1.6} fill="none" /></span>

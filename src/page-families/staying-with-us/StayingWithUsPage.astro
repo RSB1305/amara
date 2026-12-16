@@ -2,7 +2,9 @@
 import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
 import { requireRouteImage } from '../../lib/images/routeImages';
 import SustainabilityBand from '../../components/editorial/SustainabilityBand.astro';
+import AmaraImage from '../../components/AmaraImage.astro';
 import EditorialHostProfile from '../../components/editorial/EditorialHostProfile.astro';
+import InlineHeart from '../../components/text/InlineHeart.astro';
 import TrustFamilyClosing from '../../components/trust/TrustFamilyClosing.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
 import { completedStaysLabel, superhostLabel, travellerReviewAwardLabel } from '../../content/reviewEvidence';
@@ -13,6 +15,7 @@ import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
 import type { AmaraLanguage } from '../../types/seo';
 import imgAmaraHearts from '../../assets/images/content/amara-hearts-painting.png';
 import '@fontsource/newsreader/latin-700.css';
+import '@fontsource/caveat/latin-400.css';
 
 const { lang = 'es' } = Astro.props;
 const currentLang = normalizeLanguage(lang as AmaraLanguage);
@@ -34,6 +37,8 @@ const philosophyLinks =
       return href ? { href, label: link.label[currentLang] } : null;
     })
     .filter((link): link is { href: string; label: string } => Boolean(link)) ?? [];
+
+const hostSnapshot = requireRouteImage('tarifa.kitesurfing', 'partnership', currentLang);
 
 const hostStats =
   content.host.stats?.map((stat) => ({
@@ -91,17 +96,34 @@ const heroCtaLinks = page.hero.ctaLinks
       imageSrc="/images/robert-amara-host.jpg"
       imageAlt={content.host.imageAlt[currentLang]}
       title={content.host.title?.[currentLang] ?? ''}
-      role={content.host.role[currentLang]}
       intro={content.host.paragraphs?.[currentLang]}
       contextLinks={hostLinks}
       stats={hostStats}
     >
-      <div class="mt-8 grid gap-2">
-        <p class="am-text-body text-subtle m-0">{content.host.contact[currentLang]}</p>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span class="am-text-label text-on-surface-variant">{content.host.contactLabel[currentLang]}</span>
-          <a class="am-inline-link" href="mailto:hola@amara-lodging.es">hola@amara-lodging.es</a>
-        </div>
+      <InlineHeart slot="titleDecoration" class="text-primary" />
+      <figure slot="snapshot" class="mx-auto w-full max-w-[400px] lg:max-w-none">
+        <AmaraImage
+          src={hostSnapshot.src}
+          alt={hostSnapshot.alt}
+          profile="card"
+          class="w-full h-auto"
+          sizes="(max-width: 1023px) min(100vw, 400px), (max-width: 1535px) 36vw, 512px"
+        />
+        {hostSnapshot.caption && <figcaption class="am-text-caption mt-2 text-subtle">{hostSnapshot.caption}</figcaption>}
+      </figure>
+      <p class="am-text-body text-subtle mt-5 mb-0">{content.host.contact[currentLang]}</p>
+      <div class="mt-5 break-inside-avoid">
+        <p class="am-text-body text-subtle text-pretty m-0">{content.host.signOff.wish[currentLang]}</p>
+        <p class="am-text-body text-subtle mt-5 mb-0">
+          {content.host.signOff.greeting[currentLang]}
+          <span class="host-first-name am-text-subtitle text-on-surface-variant mt-1 block">
+            {content.host.signOff.firstName}
+          </span>
+        </p>
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="am-text-label text-on-surface-variant">{content.host.contactLabel[currentLang]}</span>
+        <a class="am-inline-link" href="mailto:hola@amara-lodging.es">hola@amara-lodging.es</a>
       </div>
     </EditorialHostProfile>
   </AmaraSection>
@@ -179,3 +201,9 @@ const heroCtaLinks = page.hero.ctaLinks
     lang={currentLang}
   />
 </TrustPageLayout>
+
+<style>
+  .host-first-name {
+    font-family: 'Caveat', var(--font-headline);
+  }
+</style>

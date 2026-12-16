@@ -37,6 +37,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
+    "@fontsource/caveat": "^5.3.1",
     "@fontsource/newsreader": "^5.2.10",
     "@fontsource/plus-jakarta-sans": "^5.2.8",
     "@lucide/astro": "^1.31.0",
