@@ -48,10 +48,14 @@ function requirePublicSiteUrlForProduction() {
     name: 'require-public-site-url-for-production',
     hooks: {
       'astro:config:setup': ({ command }) => {
+        // A legacy Pages webhook must never replace a working deployment with raw Astro output.
+        if (command === 'build' && process.env.CF_PAGES === '1') {
+          throw new Error('[AMARA] This site requires Workers Static Assets. Disable the old Pages build trigger.');
+        }
         if (command === 'build' && !process.env.PUBLIC_SITE_URL?.trim()) {
           throw new Error(
             '[AMARA] Production build aborted: PUBLIC_SITE_URL is required. ' +
-              'Set PUBLIC_SITE_URL=https://amara-lodging.es in the Cloudflare Pages Production environment.'
+              'Set PUBLIC_SITE_URL=https://amara-lodging.es in the build environment.'
           );
         }
       }

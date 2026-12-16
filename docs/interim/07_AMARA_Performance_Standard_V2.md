@@ -1,7 +1,7 @@
 ---
 document_id: AMARA-INT-PERF-007
 title: AMARA Performance Standard V2.1
-version: 2.1.0
+version: 2.1.1
 status: ACTIVE
 authority_class: PRINCIPLE / CONTRACT / GOVERNING INTERIM
 source_type: INTERIM SNAPSHOT FROM APPROVED PDF + APPROVED REPOSITORY AMENDMENT
@@ -9,7 +9,7 @@ source_attachment: "07_AMARA_Performance_Standard_V2(1).pdf"
 source_sha256: 21e146ba615c2b95e65e029f2ecfc59934062cbbfe72ecd12aba0abf22842286
 snapshot_created: 2026-08-14T09:08:00+02:00
 migration_state: PENDING PACKAGE 2/3 NORMALIZATION
-last_modified: 2026-08-21T22:14:30+02:00
+last_modified: 2026-12-16T08:57:00+01:00
 ---
 
 # AMARA Performance Standard V2 — Interim Markdown Snapshot
@@ -24,7 +24,7 @@ AMARA Performance Standard V2
 Status                                                  ACTIVE
 Version                                                 2.0
 Effective date                                          2026-08-10
-Platform                                                Astro + Cloudflare Pages
+Platform                                                Astro + Cloudflare Workers Static Assets
 
 
 1. North star
@@ -196,3 +196,4 @@ These targets are project performance objectives, not an automatic Lighthouse ga
 |---|---|---|
 | 2.0 | 2026-08-10 | Approved source standard preserved as the interim Markdown snapshot. |
 | 2.1.0 | 2026-08-21T22:14:30+02:00 | Added documented lab and field targets, evidence-led asset-budget baselining and FAST-compatible validation scope. |
+| 2.1.1 | 2026-12-16T08:57:00+01:00 | Use Workers Static Assets for public delivery in both environments. |

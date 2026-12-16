@@ -85,8 +85,7 @@ in our own Cloudflare account would route Cloudflare to Cloudflare and can trigg
 as 1014 (cross-user CNAME). This is the most likely failure point in Phase 1 — verify the site
 loads immediately after the switch.
 
-At cutover these four records are replaced by the Cloudflare Pages target, and the two
-validation records should be removed once `amara-lodging.es` is unlinked from Lodgify.
+The production Worker uses the existing Custom Domains for the apex and www. The records below are historical. See the [deployment runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md) for version rollback without a DNS change.
 
 ### Mail — all IONOS, all required
 

@@ -278,16 +278,20 @@
 /de/zuhause /de 301
 /sv/start /sv 301
 
-# Legacy booking paths remain on Lodgify after the marketing-domain cutover.
+# Legacy booking paths use the working booking entry in each language.
 /en/book/ https://amara.lodgify.com/en/book/ 301
 /de/book/ https://amara.lodgify.com/de/book/ 301
 /es/book/ https://amara.lodgify.com/es/book/ 301
-/nl/book/ https://amara.lodgify.com/nl/book/ 301
-/sv/book/ https://amara.lodgify.com/sv/book/ 301
 /de/buchen/ https://amara.lodgify.com/de/book/ 301
 /es/reservar/ https://amara.lodgify.com/es/book/ 301
-/nl/boeken/ https://amara.lodgify.com/nl/book/ 301
-/sv/boka/ https://amara.lodgify.com/sv/book/ 301
+/nl/book /nl/verblijven/beschikbaarheid-boeking 301
+/nl/book/ /nl/verblijven/beschikbaarheid-boeking 301
+/nl/boeken /nl/verblijven/beschikbaarheid-boeking 301
+/nl/boeken/ /nl/verblijven/beschikbaarheid-boeking 301
+/sv/book /sv/boenden/tillganglighet-bokning 301
+/sv/book/ /sv/boenden/tillganglighet-bokning 301
+/sv/boka /sv/boenden/tillganglighet-bokning 301
+/sv/boka/ /sv/boenden/tillganglighet-bokning 301
 
 # Current Spanish canonical equivalents
 /amara-about-us /sobre-nosotros 301

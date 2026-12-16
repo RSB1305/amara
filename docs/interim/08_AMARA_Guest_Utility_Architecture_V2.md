@@ -1,7 +1,7 @@
 ---
 document_id: AMARA-INT-UTILITY-008
 title: AMARA Guest Utility Architecture V2.11
-version: 2.13.0
+version: 2.13.1
 status: ACTIVE
 authority_class: FEATURE CONTRACT / INTERIM
 source_type: INTERIM SNAPSHOT FROM APPROVED PDF + APPROVED REPOSITORY AMENDMENT
@@ -9,7 +9,7 @@ source_attachment: "08_AMARA_Guest_Utility_Architecture_V2(1).pdf"
 source_sha256: 873664ad2c175cb8a5fcb2b219c5b89ff605a8986445862cf59b10a7480db032
 snapshot_created: 2026-08-14T09:08:00+02:00
 migration_state: PENDING PACKAGE 2/3 NORMALIZATION
-last_modified: 2026-09-05T20:30:00+02:00
+last_modified: 2026-12-16T08:57:00+01:00
 ---
 
 # AMARA Guest Utility Architecture V2 — Interim Markdown Snapshot
@@ -181,7 +181,7 @@ Access begins when the reservation is confirmed and ends at 23:59:59 on the depa
 
 15. Session and delivery contract
 
-Cloudflare Pages Functions protect the complete AMARA Experience guide route family before its static Astro output is served. The session is an AES-GCM-encrypted, `HttpOnly`, `Secure`, `SameSite=Lax`, host-only cookie; it contains no readable personal or booking data, is never placed in a URL or HTML and expires no later than the access window. Protected responses are private, `no-store` and `noindex, nofollow, noarchive`. The root guide route resolves an authenticated guest to the hub belonging to the booked stay. Language switches stay inside the protected route family, and logout clears the cookie before returning to the localized access page.
+The Worker verifies the guest session before serving any private guide document from the server bundle. The session is an AES-GCM-encrypted, `HttpOnly`, `Secure`, `SameSite=Lax`, host-only cookie; it contains no readable personal or booking data, is never placed in a URL or HTML and expires no later than the access window. Protected responses are private, `no-store` and `noindex, nofollow, noarchive`. The root guide route resolves an authenticated guest to the hub belonging to the booked stay. Language switches stay inside the protected route family, and logout clears the cookie before returning to the localized access page.
 
 The binding `AMARA_EXPERIENCE_SESSION_SECRET` is mandatory and must contain at least 32 random characters. Missing or shorter configuration closes both login and guide access; no fallback key, default value or fail-open path is permitted. Login attempts are bounded at the application edge without persisting the supplied booking values.
 
@@ -212,8 +212,7 @@ hub (`/de/gaesteguide/zaid`), the stay with the localized home segment (`/de/gae
 destination with the localized topic (`/de/gaesteguide/frigiliana/straende`; the personal recommendations are
 `experience` in every language). Entry slugs stay the internal content ids. The same module feeds the Astro pages
 (`src/pages/guia-huesped/[...guidePath].astro` and one root directory per language under `src/pages/[lang]/`), the
-Cloudflare Functions directories that mount the guide middleware, `public/_routes.json` (roots included, access
-pages excluded), the private language switcher (`buildPrivateLocalizedPath` re-localizes every segment), the route
+Worker dispatcher and its routing tests (guide roots included, access forms excluded), the private language switcher (`buildPrivateLocalizedPath` re-localizes every segment), the route
 policy and the structured-data audit. The guide middleware passes the landing and access pages through by itself. The public landing route keeps
 its manifest key `amara-experience` with localized paths. Internal identifiers, the session cookie and the
 secret names are unchanged. Every previous public path answers with a 301 in `public/_redirects`: the landing
@@ -285,3 +284,4 @@ where the guide is promised. Feature Contract 11 Section 23 is the owner of the 
 | 2.11.0 | 2026-09-05T12:30:00+02:00 | Renamed the booked-guest umbrella to AMARA Guest Guide in five locales, made AMARA Experience the name of the personal-recommendations entry, replaced the guest-area paths with one localized system (`/de/gaesteguide/zaid`, `…/zaid/unterkunft`, `…/frigiliana/straende`) owned by `guest-experience/guide-routes.mjs` across pages, Functions, `_routes.json`, language switcher, route policy and audit, and redirected every previous path. |
 | 2.12.0 | 2026-09-05T20:30:00+02:00 | Bound the personal-recommendations promise to the delivered topics, superseded the hidden-treasures wording, added the Nerja-first recommendations page and its return targets, removed the flamenco placeholder, prohibited "search Google/Komoot" instructions in cards, introduced per-venue Tarifa cards, allowed dated knowledge-fact projection into existing cards and recorded the Wi-Fi password exception to the secret boundary. |
 | 2.13.0 | 2026-09-06T15:30:00+02:00 | Recorded the place-copy model (one place, two projections) and the record-declared public surface for editorial pages as the implementation of the public-versus-guide boundary. |
+| 2.13.1 | 2026-12-16T08:57:00+01:00 | Keep private guest HTML in the Worker bundle and verify the session before delivery. |

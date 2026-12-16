@@ -1,7 +1,7 @@
 ---
 document_id: AMARA-INT-RUNTIME-004
 title: AMARA Runtime & SEO Standard V4
-version: 4.6.0
+version: 4.6.1
 status: ACTIVE
 authority_class: CONTRACT / GOVERNING INTERIM
 source_type: INTERIM SNAPSHOT FROM APPROVED PDF
@@ -9,7 +9,7 @@ source_attachment: "04_AMARA_Runtime_and_SEO_Standard_V4(1).pdf"
 source_sha256: 65e3a3312c1c56a3c096800d3a267dc85e57c6e60f16b81eecc3cbce089eb621
 snapshot_created: 2026-08-14T09:08:00+02:00
 migration_state: PENDING PACKAGE 2/3 NORMALIZATION
-last_modified: 2026-09-14T10:55:40.982Z
+last_modified: 2026-12-16T08:57:00+01:00
 ---
 
 # AMARA Runtime & SEO Standard V4 — Interim Markdown Snapshot
@@ -20,7 +20,7 @@ last_modified: 2026-09-14T10:55:40.982Z
 
 The public Weather pages for Frigiliana, Nerja and Tarifa remain statically generated Astro. Each may progressively request its fixed same-origin GET route under `/api/weather/{destination}` to display the official short-term AEMET municipality forecast. The only approved destination routes are `/api/weather/frigiliana`, `/api/weather/nerja` and `/api/weather/tarifa`.
 
-The Cloudflare Pages Functions own the server-only `AEMET_API_KEY`, the fixed municipality mapping for those three destinations, the provider's two-step request, temporary-host validation, response normalization and per-destination edge caching. The browser receives only the small provider-neutral forecast projection required by the visible component. It never receives the key, provider request URL or raw provider payload.
+The Worker weather handlers own the server-only `AEMET_API_KEY`, the fixed municipality mapping for those three destinations, the provider's two-step request, temporary-host validation, response normalization and per-destination edge caching. The browser receives only the small provider-neutral forecast projection required by the visible component. It never receives the key, provider request URL or raw provider payload.
 
 Failure of the external forecast must not remove or rewrite the static climate content. The component fails safely to a short unavailable state and the official AEMET source link. This amendment grants no dynamic-runtime scope to another public page or destination by implication.
 
@@ -159,7 +159,7 @@ The Frigiliana, Nerja and Tarifa Weather pages may use the narrow same-origin AE
 
 11. Delivery security headers
 
-Cloudflare Pages applies the following response protections across normal public, Guest Utility, legal and booking-entry documents:
+Cloudflare Workers applies the following response protections across normal public, Guest Utility, legal and booking-entry documents:
 
 - MIME sniffing is disabled;
 - referrer information is limited to the destination origin on cross-origin requests;
@@ -225,3 +225,4 @@ AMARA Runtime & SEO Standard V4 is binding.
 | 4.5.0 | 2026-09-14T10:31:12.316Z | Restricted locale publication for the permanently German-only Bildungsurlaub page, shared by route generation, links, hreflang and sitemaps. |
 
 | 4.6.0 | 2026-09-14T10:55:40.982Z | Separated the AMARA Organization publisher from the six physical VacationRental entities; retained stable identities and localized page URLs. |
+| 4.6.1 | 2026-12-16T08:57:00+01:00 | Update weather and header ownership to the shared Worker. |
