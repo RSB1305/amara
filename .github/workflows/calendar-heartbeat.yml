@@ -18,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       origin:
-        description: Origin to check (defaults to the staging site)
+        description: Origin to check (defaults to the production site)
         required: false
-        default: https://amara-staging.pages.dev
+        default: https://amara-lodging.es
 
 permissions:
   contents: read
@@ -39,5 +39,5 @@ jobs:
       - name: Run calendar heartbeat
         env:
           CALENDAR_HEALTHCHECK_MODE: heartbeat
-          CALENDAR_HEALTHCHECK_ORIGIN: ${{ github.event.inputs.origin || 'https://amara-staging.pages.dev' }}
+          CALENDAR_HEALTHCHECK_ORIGIN: ${{ github.event.inputs.origin || 'https://amara-lodging.es' }}
         run: node scripts/calendar-healthcheck.mjs

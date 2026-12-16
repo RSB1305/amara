@@ -6,11 +6,10 @@ name: Calendar healthcheck
 # API and fails when any of them is degraded, so GitHub notifies the repository
 # owner before a guest meets a dead calendar. It hits only the public API — no
 # build, no Cloudflare deploy, no provider credential — so it does not consume the
-# Cloudflare Pages build budget.
+# Cloudflare build budget.
 #
 # Scheduled runs use the default branch. Trigger it by hand from the Actions tab
-# (workflow_dispatch) to check a specific origin, e.g. the production apex after
-# the Lodgify -> Cloudflare cutover.
+# (workflow_dispatch) to check an alternate public origin.
 
 on:
   schedule:
@@ -19,9 +18,9 @@ on:
   workflow_dispatch:
     inputs:
       origin:
-        description: Origin to check (defaults to the staging site)
+        description: Origin to check (defaults to the production site)
         required: false
-        default: https://amara-staging.pages.dev
+        default: https://amara-lodging.es
 
 permissions:
   contents: read
@@ -44,5 +43,5 @@ jobs:
       # so no install step is needed.
       - name: Run calendar healthcheck
         env:
-          CALENDAR_HEALTHCHECK_ORIGIN: ${{ github.event.inputs.origin || 'https://amara-staging.pages.dev' }}
+          CALENDAR_HEALTHCHECK_ORIGIN: ${{ github.event.inputs.origin || 'https://amara-lodging.es' }}
         run: node scripts/calendar-healthcheck.mjs
