@@ -4,6 +4,7 @@ import TrustHero from '../../components/hero/TrustHero.astro';
 import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
 import { legalIdentity, legalIdentityAddress } from '../../content/legalIdentity';
+import { regionalLicenses } from '../../content/vacationRentalEntities';
 import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../../types/seo';
 
@@ -156,19 +157,19 @@ const heroCopy = {
               <div class={cardClass}>
                 <h3 class="am-text-subtitle italic text-on-surface mb-6">Nerja</h3>
                 <ul class={specsClass}>
-                  <li class={specsItemClass}><strong class="text-on-surface">Regional License</strong> <span>VFT/MA/19212</span></li>
+                  <li class={specsItemClass}><strong class="text-on-surface">Regional License</strong> <span>{regionalLicenses.nerja}</span></li>
                 </ul>
               </div>
               <div class={cardClass}>
                 <h3 class="am-text-subtitle italic text-on-surface mb-6">Frigiliana</h3>
                 <ul class={specsClass}>
-                  <li class={specsItemClass}><strong class="text-on-surface">Regional License</strong> <span>A/MA/01767</span></li>
+                  <li class={specsItemClass}><strong class="text-on-surface">Regional License</strong> <span>{regionalLicenses.frigiliana}</span></li>
                 </ul>
               </div>
               <div class={cardClass}>
                 <h3 class="am-text-subtitle italic text-on-surface mb-6">Tarifa</h3>
                 <ul class={specsClass}>
-                  <li class={specsItemClass}><strong class="text-on-surface">Regional License</strong> <span>VFT/CA/17038</span></li>
+                  <li class={specsItemClass}><strong class="text-on-surface">Regional License</strong> <span>{regionalLicenses.tarifa}</span></li>
                 </ul>
               </div>
             </div>
@@ -229,19 +230,19 @@ const heroCopy = {
               <div class={cardClass}>
                 <h3 class="am-text-subtitle italic text-on-surface mb-6">Nerja</h3>
                 <ul class={specsClass}>
-                  <li class={specsItemClass}><strong class="text-on-surface">Regionale Lizenz</strong> <span>VFT/MA/19212</span></li>
+                  <li class={specsItemClass}><strong class="text-on-surface">Regionale Lizenz</strong> <span>{regionalLicenses.nerja}</span></li>
                 </ul>
               </div>
               <div class={cardClass}>
                 <h3 class="am-text-subtitle italic text-on-surface mb-6">Frigiliana</h3>
                 <ul class={specsClass}>
-                  <li class={specsItemClass}><strong class="text-on-surface">Regionale Lizenz</strong> <span>A/MA/01767</span></li>
+                  <li class={specsItemClass}><strong class="text-on-surface">Regionale Lizenz</strong> <span>{regionalLicenses.frigiliana}</span></li>
                 </ul>
               </div>
               <div class={cardClass}>
                 <h3 class="am-text-subtitle italic text-on-surface mb-6">Tarifa</h3>
                 <ul class={specsClass}>
-                  <li class={specsItemClass}><strong class="text-on-surface">Regionale Lizenz</strong> <span>VFT/CA/17038</span></li>
+                  <li class={specsItemClass}><strong class="text-on-surface">Regionale Lizenz</strong> <span>{regionalLicenses.tarifa}</span></li>
                 </ul>
               </div>
             </div>
@@ -297,9 +298,9 @@ const heroCopy = {
           <section class={documentSectionClass} data-am-component="legal-notice-section" aria-label="Licencias">
             <h2 class="am-text-title italic text-on-surface">Licencias turísticas y registros</h2>
             <div class="space-y-6">
-              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Nerja</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Licencia regional</strong> <span>VFT/MA/19212</span></li></ul></div>
-              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Frigiliana</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Licencia regional</strong> <span>A/MA/01767</span></li></ul></div>
-              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Tarifa</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Licencia regional</strong> <span>VFT/CA/17038</span></li></ul></div>
+              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Nerja</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Licencia regional</strong> <span>{regionalLicenses.nerja}</span></li></ul></div>
+              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Frigiliana</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Licencia regional</strong> <span>{regionalLicenses.frigiliana}</span></li></ul></div>
+              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Tarifa</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Licencia regional</strong> <span>{regionalLicenses.tarifa}</span></li></ul></div>
             </div>
             <p class="am-text-body text-on-surface-variant italic">Alquiler vacacional privado. Arrendador particular - No inscrito en el Registro Mercantil.</p>
           </section>
@@ -340,9 +341,9 @@ const heroCopy = {
           <section class={documentSectionClass} data-am-component="legal-notice-section" aria-label="Licenties">
             <h2 class="am-text-title italic text-on-surface">Verhuurlicenties &amp; registraties</h2>
             <div class="space-y-6">
-              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Nerja</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regionale licentie</strong> <span>VFT/MA/19212</span></li></ul></div>
-              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Frigiliana</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regionale licentie</strong> <span>A/MA/01767</span></li></ul></div>
-              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Tarifa</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regionale licentie</strong> <span>VFT/CA/17038</span></li></ul></div>
+              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Nerja</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regionale licentie</strong> <span>{regionalLicenses.nerja}</span></li></ul></div>
+              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Frigiliana</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regionale licentie</strong> <span>{regionalLicenses.frigiliana}</span></li></ul></div>
+              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Tarifa</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regionale licentie</strong> <span>{regionalLicenses.tarifa}</span></li></ul></div>
             </div>
             <p class="am-text-body text-on-surface-variant italic">Particuliere vakantieverhuur. Geen geregistreerd bedrijf.</p>
           </section>
@@ -379,9 +380,9 @@ const heroCopy = {
           <section class={documentSectionClass} data-am-component="legal-notice-section" aria-label="Licenser">
             <h2 class="am-text-title italic text-on-surface">Uthyrningslicenser &amp; registreringar</h2>
             <div class="space-y-6">
-              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Nerja</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regional licens</strong> <span>VFT/MA/19212</span></li></ul></div>
-              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Frigiliana</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regional licens</strong> <span>A/MA/01767</span></li></ul></div>
-              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Tarifa</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regional licens</strong> <span>VFT/CA/17038</span></li></ul></div>
+              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Nerja</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regional licens</strong> <span>{regionalLicenses.nerja}</span></li></ul></div>
+              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Frigiliana</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regional licens</strong> <span>{regionalLicenses.frigiliana}</span></li></ul></div>
+              <div class={cardClass}><h3 class="am-text-subtitle italic text-on-surface mb-6">Tarifa</h3><ul class={specsClass}><li class={specsItemClass}><strong class="text-on-surface">Regional licens</strong> <span>{regionalLicenses.tarifa}</span></li></ul></div>
             </div>
             <p class="am-text-body text-on-surface-variant italic">Privat semesteruthyrning. Inget registrerat företag.</p>
           </section>
