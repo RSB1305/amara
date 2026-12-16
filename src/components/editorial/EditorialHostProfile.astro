@@ -5,6 +5,7 @@
  * Host portrait, personal details and first-person account.
  */
 import AmaraImage from '../AmaraImage.astro';
+import AmaraMediaFrame from '../media/AmaraMediaFrame.astro';
 
 export interface EditorialHostStat {
   id: string;
@@ -20,6 +21,7 @@ export interface EditorialHostLink {
 interface Props {
   imageSrc: string;
   imageAlt: string;
+  imageCaption: string;
   title: string;
   stats: EditorialHostStat[];
   /** Anchor target, so other pages can deep-link to the host profile. */
@@ -32,6 +34,7 @@ interface Props {
 const {
   imageSrc,
   imageAlt,
+  imageCaption,
   title,
   stats,
   id,
@@ -50,17 +53,11 @@ const {
   <h2 class="am-text-title am-text-title--answer text-balance lg:col-start-2">{title}<slot name="titleDecoration" /></h2>
   <div class="min-w-0 lg:col-start-1 lg:row-start-1 lg:row-span-2">
     <div class="am-mobile-full-bleed am-mobile-full-bleed--fluid mx-auto max-w-[400px] lg:max-w-none">
-      <div class="aspect-[4/5] bg-surface-container-low overflow-hidden">
-        <AmaraImage
-          src={imageSrc}
-          alt={imageAlt}
-          profile="card"
-          class="w-full h-full object-cover"
-          loading="lazy"
-          decoding="async"
-          preferAvif
-        />
-      </div>
+      <AmaraMediaFrame role="split" caption={imageCaption}>
+        <div class="aspect-[4/5]">
+          <AmaraImage src={imageSrc} alt={imageAlt} profile="card" preferAvif />
+        </div>
+      </AmaraMediaFrame>
     </div>
     <dl class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
       {stats.map((stat) => (
