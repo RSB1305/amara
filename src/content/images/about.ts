@@ -5,13 +5,13 @@ export const aboutImages = defineRouteImages({
   images: [
     {
       role: 'hero',
-      src: '/images/amara-lounis/11-amara-frigiliana.jpg',
+      src: '/images/amara-lounis/19-amara-frigiliana.jpg',
       alt: {
-        en: 'Two chairs and a small table in the courtyard of AMARA Lounis in Frigiliana',
-        de: 'Zwei Stühle und ein kleiner Tisch im Innenhof von AMARA Lounis in Frigiliana',
-        es: 'Dos sillas y una mesa pequeña en el patio de AMARA Lounis, en Frigiliana',
-        nl: 'Twee stoelen en een tafeltje op de binnenplaats van AMARA Lounis in Frigiliana',
-        sv: 'Två stolar och ett litet bord på innergården hos AMARA Lounis i Frigiliana'
+        en: 'A bench with ochre and striped cushions on the terrace at AMARA Lounis in Frigiliana',
+        de: 'Sitzbank mit ockerfarbenen und gestreiften Kissen auf der Terrasse von AMARA Lounis in Frigiliana',
+        es: 'Banco con cojines de color ocre y de rayas en la terraza de AMARA Lounis, en Frigiliana',
+        nl: 'Bankje met okergele en gestreepte kussens op het terras van AMARA Lounis in Frigiliana',
+        sv: 'Bänk med ockragula och randiga kuddar på terrassen vid AMARA Lounis i Frigiliana'
       }
     }
   ]
