@@ -12,7 +12,7 @@ const { image, class: className } = Astro.props;
 ---
 
 <div class:list={['am-editorial-hero-image', className]} data-am-editorial-hero-image>
-  <AmaraMediaFrame role="hero" surface="plain">
+  <AmaraMediaFrame role="hero" surface="plain" caption={image.caption}>
     <AmaraImage
       src={image.src}
       alt={image.alt}

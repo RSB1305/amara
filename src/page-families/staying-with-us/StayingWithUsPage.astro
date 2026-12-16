@@ -3,13 +3,13 @@ import TrustPageLayout from '../../layouts/TrustPageLayout.astro';
 import { requireRouteImage } from '../../lib/images/routeImages';
 import SustainabilityBand from '../../components/editorial/SustainabilityBand.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
+import AmaraMediaFrame from '../../components/media/AmaraMediaFrame.astro';
 import EditorialHostProfile from '../../components/editorial/EditorialHostProfile.astro';
 import InlineHeart from '../../components/text/InlineHeart.astro';
 import TrustFamilyClosing from '../../components/trust/TrustFamilyClosing.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
 import { completedStaysLabel, superhostLabel, travellerReviewAwardLabel } from '../../content/reviewEvidence';
 import { getAboutUsPageData } from '../../content/aboutUsContent';
-import { createAmaraImage } from '../../lib/images/amaraImageProfiles';
 import { resolveOptionalLink } from '../../lib/linkResolver';
 import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
 import type { AmaraLanguage } from '../../types/seo';
@@ -21,7 +21,6 @@ const { lang = 'es' } = Astro.props;
 const currentLang = normalizeLanguage(lang as AmaraLanguage);
 const page = getAboutUsPageData(currentLang);
 const content = page.content;
-const philosophyImage = await createAmaraImage(imgAmaraHearts, 'card', { quality: 75 });
 
 const sustainabilityListColumns =
   content.sustainability.listColumns?.map((column) => ({
@@ -95,22 +94,23 @@ const heroCtaLinks = page.hero.ctaLinks
       id="host"
       imageSrc="/images/robert-amara-host.jpg"
       imageAlt={content.host.imageAlt[currentLang]}
+      imageCaption={content.host.imageCaption[currentLang]}
       title={content.host.title?.[currentLang] ?? ''}
       intro={content.host.paragraphs?.[currentLang]}
       contextLinks={hostLinks}
       stats={hostStats}
     >
       <InlineHeart slot="titleDecoration" class="text-primary" />
-      <figure slot="snapshot" class="mx-auto w-full max-w-[400px] lg:max-w-none">
-        <AmaraImage
-          src={hostSnapshot.src}
-          alt={hostSnapshot.alt}
-          profile="card"
-          class="w-full h-auto"
-          sizes="(max-width: 1023px) min(100vw, 400px), (max-width: 1535px) 36vw, 512px"
-        />
-        {hostSnapshot.caption && <figcaption class="am-text-caption mt-2 text-subtle">{hostSnapshot.caption}</figcaption>}
-      </figure>
+      <div slot="snapshot" class="mx-auto w-full max-w-[400px] lg:max-w-none">
+        <AmaraMediaFrame role="split" caption={hostSnapshot.caption}>
+          <AmaraImage
+            src={hostSnapshot.src}
+            alt={hostSnapshot.alt}
+            profile="card"
+            sizes="(max-width: 1023px) min(100vw, 400px), (max-width: 1535px) 36vw, 512px"
+          />
+        </AmaraMediaFrame>
+      </div>
       <p class="am-text-body text-subtle mt-5 mb-0">{content.host.contact[currentLang]}</p>
       <div class="mt-5 break-inside-avoid">
         <p class="am-text-body text-subtle text-pretty m-0">{content.host.signOff.wish[currentLang]}</p>
@@ -148,19 +148,18 @@ const heroCtaLinks = page.hero.ctaLinks
       <div class="self-start">
         <h2 class="am-text-title text-on-surface">{content.philosophy.title?.[currentLang] ?? ''}</h2>
         <div class="am-mobile-full-bleed am-mobile-full-bleed--fluid mt-10 w-full max-w-[400px] mx-auto lg:mx-0 lg:max-w-none">
-          <div class="aspect-[4/5] w-full overflow-hidden bg-surface-container-low">
-            <img
-              src={philosophyImage.src}
-              srcset={philosophyImage.srcSet.attribute}
-              sizes="(max-width: 639px) 90vw, 40vw"
-              alt={content.philosophy.imageAlt?.[currentLang] ?? ''}
-              class="h-full w-full object-cover object-bottom"
-              width={philosophyImage.attributes.width}
-              height={philosophyImage.attributes.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <AmaraMediaFrame role="split" caption={content.philosophy.imageCaption[currentLang]}>
+            <div class="aspect-[4/5]">
+              <AmaraImage
+                src={imgAmaraHearts}
+                alt={content.philosophy.imageAlt[currentLang]}
+                profile="card"
+                quality={75}
+                sizes="(max-width: 639px) 90vw, 40vw"
+                class="object-bottom"
+              />
+            </div>
+          </AmaraMediaFrame>
         </div>
       </div>
       <div class="flex max-w-[65ch] flex-col gap-6">
@@ -203,6 +202,10 @@ const heroCtaLinks = page.hero.ctaLinks
 </TrustPageLayout>
 
 <style>
+  :global([data-am-page='about'] .am-mobile-full-bleed figcaption) {
+    padding-inline: var(--am-mobile-full-bleed-gutter, 0);
+  }
+
   .host-first-name {
     font-family: 'Caveat', var(--font-headline);
   }
