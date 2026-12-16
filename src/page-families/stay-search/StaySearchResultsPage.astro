@@ -3,13 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import StaySearchFinder from '../../components/booking/StaySearchFinder.astro';
 import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
-import ApartmentCard from '../../components/location/ApartmentCard.astro';
+import StaySearchCards from '../../components/booking/StaySearchCards.astro';
 import { staySearchCopy, staySearchLocale } from '../../content/staySearchContent';
-import { romanticHideawayCards } from '../../content/romanticHideawaysContent';
-import { requireRouteImage } from '../../lib/images/routeImages';
 import { trustLabels } from '../../content/trustLabels';
-import { vacationRentalEntities } from '../../content/vacationRentalEntities';
-import { resolveLink, resolveOptionalLink, type LabeledLink } from '../../lib/linkResolver';
+import { resolveLink, type LabeledLink } from '../../lib/linkResolver';
 import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../../types/seo';
 
@@ -49,20 +46,6 @@ const seo: AmaraAuthoringSeo = {
     sv: { title: 'Tillgänglighet och priser hos AMARA', description: 'Aktuell tillgänglighet och totalpriser för AMARA-boenden i Frigiliana, Nerja och Tarifa.', robots: 'noindex, follow', canonical: 'auto' }
   }
 };
-const guestCapacity = (count: number) => {
-  const template = t(staySearchCopy.capacity);
-  return template.replace('{count}', String(count));
-};
-const cards = vacationRentalEntities.flatMap((rental) => {
-  const href = resolveOptionalLink(rental.token, currentLang, { suppressMissing: true });
-  if (!href) return [];
-  return [{
-    rental,
-    href,
-    destination: rental.city.toLowerCase(),
-    photo: requireRouteImage(rental.slug, 'card', currentLang)
-  }];
-});
 ---
 
 <BaseLayout seo={seo} pageLang={currentLang} footerHighlights={footerHighlights} pageFamily="stay-search-results" navigationLanguageToken="stay_search_results">
@@ -116,23 +99,7 @@ const cards = vacationRentalEntities.flatMap((rental) => {
             {t(staySearchCopy.availableResultsTitle)}
           </h2>
           <div class="am-stay-results-grid mt-8" data-am-stay-search-grid>
-            {cards.map(({ rental, href, destination, photo }) => (
-              <ApartmentCard
-                href={href}
-                imageSrc={photo.src}
-                imageAlt={photo.alt}
-                meta={`${rental.city} · ${guestCapacity(rental.occupancy)}`}
-                title={rental.name}
-                description={t(romanticHideawayCards[rental.token].character)}
-                ctaLabel={t(staySearchCopy.viewStay).replace('{stay}', rental.name)}
-                linkAriaLabel={t(staySearchCopy.viewStay).replace('{stay}', rental.name)}
-                dataStay={rental.bookingKey}
-                dataDestination={destination}
-                dataOccupancy={rental.occupancy}
-                totalPriceLabel={t(staySearchCopy.totalPrice)}
-                hidden
-              />
-            ))}
+            <StaySearchCards lang={currentLang} />
           </div>
         </div>
 
@@ -144,63 +111,13 @@ const cards = vacationRentalEntities.flatMap((rental) => {
             hidden
             data-am-stay-search-all-link
           >
-            {t(staySearchCopy.allDestinationsCta)}
+            {t(staySearchCopy.otherDestinations)}
           </a>
         </div>
       </div>
     </AmaraSection>
   </AmaraPageShell>
 </BaseLayout>
-
-<style is:global>
-  .am-stay-results-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 3rem 2rem;
-  }
-
-  .am-stay-results-grid .am-apartment-card[hidden] {
-    display: none;
-  }
-
-  .am-stay-results-grid .am-apartment-card__cta-wrap .am-btn {
-    width: fit-content;
-    min-width: 0;
-    min-height: 2.5rem;
-    justify-content: flex-start;
-    border: 1px solid var(--color-outline-variant);
-    border-radius: var(--radius-control);
-    background: transparent;
-    padding: 0.625rem 1rem;
-    color: var(--color-on-surface);
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
-    letter-spacing: inherit;
-    text-transform: none;
-    white-space: normal;
-    text-decoration: none;
-  }
-
-  .am-stay-results-grid .am-apartment-card__cta-wrap .am-btn:hover {
-    border-color: var(--color-on-surface);
-    background: var(--color-surface-container-low);
-    color: var(--color-on-surface);
-    transform: translateY(-1px);
-  }
-
-  @media (min-width: 48rem) {
-    .am-stay-results-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .am-stay-results-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-</style>
 
 <script>
   import { enhanceStaySearchResults } from '../../scripts/staySearchResults';

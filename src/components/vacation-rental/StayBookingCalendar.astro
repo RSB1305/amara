@@ -1,7 +1,9 @@
 ---
 import type { AmaraLanguage } from '../../types/seo';
-import type { VacationRentalBookingKey } from '../../content/vacationRentalEntities';
-import { resetTripLabel } from '../../content/staySearchContent';
+import { vacationRentalEntities, type VacationRentalBookingKey } from '../../content/vacationRentalEntities';
+import StaySearchCards from '../booking/StaySearchCards.astro';
+import { staySearchHref } from '../../lib/staySearchHref';
+import { resetTripLabel, staySearchCopy } from '../../content/staySearchContent';
 import AmaraActionButton from '../actions/AmaraActionButton.astro';
 import BookingDateRangeCalendar from '../booking/BookingDateRangeCalendar.astro';
 import PaymentMethodLogos from '../conversion/PaymentMethodLogos.astro';
@@ -129,11 +131,43 @@ const copy = {
     sv: 'Inte tillgängligt'
   },
   unavailableBody: {
-    en: '{stay} is not available for this stay. Please choose different dates.',
-    de: '{stay} ist für diesen Aufenthalt nicht verfügbar. Bitte wählt andere Reisedaten.',
-    es: '{stay} no está disponible para esta estancia. Elegid otras fechas.',
-    nl: '{stay} is niet beschikbaar voor dit verblijf. Kies andere data.',
-    sv: '{stay} är inte tillgängligt för denna vistelse. Välj andra datum.'
+    en: 'You can’t book {stay} for these dates.',
+    de: 'Für eure Reisedaten könnt ihr {stay} leider nicht buchen.',
+    es: 'No podéis reservar {stay} para esas fechas.',
+    nl: 'Voor deze data kunnen jullie {stay} helaas niet boeken.',
+    sv: 'Det går tyvärr inte att boka {stay} de här datumen.'
+  },
+  checkingAlternatives: {
+    en: 'We’re checking other places for the same dates…',
+    de: 'Wir prüfen, welche anderen Unterkünfte für eure Reisedaten frei sind …',
+    es: 'Estamos buscando otros alojamientos para esas fechas…',
+    nl: 'We kijken welke andere verblijven op die data vrij zijn…',
+    sv: 'Vi ser vilka andra boenden som är lediga samma datum …'
+  },
+  sameHouse: {
+    en: 'Available in the same house', de: 'Im selben Haus für euch frei',
+    es: 'Disponibilidad en la misma casa', nl: 'Vrij in hetzelfde huis',
+    sv: 'Ledigt i samma hus'
+  },
+  sameCity: {
+    en: 'Available in {city}', de: 'Für euch frei in {city}',
+    es: 'Disponibilidad en {city}', nl: 'Vrij in {city}', sv: 'Ledigt i {city}'
+  },
+  nearby: {
+    en: 'How about {city} for the same dates?', de: 'Wie wäre es zur selben Zeit mit {city}?',
+    es: '¿Qué os parece {city} para esas mismas fechas?', nl: 'Is {city} iets voor jullie op diezelfde data?',
+    sv: 'Vad sägs om {city} samma datum?'
+  },
+  alternativesError: {
+    en: 'We couldn’t check all the alternatives. Please try again later.',
+    de: 'Wir konnten gerade nicht alle Alternativen prüfen. Versucht es bitte später noch einmal.',
+    es: 'No hemos podido comprobar todas las alternativas. Volved a intentarlo más tarde.',
+    nl: 'We konden niet alle alternatieven controleren. Probeer het later nog eens.',
+    sv: 'Vi kunde inte kontrollera alla alternativ. Försök igen lite senare.'
+  },
+  changeDates: {
+    en: 'Choose different dates', de: 'Andere Reisedaten wählen', es: 'Elegir otras fechas',
+    nl: 'Andere data kiezen', sv: 'Välj andra datum'
   },
   totalPrice: {
     en: 'Total price',
@@ -297,6 +331,16 @@ const t = (value: LocalizedText) => value[lang] ?? value.en;
 const clientCopy = Object.fromEntries(
   Object.entries(copy).map(([key, value]) => [key, t(value).replace('{stay}', stayName)])
 );
+const current = vacationRentalEntities.find(rental => rental.bookingKey === bookingKey)!;
+const others = vacationRentalEntities.filter(rental => rental.bookingKey !== bookingKey);
+const sameCity = others.filter(rental => rental.city === current.city);
+// Only the village and the nearby coast form a pair. Tarifa needs an explicit choice.
+const nearbyCity = current.city === 'Frigiliana' ? 'Nerja' : current.city === 'Nerja' ? 'Frigiliana' : undefined;
+const groups = [
+  { title: t(copy.sameHouse), rentals: sameCity.filter(rental => rental.street === current.street) },
+  { title: t(copy.sameCity).replace('{city}', current.city), rentals: sameCity.filter(rental => rental.street !== current.street) },
+  { title: t(copy.nearby).replace('{city}', nearbyCity ?? ''), rentals: others.filter(rental => rental.city === nearbyCity) }
+].filter(group => group.rentals.length > 0);
 const guestOptions = Array.from({ length: occupancy }, (_, index) => index + 1);
 const titleId = `${bookingKey}-booking-calendar-title`;
 ---
@@ -449,6 +493,25 @@ const titleId = `${bookingKey}-booking-calendar-title`;
       resetLabel={t(copy.resetDates)}
       closeLabel={t(copy.closeCalendar)}
     />
+
+    <div hidden data-am-alternatives class="mt-8">
+      <p class="am-text-body text-on-surface-variant" role="status" data-am-alternatives-status></p>
+      {groups.map(group => (
+        <template data-am-alternative-group={group.title}>
+          <StaySearchCards lang={lang} rentals={group.rentals} alternative />
+        </template>
+      ))}
+      <div class="am-stay-results-grid max-w-3xl empty:hidden" data-am-alternatives-grid></div>
+      <p hidden class="am-text-caption mt-4 text-on-surface-variant" data-am-alternatives-error>
+        {t(copy.alternativesError)}
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-5">
+        <a hidden class="am-link" data-am-alternatives-all
+          data-am-other-capacity={Math.max(...others.map(rental => rental.occupancy))}
+          href={staySearchHref(lang)}>{t(staySearchCopy.otherDestinations)}</a>
+        <button type="button" class="am-link" data-am-alternatives-dates>{t(copy.changeDates)}</button>
+      </div>
+    </div>
   </div>
 </AmaraSection>
 

@@ -1,4 +1,4 @@
-import { destinationOf, discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
+import { allDestinationsHref, destinationOf, discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
 import {
   MAX_NIGHTS,
   MAX_ADVANCE_DAYS,
@@ -230,6 +230,7 @@ export function enhanceStaySearchFinders() {
     let activeTrigger = arrivalTrigger;
     let hoverDate = '';
     let calendarFeedback = '';
+    let otherPlacesHref = '';
     let calendarFeedbackState: '' | 'minimum-stay' | 'stay-continuity' = '';
     let availabilityGeneration = 0;
     const monthCache = new Map<string, MonthCacheEntry>();
@@ -672,6 +673,13 @@ export function enhanceStaySearchFinders() {
       else if (visibleError()) status.textContent = copy.calendarError;
       else if (calendarFeedback) {
         status.textContent = calendarFeedback;
+        if (calendarFeedbackState === 'stay-continuity' && otherPlacesHref) {
+          const link = document.createElement('a');
+          link.className = 'am-link';
+          link.href = otherPlacesHref;
+          link.textContent = copy.otherDestinations;
+          status.append(' ', link);
+        }
         if (calendarFeedbackState) {
           status.dataset.amBookingCalendarStatusState = calendarFeedbackState;
         }
@@ -783,7 +791,11 @@ export function enhanceStaySearchFinders() {
           calendarFeedbackState = 'minimum-stay';
           render();
         } else if (button.dataset.amBookingRestriction === 'stay-continuity') {
+          // Retain the attempted range only in the opt-in link, never as a valid local stay.
           const feedback = stayContinuityFeedback(value);
+          const capacity = Number(destination.selectedOptions[0]?.dataset.amOtherCapacity);
+          otherPlacesHref = capacity >= Number(guests.value) && validRange(arrival.value, value)
+            ? allDestinationsHref(form.action, arrival.value, value, Number(guests.value)) : '';
           resetDateSelection(false);
           calendarFeedback = feedback;
           calendarFeedbackState = 'stay-continuity';
