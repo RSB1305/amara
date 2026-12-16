@@ -140,9 +140,10 @@ export function parseQuoteRequest(request) {
   const searchParams = new URL(request.url).searchParams;
   rejectUnknownParameters(
     searchParams,
-    new Set(['stay', 'arrival', 'departure', 'adults', 'children', 'pets']),
+    new Set(['stay', 'arrival', 'departure', 'adults', 'children', 'pets', 'lang']),
   );
   const { stay, providerMapping } = parseStay(searchParams);
+  const lang = searchParams.has('lang') ? allowedSingleValue(searchParams, 'lang', CHECKOUT_LANGUAGES) : null;
   const arrival = dateValue(searchParams, 'arrival');
   const departure = dateValue(searchParams, 'departure');
   validateFutureRange(arrival, departure, MAX_STAY_NIGHTS, false);
@@ -155,10 +156,15 @@ export function parseQuoteRequest(request) {
   return {
     stay,
     providerMapping,
+    lang,
     arrival,
     departure,
     guests: { adults, children, pets },
   };
+}
+
+export function isCheckoutCurrency(currency) {
+  return CHECKOUT_CURRENCIES.has(currency);
 }
 
 export function parseCheckoutRequest(request) {

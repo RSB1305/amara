@@ -87,12 +87,13 @@ test('the header exposes three calm desktop groups with the Guest Guide inside A
   await expect(page.locator('[data-am-experience-access]')).toHaveAccessibleName(
     'Open the Guest Guide'
   );
-  await expect(page.locator('[data-am-availability-action]')).toHaveAccessibleName(
+  const availabilityAction = page.locator('[data-am-availability-action]');
+  await expect(availabilityAction).toHaveAccessibleName(
     'Check availability'
   );
   await expect(page.locator('[data-am-navigation] .am-nav__cta-icon')).toBeVisible();
   await expect(page.locator('[data-am-navigation] [class^="am-nav__cta-label"]')).toHaveCount(0);
-  const availabilityStyle = await page.locator('[data-am-availability-action]').evaluate((element) => {
+  const availabilityStyle = await availabilityAction.evaluate((element) => {
     const style = getComputedStyle(element);
     return {
       backgroundColor: style.backgroundColor,
@@ -120,6 +121,15 @@ test('the header exposes three calm desktop groups with the Guest Guide inside A
   await expect(benefits).toHaveAttribute('href', resolveLink('direct_booking_benefits', 'en'));
   await expect(lastMinute).toHaveAttribute('href', resolveLink('last_minute_stays', 'en'));
   expect((await benefits.locator('span').boundingBox())?.width).toBeGreaterThan(1);
+
+  await page.evaluate(() => window.scrollTo(0, 96));
+  await expect(page.locator('[data-am-navigation]')).toHaveAttribute('data-am-overlay-scrolled', 'true');
+  const lastMinuteColor = await lastMinute.evaluate((element) => getComputedStyle(element).color);
+  await expect(availabilityAction).toHaveCSS('background-color', lastMinuteColor);
+  await expect(availabilityAction).toHaveCSS('color', 'rgb(255, 255, 255)');
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(availabilityAction).toHaveCSS('background-color', availabilityStyle.backgroundColor);
 
   await triggers.nth(2).click();
   const aboutLinks = page.locator('#am-nav-dropdown-aboutAmara a');

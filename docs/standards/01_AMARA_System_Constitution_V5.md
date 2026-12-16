@@ -1,11 +1,11 @@
 ---
 document_id: AMARA-SYS-001
 title: AMARA System Constitution
-version: 5.2.0
+version: 5.2.1
 status: ACTIVE
 authority_class: PRINCIPLE / SYSTEM CONSTITUTION
 effective_from: 2026-08-14
-last_modified: 2026-08-23T19:30:21+02:00
+last_modified: 2026-12-16T08:57:00+01:00
 canonical_path: /docs/standards/01_AMARA_System_Constitution_V5.md
 supersedes:
   - AMARA System V4.2 - Master Architecture
@@ -62,7 +62,7 @@ The durable operating principles are:
 
 AMARA's **website runtime is Astro-native and Astro-only**.
 
-Astro owns the active marketing-site document structure, page architecture, components, content integration, routing, metadata integration, design system and client-side website behavior. Cloudflare Pages is the current delivery target.
+Astro owns the active marketing-site document structure, page architecture, components, content integration, routing, metadata integration, design system and client-side website behavior. Cloudflare Workers Static Assets is the delivery target for staging and production.
 
 This principle does **not** mean that every external operational service has disappeared. Explicitly governed services may remain active behind narrow boundaries such as booking, availability, checkout, payments, email or other operational functions. Those services are not a second website runtime and must not define AMARA page architecture, content, SEO, design, routing or authoring.
 
@@ -121,7 +121,7 @@ Layouts own document structure. Shared components own reusable UI. Styling follo
 Central runtime owners resolve metadata, structured data, language clustering, route/link behavior and other shared technical contracts.
 
 ### 5.6 Delivery
-Astro produces static output by default. Cloudflare Pages is the current delivery layer. Delivery providers do not define AMARA strategy or authoring architecture.
+Astro produces static output by default. Cloudflare Workers Static Assets is the current delivery layer. Delivery providers do not define AMARA strategy or authoring architecture.
 
 ## 6. Strategic public page jobs
 
@@ -252,3 +252,4 @@ A public content page is strategically complete when its dominant job is explici
 | 5.1.0 | 2026-08-14T09:28:00+02:00 | **ACTIVE.** Established the repository-Markdown SSOT/revision-control model; clarified Astro-only as the website-runtime contract while preserving governed external operational boundaries; clarified multilingual SSOT so meaning depth, required information and material nuance remain mandatory across locales. | DR-DOC-001, DR-DOC-005, DR-PLATFORM-001, DR-BOOK-001 | 5c59674 |
 | 5.1.1 | 2026-08-14T12:59:47+02:00 | Corrected stale bootstrap metadata to reflect the already-active canonical SSOT; no strategic content changed. | DR-DOC-006 | this revision |
 | 5.2.0 | 2026-08-23T19:30:21+02:00 | Restored AMARA — Romantic Hideaways and special places for shared time as a couple as the primary hospitality brand core; placed the destination, trust, stays and direct-booking systems in their supporting role; and established the property-specific proof and capacity boundaries. | DR-BRAND-001 | this revision |
+| 5.2.1 | 2026-12-16T08:57:00+01:00 | Record Workers Static Assets as the delivery layer for both environments. | DR-PLATFORM-001 | this revision |

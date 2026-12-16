@@ -16,10 +16,12 @@
     "test:browser": "playwright test --config=playwright.browser.config.ts",
     "prebuild": "npm run typecheck && npm run check:route-policy && npm run check:fallback-policy && npm run check:image-policy && npm run check:typography-policy && npm run check:section-boundary-policy",
     "check": "npm run typecheck && npm run check:route-policy && npm run check:fallback-policy && npm run check:image-policy && npm run check:typography-policy && npm run check:section-boundary-policy",
-    "check:ci": "npm run audit:dependencies && npm run typecheck:tools && npm run typecheck:tests && npm run test:contracts && npm run build",
+    "check:ci": "npm run audit:dependencies && npm run typecheck:tools && npm run typecheck:tests && npm run test:contracts && npm run build && npm run test:workers && npm run workers:dry-run",
     "build": "astro build",
-    "postbuild": "node scripts/postbuild.mjs && node scripts/check-image-policy.mjs --dist",
-    "preview": "astro preview",
+    "workers:prepare": "node scripts/prepare-workers.mjs",
+    "test:workers": "node --test tests/workers/*.test.mjs",
+    "postbuild": "node scripts/postbuild.mjs && node scripts/check-image-policy.mjs --dist && npm run workers:prepare",
+    "preview": "wrangler dev --env staging --local",
     "astro": "astro",
     "check:route-policy": "node scripts/check-public-route-policy.mjs",
     "check:fallback-policy": "node scripts/check-fallback-policy.mjs",
@@ -27,7 +29,9 @@
     "check:structured-data": "node scripts/check-structured-data.mjs",
     "sandbox:lodgify": "node --env-file-if-exists=.env scripts/lodgify-sandbox.mjs",
     "check:typography-policy": "node scripts/check-typography-policy.mjs",
-    "check:section-boundary-policy": "node scripts/check-section-boundary-policy.mjs"
+    "check:section-boundary-policy": "node scripts/check-section-boundary-policy.mjs",
+    "workers:dry-run": "wrangler deploy --env staging --dry-run && wrangler deploy --env=\"\" --dry-run",
+    "workers:deploy": "node scripts/deploy-workers.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
@@ -41,6 +45,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.5",
     "@playwright/test": "^1.62.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "4.172.1"
   }
 }

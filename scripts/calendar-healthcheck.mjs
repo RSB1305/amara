@@ -12,11 +12,8 @@
 // for that window" (the rate-publication horizon), verified per stay. It hits the
 // public JSON API only; no credential, no build, no provider write.
 //
-// Target origin: CALENDAR_HEALTHCHECK_ORIGIN (defaults to the staging site, which
-// is where the calendar currently lives; point it at the production apex after
-// the Lodgify->Cloudflare cutover).
-
-const ORIGIN = (process.env.CALENDAR_HEALTHCHECK_ORIGIN || 'https://amara-staging.pages.dev').replace(/\/$/, '');
+// The default origin must serve the public calendar without Cloudflare Access.
+const ORIGIN = (process.env.CALENDAR_HEALTHCHECK_ORIGIN || 'https://amara-lodging.es').replace(/\/$/, '');
 const MODE = (process.env.CALENDAR_HEALTHCHECK_MODE || 'full').toLowerCase(); // 'full' | 'heartbeat'
 const REQUEST_TIMEOUT_MS = 15_000;
 const CONCURRENCY = 4;

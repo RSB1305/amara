@@ -46,6 +46,19 @@ const DESKTOP_MONTHS = '(min-width: 64rem)';
 const element = <T extends Element>(root: ParentNode, selector: string) =>
   root.querySelector<T>(selector);
 
+function checkoutHrefFromQuote(value: unknown, fallbackHref: string): string {
+  if (typeof value !== 'string') return fallbackHref;
+  try {
+    const destination = new URL(value);
+    if (destination.protocol === 'https:' && !destination.username && !destination.password) {
+      return destination.href;
+    }
+  } catch {
+    // The existing handoff can still resolve the provider destination.
+  }
+  return fallbackHref;
+}
+
 export function enhanceStayBookingCalendars() {
   document.querySelectorAll<HTMLElement>('[data-am-stay-booking-calendar]').forEach((container) => {
     if (container.dataset.amBookingEnhanced === 'true') return;
@@ -783,6 +796,7 @@ export function enhanceStayBookingCalendars() {
       try {
         const params = new URLSearchParams({
           stay,
+          lang: language,
           arrival,
           departure,
           adults: String(guests),
@@ -814,7 +828,7 @@ export function enhanceStayBookingCalendars() {
           currency: quote.currency,
         }).format(Number(quote.grossTotal));
         const nights = nightsBetween(arrival, departure);
-        const checkoutHref = buildCheckoutHandoffUrl({
+        const handoffUrl = buildCheckoutHandoffUrl({
           stay,
           lang: language as AmaraLanguage,
           arrival,
@@ -822,6 +836,7 @@ export function enhanceStayBookingCalendars() {
           adults: guests,
           currency: String(quote.currency)
         });
+        const checkoutHref = checkoutHrefFromQuote(quote.checkoutUrl, handoffUrl);
         showState({
           state: 'available',
           title: copy.available,

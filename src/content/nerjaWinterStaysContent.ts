@@ -54,18 +54,18 @@ export const nerjaWinterStaysContent = {
       "Vinter i Nerja"
     ),
     subtitle: l(
-      "Quiet coast, mild sun",
-      "Ruhige Küste, milde Sonne",
-      "Costa tranquila, sol suave",
-      "Rustige kust, milde zon",
-      "Lugn kust, mild sol"
+      "Walks by the sea and a warm apartment to come back to",
+      "Am Meer spazieren, in die warme Wohnung zurück",
+      "Paseos junto al mar y una casa cálida al volver",
+      "Wandelen aan zee en thuiskomen in een warm appartement",
+      "Promenader vid havet och en varm lägenhet att komma hem till"
     ),
     standfirst: l(
-      "In winter the coast belongs to Nerja again: the promenade empties, the days by the sea are often mild and sunny, and a grey day still has somewhere to go — the Cueva de Nerja and the Museo de Nerja are open all year. Because AMARA Playa comes with heating, a full kitchen, a washing machine and the largest bed we have, the quiet weeks suit longer stays well — including working close to the sea. The beach is for walking, not for swimming: the municipal lifeguard service runs in summer only. AMARA Playa sits about 200 metres from Torrecilla beach and 500 from the Balcón de Europa. Off-season also means quieter rates; send us your dates and we will check current opening hours before you arrive.",
-      "Im Winter ist an Nerjas Küste mehr Ruhe. Ihr könnt an Torrecilla spazieren gehen, in der Sonne sitzen und durch die Altstadt zum Balcón de Europa schlendern. Von unserem Apartment erreicht ihr Strand und Zentrum bequem zu Fuß.",
-      "En invierno la costa vuelve a ser de Nerja: el paseo marítimo se vacía, los días junto al mar suelen ser suaves y soleados, y un día gris también tiene destino: la Cueva de Nerja y el Museo de Nerja abren todo el año. Como AMARA Playa tiene calefacción, cocina completa, lavadora y nuestra cama más grande, las semanas tranquilas se prestan a estancias largas, también para trabajar cerca del mar. La playa es para caminar, no para bañarse: el servicio municipal de socorrismo funciona solo en verano. AMARA Playa está a unos 200 metros de la playa de Torrecilla y a 500 del Balcón de Europa. La temporada baja también significa tarifas más tranquilas; escribidnos vuestras fechas y comprobamos los horarios actuales antes de que lleguéis.",
-      "In de winter is de kust weer van Nerja: de boulevard loopt leeg, de dagen aan zee zijn vaak mild en zonnig, en ook een grijze dag heeft een bestemming — de Cueva de Nerja en het Museo de Nerja zijn het hele jaar open. Omdat AMARA Playa verwarming, een volledige keuken, een wasmachine en ons grootste bed heeft, lenen de rustige weken zich goed voor langere verblijven — ook om dicht bij zee te werken. Het strand is om te wandelen, niet om te zwemmen: de gemeentelijke strandwacht draait alleen in de zomer. AMARA Playa ligt op ongeveer 200 meter van het Torrecilla-strand en 500 meter van het Balcón de Europa. Laagseizoen betekent ook rustigere tarieven; stuur ons jullie data, dan checken we vooraf de actuele openingstijden.",
-      "På vintern tillhör kusten åter Nerja: strandpromenaden töms, dagarna vid havet är ofta milda och soliga, och även en grå dag har ett mål – Cueva de Nerja och Museo de Nerja har öppet året runt. Eftersom AMARA Playa har värme, fullt utrustat kök, tvättmaskin och vår största säng passar de lugna veckorna bra för längre vistelser – även för att arbeta nära havet. Stranden är till för promenader, inte för bad: den kommunala livräddartjänsten går bara på sommaren. AMARA Playa ligger cirka 200 meter från Torrecillastranden och 500 meter från Balcón de Europa. Lågsäsong betyder också lugnare priser; skicka era datum, så kontrollerar vi aktuella öppettider innan ni kommer."
+      "Leave AMARA Playa and in about 200 metres you are at Torrecilla, with a walk along the sea if the morning is bright. On a rainy day you can spend time at the Museo de Nerja or visit the caves. Back in the apartment you have heating, a kitchen and a washing machine for a longer stay. It is on the fifth floor, with ten steps before you reach the lift.",
+      "Von AMARA Playa lauft ihr rund 200 Meter zur Torrecilla. Wenn es morgens sonnig ist, könnt ihr am Wasser weitergehen. An einem Regentag bieten sich das Museo de Nerja in der Altstadt oder die Höhlen an. Zurück in der Wohnung habt ihr Heizung, eine Küche und eine Waschmaschine, auch wenn ihr länger bleibt. Die Wohnung liegt im fünften Stock. Bis zum Aufzug sind es zehn Stufen.",
+      "Desde AMARA Playa hay unos 200 metros a Torrecilla. Si sale el sol por la mañana, podéis seguir paseando junto al agua. En un día de lluvia tenéis el Museo de Nerja en el casco antiguo o las cuevas. Al volver al apartamento contáis con calefacción, cocina y lavadora para una estancia más larga. Está en la quinta planta y hay diez escalones antes del ascensor.",
+      "Vanaf AMARA Playa lopen jullie zo’n 200 meter naar Torrecilla. Schijnt de zon ’s ochtends, dan kunnen jullie langs het water verder wandelen. Op een regendag kunnen jullie naar het Museo de Nerja of de grotten. Terug in het appartement hebben jullie verwarming, een keuken en een wasmachine voor een langer verblijf. Jullie wonen op de vijfde verdieping, met tien treden tot de lift.",
+      "Från AMARA Playa går ni cirka 200 meter till Torrecilla. På en solig morgon kan ni fortsätta längs vattnet. Regnar det kan ni tillbringa en stund på Museo de Nerja i gamla stan eller besöka grottorna. Tillbaka i lägenheten finns värme, kök och tvättmaskin för en längre vistelse. Den ligger på femte våningen, med tio trappsteg fram till hissen."
     ),
     note: l(
       "If one detail decides it for you, ask us before you book. We know the apartment.",
@@ -97,8 +97,8 @@ export const nerjaWinterStaysContent = {
       value: l("Heating · kitchen · washing machine · lift", "Heizung · Küche · Waschmaschine · Aufzug", "Calefacción · cocina · lavadora · ascensor", "Verwarming · keuken · wasmachine · lift", "Värme · kök · tvättmaskin · hiss")
     },
     {
-      label: l("Not on offer", "Nicht dabei", "Lo que no hay", "Wat er niet is", "Det som inte ingår"),
-      value: l("Lifeguards — a summer service", "Strandwache — die gibt es nur im Sommer", "Socorristas: solo en verano", "Strandwacht — alleen in de zomer", "Livräddare — bara på sommaren")
+      label: l("At the beach", "Am Strand", "En la playa", "Op het strand", "På stranden"),
+      value: l("Lifeguard cover is seasonal", "Die Strandaufsicht ist saisonabhängig", "El servicio de socorrismo es de temporada", "Er is alleen in het seizoen strandtoezicht", "Badbevakningen är säsongsbunden")
     }
   ],
   sections: [
@@ -106,11 +106,11 @@ export const nerjaWinterStaysContent = {
       id: "emptier-promenade",
       eyebrow: l("The town", "Die Stadt", "El pueblo", "De stad", "Staden"),
       title: l(
-        "The promenade is yours again",
-        "Die Promenade gehört euch wieder",
-        "El paseo vuelve a ser vuestro",
-        "De boulevard is weer van jullie",
-        "Strandpromenaden är er igen"
+        "A quieter walk along the promenade",
+        "Die Promenade in ruhigen Wochen",
+        "El paseo marítimo en los días tranquilos",
+        "Rustiger wandelen langs de boulevard",
+        "Lugnare längs strandpromenaden"
       ),
       paragraphs: [
         l(
@@ -302,18 +302,18 @@ export const nerjaWinterStaysContent = {
   closing: {
     eyebrow: l("Winter at AMARA", "Winter bei AMARA", "Invierno en AMARA", "Winter bij AMARA", "Vinter hos AMARA"),
     title: l(
-      "Tell us when you want to stay with us in Nerja",
-      "Sagt uns, wann ihr bei uns in Nerja übernachten wollt",
-      "Decidnos cuándo queréis alojaros con nosotros en Nerja",
-      "Vertel ons wanneer jullie bij ons in Nerja willen overnachten",
-      "Berätta när ni vill bo hos oss i Nerja"
+      "Winter days at AMARA Playa",
+      "Wintertage in AMARA Playa",
+      "Días de invierno en AMARA Playa",
+      "Winterdagen in AMARA Playa",
+      "Vinterdagar på AMARA Playa"
     ),
     body: l(
-      "If coast, daylight and a town that keeps its own rhythm sound right, winter in Nerja works. Send us your dates and we will check what is open that week.",
-      "Wenn Küste, Tageslicht und eine Stadt mit eigenem Rhythmus für euch passen, funktioniert der Winter in Nerja. Schickt uns eure Reisedaten, dann prüfen wir, was in der Woche offen hat.",
-      "Si os encajan la costa, la luz y un pueblo con su propio ritmo, el invierno en Nerja funciona. Enviadnos vuestras fechas y comprobamos qué abre esa semana.",
-      "Als de kust, daglicht en een stad met een eigen ritme goed klinken, werkt de winter in Nerja. Stuur ons jullie data, dan kijken we wat er die week open is.",
-      "Om kusten, dagsljuset och en stad med egen rytm låter rätt fungerar vintern i Nerja. Skicka era datum, så kollar vi vad som har öppet den veckan."
+      "From our door you can be by the water in a few minutes or head into town for coffee. If you have dates in mind, check when AMARA Playa is free.",
+      "Von unserer Tür seid ihr in wenigen Minuten am Wasser oder auf dem Weg zum Kaffee im Ort. Wenn eure Reisedaten feststehen, seht ihr direkt, wann AMARA Playa frei ist.",
+      "Desde nuestra puerta podéis llegar a la orilla en unos minutos o salir a tomar café al centro. Si ya tenéis fechas, podéis ver cuándo queda libre AMARA Playa.",
+      "Vanaf onze deur zijn jullie zo aan het water of onderweg naar koffie in het centrum. Staan jullie data vast, dan kunnen jullie kijken wanneer AMARA Playa vrij is.",
+      "Från vår port är ni på några minuter vid vattnet eller på väg in till stan för kaffe. Har ni datum i åtanke kan ni se när AMARA Playa är ledig."
     ),
     locationLabel: l("Explore Nerja", "Nerja entdecken", "Descubrir Nerja", "Ontdek Nerja", "Upptäck Nerja"),
     propertyLabel: l("View AMARA Playa", "AMARA Playa ansehen", "Ver AMARA Playa", "Bekijk AMARA Playa", "Se AMARA Playa")

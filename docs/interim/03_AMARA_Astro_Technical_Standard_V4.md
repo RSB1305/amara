@@ -221,9 +221,10 @@ scrolling inside the navigation rail. Long localized labels must never transfer 
 The persistent availability action remains visible in the canonical header as the shared calendar-check icon at
 every viewport. Its native localized accessible name in EN, DE, ES, NL and SV remains the full availability action,
 and the opened mobile menu retains the visible localized wording. The icon links to AMARA's owned stay search, not
-directly to external checkout. Its canonical emphasis is a white inverse circle with the dark calendar mark, a fine
-boundary and restrained shadow so it stays legible over imagery and light headers without growing beyond the shared
-icon hit area. Brand, AMARA Experience access, language control, availability path and menu keep separate hit areas;
+directly to external checkout. On solid headers, the circle uses the desktop Last Minute link's text color
+(`--color-primary`) with a white calendar mark. Over hero imagery, the circle is white with a dark calendar mark.
+Both treatments have a fine boundary, a restrained shadow and the shared icon hit area.
+Brand, AMARA Experience access, language control, availability path and menu keep separate hit areas;
 hiding one of those five jobs is not an acceptable width fix.
 
 The canonical public header also exposes a compact, localized AMARA Experience access icon immediately before

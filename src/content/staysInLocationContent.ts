@@ -63,7 +63,7 @@ export const staysInLocationSeo: Record<StayLocation, AmaraAuthoringSeo> = {
     languages: {
       en: { title: 'AMARA stays in Nerja | Apartment near the sea', description: 'AMARA Playa in Nerja: a stay for two with a 200 cm bed and a balcony, minutes from Torrecilla beach and the Balcón de Europa.', robots: 'index, follow', canonical: 'auto' },
       de: { title: 'AMARA-Unterkünfte in Nerja | Apartment am Meer', description: 'AMARA Playa in Nerja: Unterkunft für zwei mit 200-cm-Bett und Balkon, wenige Minuten vom Strand Torrecilla und dem Balcón de Europa.', robots: 'index, follow', canonical: 'auto' },
-      es: { title: 'Alojamientos AMARA en Nerja | Apartamento junto al mar', description: 'AMARA Playa en Nerja: alojamiento para dos con cama de 200 cm y balcón, a pocos minutos de la playa de Torrecilla y el Balcón de Europa.', robots: 'index, follow', canonical: 'auto' },
+      es: { title: 'Alojamientos en Nerja cerca de la playa', description: 'AMARA Playa en Nerja: alojamiento para dos con cama de 200 cm y balcón, a pocos minutos de la playa de Torrecilla y el Balcón de Europa.', robots: 'index, follow', canonical: 'auto' },
       nl: { title: 'AMARA-verblijven in Nerja | Appartement bij zee', description: 'AMARA Playa in Nerja: verblijf voor twee met een bed van 200 cm en een balkon, op enkele minuten van het Torrecilla-strand en het Balcón de Europa.', robots: 'index, follow', canonical: 'auto' },
       sv: { title: 'AMARA-boenden i Nerja | Lägenhet nära havet', description: 'AMARA Playa i Nerja: boende för två med 200 cm säng och balkong, några minuter från Torrecillastranden och Balcón de Europa.', robots: 'index, follow', canonical: 'auto' }
     }

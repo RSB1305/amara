@@ -6,7 +6,7 @@ type ConsentChoice = 'necessary' | 'analytics';
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][];
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     [key: `ga-disable-${string}`]: boolean | undefined;
   }
@@ -55,8 +55,9 @@ function loadAnalytics(): void {
   if (document.querySelector<HTMLScriptElement>(`script[data-am-ga4="${MEASUREMENT_ID}"]`)) return;
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = (...args: unknown[]) => {
-    window.dataLayer?.push(args);
+  window.gtag = function gtag(..._args: unknown[]) {
+    // The Google tag consumes the arguments object as a queued command.
+    window.dataLayer?.push(arguments);
   };
   window.gtag('js', new Date());
   window.gtag('config', MEASUREMENT_ID, {

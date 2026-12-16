@@ -8,6 +8,7 @@ import {
 } from './lodgify-adapter.mjs';
 import {
   BookingGatewayError,
+  isCheckoutCurrency,
   parseCalendarRequest,
   parseCheckoutRequest,
   parseQuoteRequest,
@@ -221,12 +222,28 @@ async function quote(request, apiKey) {
       return quoteSummary(payload);
     });
   });
-  return {
+  const result = {
     stay: input.stay,
     arrival: input.arrival,
     departure: input.departure,
     guests: input.guests,
     ...summary,
+  };
+  if (!input.lang || input.guests.children || input.guests.pets || !isCheckoutCurrency(summary.currency)) {
+    return result;
+  }
+
+  // Link directly to the quoted provider checkout so the Google tag can decorate the anchor.
+  return {
+    ...result,
+    checkoutUrl: buildLodgifyCheckoutUrl({
+      propertyId: input.providerMapping.propertyId,
+      lang: input.lang,
+      currency: summary.currency,
+      arrival: input.arrival,
+      departure: input.departure,
+      adults: input.guests.adults,
+    }),
   };
 }
 

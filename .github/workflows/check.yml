@@ -1,18 +1,18 @@
 name: Check
 
-# Runs the same gate as the deploy build, so a broken commit is visible before it
-# reaches the deployment path. Pull requests are covered by the pull_request
-# trigger alone: a branch push before or during a pull request would otherwise run
-# the identical gate a second time. The push trigger stays on main so the state
-# that is actually deployed is still verified after a merge.
 on:
   push:
-    branches: [main]
+    branches: [main, staging]
   pull_request:
+  workflow_dispatch:
 
-# The job only reads the repository and builds it; it never writes back.
 permissions:
   contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+  WRANGLER_SEND_METRICS: 'false'
+  PUBLIC_SITE_URL: https://amara-lodging.es
 
 jobs:
   build:
@@ -29,25 +29,7 @@ jobs:
 
       - run: npm ci
 
-      # Block known high and critical dependency vulnerabilities. Lower-severity
-      # advisories remain visible without turning CI into a noisy patch gate.
-      - run: npm run audit:dependencies
-
-      # Dev-only tools are outside the production Astro typecheck, but they are
-      # still maintained code and must not regress unnoticed.
-      - run: npm run typecheck:tools
-
-      - run: npm run typecheck:tests
-
-      # Contract tests protect booking, localization, routing and registry
-      # semantics before broader shared components are refactored.
-      - run: npm run test:contracts
-
-      # prebuild runs the typecheck and the slug, fallback and image policies;
-      # postbuild runs the structured data audit and the SEO title assertions.
-      - run: npm run build
-        env:
-          PUBLIC_SITE_URL: https://amara-lodging.es
+      - run: npm run check:ci
 
   browser:
     runs-on: ubuntu-latest
@@ -70,3 +52,34 @@ jobs:
       # keyboard and pointer input, including the backdrop dismissal path.
       - run: npm run test:browser
         timeout-minutes: 10
+
+  deploy:
+    needs: [build, browser]
+    if: >-
+      github.repository == 'RSB1305/amara' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+    concurrency:
+      group: amara-workers-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Rebuild the tested SHA in this job. The private guide bundle must never
+      # become a downloadable Actions artifact in this public repository.
+      - run: npm ci
+      - run: npm run build
+      - run: npm run test:workers
+      - name: Deploy the current branch tip to its existing Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npm run workers:deploy
