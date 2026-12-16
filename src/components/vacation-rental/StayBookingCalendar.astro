@@ -166,18 +166,20 @@ const copy = {
     sv: 'Vi kunde inte kontrollera alla alternativ. Försök igen lite senare.'
   },
   flexibleTitle: {
-    en: 'Set on staying at {stay}?',
-    de: 'Ihr möchtet am liebsten in {stay} übernachten?',
-    es: '¿Os hace especial ilusión alojaros en {stay}?',
-    nl: 'Verblijven jullie het liefst in {stay}?',
-    sv: 'Vill ni helst bo i {stay}?'
+    en: 'Other dates for {stay}', de: 'Andere Termine für {stay}',
+    es: 'Otras fechas para {stay}', nl: 'Andere data voor {stay}', sv: 'Andra datum för {stay}'
+  },
+  originalDates: {
+    en: 'For your original dates', de: 'Für eure ursprünglichen Reisedaten',
+    es: 'Para las fechas que elegisteis', nl: 'Voor jullie oorspronkelijke reisdata',
+    sv: 'För de datum ni valde'
   },
   flexibleHelp: {
-    en: 'If your dates are flexible, we can check for the same length of stay starting up to three days earlier or later.',
-    de: 'Wir können für euch prüfen, ob ihr bis zu drei Tage früher oder später anreisen und genauso lange bleiben könnt.',
-    es: 'Podemos mirar si hay sitio para el mismo número de noches llegando hasta tres días antes o después.',
-    nl: 'We kunnen kijken of jullie tot drie dagen eerder of later kunnen aankomen en even lang kunnen blijven.',
-    sv: 'Vi kan se om ni kan komma upp till tre dagar tidigare eller senare och stanna lika länge.'
+    en: 'We’ll check arrivals up to three days earlier or later for the same number of nights.',
+    de: 'Wir prüfen, ob ihr bis zu drei Tage früher oder später anreisen und genauso lange bleiben könnt.',
+    es: 'Miramos si podéis quedaros las mismas noches llegando hasta tres días antes o después.',
+    nl: 'We kijken of jullie tot drie dagen eerder of later kunnen aankomen en even lang kunnen blijven.',
+    sv: 'Vi ser om ni kan komma upp till tre dagar tidigare eller senare och stanna lika länge.'
   },
   flexibleCheck: {
     en: 'Check other dates for {stay}', de: 'Andere Termine für {stay} prüfen',
@@ -208,20 +210,14 @@ const copy = {
     sv: 'Vi kunde inte kontrollera alla datum. Försök igen om en liten stund.'
   },
   flexibleSelect: {
-    en: 'Use these dates', de: 'Diesen Zeitraum wählen', es: 'Elegir estas fechas',
+    en: 'Use these dates', de: 'Zeitraum wählen', es: 'Elegir estas fechas',
     nl: 'Deze data kiezen', sv: 'Välj de här datumen'
   },
   changeDates: {
     en: 'Choose different dates', de: 'Andere Reisedaten wählen', es: 'Elegir otras fechas',
     nl: 'Andere data kiezen', sv: 'Välj andra datum'
   },
-  totalPrice: {
-    en: 'Total price',
-    de: 'Gesamtpreis',
-    es: 'Precio total',
-    nl: 'Totaalprijs',
-    sv: 'Totalpris'
-  },
+  totalPrice: staySearchCopy.totalPrice,
   night: {
     en: '{count} night',
     de: '{count} Nacht',
@@ -294,20 +290,8 @@ const copy = {
     nl: 'Nu boeken',
     sv: 'Boka nu'
   },
-  minimumStayHelp: {
-    en: 'Minimum stay from this arrival: {count} nights. Available dates remain visible; choose a valid departure.',
-    de: 'Mindestaufenthalt ab dieser Anreise: {count} Nächte. Verfügbare Tage bleiben sichtbar; wählt eine mögliche Abreise.',
-    es: 'Estancia mínima desde esta llegada: {count} noches. Las fechas disponibles siguen visibles; elegid una salida válida.',
-    nl: 'Minimumverblijf vanaf deze aankomst: {count} nachten. Beschikbare data blijven zichtbaar; kies een geldig vertrek.',
-    sv: 'Minsta vistelse från denna ankomst: {count} nätter. Tillgängliga datum förblir synliga; välj en giltig avresa.'
-  },
-  minimumStayViolation: {
-    en: 'A minimum stay of {count} nights applies for arrival on {arrival}. Please choose a departure on or after {departure}.',
-    de: 'Bei einer Anreise am {arrival} beträgt der Mindestaufenthalt {count} Nächte. Bitte wählt eine Abreise ab dem {departure}.',
-    es: 'Para una llegada el {arrival}, la estancia mínima es de {count} noches. Elegid una salida a partir del {departure}.',
-    nl: 'Bij aankomst op {arrival} geldt een minimumverblijf van {count} nachten. Kies een vertrek vanaf {departure}.',
-    sv: 'Vid ankomst den {arrival} gäller minst {count} nätter. Välj avresa tidigast den {departure}.'
-  },
+  minimumStayHelp: staySearchCopy.minimumStayHelp,
+  minimumStayViolation: staySearchCopy.minimumStayViolation,
   loadingCalendar: {
     en: 'Loading current availability and nightly prices…',
     de: 'Aktuelle Verfügbarkeit und Übernachtungspreise werden geladen…',
@@ -340,20 +324,8 @@ const copy = {
   unavailableDay: {
     en: 'not available', de: 'nicht verfügbar', es: 'no disponible', nl: 'niet beschikbaar', sv: 'inte tillgängligt'
   },
-  invalidDeparture: {
-    en: 'not selectable as departure',
-    de: 'nicht als Abreise auswählbar',
-    es: 'no seleccionable como salida',
-    nl: 'niet selecteerbaar als vertrek',
-    sv: 'kan inte väljas som avresa'
-  },
-  minimumStayDeparture: {
-    en: 'minimum stay not reached; select for details',
-    de: 'Mindestaufenthalt noch nicht erreicht; für Details auswählen',
-    es: 'no se alcanza la estancia mínima; seleccionad para ver los detalles',
-    nl: 'minimumverblijf nog niet bereikt; selecteer voor uitleg',
-    sv: 'minsta vistelse har inte uppnåtts; välj för mer information'
-  },
+  invalidDeparture: staySearchCopy.invalidDeparture,
+  minimumStayDeparture: staySearchCopy.minimumStayDeparture,
   selectedArrival: {
     en: 'selected arrival',
     de: 'gewählte Anreise',
@@ -542,34 +514,39 @@ const titleId = `${bookingKey}-booking-calendar-title`;
     />
 
     <div hidden data-am-alternatives class="mt-8">
-      <div class="mb-8 max-w-3xl">
-        <h3 class="am-text-title text-on-surface">{clientCopy.flexibleTitle}</h3>
-        <p class="am-text-body mt-2 text-on-surface-variant">{clientCopy.flexibleHelp}</p>
-        <button type="button" class="am-link mt-3 min-h-11 text-start" data-am-flexible-check>{clientCopy.flexibleCheck}</button>
-        <p class="am-text-body mt-3 text-on-surface-variant empty:hidden" role="status" tabindex="-1" data-am-flexible-status></p>
-        <template data-am-flexible-option>
-          <li class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p class="am-text-body text-on-surface" data-am-flexible-summary></p>
-              <p class="am-text-caption text-on-surface-variant">
-                {t(copy.totalPrice)} <strong class="am-text-body text-on-surface" data-am-flexible-total></strong>
-              </p>
-            </div>
-            <AmaraActionButton variant="secondary">{t(copy.flexibleSelect)}</AmaraActionButton>
-          </li>
-        </template>
-        <ul class="mt-4 grid gap-5 empty:hidden" data-am-flexible-options></ul>
+      <div class="grid gap-8 lg:gap-12" data-am-alternative-columns>
+        <div class="min-w-0 max-w-2xl">
+          <h3 class="am-text-functional-heading text-on-surface">{clientCopy.flexibleTitle}</h3>
+          <p class="am-text-body mt-2 text-on-surface-variant" data-am-flexible-help>{clientCopy.flexibleHelp}</p>
+          <button type="button" class="am-link mt-2 min-h-11 text-start" data-am-flexible-check>{clientCopy.flexibleCheck}</button>
+          <p class="am-text-body mt-3 text-on-surface-variant empty:hidden" role="status" tabindex="-1" data-am-flexible-status></p>
+          <template data-am-flexible-option>
+            <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+              <div>
+                <p class="am-text-body text-on-surface" data-am-flexible-summary></p>
+                <p class="am-text-caption text-on-surface-variant">
+                  {t(copy.totalPrice)} <strong class="am-text-body text-on-surface" data-am-flexible-total></strong>
+                </p>
+              </div>
+              <AmaraActionButton variant="secondary">{t(copy.flexibleSelect)}</AmaraActionButton>
+            </li>
+          </template>
+          <ul class="mt-2 divide-y divide-border-subtle empty:hidden" data-am-flexible-options></ul>
+        </div>
+        <div class="min-w-0" data-am-original-dates hidden>
+          <h3 class="am-text-functional-heading text-on-surface">{t(copy.originalDates)}</h3>
+          <p class="am-text-body mt-2 text-on-surface-variant" role="status" data-am-alternatives-status></p>
+          {groups.map(group => (
+            <template data-am-alternative-group={group.title}>
+              <StaySearchCards lang={lang} rentals={group.rentals} alternative />
+            </template>
+          ))}
+          <div class="am-stay-results-grid empty:hidden" data-am-alternatives-grid></div>
+          <p hidden class="am-text-caption mt-4 text-on-surface-variant" data-am-alternatives-error>
+            {t(copy.alternativesError)}
+          </p>
+        </div>
       </div>
-      <p class="am-text-body text-on-surface-variant" role="status" data-am-alternatives-status></p>
-      {groups.map(group => (
-        <template data-am-alternative-group={group.title}>
-          <StaySearchCards lang={lang} rentals={group.rentals} alternative />
-        </template>
-      ))}
-      <div class="am-stay-results-grid max-w-3xl empty:hidden" data-am-alternatives-grid></div>
-      <p hidden class="am-text-caption mt-4 text-on-surface-variant" data-am-alternatives-error>
-        {t(copy.alternativesError)}
-      </p>
       <div class="mt-5 flex flex-wrap items-center gap-5">
         <a hidden class="am-link" data-am-alternatives-all
           data-am-other-capacity={Math.max(...others.map(rental => rental.occupancy))}
@@ -581,6 +558,18 @@ const titleId = `${bookingKey}-booking-calendar-title`;
 </AmaraSection>
 
 <style is:global>
+  [data-am-flexible-options] .am-btn {
+    min-width: 0;
+    padding-inline: 1rem;
+    white-space: normal;
+  }
+
+  @media (min-width: 64rem) {
+    [data-am-alternative-columns]:has([data-am-original-dates]:not([hidden])) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
   /* Page-level calls to action scroll here, so the fixed header must not cover
      the heading the guest was sent to. */
   [data-am-component='stay-booking-calendar'],

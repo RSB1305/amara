@@ -226,13 +226,10 @@ export function enhanceStayBookingCalendars() {
       replaceCount(count === 1 ? copy.night : copy.nights, count);
     const guestLabel = (count: number) =>
       replaceCount(count === 1 ? copy.guestOption : copy.guestOptionPlural, count);
-    const formatDate = (value: string) =>
-      new Intl.DateTimeFormat(language, {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-        timeZone: 'UTC'
-      }).format(dateFromIso(value));
+    const shortDate = new Intl.DateTimeFormat(language, {
+      day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'
+    });
+    const formatDate = (value: string) => shortDate.format(dateFromIso(value));
     const formatFullDate = (value: string) =>
       new Intl.DateTimeFormat(language, {
         weekday: 'long',
@@ -262,6 +259,8 @@ export function enhanceStayBookingCalendars() {
     };
 
     const alternatives = element<HTMLElement>(container, '[data-am-alternatives]')!;
+    const originalDates = element<HTMLElement>(alternatives, '[data-am-original-dates]')!;
+    const flexibleHelp = element<HTMLElement>(alternatives, '[data-am-flexible-help]')!;
     const alternativeStatus = element<HTMLElement>(alternatives, '[data-am-alternatives-status]')!;
     const alternativeGrid = element<HTMLElement>(alternatives, '[data-am-alternatives-grid]')!;
     const alternativeError = element<HTMLElement>(alternatives, '[data-am-alternatives-error]')!;
@@ -277,7 +276,9 @@ export function enhanceStayBookingCalendars() {
       alternativeRequest?.abort();
       flexibleOptions.replaceChildren();
       flexibleStatus.textContent = '';
-      flexibleCheck.hidden = false;
+      flexibleHelp.hidden = flexibleCheck.hidden = false;
+      flexibleStatus.classList.remove('sr-only');
+      originalDates.hidden = true;
       flexibleCheck.removeAttribute('aria-disabled');
       flexibleCheck.removeAttribute('aria-busy');
       alternatives.hidden = true;
@@ -288,7 +289,7 @@ export function enhanceStayBookingCalendars() {
     };
 
     const tripSummary = (arrival: string, departure: string, guests: number) => [
-      formatDate(arrival) + ' – ' + formatDate(departure),
+      shortDate.formatRange(dateFromIso(arrival), dateFromIso(departure)),
       nightLabel(nightsBetween(arrival, departure)), guestLabel(guests)
     ].join(' · ');
 
@@ -299,6 +300,7 @@ export function enhanceStayBookingCalendars() {
       const description = tripSummary(arrival, departure, guests);
       const groups = alternatives.querySelectorAll<HTMLTemplateElement>('[data-am-alternative-group]');
       alternatives.hidden = false;
+      originalDates.hidden = !groups.length;
       alternativeStatus.textContent = groups.length ? copy.checkingAlternatives : '';
       // Keep the editorial order, even when the second quote comes back first.
       // Templates stay inert until a card has passed both live checks.
@@ -329,6 +331,7 @@ export function enhanceStayBookingCalendars() {
         if (!alternativeError.hidden) break;
       }
       alternativeStatus.textContent = '';
+      originalDates.hidden = alternativeError.hidden;
       if (alternativeError.hidden && Number(otherPlaces.dataset.amOtherCapacity) >= guests) {
         otherPlaces.href = allDestinationsHref(searchPath, arrival, departure, guests);
         otherPlaces.hidden = false;
@@ -359,12 +362,15 @@ export function enhanceStayBookingCalendars() {
       summary.textContent = body;
       priceWrap.hidden = !priceText;
       price.textContent = priceText || '';
+      delete price.dataset.amBookingPriceLabel;
       note.textContent = detail;
       updateActions();
       if (arrivalInput.value && departureInput.value) calendarStatus.textContent = completeStatus();
       if (state === 'available' && priceText && checkoutHref) {
         checkout.href = checkoutHref;
         checkout.hidden = false;
+        const duration = nightLabel(nightsBetween(arrivalInput.value, departureInput.value));
+        price.dataset.amBookingPriceLabel = [copy.totalPrice, duration].join(' · ');
         announceStickyBookingState({ state: 'available', price: priceText, checkoutHref });
       } else {
         announceStickyBookingState({ state: state === 'loading' ? 'loading' : 'idle' });
@@ -378,6 +384,7 @@ export function enhanceStayBookingCalendars() {
       result.hidden = true;
       result.removeAttribute('data-state');
       price.textContent = '';
+      delete price.dataset.amBookingPriceLabel;
       updateActions();
       checkout.hidden = true;
       checkout.removeAttribute('href');
@@ -634,22 +641,16 @@ export function enhanceStayBookingCalendars() {
       restartsArrival: boolean
     ) => {
       const parts = [formatFullDate(value)];
-      const availableAsDeparture = selectionMode === 'departure' && selectable;
-      if (day?.available === true || availableAsDeparture) {
+      if (selectionMode === 'departure' && value === arrivalInput.value) {
+        parts.push(copy.selectedArrival);
+      } else if (restartsArrival) {
+        parts.push(copy.newArrivalDay);
+      } else if (selectable) {
         parts.push(copy.availableDay);
-        const price = day?.available === true ? priceDetails(day) : undefined;
+        const price = selectionMode !== 'departure' && day ? priceDetails(day) : undefined;
         if (price) parts.push(price.label);
-        if (value === arrivalInput.value && selectionMode === 'departure') {
-          parts.push(copy.selectedArrival);
-        } else if (restartsArrival) {
-          parts.push(copy.newArrivalDay);
-        } else if (!selectable && selectionMode === 'departure') {
-          parts.push(
-            isMinimumStayViolation(value)
-              ? copy.minimumStayDeparture
-              : copy.invalidDeparture
-          );
-        }
+      } else if (selectionMode === 'departure' && day?.available) {
+        parts.push(isMinimumStayViolation(value) ? copy.minimumStayDeparture : copy.invalidDeparture);
       } else {
         parts.push(copy.unavailableDay);
       }
@@ -742,7 +743,7 @@ export function enhanceStayBookingCalendars() {
         dayNumber.className = 'am-booking-calendar__day-number';
         dayNumber.textContent = String(number);
         button.append(dayNumber);
-        const price = !unresolved && day?.available === true ? priceDetails(day) : undefined;
+        const price = selectionMode !== 'departure' && selectable && day ? priceDetails(day) : undefined;
         if (unresolved) {
           const loadingIndicator = document.createElement('span');
           loadingIndicator.className = 'am-booking-calendar__day-loading';
@@ -778,14 +779,21 @@ export function enhanceStayBookingCalendars() {
       renderMonthsRoot.replaceChildren(...visibleMonths().map(renderMonth));
       renderPreviousButton.disabled = anchorMonth <= firstMonth || visibleLoading();
       renderNextButton.disabled = anchorMonth >= maxAnchorMonth() || visibleLoading();
+      delete renderCalendarStatus.dataset.amBookingCalendarStatusState;
       if (visibleLoading()) renderCalendarStatus.textContent = copy.loadingCalendar;
       else if (visibleError()) renderCalendarStatus.textContent = copy.calendarError;
-      else if (calendarFeedback) renderCalendarStatus.textContent = calendarFeedback;
+      else if (calendarFeedback) {
+        renderCalendarStatus.textContent = calendarFeedback;
+        renderCalendarStatus.dataset.amBookingCalendarStatusState = 'minimum-stay';
+      }
       else if (renderArrivalInput.value && !renderDepartureInput.value) {
         const minimumStay = minimumStayForArrival();
         renderCalendarStatus.textContent = minimumStay > 1
-          ? copy.minimumStayHelp.replace('{count}', String(minimumStay))
+          ? copy.minimumStayHelp
+            .replace('{count}', String(minimumStay))
+            .replace('{departure}', formatDate(addDays(renderArrivalInput.value, minimumStay)))
           : copy.departureHelp;
+        if (minimumStay > 1) renderCalendarStatus.dataset.amBookingCalendarStatusState = 'minimum-stay';
       }
       else if (renderArrivalInput.value && renderDepartureInput.value) {
         renderCalendarStatus.textContent = completeStatus();
@@ -1000,7 +1008,9 @@ export function enhanceStayBookingCalendars() {
     ) => {
       const row = optionTemplate.content.cloneNode(true) as DocumentFragment;
       const label = tripSummary(arrival, departure, guests);
-      element(row, '[data-am-flexible-summary]')!.textContent = label;
+      const range = shortDate.formatRange(dateFromIso(arrival), dateFromIso(departure));
+      element(row, '[data-am-flexible-summary]')!.textContent =
+        [range, nightLabel(nightsBetween(arrival, departure))].join(' · ');
       element(row, '[data-am-flexible-total]')!.textContent = total;
       const select = element<HTMLButtonElement>(row, 'button')!;
       select.setAttribute('aria-label', [copy.flexibleSelect, label, copy.totalPrice, total].join(' · '));
@@ -1033,6 +1043,7 @@ export function enhanceStayBookingCalendars() {
       flexibleCheck.setAttribute('aria-disabled', 'true');
       flexibleCheck.setAttribute('aria-busy', 'true');
       flexibleOptions.replaceChildren();
+      flexibleHelp.hidden = true;
       flexibleStatus.textContent = copy.flexibleLoading;
       try {
         // Check the overlapping nights once, without changing the open calendar or the trip.
@@ -1070,6 +1081,7 @@ export function enhanceStayBookingCalendars() {
         flexibleStatus.textContent = failed ? copy.flexibleError :
           flexibleOptions.childElementCount ? copy.flexibleFound : copy.flexibleEmpty;
         if (!failed) {
+          flexibleStatus.classList.toggle('sr-only', flexibleOptions.childElementCount > 0);
           if (document.activeElement === flexibleCheck) flexibleStatus.focus({ preventScroll: true });
           flexibleCheck.hidden = true;
         }

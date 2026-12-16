@@ -78,7 +78,7 @@ export async function fillStayCard(
     if (!card.querySelector('[data-am-stay-booking-link]')) throw new Error('Stay link is missing.');
     links.forEach(link => { link.href = cardHref(link.dataset.amStayResultBaseHref!); });
     card.hidden = false;
-    cardSummary.hidden = false;
+    cardSummary.hidden = !summary;
     priceWrap.hidden = false;
     return true;
   } catch (error) {
