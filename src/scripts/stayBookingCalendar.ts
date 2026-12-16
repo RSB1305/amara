@@ -1,3 +1,4 @@
+import { discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
 import { buildCheckoutHandoffUrl } from '../lib/directBooking';
 import type { AmaraLanguage } from '../types/seo';
 import {
@@ -11,7 +12,6 @@ import {
   monthEnd,
   monthKey,
   nightsBetween,
-  validIsoDay,
   mondayFirstWeekday
 } from './calendarDates';
 
@@ -108,6 +108,9 @@ export function enhanceStayBookingCalendars() {
     const price = element<HTMLElement>(container, '[data-am-booking-price]');
     const note = element<HTMLElement>(container, '[data-am-booking-note]');
     const checkout = element<HTMLAnchorElement>(container, '[data-am-booking-checkout]');
+    const actions = element<HTMLElement>(container, '[data-am-trip-actions]');
+    const checkPrice = element<HTMLButtonElement>(container, '[data-am-trip-quote]');
+    const clear = element<HTMLButtonElement>(container, '[data-am-trip-clear]');
 
     if (
       !stay ||
@@ -134,6 +137,7 @@ export function enhanceStayBookingCalendars() {
       !priceWrap ||
       !price ||
       !note ||
+      !actions || !checkPrice || !clear ||
       !checkout
     ) {
       return;
@@ -176,29 +180,41 @@ export function enhanceStayBookingCalendars() {
     departureInput.min = addDays(today, 1);
     departureInput.max = latest;
 
-    const initialParams = new URLSearchParams(window.location.search);
-    const initialArrival = validIsoDay(initialParams.get('arrival'));
-    const initialDeparture = validIsoDay(initialParams.get('departure'));
-    const initialGuests = Number(initialParams.get('guests'));
-    if (guestsInput.querySelector('option[value="' + initialGuests + '"]')) {
-      guestsInput.value = String(initialGuests);
+    const { selection, explicit, remembered } = readSelection();
+    const capacity = Number(guestsInput.options[guestsInput.options.length - 1].value);
+    const exceedsCapacity = () => Number(guestsInput.value) > capacity;
+    // Keep an oversized party visible until the guest makes an explicit choice.
+    if (selection.guests > capacity) {
+      const option = new Option(copy.guestOptionPlural.replace('{count}', String(selection.guests)), String(selection.guests));
+      option.disabled = true;
+      guestsInput.add(option);
     }
-    // Dates can arrive from a search result or a last-minute card. They are a
-    // choice the guest already made elsewhere, so the module opens on them.
-    let initialStayApplied = false;
-    if (
-      initialArrival >= today &&
-      initialDeparture > initialArrival &&
-      initialDeparture <= latest &&
-      nightsBetween(initialArrival, initialDeparture) <= MAX_NIGHTS
-    ) {
-      arrivalInput.value = initialArrival;
-      departureInput.value = initialDeparture;
-      departureInput.min = addDays(initialArrival, 1);
+    guestsInput.value = String(selection.guests);
+    arrivalInput.value = selection.arrival;
+    departureInput.value = selection.departure;
+    if (selection.arrival) {
+      departureInput.min = addDays(selection.arrival, 1);
       selectionMode = 'complete';
-      anchorMonth = monthStart(initialArrival);
-      initialStayApplied = true;
+      anchorMonth = monthStart(selection.arrival);
     }
+    if (explicit || remembered) rememberSelection(selection);
+    const saveChoice = () => {
+      discardLinkedSelection();
+      rememberSelection({
+        destination: selection.destination, arrival: arrivalInput.value,
+        departure: departureInput.value, guests: Number(guestsInput.value)
+      });
+    };
+    const updateActions = () => {
+      actions.hidden = !departureInput.value && guestsInput.value === '2' && selection.destination === 'all';
+      checkPrice.hidden = !departureInput.value || exceedsCapacity() ||
+        (!result.hidden && result.dataset.state !== 'error');
+    };
+    const completeStatus = () => {
+      if (result.hidden) return copy.checkPrice;
+      if (result.dataset.state === 'available') return copy.completeHelp;
+      return status.textContent || '';
+    };
 
     const visibleMonthCount = () => (desktopQuery.matches ? 2 : 1);
     const maxAnchorMonth = () => addMonths(lastMonth, -(visibleMonthCount() - 1));
@@ -267,6 +283,8 @@ export function enhanceStayBookingCalendars() {
       priceWrap.hidden = !priceText;
       price.textContent = priceText || '';
       note.textContent = detail;
+      updateActions();
+      if (arrivalInput.value && departureInput.value) calendarStatus.textContent = completeStatus();
       if (state === 'available' && priceText && checkoutHref) {
         checkout.href = checkoutHref;
         checkout.hidden = false;
@@ -281,6 +299,8 @@ export function enhanceStayBookingCalendars() {
       form.removeAttribute('aria-busy');
       result.hidden = true;
       result.removeAttribute('data-state');
+      price.textContent = '';
+      updateActions();
       checkout.hidden = true;
       checkout.removeAttribute('href');
       announceStickyBookingState({ state: 'idle' });
@@ -681,7 +701,7 @@ export function enhanceStayBookingCalendars() {
           : copy.departureHelp;
       }
       else if (renderArrivalInput.value && renderDepartureInput.value) {
-        renderCalendarStatus.textContent = copy.completeHelp;
+        renderCalendarStatus.textContent = completeStatus();
       }
       else renderCalendarStatus.textContent = copy.calendarHelp;
       renderResetButton.disabled = !(renderArrivalInput.value || renderDepartureInput.value);
@@ -768,22 +788,30 @@ export function enhanceStayBookingCalendars() {
       hoverDate = '';
       calendarFeedback = '';
       quoteSignature = '';
-      clearResult();
+      saveChoice();
+      if (exceedsCapacity()) showCapacity();
+      else clearResult();
       updateTriggerValues();
       renderCalendar();
     };
 
-    /**
-     * `trustInput` is set only for dates that arrived in the URL, where the
-     * calendar's own availability map has not been loaded yet and would reject
-     * a perfectly bookable stay. The gateway remains the authority either way:
-     * an unavailable stay comes back as `quote_unavailable`.
-     */
-    const requestQuote = async (trustInput = false) => {
+    const showCapacity = () => {
+      clearResult();
+      showState({
+        state: 'capacity', title: copy.capacity.replace('{max}', String(capacity)), body: '', detail: ''
+      });
+    };
+
+    // Restored dates have no local month data. The gateway must still confirm them.
+    const requestQuote = async (restored = false) => {
+      if (exceedsCapacity()) {
+        showCapacity();
+        return;
+      }
       const arrival = arrivalInput.value;
       const departure = departureInput.value;
       const guests = Number(guestsInput.value);
-      if (!arrival || !departure || (!trustInput && !canSelectDeparture(departure))) {
+      if (!validRange(arrival, departure) || (!restored && !canSelectDeparture(departure))) {
         showState({ state: 'error', title: copy.invalidDates, body: '', detail: '' });
         return;
       }
@@ -883,6 +911,14 @@ export function enhanceStayBookingCalendars() {
       void openCalendar('departure', departureTrigger)
     );
     resetButton.addEventListener('click', resetDateSelection);
+    clear.addEventListener('click', () => {
+      selection.destination = 'all';
+      guestsInput.value = String(Math.min(2, capacity));
+      guestsInput.querySelector('option:disabled')?.remove();
+      resetDateSelection();
+      closeCalendar(false);
+      arrivalTrigger.focus();
+    });
     closeButton.addEventListener('click', () => closeCalendar());
     previousButton.addEventListener('click', async () => {
       if (visibleLoading() || anchorMonth <= firstMonth) return;
@@ -914,7 +950,9 @@ export function enhanceStayBookingCalendars() {
         hoverDate = '';
         calendarFeedback = '';
         quoteSignature = '';
-        clearResult();
+        saveChoice();
+        if (exceedsCapacity()) showCapacity();
+        else clearResult();
         updateTriggerValues();
         renderCalendar();
         return;
@@ -933,6 +971,7 @@ export function enhanceStayBookingCalendars() {
       quoteSignature = '';
       updateTriggerValues();
       renderCalendar();
+      saveChoice();
       void requestQuote();
     });
 
@@ -984,11 +1023,12 @@ export function enhanceStayBookingCalendars() {
 
     guestsInput.addEventListener('change', () => {
       quoteSignature = '';
-      if (arrivalInput.value && departureInput.value) void requestQuote();
+      guestsInput.querySelector('option:disabled')?.remove();
+      saveChoice();
+      if (arrivalInput.value && departureInput.value) void requestQuote(true);
       else clearResult();
     });
-    // Selecting a departure quotes automatically, so the form carries no submit
-    // control. This handler only keeps an implicit submit from navigating away.
+    // A remembered selection waits for an explicit price check.
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!arrivalInput.value) {
@@ -999,7 +1039,7 @@ export function enhanceStayBookingCalendars() {
         void openCalendar('departure', departureTrigger);
         return;
       }
-      void requestQuote();
+      void requestQuote(true);
     });
 
     // Page-level calls to action hand over to this module in place: they scroll
@@ -1043,6 +1083,12 @@ export function enhanceStayBookingCalendars() {
 
     // Arriving with a chosen stay, the guest should see its total straight away
     // and still be able to change the dates in the same place.
-    if (initialStayApplied) void requestQuote(true);
+    updateActions();
+    if (exceedsCapacity()) showCapacity();
+    else if (explicit) void requestQuote(true);
+    window.addEventListener('pagehide', clearResult);
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) location.reload();
+    });
   });
 }

@@ -1,6 +1,8 @@
 ---
 import type { AmaraLanguage } from '../../types/seo';
 import type { VacationRentalBookingKey } from '../../content/vacationRentalEntities';
+import { resetTripLabel } from '../../content/staySearchContent';
+import AmaraActionButton from '../actions/AmaraActionButton.astro';
 import BookingDateRangeCalendar from '../booking/BookingDateRangeCalendar.astro';
 import PaymentMethodLogos from '../conversion/PaymentMethodLogos.astro';
 import AmaraSection from '../layout/AmaraSection.astro';
@@ -93,6 +95,17 @@ const copy = {
     es: '{count} P.',
     nl: '{count} P.',
     sv: '{count} P.'
+  },
+  checkPrice: {
+    en: 'Check total price', de: 'Gesamtpreis prüfen', es: 'Consultar el precio total',
+    nl: 'Totaalprijs bekijken', sv: 'Visa totalpris'
+  },
+  capacity: {
+    en: '{stay} sleeps up to {max} guests. Please change the number of guests or choose another stay.',
+    de: 'In {stay} ist Platz für höchstens {max} Gäste. Ändert die Gästezahl oder wählt eine andere Unterkunft.',
+    es: 'En {stay} pueden alojarse hasta {max} personas. Cambiad el número de huéspedes o elegid otro alojamiento.',
+    nl: 'In {stay} is plaats voor maximaal {max} gasten. Pas het aantal gasten aan of kies een ander verblijf.',
+    sv: '{stay} har plats för högst {max} gäster. Ändra antalet gäster eller välj ett annat boende.'
   },
   loading: {
     en: 'Checking the current total price…',
@@ -385,6 +398,12 @@ const titleId = `${bookingKey}-booking-calendar-title`;
               ))}
             </AmaraFormControl>
           </label>
+        </div>
+        <div hidden data-am-trip-actions class="mt-4 flex flex-wrap items-center gap-4">
+          <AmaraActionButton hidden data-am-trip-quote type="submit" variant="primary">
+            {t(copy.checkPrice)}
+          </AmaraActionButton>
+          <button type="button" class="am-link" data-am-trip-clear>{t(resetTripLabel)}</button>
         </div>
       </form>
 

@@ -1,50 +1,13 @@
+import { readSelection, type BookingSelection } from './bookingSelection';
+import { addDays, nightsBetween } from './calendarDates';
 
 type ResultsCopy = Record<string, string>;
-type SearchInput = {
-  destination: 'all' | 'frigiliana' | 'nerja' | 'tarifa';
-  arrival: string;
-  departure: string;
-  guests: number;
-};
-type SearchDestination = SearchInput['destination'];
 type RequestFailure = Error & { status?: number; code?: string };
-
-const DAY_MS = 86_400_000;
-const MAX_NIGHTS = 45;
 const CONCURRENCY = 2;
-const validIsoDay = (value: string | null) => {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
-  const parsed = new Date(value + 'T00:00:00.000Z');
-  return Number.isNaN(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== value ? '' : value;
-};
-const nightsBetween = (arrival: string, departure: string) =>
-  Math.round((Date.parse(departure + 'T00:00:00.000Z') - Date.parse(arrival + 'T00:00:00.000Z')) / DAY_MS);
-const addDays = (value: string, amount: number) => {
-  const date = new Date(value + 'T00:00:00.000Z');
-  date.setUTCDate(date.getUTCDate() + amount);
-  return date.toISOString().slice(0, 10);
-};
-const parseDestination = (value: string | null): SearchDestination | undefined =>
-  ['all', 'frigiliana', 'nerja', 'tarifa'].includes(value || '')
-    ? value as SearchDestination
-    : undefined;
 
-function parseSearch(): SearchInput | undefined {
-  const params = new URLSearchParams(window.location.search);
-  const destination = parseDestination(params.get('destination'));
-  const arrival = validIsoDay(params.get('arrival'));
-  const departure = validIsoDay(params.get('departure'));
-  const guests = Number(params.get('guests'));
-  const nights = nightsBetween(arrival, departure);
-  if (!destination ||
-    !arrival || !departure || departure <= arrival || nights < 1 || nights > MAX_NIGHTS ||
-    !Number.isInteger(guests) || guests < 1 || guests > 4) return undefined;
-  return { destination, arrival, departure, guests };
-}
-
-async function fetchJson(pathname: string, params: URLSearchParams) {
+async function fetchJson(pathname: string, params: URLSearchParams, signal: AbortSignal) {
   const response = await fetch(pathname + '?' + params.toString(), {
-    method: 'GET', headers: { Accept: 'application/json' }
+    method: 'GET', signal, headers: { Accept: 'application/json' }
   });
   let payload: unknown;
   try { payload = await response.json(); } catch { payload = undefined; }
@@ -86,37 +49,42 @@ export function enhanceStaySearchResults() {
     const allLink = root.querySelector<HTMLAnchorElement>('[data-am-stay-search-all-link]');
     const cards = [...root.querySelectorAll<HTMLElement>('[data-am-stay-result]')];
     if (!summary || !state || !warning || !available || !resultsHeading || !empty || !emptyCopy || !allLink) return;
-    const destinationLabel = (destination: SearchDestination) =>
+    const destinationLabel = (destination: BookingSelection['destination']) =>
       document.querySelector<HTMLOptionElement>(
         `[data-am-stay-search-destination] option[value="${destination}"]`
       )?.textContent || destination.charAt(0).toUpperCase() + destination.slice(1);
-    const input = parseSearch();
-    if (!input) {
-      const previewDestination = parseDestination(new URLSearchParams(window.location.search).get('destination'));
-      // Before a search the page still shows what there is to search. An empty
-      // results area reads as "nothing available" rather than "nothing asked
-      // yet", which is the opposite of what an unfiltered list should say.
-      if (previewDestination && previewDestination !== 'all') {
-        // The field has to agree with the list below it, or the page offers
-        // all destinations above the stays of one.
-        const select = document.querySelector<HTMLSelectElement>('[data-am-stay-search-destination]');
-        if (select) select.value = previewDestination;
-        resultsHeading.textContent = copy.destinationStaysTitle.replace(
-          '{destination}',
-          destinationLabel(previewDestination)
-        );
-        cards.forEach((card) => {
-          card.hidden = card.dataset.amStayDestination !== previewDestination;
-        });
-      } else {
-        resultsHeading.textContent = copy.allStaysTitle;
-        cards.forEach((card) => {
-          card.hidden = false;
-        });
-      }
+    const { selection: input, explicit } = readSelection();
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    // Each submitted search owns a document. Edits invalidate its entire batch,
+    // including slow replies and candidates still waiting in the queue.
+    const preview = (choice: BookingSelection) => {
+      controller.abort();
       summary.textContent = '';
-      state.textContent = copy.destinationStaysPrompt;
-      available.hidden = false;
+      empty.hidden = warning.hidden = allLink.hidden = true;
+      state.textContent = choice.departure ? copy.checkSelection : copy.destinationStaysPrompt;
+      resultsHeading.textContent = choice.destination === 'all' ? copy.allStaysTitle :
+        copy.destinationStaysTitle.replace('{destination}', destinationLabel(choice.destination));
+      for (const card of cards) {
+        card.hidden = !!choice.arrival || (choice.destination !== 'all' &&
+          card.dataset.amStayDestination !== choice.destination);
+        card.querySelectorAll<HTMLElement>('[data-am-stay-result-summary], [data-am-stay-result-price-wrap]')
+          .forEach(el => { el.hidden = true; });
+        card.querySelectorAll<HTMLAnchorElement>('[data-am-stay-result-base-href]')
+          .forEach(link => { link.href = link.dataset.amStayResultBaseHref!; });
+      }
+      available.hidden = !!choice.arrival;
+    };
+    document.querySelector('[data-am-stay-search-form]')?.addEventListener('am:search-edited', event => {
+      preview((event as CustomEvent<BookingSelection>).detail);
+    });
+    window.addEventListener('pagehide', () => {
+      controller.abort();
+      available.hidden = true;
+    });
+    if (!explicit) {
+      preview(input);
       return;
     }
 
@@ -150,26 +118,29 @@ export function enhanceStaySearchResults() {
       arrival: input.arrival, departure: input.departure, guests: String(input.guests)
     }).toString();
     const checkCandidate = async (card: HTMLElement) => {
+      if (signal.aborted) return;
       const stay = card.dataset.amStayResult || '';
       try {
+        // The gateway includes both endpoints. A 45-night trip needs exactly
+        // 45 occupied dates, excluding the morning of departure.
+        const lastNight = addDays(input.departure, -1);
         const availabilityPayload = await fetchJson('/api/booking/availability', new URLSearchParams({
-          stay, start: input.arrival, end: input.departure
-        }));
+          stay, start: input.arrival, end: lastNight
+        }), signal);
         const days = availabilityPayload.days as Array<{ date?: unknown; available?: unknown }> | undefined;
-        const expected = Array.from({ length: nights + 1 }, (_, index) => addDays(input.arrival, index));
+        const expected = Array.from({ length: nights }, (_, index) => addDays(input.arrival, index));
         const availabilityValid = availabilityPayload.stay === stay &&
-          availabilityPayload.start === input.arrival && availabilityPayload.end === input.departure &&
+          availabilityPayload.start === input.arrival && availabilityPayload.end === lastNight &&
           Array.isArray(days) && days.length === expected.length && days.every((day, index) =>
             day.date === expected[index] && typeof day.available === 'boolean');
         if (!availabilityValid) throw new Error('Availability contract failed.');
-        // Lodgify returns the inclusive departure date, but guests do not occupy
-        // the stay on checkout day. Only the selected nights must be available.
-        if (!days.slice(0, nights).every((day) => day.available === true)) return;
+        if (signal.aborted || !days.every(day => day.available === true)) return;
 
         const quote = await fetchJson('/api/booking/quote', new URLSearchParams({
           stay, arrival: input.arrival, departure: input.departure,
           adults: String(input.guests), children: '0', pets: '0'
-        }));
+        }), signal);
+        if (signal.aborted) return;
         const quoteGuests = quote.guests as { adults?: unknown; children?: unknown; pets?: unknown } | undefined;
         if (quote.stay !== stay || quote.arrival !== input.arrival || quote.departure !== input.departure ||
           quoteGuests?.adults !== input.guests || quoteGuests.children !== 0 || quoteGuests.pets !== 0 ||
@@ -216,6 +187,7 @@ export function enhanceStaySearchResults() {
     };
 
     void runWithConcurrency(candidates, checkCandidate).then(() => {
+      if (signal.aborted) return;
       state.textContent = '';
       // The warning is useful only beside valid results. When every request
       // fails, the single error below is clearer than two technical messages.

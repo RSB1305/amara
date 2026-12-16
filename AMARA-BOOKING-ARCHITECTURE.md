@@ -276,6 +276,18 @@ package or global booking script is added.
 
 The [Workers ADR](docs/adr/001-workers-static-assets.md) records the hosting decision and the private Guest Guide asset boundary. Staging and production secrets and deployment targets are covered in the [deployment runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md).
 
+### Trip selection across booking surfaces
+
+`src/scripts/bookingSelection.ts` keeps destination, dates, party size and last activity in
+tab-scoped `sessionStorage` for up to 24 hours of inactivity. Guests can clear the selection.
+A valid dated link with a guest count takes priority. A destination-only link keeps the
+dates and party size. Without storage, forms and explicit links still work.
+
+Remembered dates only prefill controls. A guest action or a complete dated link starts a
+fresh price check. Never persist quotes, availability, checkout links or personal details.
+A party above capacity needs an explicit change before pricing. Calendar queries cover
+the occupied nights through the day before departure. Quotes use the actual departure.
+
 ### Migration principle
 
 A future provider migration should ideally change only:

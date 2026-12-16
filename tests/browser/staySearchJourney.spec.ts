@@ -347,13 +347,17 @@ test('finder retries transient live-calendar failures once', async ({ page }) =>
 test('candidate sets issue only availability plus quotes with controlled destination counts', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   const arrival = futureIso(20);
-  const departure = futureIso(27);
+  const departure = futureIso(65); // 45 occupied nights, not 46 calendar days.
   for (const [destination, expected] of [['nerja', 2], ['tarifa', 2], ['all', 12]] as const) {
     const requests = await mockGateway(page);
     await page.goto(searchUrl(destination, arrival, departure));
     const cards = destination === 'all' ? 6 : 1;
     await expect(page.locator('[data-am-stay-result]:visible')).toHaveCount(cards);
     expect(requests).toHaveLength(expected);
+    for (const request of requests) {
+      if (request.pathname.endsWith('/availability')) expect(request.searchParams.get('end')).toBe(futureIso(64));
+      else expect(request.searchParams.get('departure')).toBe(departure);
+    }
     expect(Math.max(...STAYS.map((stay) => requests.filter((url) => url.searchParams.get('stay') === stay).length))).toBeLessThanOrEqual(2);
     await page.unroute('**/api/booking/**');
   }
@@ -389,6 +393,11 @@ test('quote restrictions hide the affected stay without showing a technical warn
   await expect(page.locator('[data-am-stay-search-warning]')).toBeHidden();
   await expect(page.locator('[data-am-stay-search-empty]')).toBeHidden();
   expect(requests).toHaveLength(8);
+  await page.goto(ORIGIN + '/en/stays/frigiliana/la-amara-lounis?arrival=' + arrival + '&departure=' + departure + '&guests=2');
+  await expect(page.locator('[data-am-booking-result]')).toHaveAttribute('data-state', 'unavailable');
+  await page.locator('[data-am-booking-arrival-trigger]').click();
+  await expect(page.locator('[data-am-booking-calendar-status]')).toHaveText('Not available');
+  await expect(page.locator('[data-am-booking-checkout]')).not.toHaveAttribute('href', /.+/);
 });
 
 test('a partial technical failure keeps valid results and shows a neutral warning', async ({ page }) => {
@@ -426,6 +435,30 @@ test('result handoff preserves provider-neutral search state and primes the stay
   await expect.poll(() => requests.length).toBe(beforeHandoff + 5);
   expect(requests.slice(beforeHandoff + 1).every((url) =>
     url.pathname.endsWith('/availability') || url.pathname.endsWith('/rates'))).toBe(true);
+
+  await page.locator('[data-am-booking-calendar-close]').click();
+  const beforeCompare = requests.length;
+  await page.goto(ORIGIN + '/en/stays/frigiliana/la-amara-zaid');
+  await expect(page.locator('[data-am-booking-arrival]')).toHaveValue(arrival);
+  await expect(page.locator('[data-am-booking-departure]')).toHaveValue(departure);
+  await expect(page.locator('[data-am-trip-quote]')).toBeVisible();
+  expect(requests).toHaveLength(beforeCompare);
+  await page.locator('[data-am-trip-quote]').click();
+  await expect(page.locator('[data-am-booking-result]')).toHaveAttribute('data-state', 'available');
+  expect(requests.at(-1)?.searchParams.get('stay')).toBe('zaid');
+
+  await page.goto(ORIGIN + '/en/stays/availability-booking?destination=tarifa');
+  await expect(page.locator('[data-am-stay-search-arrival]')).toHaveValue(arrival);
+  await expect(page.locator('[data-am-stay-search-destination]')).toHaveValue('tarifa');
+  await expect(page.locator('[data-am-search-resume]')).toBeVisible();
+  expect(requests).toHaveLength(beforeCompare + 1);
+  await page.locator('[data-am-search-resume]').click();
+  await expect(page.locator('[data-am-stay-result="tarifa"]')).toBeVisible();
+  await page.locator('[data-am-select-menu="destination"] [data-am-select-menu-trigger]').click();
+  await page.locator('[data-am-select-menu-option="nerja"]').click();
+  await expect(page).toHaveURL(searchUrl('nerja', arrival, departure));
+  await expect(page.locator('[data-am-stay-result="tarifa"]')).toBeHidden();
+  await expect(page.locator('[data-am-stay-result="playa"]')).toBeVisible();
 });
 
 test('mobile finder uses one month and results stay in a single column without overflow', async ({ page }) => {
@@ -460,6 +493,25 @@ test('mobile finder uses one month and results stay in a single column without o
   const boxes = await page.locator('[data-am-stay-result]:visible').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().width));
   expect(boxes[0]).toBeGreaterThan(300);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(MOBILE.width);
+
+  for (const guests of [3, 4]) {
+    await page.goto(searchUrl('tarifa', futureIso(50), futureIso(57), guests));
+    await expect(page.locator('[data-am-stay-search-guests]')).toHaveValue(String(guests));
+    const tarifaCard = page.locator('[data-am-stay-result="tarifa"]');
+    await expect(tarifaCard).toBeVisible();
+    await expect(tarifaCard).toContainText('Up to 4 guests');
+  }
+  const beforeCapacity = requests.length;
+  await page.goto(ORIGIN + '/en/stays/frigiliana/la-amara-zaid');
+  await expect(page.locator('[data-am-booking-guests]')).toHaveValue('4');
+  await expect(page.locator('[data-am-booking-result]')).toHaveAttribute('data-state', 'capacity');
+  await expect(page.locator('[data-am-booking-checkout]')).toBeHidden();
+  expect(requests).toHaveLength(beforeCapacity);
+  await page.locator('[data-am-trip-clear]').click();
+  await page.goto(ORIGIN + '/en/stays/availability-booking');
+  await expect(page.locator('[data-am-stay-search-arrival]')).toHaveValue('');
+  await expect(page.locator('[data-am-stay-search-guests]')).toHaveValue('2');
+  await expect(page.locator('[data-am-stay-search-destination]')).toHaveValue('all');
 });
 
 test('all five utility routes are noindex and localized without starting a search', async ({ page }) => {

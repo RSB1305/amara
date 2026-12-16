@@ -1,3 +1,4 @@
+import { readSelection, rememberSelection } from './bookingSelection';
 import type { LastMinutePromotion } from '../content/lastMinuteStaysContent';
 
 type RateOption = {
@@ -348,6 +349,7 @@ export function enhanceLastMinuteStays() {
           url.searchParams.set('arrival', gap.arrival);
           url.searchParams.set('departure', gap.departure);
           url.searchParams.set('guests', String(guests));
+          if (card.dataset.amStayDestination) url.searchParams.set('destination', card.dataset.amStayDestination);
           if (link.hasAttribute('data-am-stay-booking-link')) url.hash = stay + '-booking';
           link.href = url.href;
         }
@@ -362,7 +364,14 @@ export function enhanceLastMinuteStays() {
       root.setAttribute('aria-busy', 'false');
     };
 
-    guestsInput.addEventListener('change', () => void loadOffers());
+    const { selection } = readSelection();
+    if (guestsInput.querySelector(`option[value="${selection.guests}"]`)) {
+      guestsInput.value = String(selection.guests);
+    }
+    guestsInput.addEventListener('change', () => {
+      rememberSelection({ ...selection, guests: Number(guestsInput.value) });
+      void loadOffers();
+    });
     void loadOffers();
   });
 }

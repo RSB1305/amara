@@ -50,7 +50,7 @@ const seo: AmaraAuthoringSeo = {
   }
 };
 const guestCapacity = (count: number) => {
-  const template = t(count === 1 ? staySearchCopy.guest : staySearchCopy.guestsPlural);
+  const template = t(staySearchCopy.capacity);
   return template.replace('{count}', String(count));
 };
 const cards = vacationRentalEntities.flatMap((rental) => {

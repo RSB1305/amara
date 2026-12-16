@@ -1,5 +1,5 @@
 ---
-import { staySearchCopy, staySearchDestinations } from '../../content/staySearchContent';
+import { resetTripLabel, staySearchCopy, staySearchDestinations } from '../../content/staySearchContent';
 import type { AmaraLanguage } from '../../types/seo';
 import { ChevronDown } from '@lucide/astro';
 import AmaraActionButton from '../actions/AmaraActionButton.astro';
@@ -203,6 +203,13 @@ const controlLabelClasses = [
           <div id={guestsListboxId} role="listbox" aria-labelledby={guestsLabelId} data-am-select-menu-listbox></div>
         </div>
       </div>
+    </div>
+
+    <div hidden data-am-search-actions class="mt-4 flex flex-wrap items-center gap-4">
+      <AmaraActionButton hidden data-am-search-resume variant="primary" type="submit">
+        {t(staySearchCopy.submit)}
+      </AmaraActionButton>
+      <button type="button" class="am-link" data-am-search-clear>{t(resetTripLabel)}</button>
     </div>
 
     <BookingDateRangeCalendar
