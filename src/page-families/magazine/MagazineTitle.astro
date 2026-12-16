@@ -1,0 +1,10 @@
+---
+import { magazineLabels } from '../../content/magazineLabels';
+import type { AmaraLanguage } from '../../types/seo';
+
+interface Props { lang: AmaraLanguage }
+const { lang } = Astro.props;
+const title = magazineLabels.itinerary[lang];
+const split = title.lastIndexOf(lang === 'de' ? '-' : ' ') + 1;
+---
+{title.slice(0, split)}<em class="text-primary">{title.slice(split)}</em>

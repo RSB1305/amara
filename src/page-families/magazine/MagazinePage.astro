@@ -1,0 +1,80 @@
+---
+import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
+import AmaraSection from '../../components/layout/AmaraSection.astro';
+import { magazineLabels } from '../../content/magazineLabels';
+import { magazineContent, magazineSeo } from '../../content/magazineContent';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { requireRouteImage, routeOgImage } from '../../lib/images/routeImages';
+import { createRequiredLinkResolver } from '../../lib/linkResolver';
+import { resolveLocale } from '../../types/content';
+import type { AmaraLanguage } from '../../types/seo';
+import MagazineTitle from './MagazineTitle.astro';
+import MagazineFigure from './MagazineFigure.astro';
+
+interface Props { lang: AmaraLanguage }
+const { lang } = Astro.props;
+const labels = resolveLocale(magazineLabels, lang);
+const copy = resolveLocale(magazineContent, lang);
+const story = createRequiredLinkResolver(lang, 'AMARA Magazine')('southern_spain_itinerary');
+const cover = requireRouteImage('about.magazine', 'hero', lang);
+const chapters = [
+  ['route', copy.plan], ['travel', copy.flyhead], ['malaga', copy.malaga],
+  ['frigiliana', copy.morning], ['nerja', copy.beach], ['granada', copy.city], ['cordoba', copy.stops],
+  ['seville', copy.homebound], ['return', copy.returnTitle], ['stay', copy.stay]
+];
+---
+
+<BaseLayout
+  seo={{ ...magazineSeo, ogImage: routeOgImage('about.magazine') }}
+  pageLang={lang}
+  contextBreadcrumbTitle={labels.magazine}
+  showContextNavigation={false}
+  pageFamily="experience-hub"
+  navigationCurrentToken="amara_magazine"
+  navigationLanguageToken="amara_magazine"
+>
+  <AmaraPageShell family="magazine" dataLang={lang}>
+    <AmaraSection variant="hero" labelledby="issue">
+      <header class="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="am-text-eyebrow mb-4 text-primary">{copy.issue}</p>
+          <h1 id="issue" class="am-text-display">{labels.magazine}</h1>
+        </div>
+        <p class="am-text-subtitle max-w-md text-balance italic">{copy.tagline}</p>
+      </header>
+      <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <a class="block" href={story} aria-label={copy.read}><MagazineFigure image={cover} cover label="Frigiliana · Málaga" /></a>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="am-text-eyebrow text-primary">{copy.cover}</p>
+          <h2 class="am-text-title mt-4"><MagazineTitle lang={lang} /></h2>
+          <p class="am-text-subtitle mt-4">{copy.subtitle}</p>
+          <p class="am-text-body mt-6 max-w-prose leading-relaxed">{copy.teaser}</p>
+          <a class="am-inline-link inline-block mt-7" href={story}>{copy.read} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </AmaraSection>
+    <AmaraSection labelledby="contents">
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <h2 id="contents" class="am-text-title mb-8 text-balance">{copy.chapters}</h2>
+          <a class="block" href={story + '#granada'} aria-label={copy.city}>
+            <MagazineFigure image={requireRouteImage('about.magazine', 'granada', lang)} label="Alhambra · Granada" />
+          </a>
+        </div>
+        <ol class="divide-y divide-outline-variant lg:col-span-7">
+          {chapters.map(([id, title], index) => (
+            <li>
+              <a class="flex items-baseline gap-6 py-5 hover:text-primary" href={story + '#' + id}>
+                <span class="am-text-caption text-primary" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span class="am-text-body grow">{title}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </AmaraSection>
+  </AmaraPageShell>
+</BaseLayout>

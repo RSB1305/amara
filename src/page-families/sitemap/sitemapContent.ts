@@ -18,6 +18,7 @@
  * Only indexable public pages are listed; the gated Guest Guide, the noindex
  * availability search and the private arrival-directions pages are left out.
  */
+import { magazineLabels } from '../../content/magazineLabels';
 import { buildPublicRoutePath, getPublicRoute } from '../../lib/publicRouteManifest.mjs';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../../types/seo';
 
@@ -75,6 +76,8 @@ const GROUPS: Group[] = [
     items: [
       { key: 'home', label: stat({ de: 'Startseite', en: 'Home', es: 'Inicio', nl: 'Home', sv: 'Hem' }) },
       { key: 'about', label: stat({ de: 'Über uns', en: 'About us', es: 'Sobre nosotros', nl: 'Over ons', sv: 'Om oss' }) },
+      { key: 'about.magazine', label: stat(magazineLabels.magazine) },
+      { key: 'about.magazine.southern-spain', label: stat(magazineLabels.itinerary) },
       { key: 'about.reviews', label: stat({ de: 'Gästestimmen', en: 'Guest reviews', es: 'Opiniones de huéspedes', nl: 'Gastenbeoordelingen', sv: 'Gästrecensioner' }) },
       { key: 'about.amenities', label: stat({ de: 'Ausstattung', en: 'Amenities', es: 'Comodidades', nl: 'Voorzieningen', sv: 'Bekvämligheter' }) },
       { key: 'about.faq', label: stat({ de: 'Häufige Fragen', en: 'FAQ', es: 'Preguntas frecuentes', nl: 'Veelgestelde vragen', sv: 'Vanliga frågor' }) },

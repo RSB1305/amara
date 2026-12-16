@@ -1,0 +1,256 @@
+---
+import EditorialByline from '../../components/editorial/EditorialByline.astro';
+import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
+import AmaraSection from '../../components/layout/AmaraSection.astro';
+import { magazineLabels } from '../../content/magazineLabels';
+import { southernSpainContent, southernSpainSeo } from '../../content/southernSpainContent';
+import { itinerarySources } from '../../content/southernSpainSources';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { requireRouteImage, routeOgImage } from '../../lib/images/routeImages';
+import { createRequiredLinkResolver } from '../../lib/linkResolver';
+import { resolveLocale } from '../../types/content';
+import type { AmaraLanguage } from '../../types/seo';
+import Itinerary from './Itinerary.astro';
+import MagazineTitle from './MagazineTitle.astro';
+import MagazineFigure from './MagazineFigure.astro';
+import RouteMap from './RouteMap.astro';
+
+interface Props { lang: AmaraLanguage }
+const { lang } = Astro.props;
+const labels = resolveLocale(magazineLabels, lang);
+const c = resolveLocale(southernSpainContent, lang);
+const routeKey = 'about.magazine.southern-spain';
+const image = (id: string) => requireRouteImage(routeKey, id, lang);
+const link = createRequiredLinkResolver(lang, 'Southern Spain itinerary');
+const sources = itinerarySources(lang);
+const chapters = [
+  ['route', c.map], ['travel', c.flight], ['malaga', 'Málaga'], ['frigiliana', 'Frigiliana'],
+  ['nerja', 'Nerja'], ['granada', 'Granada'], ['cordoba', 'Córdoba'], ['seville', c.sev],
+  ['return', c.returnTitle], ['stay', c.stay]
+];
+---
+
+<BaseLayout
+  seo={{ ...southernSpainSeo, ogImage: routeOgImage(routeKey) }}
+  pageLang={lang}
+  contextBreadcrumbTitle={labels.itinerary}
+  showContextNavigation={false}
+  pageFamily="experience-hub"
+  navigationCurrentToken="southern_spain_itinerary"
+  navigationLanguageToken="amara_magazine"
+>
+  <AmaraPageShell family="southern-spain-itinerary" dataLang={lang}>
+    <AmaraSection variant="hero" labelledby="story">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <div class="am-text-eyebrow flex flex-wrap justify-between gap-4 text-primary">
+            <a class="hover:underline" href={link('amara_magazine')}>← {labels.magazine}</a>
+            <span>{c.flight}</span>
+          </div>
+          <h1 class="am-text-display mt-7" id="story"><MagazineTitle lang={lang} /></h1>
+          <p class="am-text-subtitle mt-4">{c.subtitle}</p>
+          <p class="am-text-body mt-7 max-w-prose leading-relaxed">{c.intro}</p>
+          <EditorialByline lang={lang} authorName={southernSpainSeo.article!.authorName}
+            authorHref={link('about')} updated={c.date} />
+          <a href="#route" class="am-inline-link inline-block mt-8">{c.see} <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="lg:col-span-5">
+          <MagazineFigure image={image('hero')} label="Frigiliana · Málaga" cover format="portrait" />
+        </div>
+      </div>
+      <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-4" aria-label={labels.itinerary}>
+        {chapters.map(([id, title]) => <a class="am-text-label hover:underline" href={'#' + id}>{title}</a>)}
+      </nav>
+    </AmaraSection>
+
+    <AmaraSection id="route" class="scroll-mt-32" labelledby="journey">
+      <div class="route-layout grid items-start gap-10 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16">
+        <div>
+          <h2 class="am-text-title text-balance" id="journey">{c.map}</h2>
+          <p class="am-text-body my-6 max-w-prose leading-relaxed">{c.first}</p>
+          <div class="print:hidden"><RouteMap copy={c} /></div>
+        </div>
+        <div class="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          <Itinerary copy={c} lang={lang} />
+        </div>
+        <div class="space-y-6 print:hidden">
+          <h3 class="am-text-subtitle">{c.trade}</h3>
+          <ul class="divide-y divide-outline-variant">
+            {[c.direct, c.visit, c.two, c.three].map(item => (
+              <li class="am-text-body py-4 leading-relaxed">{item}</li>
+            ))}
+          </ul>
+          <p class="am-text-body leading-relaxed">{c.rail}</p>
+          <a class="am-inline-link inline-block" href="#stay">{c.cta} <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </AmaraSection>
+
+    <AmaraSection id="travel" class="scroll-mt-32" labelledby="flights">
+      <p class="am-text-eyebrow text-primary">{c.region}</p>
+      <h2 class="am-text-title mt-5 max-w-4xl text-balance" id="flights">{c.flyhead}</h2>
+      <div class="mt-9 grid gap-10 lg:grid-cols-2 lg:gap-20">
+        <div class="space-y-5">
+          <p class="am-text-body leading-relaxed">{c.flytext}</p>
+          <p class="am-text-body leading-relaxed">{c.home}</p>
+          <h3 class="am-text-subtitle pt-4">{c.via}</h3>
+          <p class="am-text-body leading-relaxed">{c.inbound}</p>
+        </div>
+        <div class="space-y-5 bg-surface-container p-6 md:p-10">
+          <h3 class="am-text-subtitle">{c.season}</h3>
+          <p class="am-text-body leading-relaxed">{c.weather}</p>
+          <p class="am-text-caption text-muted">AEMET · Sevilla · 1981–2010</p>
+          <a class="am-inline-link inline-block" href={link('nerja_weather')}>{c.coastalWeather} →</a>
+          <p class="am-text-body leading-relaxed">{c.reserve}</p>
+        </div>
+      </div>
+    </AmaraSection>
+
+    <AmaraSection id="malaga" class="scroll-mt-32" labelledby="port">
+      <div class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <div class="space-y-6">
+          <p class="am-text-eyebrow text-primary">01 / Málaga</p>
+          <h2 class="am-text-title text-balance" id="port">{c.malaga}</h2>
+          <p class="am-text-body leading-relaxed">{c.port}</p>
+          <p class="am-text-body leading-relaxed">{c.alcazaba}</p>
+        </div>
+        <MagazineFigure image={image('malaga')} label="Alcazaba · Málaga" />
+      </div>
+      <div class="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div class="space-y-5">
+          <h3 class="am-text-subtitle">{c.drive}</h3>
+          <p class="am-text-body leading-relaxed">{c.car}</p>
+          <a class="am-inline-link inline-block" href={link('frigiliana_parking')}>{c.parking} →</a>
+        </div>
+        <div class="space-y-5">
+          <h3 class="am-text-subtitle">{c.bus}</h3>
+          <p class="am-text-body leading-relaxed">{c.transfer}</p>
+          <a class="am-inline-link inline-block" href={link('getting_to_frigiliana')}>{c.connection} →</a>
+        </div>
+      </div>
+    </AmaraSection>
+
+    <AmaraSection id="frigiliana" class="scroll-mt-32" labelledby="morning">
+      <div class="mx-auto max-w-4xl text-center">
+        <p class="am-text-eyebrow text-primary">02 / Frigiliana</p>
+        <h2 id="morning" class="am-text-title mt-5 text-balance">{c.village}</h2>
+        <p class="am-text-quote mt-7 text-balance">{c.door}</p>
+      </div>
+      <div class="my-12 grid grid-cols-2 gap-4 md:gap-10">
+        <MagazineFigure image={image('morning')} label={c.light} format="portrait" />
+        <div class="mt-10 md:mt-20"><MagazineFigure image={image('walk')} label={c.night} format="portrait" /></div>
+      </div>
+      <div class="mx-auto max-w-3xl space-y-6">
+        <p class="am-text-body leading-relaxed">{c.coffee}</p>
+        <p class="am-text-body leading-relaxed">{c.stairs}</p>
+        <a class="am-inline-link inline-block" href={link('frigiliana_old_town')}>{c.oldWalk} →</a>
+        <p class="am-text-body leading-relaxed">{c.food}</p>
+      </div>
+    </AmaraSection>
+
+    <AmaraSection id="nerja" class="scroll-mt-32" labelledby="coast">
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+        <div class="space-y-6 lg:order-last">
+          <p class="am-text-eyebrow text-primary">03 / Nerja</p>
+          <h2 class="am-text-title text-balance" id="coast">{c.beach}</h2>
+          {[c.cove, c.promenade, c.both].map(text => <p class="am-text-body leading-relaxed">{text}</p>)}
+          <a class="am-inline-link inline-block" href={link('nerja_beaches_authority')}>{c.sand} →</a>
+          <h3 class="am-text-subtitle pt-4">{c.driveOn}</h3>
+          <p class="am-text-body leading-relaxed">{c.uphill}</p>
+        </div>
+        <MagazineFigure image={image('nerja')} label="Nerja · Málaga" format="portrait" />
+      </div>
+    </AmaraSection>
+
+    <AmaraSection id="granada" surface="inverse" class="scroll-mt-32" labelledby="darro">
+      <p class="am-text-eyebrow">04 / Granada</p>
+      <h2 class="am-text-title mt-5 mb-10 max-w-4xl text-balance" id="darro">{c.granada}</h2>
+      <MagazineFigure image={image('granada')} label="Alhambra · Granada" format="wide" />
+      <div class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-20">
+        <div class="space-y-6">
+          <p class="am-text-body leading-relaxed">{c.darro}</p>
+          <p class="am-text-body leading-relaxed">{c.mirador}</p>
+        </div>
+        <div>
+          <h3 class="am-text-subtitle">{c.ticket}</h3>
+          <p class="am-text-body mt-6 leading-relaxed">{c.slot}</p>
+        </div>
+      </div>
+    </AmaraSection>
+
+    {[
+      { id: 'cordoba', step: '05 / Córdoba', title: c.cordoba, label: 'Mezquita-Catedral · Córdoba', text: [c.bridge, c.arches] },
+      { id: 'seville', step: '06 / ' + c.sev, title: c.seville, label: 'Giralda · ' + c.sev, text: [c.triana, c.giralda] }
+    ].map(city => (
+      <AmaraSection id={city.id} class="scroll-mt-32" labelledby={city.id + '-title'}>
+        <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div class:list={['space-y-6', { 'lg:order-last': city.id === 'seville' }]}>
+            <p class="am-text-eyebrow text-primary">{city.step}</p>
+            <h2 id={city.id + '-title'} class="am-text-title text-balance">{city.title}</h2>
+            {city.text.map(text => <p class="am-text-body leading-relaxed">{text}</p>)}
+          </div>
+          <MagazineFigure image={image(city.id)} label={city.label} />
+        </div>
+      </AmaraSection>
+    ))}
+
+    <AmaraSection id="return" class="scroll-mt-32" labelledby="return-title">
+      <div class="mx-auto max-w-3xl space-y-6">
+        <h2 id="return-title" class="am-text-title text-balance">{c.returnTitle}</h2>
+        <p class="am-text-body leading-relaxed">{c.back}</p>
+        <p class="am-text-body leading-relaxed">{c.last}</p>
+        <details class="pt-4">
+          <summary class="am-text-label cursor-pointer text-primary">{c.source}</summary>
+          <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+            {sources.map(source => (
+              <li><a class="am-text-caption underline underline-offset-4" href={source.href} hreflang={source.language}>{source.label}</a></li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </AmaraSection>
+
+    <AmaraSection id="stay" class="scroll-mt-32" labelledby="stay-title" pageEndFamily="experience" pageEndRole="next-action">
+      <div class="mx-auto max-w-3xl space-y-6">
+        <h2 class="am-text-title text-balance" id="stay-title">{c.stay}</h2>
+        <p class="am-text-body leading-relaxed">{c.choice}</p>
+        <a class="am-inline-link inline-block" href={link('nerja_vs_frigiliana')}>{c.compare} →</a>
+      </div>
+      <div class="my-12 grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div class="space-y-5">
+          <MagazineFigure image={image('maha')} label="Maha · Casa AMARA" />
+          <h3 class="am-text-subtitle">Frigiliana</h3>
+          <p class="am-text-body leading-relaxed">{c.maha}</p>
+          <a class="am-inline-link inline-block" href={link('maha')}>{c.openMaha} →</a>
+        </div>
+        <div class="space-y-5">
+          <MagazineFigure image={image('playa')} label="AMARA Playa · Nerja" />
+          <h3 class="am-text-subtitle">Nerja</h3>
+          <p class="am-text-body leading-relaxed">{c.playa}</p>
+          <a class="am-inline-link inline-block" href={link('playa')}>{c.openPlaya} →</a>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-between gap-6">
+        <a class="am-inline-link inline-block" href="#route">↑ {c.see}</a>
+        <a class="am-inline-link inline-block" href={link('book')}>{c.availability} →</a>
+      </div>
+    </AmaraSection>
+  </AmaraPageShell>
+</BaseLayout>
+
+<style>
+  /* Print just the route and the selected itinerary, without site chrome. */
+  @media print {
+    :global(body:has([data-am-page="southern-spain-itinerary"]) > :not([data-am-interaction-root])),
+    :global([data-am-interaction-root]:has([data-am-page="southern-spain-itinerary"]) > :not(main)),
+    :global([data-am-page="southern-spain-itinerary"] .am-page-shell__frame > :not(#route)) {
+      display: none;
+    }
+    :global([data-am-interaction-root]:has([data-am-page="southern-spain-itinerary"])),
+    :global([data-am-page="southern-spain-itinerary"] #route) {
+      padding: 0;
+    }
+    .route-layout { display: block; }
+    .route-layout > div:first-child p { display: none; }
+  }
+</style>

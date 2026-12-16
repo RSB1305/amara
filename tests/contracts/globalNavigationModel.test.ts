@@ -41,7 +41,7 @@ const DESTINATION_ROUTE_KEYS: Record<string, string> = {
 const EXPECTED_GROUP_TOKENS: Record<string, LinkToken[]> = {
   locations: ['location_frigiliana', 'location_nerja', 'location_tarifa'],
   stays: ['romantic_hideaways', 'farah', 'lounis', 'zaid', 'maha', 'playa', 'tarifa', 'last_minute_stays'],
-  aboutAmara: ['about', 'amara_experience', 'reviews_hub', 'direct_booking_benefits', 'amenities', 'faq_general']
+  aboutAmara: ['about', 'amara_magazine', 'amara_experience', 'reviews_hub', 'direct_booking_benefits', 'amenities', 'faq_general']
 };
 
 const EXPECTED_CTA_LABELS: Record<AmaraLanguage, string> = {
@@ -72,6 +72,16 @@ const NAVIGATION_SCENARIOS: {
     input: (currentLang) => ({
       currentLang,
       currentPath: buildOwnedLocalizedPath('about', currentLang)
+    })
+  },
+  {
+    id: 'magazine cover story',
+    activeToken: 'amara_magazine',
+    input: (currentLang) => ({
+      currentLang,
+      currentPath: buildOwnedLocalizedPath('about.magazine.southern-spain', currentLang),
+      currentToken: 'southern_spain_itinerary',
+      languageToken: 'amara_magazine'
     })
   },
   {
@@ -159,6 +169,11 @@ test('keeps navigation groups, order, active state, CTA and language options sta
         'nl',
         'sv'
       ]);
+      if (scenario.id === 'magazine cover story') {
+        for (const option of model.languageOptions) {
+          expect(option.href).toBe(buildOwnedLocalizedPath('about.magazine.southern-spain', option.code));
+        }
+      }
       expect(model.cta.label).toBe(EXPECTED_CTA_LABELS[language]);
       expect(model.cta.href).not.toBeNull();
       // The global call to action opens AMARA's own stay search. A registry

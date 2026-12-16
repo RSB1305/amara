@@ -6,6 +6,7 @@
  * It performs no link resolution and knows nothing about the current route, so
  * the menu can be reasoned about as authored content rather than behaviour.
  */
+import { magazineLabels } from '../../content/magazineLabels';
 import { trustLabels } from '../../content/trustLabels';
 import { AMARA_LANGUAGE_LABELS } from '../../lib/languageLabels';
 import type { LinkToken } from '../../lib/linkResolver';
@@ -153,7 +154,7 @@ export const globalNavLabels = {
   },
   aboutAmara: {
     en: 'About us',
-    de: 'Über uns',
+    de: 'Unter uns',
     es: 'Sobre nosotros',
     nl: 'Over ons',
     sv: 'Om oss'
@@ -406,6 +407,11 @@ export function createGlobalNavGroups(currentLang: AmaraLanguage): GlobalNavGrou
           label: storyLabels[currentLang],
           description: t('aboutMeta'),
           overview: true
+        },
+        {
+          token: 'amara_magazine',
+          label: magazineLabels.magazine[currentLang],
+          description: magazineLabels.description[currentLang]
         },
         {
           token: 'amara_experience',

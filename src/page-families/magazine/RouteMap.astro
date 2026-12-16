@@ -1,0 +1,31 @@
+---
+import type { Resolved } from '../../types/content';
+import type { southernSpainContent } from '../../content/southernSpainContent';
+
+interface Props { copy: Resolved<typeof southernSpainContent> }
+const { copy } = Astro.props;
+---
+
+<figure>
+  <svg class="w-full" viewBox="0 0 550 380" role="img" aria-labelledby="sketch-title sketch-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="sketch-title">{copy.map}</title>
+  <desc id="sketch-desc">{copy.legend}</desc>
+  <rect width="550" height="380" class="fill-surface-container"/>
+  <path class="fill-outline-variant/50" d="M0 366L42 361 68 350 77 346 95 346 126 333 151 324 167 323 183 309 200 306 212 292 224 279 230 280 241 274 254 276 265 272 272 275 289 270 318 278 337 277 358 285 383 276 405 276 431 266 448 268 480 262 521 255 550 241V380H0Z"/>
+  <g fill="none" class="stroke-surface-white" stroke-width="1.5" opacity=".8"><path d="M158 361q53-41 88-56t97 1 124-9 96-20"/><path d="M181 371q53-41 88-51t97 6 124-10 96-20"/></g>
+  <g fill="none" class="stroke-primary" stroke-linecap="round" stroke-width="2.4">
+  <path d="M245 268Q304 254 367 264L370 232Q396 184 450 158Q282 106 75 140"/>
+  <path stroke-dasharray="3 7" d="M450 158Q357 63 259 54T75 140"/>
+  <path d="m308 255 6 5-7 4m93-77 8-2-2 8M251 123l-8 4 7 5"/>
+  </g>
+  <g class="fill-surface-white stroke-primary" stroke-width="3">
+  <circle cx="245" cy="268" r="5"/><circle cx="367" cy="264" r="5"/><circle cx="370" cy="232" r="5"/><circle cx="450" cy="158" r="5"/><circle cx="259" cy="54" r="5"/><circle cx="75" cy="140" r="5"/>
+  </g>
+  <g class="font-headline" fill="currentColor" font-size="21">
+  <text x="25" y="113">{copy.sev}</text><text x="259" y="33" text-anchor="middle">Córdoba</text><text x="435" y="137">Granada</text>
+  <text x="156" y="256">Málaga</text><text x="383" y="238">Frigiliana</text><text x="321" y="296">Nerja</text></g>
+  <g class="font-body uppercase" font-size="11.5" fill="currentColor" letter-spacing="3"><text x="120" y="198">{copy.region}</text><text x="266" y="355" fill="currentColor">{copy.sea}</text></g>
+  <g transform="translate(493 60)"><path d="M0 -21 -5 6 0 1 5 6Z" class="fill-primary"/><text x="0" y="-28" font-size="12" class="font-body" text-anchor="middle">N</text></g>
+  </svg>
+  <figcaption class="am-text-caption mt-4 text-muted">{copy.legend}</figcaption>
+</figure>

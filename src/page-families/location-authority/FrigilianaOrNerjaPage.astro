@@ -4,7 +4,8 @@ import Navigation from '../../components/Navigation.astro';
 import LocationContextNav from '../../components/location/LocationContextNav.astro';
 import {
   frigilianaOrNerjaContent,
-  frigilianaOrNerjaSeo
+  frigilianaOrNerjaSeo,
+  itineraryLink
 } from '../../content/frigilianaOrNerjaContent';
 import { stayCollectionLabels } from '../../content/stayCollectionLabels';
 import LocationAuthorityLayout from '../../layouts/LocationAuthorityLayout.astro';
@@ -30,6 +31,7 @@ const links = {
   frigilianaStairs: requiredLink('frigiliana_stairs'),
   romanticHideaways: requiredLink('romantic_hideaways'),
   playa: requiredLink('playa'),
+  itinerary: requiredLink('southern_spain_itinerary'),
   gettingToFrigiliana: requiredLink('getting_to_frigiliana')
 };
 
@@ -253,6 +255,9 @@ const footerHighlights: LabeledLink[] = [
                   </p>
                 ))
               }
+              <p class="am-text-body">
+                <a class="am-inline-link" href={links.itinerary}>{itineraryLink[currentLang]} →</a>
+              </p>
             </div>
             <a
               href={links.gettingToFrigiliana}
