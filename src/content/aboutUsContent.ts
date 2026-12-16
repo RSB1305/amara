@@ -8,7 +8,6 @@ import { trustLabels } from './trustLabels';
 
 interface AboutUsSection {
   title?: LocalizedText;
-  imageAlt?: LocalizedText;
   subtitle?: LocalizedText;
   lead?: LocalizedText;
   note?: LocalizedText;
@@ -44,6 +43,11 @@ interface AboutUsSection {
   }[];
 }
 
+interface IllustratedSection extends AboutUsSection {
+  imageAlt: LocalizedText;
+  imageCaption: LocalizedText;
+}
+
 interface AboutUsContent {
   seo: AmaraAuthoringSeo;
   navigation: {
@@ -67,7 +71,7 @@ interface AboutUsContent {
       label: LocalizedText;
     }[];
   };
-  philosophy: AboutUsSection;
+  philosophy: IllustratedSection;
   quote: LocalizedText;
   principles: AboutUsSection;
   quality: AboutUsSection & {
@@ -78,8 +82,7 @@ interface AboutUsContent {
     }[];
   };
   locations: AboutUsSection;
-  host: AboutUsSection & {
-    imageAlt: LocalizedText;
+  host: IllustratedSection & {
     signOff: {
       wish: LocalizedText;
       greeting: LocalizedText;
@@ -222,6 +225,13 @@ export const aboutUsContent: AboutUsContent = {
       es: 'Cuadro de AMARA con dos corazones de colores',
       nl: 'Kleurrijk schilderij van AMARA met twee harten',
       sv: 'Färgstark AMARA-målning med två hjärtan'
+    },
+    imageCaption: {
+      en: 'Two hearts for AMARA',
+      de: 'Zwei Herzen für AMARA',
+      es: 'Dos corazones para AMARA',
+      nl: 'Twee harten voor AMARA',
+      sv: 'Två hjärtan för AMARA'
     },
     lead: {
       en: 'The name AMARA reminds us of the Spanish word “amar”, meaning “to love”.',
@@ -455,7 +465,20 @@ export const aboutUsContent: AboutUsContent = {
       },
       firstName: 'Robert'
     },
-    imageAlt: { en: 'Robert, your host at AMARA', de: 'Robert, euer Gastgeber bei AMARA', es: 'Robert, vuestro anfitrión en AMARA', nl: 'Robert, jullie gastheer bij AMARA', sv: 'Robert, er värd på AMARA' },
+    imageAlt: {
+      en: 'Robert smiling, wearing a cap and a white T-shirt',
+      de: 'Robert mit Kappe und weißem T-Shirt, lächelnd im Sonnenlicht',
+      es: 'Robert sonríe con una gorra y una camiseta blanca',
+      nl: 'Robert met een pet en een wit T-shirt, lachend in de zon',
+      sv: 'Robert ler i solen, klädd i keps och vit t-shirt'
+    },
+    imageCaption: {
+      en: 'Robert, your host',
+      de: 'Robert, euer Gastgeber',
+      es: 'Robert, vuestro anfitrión',
+      nl: 'Robert, jullie gastheer',
+      sv: 'Robert, er värd'
+    },
     contactLabel: { en: 'Write to me', de: 'Schreibt mir', es: 'Escribidme', nl: 'Mail me gerust', sv: 'Skriv till mig' },
     contact: {
       en: 'If you’re wondering which place would suit you best, tell me a little about how you’d like to spend your time here. You can write to me in English, German or Spanish. If you book directly with us, I reply personally, usually within an hour.',
