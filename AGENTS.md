@@ -14,6 +14,15 @@ Do not automatically read `docs/AMARA_REGISTER.md` or owner documents. Read the 
 
 Documentation is reference material, not a cumulative checklist. Using an existing approved page family, route pattern, registry/resolver, component pattern or localization structure is normal implementation, not an architecture change.
 
+## Hosting and releases — Cloudflare Workers only
+
+Since 2026-12-16, **Cloudflare Workers Static Assets is the only hosting and deployment platform for AMARA** (DR-PLATFORM-002). Astro still builds the site. Use `npm run dev` for authoring and `npm run preview` after a build to test the Worker locally.
+
+- **Staging** — `staging` deploys to [the protected staging site](https://amara-lodging-migration-staging.rob-boehmer.workers.dev/en). Use this address for review links. Keep Cloudflare Access enabled.
+- **Production** — `main` deploys to [amara-lodging.es](https://amara-lodging.es/en). Each branch updates only its own Worker.
+- Use [GitHub Actions · Check](.github/workflows/check.yml) for releases. Verify the target branch, commit and successful `deploy` job before reporting a release as live.
+- Cloudflare Pages is retired. Never deploy to Pages, re-enable its builds or use a `pages.dev` address for review. The retained deployments are historical snapshots. Follow the [Workers runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md) for rollback.
+
 ## Mission
 
 Build AMARA as a premium-feeling Astro website with simple, repeatable architecture: standardized patterns, pragmatic reuse, calm professional output and no overengineering.
@@ -172,11 +181,11 @@ Inspect the working tree, preserve unrelated changes, stage only explicit task f
 
 ## External build budget and release batching
 
-Treat the operator-reported Cloudflare Pages limit of 500 builds as a hard shared budget. A local commit consumes no external build; a branch push, pull-request update or merge can trigger GitHub Actions and Cloudflare builds.
+Local commits consume no external builds. Opening or updating a pull request runs GitHub checks without publishing a preview. A push or merge to `staging` or `main` runs the checks and deploys the corresponding Worker on success, including for documentation-only changes.
 
 - Keep validated Class 0–2 changes and behavior-preserving cleanup commits local by default, and batch them into intentional release points.
 - Do not propose or perform a separate push or pull request for every micro change. Typecheck, the build gates and the contract suite run locally before a push; the browser suite is what the pull request's CI is for.
-- Before a push, name the batch in one line: which commits, what they change. A pull request costs one GitHub Actions run and one Cloudflare preview, the merge the same again; that is the expected price of a release and needs no separate disclosure each time.
+- Before a push, name the commits and their purpose in one line and state which GitHub checks and Worker deployments the batch will trigger.
 - Push authorization applies only to the named batch after that cost disclosure. It does not authorize additional update or fix pushes; finish known local corrections first and batch necessary follow-up fixes whenever practical.
 - Standing Codex Cloud handoff authorization: explicitly commissioning an implementation in Codex Cloud authorizes exactly one dedicated task-branch push and creation or update of its pull request for handoff, without a separate cost-approval round. State the expected external triggers before the task starts when known. This standing authorization does not permit merge, deployment, unrelated pushes or direct changes to `main`.
 - Use targeted validation while accumulating local commits. At the batch boundary run the local release validation once, `npm run build` with `PUBLIC_SITE_URL` plus `npm run test:contracts`, about three minutes, then one branch push, one pull request and one merge for the approved batch. CI runs build and browser suite on the pull request in about eight minutes; report its result and merge on the operator's word. The operator's time between "done" and staging should be that one word, not a waiting period.

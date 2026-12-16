@@ -1,12 +1,12 @@
 ---
 document_id: AMARA-REG-001
 title: AMARA Register
-version: 1.86.0
+version: 1.87.0
 status: ACTIVE
 authority_class: LIVING BINDING REGISTER
 activation_state: ACTIVE
 effective_from: 2026-08-14
-last_modified: 2026-12-16T08:57:00+01:00
+last_modified: 2026-12-16T09:16:39Z
 canonical_path: /docs/AMARA_REGISTER.md
 ---
 
@@ -23,10 +23,10 @@ The AMARA Register is the single source for active documents, authority classes,
 | 01 | AMARA System Constitution | 5.2.1 ACTIVE | PRINCIPLE / governing | `docs/standards/01_AMARA_System_Constitution_V5.md` |
 | 02 | AMARA Astro & Design Architecture Contract | 4.26.0 ACTIVE INTERIM | CONTRACT / governing | `docs/interim/03_AMARA_Astro_Technical_Standard_V4.md` + current repository implementation |
 | 03 | AMARA Runtime, SEO & Data Contract | 4.6.1 ACTIVE INTERIM | CONTRACT / governing | `docs/interim/04_AMARA_Runtime_and_SEO_Standard_V4.md` + current repository implementation |
-| 04 | AMARA URL, Route & Link Contract | PENDING Package 2 | CONTRACT / governing | Interim snapshot: `docs/interim/05_AMARA_URL_and_Route_Infrastructure_V4.md` (4.1.0; transition note 2026-09-04 and published-locale amendment 2026-09-14) + Decision Register `DR-URL-003/005`, `DR-ROUTE-003` + executable owner `src/lib/publicRouteManifest.mjs` |
-| 05 | AMARA Governance, Execution & Documentation Lifecycle | 5.9.0 ACTIVE | CONTRACT / governing | `docs/standards/05_AMARA_Governance_Execution_and_Documentation_Lifecycle_V5.md` |
+| 04 | AMARA URL, Route & Link Contract | PENDING Package 2 | CONTRACT / governing | Interim snapshot: `docs/interim/05_AMARA_URL_and_Route_Infrastructure_V4.md` (4.1.1 with the transition note of 2026-09-04, the published-locale amendment of 2026-09-14 and the Workers amendment of 2026-12-16) + Decision Register `DR-URL-003/005`, `DR-ROUTE-003` + executable owner `src/lib/publicRouteManifest.mjs` |
+| 05 | AMARA Governance, Execution & Documentation Lifecycle | 5.10.0 ACTIVE | CONTRACT / governing | `docs/standards/05_AMARA_Governance_Execution_and_Documentation_Lifecycle_V5.md` |
 | 06 | AMARA Performance & Delivery Standard | 2.1.1 ACTIVE INTERIM | PRINCIPLE/CONTRACT / governing | `docs/interim/07_AMARA_Performance_Standard_V2.md` |
-| 07 | AMARA Register | 1.86.0 ACTIVE | LIVING BINDING REGISTER | `docs/AMARA_REGISTER.md` |
+| 07 | AMARA Register | 1.87.0 ACTIVE | LIVING BINDING REGISTER | `docs/AMARA_REGISTER.md` |
 | 08 | AMARA Guest Utility Feature Contract | 2.13.1 ACTIVE INTERIM | FEATURE CONTRACT | `docs/interim/08_AMARA_Guest_Utility_Architecture_V2.md` |
 | 09 | AMARA Content Production & Localization Playbook | 1.10.0 ACTIVE INTERIM | OPERATIONAL PLAYBOOK / non-governing | `docs/interim/10_AMARA_Content_Production_and_Localization_Playbook_V1_2.md` |
 | 10 | AMARA Frigiliana–Nerja SEO Strategy | PENDING Package 2/3 | WORKING STRATEGY / non-governing | Interim snapshot: `docs/interim/09_AMARA_Frigiliana_Nerja_SEO_Strategy_V2_1.md` |
@@ -42,7 +42,7 @@ Current operational feature owner during transition:
 |---|---|---|---|
 | External booking / availability / checkout boundary | ACTIVE INTERIM CONTRACT | `AMARA-BOOKING-ARCHITECTURE.md` | Checkout URLs remain centralized through `src/lib/directBooking.ts`; static Astro is extended only by the narrow Worker GET-only Booking Gateway, including live availability, rates, quotes and the validated provider-owned checkout handoff. |
 | AMARA Experience booked-guest access | ACTIVE CODE / REQUIRES RUNTIME SECRET | `docs/interim/08_AMARA_Guest_Utility_Architecture_V2.md` + `AMARA-BOOKING-ARCHITECTURE.md` | Public landing remains static and sends booked guests to a separate localized access page. Worker handlers verify one confirmed Lodgify reservation, identify its AMARA stay and protect the complete existing Guest Welcome content under the encrypted, no-store, noindex AMARA Experience route family. Production stays closed until `AMARA_EXPERIENCE_SESSION_SECRET` is configured with at least 32 random characters. |
-| Worker delivery | ACTIVE CONTRACT | `wrangler.jsonc`, `worker/index.mjs`, `docs/CLOUDFLARE-WORKERS-DEPLOY.md` | Staging and production share the same dispatcher and public asset boundary. |
+| Worker delivery | ACTIVE CONTRACT | `wrangler.jsonc`, `worker/index.mjs`, `.github/workflows/check.yml`, [Workers runbook](CLOUDFLARE-WORKERS-DEPLOY.md) | Workers only. Use the runbook for review URLs and retained Pages snapshots. |
 | Official destination short-term forecasts | ACTIVE INTERIM CONTRACT | `docs/interim/04_AMARA_Runtime_and_SEO_Standard_V4.md` | The static Frigiliana, Nerja and Tarifa Weather pages each progressively consume one fixed same-origin GET route; AEMET credentials, municipality mappings, provider URLs, normalization and caching remain server-side. |
 | AMARA Experience knowledge product and recommendation approval | ACTIVE CONTRACT / SCHEMA AND PILOTS PENDING | `docs/features/11_AMARA_Experience_Knowledge_Product_Feature_Contract_V1.md` + `knowledge/README.md` | The public Experience versus AMARA Experience boundary, research-to-recommendation flow and human approval gate are active. Dedicated recommendation schema/manifests and the two pilot research packages remain separate workstreams. |
 
@@ -84,7 +84,7 @@ Current operational feature owner during transition:
 | ID | Decision | Status |
 |---|---|---|
 | DR-PLATFORM-001 | AMARA's website runtime is Astro-native and Astro-only. Explicitly governed external operational services may remain active behind narrow boundaries and do not become a second website runtime. | APPROVED |
-| DR-PLATFORM-002 | Staging and production use Cloudflare Workers Static Assets with one native dispatcher. Only public assets enter the upload directory. Private guide documents require a verified guest session. | APPROVED |
+| DR-PLATFORM-002 | AMARA deploys exclusively to Cloudflare Workers Static Assets. GitHub Actions publishes `staging` to the protected staging Worker and `main` to the production Worker. Pull requests run checks only. Cloudflare Pages builds stay disabled. Both Workers share one native dispatcher. Only public assets enter the upload directory. Private guide documents require a verified guest session. | ACTIVE |
 | DR-BOOK-001 | The external booking / availability / checkout boundary remains ACTIVE under `AMARA-BOOKING-ARCHITECTURE.md`. Checkout URL construction stays centralized in `src/lib/directBooking.ts`; normal Astro pages stay static, while fixed GET-only public Worker routes may expose provider-neutral availability, stay rules, rates and authoritative quotes plus a validated no-store checkout redirect. The authenticated AMARA Experience may additionally use only the adapter's fixed GET booking-list and single-booking operations to establish and periodically revalidate a guest session. Its protected profile response may expose only the booking holder's first name for the hub greeting; it returns no reservation record or other guest data and performs no provider write. Provider credentials and mappings remain server-side; a provider ID may appear publicly only in the final external checkout `Location`, and all booking/payment writes remain outside the contract. | ACTIVE CURRENT IMPLEMENTATION |
 | DR-WEATHER-001 | The statically generated Frigiliana, Nerja and Tarifa Weather pages may progressively consume only their fixed GET-only Worker handlers at `/api/weather/frigiliana`, `/api/weather/nerja` and `/api/weather/tarifa`. The functions alone own the server-side AEMET key, fixed municipality mapping, provider fetch, temporary-host validation, normalization and per-destination caching; the public response contains only the forecast values and attribution needed by the visible three-day component. Failure preserves each static climate page and falls back to its official source. This decision grants no runtime scope to another page or destination by implication. | ACTIVE CURRENT IMPLEMENTATION |
 | DR-RUNTIME-001 | BaseLayout plus the central SEO head resolver remain the sole normal public head owner. | ACTIVE CURRENT IMPLEMENTATION |
@@ -223,6 +223,7 @@ Routine new evidence/ideas may be captured here or in the relevant working evide
 
 | Timestamp | Scope | Version/change | Decision refs | Commit |
 |---|---|---|---|---|
+| 2026-12-16T09:16:39Z | Hosting and release procedure | Register 1.87.0, Governance 5.10.0 and URL Infrastructure 4.1.1 confirm Workers as the sole release path. Updated the daily instructions, review URLs, fallback records and superseded Pages guidance. | DR-PLATFORM-002, DR-EXEC-011 | this revision |
 | 2026-12-16T08:57:00+01:00 | Delivery | Register 1.86.0, Constitution 5.2.1, Runtime 4.6.1, URL delivery amendment, Performance 2.1.1 and Guest Utility 2.13.1 record the shared Worker. | DR-PLATFORM-002 | this revision |
 | 2026-12-16T08:24:00+01:00 | Guest-facing copy | Register 1.85.0 and Playbook 1.10.0 cover first-time visitors, independent language review and changing facts. Updated the daily localization guidance. | TR-CONTENT-010, TR-CONTENT-002, DR-EXPERIENCE-007 | this revision |
 | 2026-09-06T23:30:00+02:00 | Guest Guide: exclusive places visible; Stage 3 worksheet | Inside the guide, a place whose record is `amara-experience` now carries the label "Guest Guide only" (five languages) and comes first within its category; a data-backed line under the intro says how many addresses the page holds and how many exist only here (`src/lib/guestGuideExclusive.ts`, contract test `guestGuideExclusive.test.ts`). Generated the Stage 3 worksheet `knowledge/open-questions/gaesteguide-stufe-3-arbeitsbogen.md` (120 linked places on 15 guide pages, 12 with a first-hand sentence today) for the operator to fill with reservation lines, on-the-day notes, plan B and dated notes; answers go into the guide fields of the place copy only. Register 1.80.0. | DR-GUEST-006, DR-GUEST-005, DR-EXPERIENCE-004 | local |
@@ -426,3 +427,4 @@ Separate controlled workstreams remain for:
 | 1.83.0 | 2026-09-14T10:55:40.982Z | Registered Runtime 4.6.0 and DR-SCHEMA-002: separate portfolio publisher from physical rentals. | this revision |
 | 1.85.0 | 2026-12-16T08:24:00+01:00 | Recorded TR-CONTENT-010 and Playbook 1.10.0 for guest-facing editorial review. | this revision |
 | 1.86.0 | 2026-12-16T08:57:00+01:00 | Registered Workers Static Assets for staging and production, including the private guest document boundary. | this revision |
+| 1.87.0 | 2026-12-16T09:16:39Z | Activated DR-PLATFORM-002 and registered Governance 5.10.0 after the retirement of Pages builds. | this revision |

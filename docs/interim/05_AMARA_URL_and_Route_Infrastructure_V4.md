@@ -1,14 +1,22 @@
 ---
 document_id: AMARA-INT-URL-005
 title: AMARA URL & Route Infrastructure V4
-version: 4.1.0
+version: 4.1.1
 status: ACTIVE
 authority_class: CONTRACT / GOVERNING INTERIM
-source_type: INTERIM SNAPSHOT FROM APPROVED PDF
+source_type: INTERIM SNAPSHOT FROM APPROVED PDF + APPROVED REPOSITORY AMENDMENT
 source_attachment: "05_AMARA_URL_and_Route_Infrastructure_V4(1).pdf"
 source_sha256: e95f24df7fb20c1761b3170ee00a80f694acae99042bdeeff032f6afabc69018
 snapshot_created: 2026-08-14T09:08:00+02:00
 migration_state: PENDING PACKAGE 2/3 NORMALIZATION
+last_modified: 2026-12-16T09:16:39Z
+canonical_path: /docs/interim/05_AMARA_URL_and_Route_Infrastructure_V4.md
+decision_refs:
+  - DR-PLATFORM-002
+  - DR-URL-003
+  - DR-URL-005
+  - DR-ROUTE-003
+  - DR-ROUTE-004
 ---
 
 # AMARA URL & Route Infrastructure V4 — Interim Markdown Snapshot
@@ -27,7 +35,7 @@ AMARA URL & Route Infrastructure V4
 Status                                                 ACTIVE
 Version                                                4.0
 Effective date                                         2026-08-10
-Platform                                               Astro + Cloudflare Pages
+Platform                                               Astro + Cloudflare Workers Static Assets (DR-PLATFORM-002)
 
 
 1. Core principle
@@ -134,16 +142,9 @@ Legacy aliases are redirects, not active canonical routes.
 `@astro-redirects` section are also consumed by Astro for local and static
 routing; their sources and targets must not be duplicated in `astro.config.mjs`.
 
-11. Cloudflare cutover boundary
-Cloudflare Pages is the target marketing-site delivery platform.
-Until final cutover, the public domain may still serve the legacy Lodgify-hosted marketing site. This does not
-change the Astro canonical source of truth in the repository.
-At cutover, DNS/Pages configuration must preserve:
-- HTTPS;
-- mail records;
-- Search Console verification;
-- canonical host consistency;
-- booking-engine separation.
+11. Cloudflare delivery boundary (amended 2026-12-16, DR-PLATFORM-002)
+The cutover is complete. Use [Cloudflare Workers Static Assets](../CLOUDFLARE-WORKERS-DEPLOY.md) exclusively for staging and production.
+Astro remains the canonical source of public routes. Infrastructure changes must preserve HTTPS, mail records, Search Console verification, the canonical host and the separate booking engine.
 
 12. Booking host
 The booking engine is allowed to use a separate host/origin.
@@ -172,3 +173,9 @@ URL/route work is complete only when:
 - no accidental /es/ canonical path was introduced;
 - build guardrails pass.
 AMARA URL & Route Infrastructure V4 is binding.
+
+## Revision history
+
+| Version | Timestamp | Change | Decision refs | Commit |
+|---|---|---|---|---|
+| 4.1.1 | 2026-12-16T09:16:39Z | Applied the existing delivery amendment to the platform field and section 11. Public paths and DNS requirements are unchanged. | DR-PLATFORM-002 | this revision |
