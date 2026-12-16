@@ -79,6 +79,13 @@ export function rememberSelection({ destination, arrival, departure, guests }: B
   }
 }
 
+// The guest explicitly broadens the destination while keeping the original trip.
+export function allDestinationsHref(path: string, arrival: string, departure: string, guests: number) {
+  const url = new URL(path, location.href);
+  url.search = new URLSearchParams({ destination: 'all', arrival, departure, guests: String(guests) }).toString();
+  return url.pathname + url.search;
+}
+
 // Don't let a superseded deep link undo a later edit or reset on refresh.
 export function discardLinkedSelection() {
   const url = new URL(location.href);

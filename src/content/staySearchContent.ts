@@ -70,11 +70,11 @@ export const staySearchCopy = {
     sv: 'Vid ankomst den {arrival} gäller minst {count} nätter. Välj avresa tidigast den {departure}.'
   }),
   stayContinuityViolation: localized({
-    en: 'No single AMARA stay is available for every night from {arrival} to {departure}. We have cleared these dates so you can choose a new arrival.',
-    de: 'Vom {arrival} bis zur Abreise am {departure} ist keine einzelne AMARA-Unterkunft durchgehend frei. Wir haben diese Daten zurückgesetzt, damit ihr eine neue Anreise wählen könnt.',
-    es: 'Ningún alojamiento AMARA está disponible todas las noches desde el {arrival} hasta la salida del {departure}. Hemos borrado estas fechas para que podáis elegir otra llegada.',
-    nl: 'Er is geen enkel AMARA-verblijf vrij voor alle nachten van {arrival} tot het vertrek op {departure}. We hebben deze data gewist, zodat jullie een nieuwe aankomst kunnen kiezen.',
-    sv: 'Inget enskilt AMARA-boende är ledigt varje natt från {arrival} till avresan den {departure}. Vi har rensat datumen så att ni kan välja en ny ankomst.'
+    en: 'None of the places in this search is available for the whole stay from {arrival} to {departure}. You can choose a new arrival date.',
+    de: 'Für den gesamten Zeitraum vom {arrival} bis zum {departure} ist in eurer Auswahl keine Unterkunft frei. Ihr könnt einen neuen Anreisetag wählen.',
+    es: 'Ninguno de los alojamientos de esta búsqueda está libre del {arrival} al {departure} para toda la estancia. Podéis elegir otra fecha de llegada.',
+    nl: 'Geen van de verblijven in deze selectie is de hele periode van {arrival} tot {departure} vrij. Kies gerust een andere aankomstdatum.',
+    sv: 'Inget av boendena i sökningen är ledigt hela perioden från {arrival} till {departure}. Ni kan välja en annan ankomstdag.'
   }),
   previousMonth: localized({ en: 'Previous month', de: 'Vorheriger Monat', es: 'Mes anterior', nl: 'Vorige maand', sv: 'Föregående månad' }),
   nextMonth: localized({ en: 'Next month', de: 'Nächster Monat', es: 'Mes siguiente', nl: 'Volgende maand', sv: 'Nästa månad' }),
@@ -165,7 +165,13 @@ export const staySearchCopy = {
     nl: 'Op de gekozen reisdata is er op dit moment geen passend verblijf te boeken. Schikt het jullie om een paar dagen eerder of later te komen?',
     sv: 'Just nu finns det inget boende att boka för de datum ni har valt. Skulle några dagar tidigare eller senare passa?'
   }),
-  allDestinationsCta: localized({ en: 'Show all destinations', de: 'Alle Reiseziele anzeigen', es: 'Ver todos los destinos', nl: 'Alle bestemmingen tonen', sv: 'Visa alla resmål' }),
+  otherDestinations: localized({
+    en: 'Check other destinations for these dates',
+    de: 'Andere Orte für diese Reisedaten prüfen',
+    es: 'Buscar en otros destinos para esas fechas',
+    nl: 'Voor deze data op andere plekken zoeken',
+    sv: 'Sök på andra resmål för samma datum'
+  }),
   partialError: localized({ en: 'We could not check every stay right now. The available results shown are up to date.', de: 'Wir konnten gerade nicht alle Unterkünfte prüfen. Die angezeigten verfügbaren Ergebnisse sind aktuell.', es: 'Ahora mismo no hemos podido comprobar todos los alojamientos. Los resultados disponibles que se muestran están actualizados.', nl: 'We konden niet alle verblijven controleren. De getoonde beschikbare resultaten zijn actueel.', sv: 'Vi kunde inte kontrollera alla boenden just nu. De tillgängliga resultaten som visas är aktuella.' }),
   searchError: localized({ en: 'We cannot load availability and prices right now. Please reload the page and try again.', de: 'Wir können Verfügbarkeit und Preise gerade nicht laden. Bitte ladet die Seite neu und versucht es noch einmal.', es: 'Ahora mismo no podemos cargar la disponibilidad y los precios. Recargad la página e intentadlo de nuevo.', nl: 'We kunnen beschikbaarheid en prijzen nu niet laden. Laad de pagina opnieuw en probeer het nog eens.', sv: 'Vi kan inte hämta tillgänglighet och priser just nu. Ladda om sidan och försök igen.' }),
   changeSearch: localized({ en: 'Change search', de: 'Suche ändern', es: 'Cambiar búsqueda', nl: 'Zoekopdracht wijzigen', sv: 'Ändra sökning' })

@@ -1,4 +1,5 @@
-import { discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
+import { allDestinationsHref, discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
+import { CONCURRENCY, fillStayCard } from './staySearchCards';
 import { buildCheckoutHandoffUrl } from '../lib/directBooking';
 import type { AmaraLanguage } from '../types/seo';
 import {
@@ -34,6 +35,7 @@ type CacheEntry = {
 };
 
 type BookingRequestError = Error & {
+  status?: number;
   code?: string;
 };
 
@@ -259,6 +261,69 @@ export function enhanceStayBookingCalendars() {
       }));
     };
 
+    const alternatives = element<HTMLElement>(container, '[data-am-alternatives]')!;
+    const alternativeStatus = element<HTMLElement>(alternatives, '[data-am-alternatives-status]')!;
+    const alternativeGrid = element<HTMLElement>(alternatives, '[data-am-alternatives-grid]')!;
+    const alternativeError = element<HTMLElement>(alternatives, '[data-am-alternatives-error]')!;
+    const otherPlaces = element<HTMLAnchorElement>(alternatives, '[data-am-alternatives-all]')!;
+    const searchPath = otherPlaces.pathname;
+    let alternativeRequest: AbortController | undefined;
+
+    const clearAlternatives = () => {
+      alternativeRequest?.abort();
+      alternatives.hidden = true;
+      alternativeGrid.replaceChildren();
+      alternativeError.hidden = otherPlaces.hidden = true;
+      otherPlaces.removeAttribute('href');
+      alternativeStatus.textContent = '';
+    };
+
+    const findAlternatives = async (arrival: string, departure: string, guests: number) => {
+      alternativeRequest = new AbortController();
+      const { signal } = alternativeRequest;
+      const trip = { arrival, departure, guests };
+      const description = [
+        formatDate(arrival) + ' – ' + formatDate(departure),
+        nightLabel(nightsBetween(arrival, departure)), guestLabel(guests)
+      ].join(' · ');
+      const groups = alternatives.querySelectorAll<HTMLTemplateElement>('[data-am-alternative-group]');
+      alternatives.hidden = false;
+      alternativeStatus.textContent = groups.length ? copy.checkingAlternatives : '';
+      // Keep the editorial order, even when the second quote comes back first.
+      // Templates stay inert until a card has passed both live checks.
+      const limit = 2;
+      for (const group of groups) {
+        const candidates = [...group.content.querySelectorAll<HTMLElement>('[data-am-stay-result]')]
+          .filter(card => Number(card.dataset.amStayOccupancy) >= guests);
+        const matches: HTMLElement[] = [];
+        for (let i = 0; i < candidates.length && matches.length < limit;) {
+          const batch = candidates.slice(i, i + Math.min(CONCURRENCY, limit - matches.length));
+          i += batch.length;
+          const checked = await Promise.allSettled(batch.map(async source => {
+            const card = source.cloneNode(true) as HTMLElement;
+            return await fillStayCard(card, trip, language, description, signal, true) ? card : null;
+          }));
+          if (signal.aborted) return;
+          for (const item of checked) {
+            if (item.status === 'rejected') alternativeError.hidden = false;
+            else if (item.value) matches.push(item.value);
+          }
+        }
+        if (matches.length) {
+          alternativeStatus.textContent = group.dataset.amAlternativeGroup!;
+          alternativeGrid.replaceChildren(...matches);
+          return;
+        }
+        // A failed check is no reason to widen the search to another town.
+        if (!alternativeError.hidden) break;
+      }
+      alternativeStatus.textContent = '';
+      if (alternativeError.hidden && Number(otherPlaces.dataset.amOtherCapacity) >= guests) {
+        otherPlaces.href = allDestinationsHref(searchPath, arrival, departure, guests);
+        otherPlaces.hidden = false;
+      }
+    };
+
     const showState = ({
       state,
       title,
@@ -274,6 +339,7 @@ export function enhanceStayBookingCalendars() {
       detail: string;
       checkoutHref?: string;
     }) => {
+      clearAlternatives();
       checkout.hidden = true;
       checkout.removeAttribute('href');
       result.hidden = false;
@@ -295,6 +361,7 @@ export function enhanceStayBookingCalendars() {
     };
 
     const clearResult = () => {
+      clearAlternatives();
       quoteGeneration += 1;
       form.removeAttribute('aria-busy');
       result.hidden = true;
@@ -321,6 +388,7 @@ export function enhanceStayBookingCalendars() {
       if (!response.ok) {
         const requestError = new Error('Booking gateway request failed.') as BookingRequestError;
         const publicError = payload.error as { code?: string } | undefined;
+        requestError.status = response.status;
         requestError.code = publicError?.code;
         throw requestError;
       }
@@ -885,13 +953,14 @@ export function enhanceStayBookingCalendars() {
         if (generation !== quoteGeneration) return;
         quoteSignature = '';
         const requestError = error as BookingRequestError;
-        if (requestError.code === 'quote_unavailable') {
+        if (requestError.status === 409 && requestError.code === 'quote_unavailable') {
           showState({
             state: 'unavailable',
             title: copy.unavailable,
             body: copy.unavailableBody,
             detail: formatDate(arrival) + ' – ' + formatDate(departure)
           });
+          void findAlternatives(arrival, departure, guests);
         } else {
           showState({
             state: 'error',
@@ -906,6 +975,9 @@ export function enhanceStayBookingCalendars() {
       }
     };
 
+    alternatives.querySelector('[data-am-alternatives-dates]')?.addEventListener('click', () => {
+      void openCalendar('arrival', arrivalTrigger);
+    });
     arrivalTrigger.addEventListener('click', () => void openCalendar('arrival', arrivalTrigger));
     departureTrigger.addEventListener('click', () =>
       void openCalendar('departure', departureTrigger)

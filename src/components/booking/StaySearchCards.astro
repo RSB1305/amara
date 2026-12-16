@@ -1,0 +1,104 @@
+---
+import ApartmentCard from '../location/ApartmentCard.astro';
+import { staySearchCopy } from '../../content/staySearchContent';
+import { romanticHideawayCards } from '../../content/romanticHideawaysContent';
+import { requireRouteImage } from '../../lib/images/routeImages';
+import { vacationRentalEntities, type VacationRentalEntity } from '../../content/vacationRentalEntities';
+import { resolveOptionalLink } from '../../lib/linkResolver';
+import type { AmaraLanguage } from '../../types/seo';
+
+interface Props {
+  lang: AmaraLanguage;
+  rentals?: VacationRentalEntity[];
+  alternative?: boolean;
+}
+
+const { lang, rentals = vacationRentalEntities, alternative = false } = Astro.props;
+const t = (value: Record<AmaraLanguage, string>) => value[lang] ?? value.en;
+const guestCapacity = (count: number) => {
+  const template = t(staySearchCopy.capacity);
+  return template.replace('{count}', String(count));
+};
+const cards = rentals.flatMap((rental) => {
+  const href = resolveOptionalLink(rental.token, lang, { suppressMissing: true });
+  if (!href) return [];
+  return [{
+    rental,
+    href,
+    destination: rental.city.toLowerCase(),
+    photo: requireRouteImage(rental.slug, 'card', lang)
+  }];
+});
+---
+
+{cards.map(({ rental, href, destination, photo }) => (
+  <ApartmentCard
+    href={href}
+    imageSrc={photo.src}
+    imageAlt={photo.alt}
+    meta={`${rental.city} · ${guestCapacity(rental.occupancy)}`}
+    title={rental.name}
+    description={t(romanticHideawayCards[rental.token][alternative ? 'qualities' : 'character'])}
+    ctaLabel={t(staySearchCopy.viewStay).replace('{stay}', rental.name)}
+    linkAriaLabel={t(staySearchCopy.viewStay).replace('{stay}', rental.name)}
+    dataStay={rental.bookingKey}
+    dataDestination={destination}
+    dataOccupancy={rental.occupancy}
+    totalPriceLabel={t(staySearchCopy.totalPrice)}
+    hidden
+  />
+))}
+
+<style is:global>
+  .am-stay-results-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem 2rem;
+  }
+
+  .am-stay-results-grid[data-am-alternatives-grid]:not(:empty) {
+    margin-top: 1.25rem;
+  }
+
+  .am-stay-results-grid .am-apartment-card[hidden] {
+    display: none;
+  }
+
+  .am-stay-results-grid .am-apartment-card__cta-wrap .am-btn {
+    width: fit-content;
+    min-width: 0;
+    min-height: 2.5rem;
+    justify-content: flex-start;
+    border: 1px solid var(--color-outline-variant);
+    border-radius: var(--radius-control);
+    background: transparent;
+    padding: 0.625rem 1rem;
+    color: var(--color-on-surface);
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+    white-space: normal;
+    text-decoration: none;
+  }
+
+  .am-stay-results-grid .am-apartment-card__cta-wrap .am-btn:hover {
+    border-color: var(--color-on-surface);
+    background: var(--color-surface-container-low);
+    color: var(--color-on-surface);
+    transform: translateY(-1px);
+  }
+
+  @media (min-width: 48rem) {
+    .am-stay-results-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .am-stay-results-grid:not([data-am-alternatives-grid]) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

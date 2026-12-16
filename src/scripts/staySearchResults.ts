@@ -1,29 +1,8 @@
-import { readSelection, type BookingSelection } from './bookingSelection';
-import { addDays, nightsBetween } from './calendarDates';
+import { allDestinationsHref, readSelection, type BookingSelection } from './bookingSelection';
+import { nightsBetween } from './calendarDates';
+import { CONCURRENCY, fillStayCard } from './staySearchCards';
 
 type ResultsCopy = Record<string, string>;
-type RequestFailure = Error & { status?: number; code?: string };
-const CONCURRENCY = 2;
-
-async function fetchJson(pathname: string, params: URLSearchParams, signal: AbortSignal) {
-  const response = await fetch(pathname + '?' + params.toString(), {
-    method: 'GET', signal, headers: { Accept: 'application/json' }
-  });
-  let payload: unknown;
-  try { payload = await response.json(); } catch { payload = undefined; }
-  if (!response.ok) {
-    const source = payload as { error?: { code?: unknown } } | undefined;
-    const error = new Error('Stay search request failed.') as RequestFailure;
-    error.status = response.status;
-    if (typeof source?.error?.code === 'string') error.code = source.error.code;
-    throw error;
-  }
-  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
-    throw new Error('Stay search response contract failed.');
-  }
-  return payload as Record<string, unknown>;
-}
-
 async function runWithConcurrency<T>(items: T[], worker: (item: T) => Promise<void>) {
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, items.length) }, async () => {
@@ -38,7 +17,8 @@ export function enhanceStaySearchResults() {
   document.querySelectorAll<HTMLElement>('[data-am-stay-search-results]').forEach((root) => {
     if (root.dataset.amStaySearchEnhanced === 'true') return;
     root.dataset.amStaySearchEnhanced = 'true';
-    const copy = JSON.parse(root.dataset.amStaySearchCopy || '{}') as ResultsCopy;    const language = root.dataset.amStaySearchLanguage || 'en-GB';
+    const copy = JSON.parse(root.dataset.amStaySearchCopy || '{}') as ResultsCopy;
+    const language = root.dataset.amStaySearchLanguage || 'en-GB';
     const summary = root.querySelector<HTMLElement>('[data-am-stay-search-summary]');
     const state = root.querySelector<HTMLElement>('[data-am-stay-search-state]');
     const warning = root.querySelector<HTMLElement>('[data-am-stay-search-warning]');
@@ -108,81 +88,17 @@ export function enhanceStaySearchResults() {
     const success: HTMLElement[] = [];
     const technical: HTMLElement[] = [];
 
-    const searchParams = new URLSearchParams({
-      destination: input.destination,
-      arrival: input.arrival,
-      departure: input.departure,
-      guests: String(input.guests)
-    });
-    const cardHref = (base: string) => base + (base.includes('?') ? '&' : '?') + new URLSearchParams({
-      arrival: input.arrival, departure: input.departure, guests: String(input.guests)
-    }).toString();
+    const cardSummary = [
+      formatDate(input.arrival) + ' – ' + formatDate(input.departure),
+      countLabel(nights === 1 ? 'night' : 'nights', nights),
+      countLabel(input.guests === 1 ? 'guest' : 'guestsPlural', input.guests)
+    ].join(' · ');
     const checkCandidate = async (card: HTMLElement) => {
       if (signal.aborted) return;
-      const stay = card.dataset.amStayResult || '';
       try {
-        // The gateway includes both endpoints. A 45-night trip needs exactly
-        // 45 occupied dates, excluding the morning of departure.
-        const lastNight = addDays(input.departure, -1);
-        const availabilityPayload = await fetchJson('/api/booking/availability', new URLSearchParams({
-          stay, start: input.arrival, end: lastNight
-        }), signal);
-        const days = availabilityPayload.days as Array<{ date?: unknown; available?: unknown }> | undefined;
-        const expected = Array.from({ length: nights }, (_, index) => addDays(input.arrival, index));
-        const availabilityValid = availabilityPayload.stay === stay &&
-          availabilityPayload.start === input.arrival && availabilityPayload.end === lastNight &&
-          Array.isArray(days) && days.length === expected.length && days.every((day, index) =>
-            day.date === expected[index] && typeof day.available === 'boolean');
-        if (!availabilityValid) throw new Error('Availability contract failed.');
-        if (signal.aborted || !days.every(day => day.available === true)) return;
-
-        const quote = await fetchJson('/api/booking/quote', new URLSearchParams({
-          stay, arrival: input.arrival, departure: input.departure,
-          adults: String(input.guests), children: '0', pets: '0'
-        }), signal);
-        if (signal.aborted) return;
-        const quoteGuests = quote.guests as { adults?: unknown; children?: unknown; pets?: unknown } | undefined;
-        if (quote.stay !== stay || quote.arrival !== input.arrival || quote.departure !== input.departure ||
-          quoteGuests?.adults !== input.guests || quoteGuests.children !== 0 || quoteGuests.pets !== 0 ||
-          typeof quote.currency !== 'string' || !Number.isFinite(quote.grossTotal)) {
-          throw new Error('Quote contract failed.');
-        }
-        const cardSummary = card.querySelector<HTMLElement>('[data-am-stay-result-summary]');
-        const priceWrap = card.querySelector<HTMLElement>('[data-am-stay-result-price-wrap]');
-        const price = card.querySelector<HTMLElement>('[data-am-stay-result-price]');
-        if (!cardSummary || !priceWrap || !price) throw new Error('Result card contract failed.');
-        cardSummary.textContent = [
-          formatDate(input.arrival) + ' – ' + formatDate(input.departure),
-          countLabel(nights === 1 ? 'night' : 'nights', nights),
-          countLabel(input.guests === 1 ? 'guest' : 'guestsPlural', input.guests)
-        ].join(' · ');
-        price.textContent = new Intl.NumberFormat(language, {
-          style: 'currency', currency: String(quote.currency)
-        }).format(Number(quote.grossTotal));
-        card.querySelectorAll<HTMLAnchorElement>('[data-am-stay-result-link]').forEach((link) => {
-          const base = link.dataset.amStayResultBaseHref || link.getAttribute('href') || '';
-          link.href = cardHref(base);
-        });
-        // A result card carries these dates to the stay page rather than into
-        // checkout. The stay's booking module reads them from the query, so the
-        // guest arrives on a filled calendar they can still change, instead of
-        // being committed to one set of dates by pressing a card.
-        const bookingLink = card.querySelector<HTMLAnchorElement>('[data-am-stay-booking-link]');
-        if (!bookingLink) throw new Error('Stay link is missing.');
-        bookingLink.href = cardHref(
-          bookingLink.dataset.amStayResultBaseHref || bookingLink.getAttribute('href') || ''
-        );
-        card.hidden = false;
-        cardSummary.hidden = false;
-        priceWrap.hidden = false;
-        success.push(card);
-      } catch (error) {
-        const requestError = error as RequestFailure;
-        // A provider-declined quote is a valid "not bookable" result, for
-        // example when the selected stay is shorter than the minimum stay.
-        // Only transport or contract failures should raise a technical warning.
-        if (requestError.code === 'quote_unavailable') return;
-        technical.push(card);
+        if (await fillStayCard(card, input, language, cardSummary, signal)) success.push(card);
+      } catch {
+        if (!signal.aborted) technical.push(card);
       }
     };
 
@@ -202,10 +118,10 @@ export function enhanceStaySearchResults() {
       }
       // Another destination is useful only when the search completed and no
       // stay was free. It cannot solve a technical request failure.
-      if (technical.length === 0 && input.destination !== 'all') {
-        const allParams = new URLSearchParams(searchParams);
-        allParams.set('destination', 'all');
-        allLink.href = window.location.pathname + '?' + allParams.toString();
+      if (technical.length === 0 && input.destination !== 'all' && cards.some(card =>
+        card.dataset.amStayDestination !== input.destination && Number(card.dataset.amStayOccupancy) >= input.guests
+      )) {
+        allLink.href = allDestinationsHref(window.location.pathname, input.arrival, input.departure, input.guests);
         allLink.hidden = false;
       }
     });

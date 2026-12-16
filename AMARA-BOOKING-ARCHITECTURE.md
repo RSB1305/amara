@@ -288,6 +288,15 @@ fresh price check. Never persist quotes, availability, checkout links or persona
 A party above capacity needs an explicit change before pricing. Calendar queries cover
 the occupied nights through the day before departure. Quotes use the actual departure.
 
+A rental quote declined with HTTP 409 and `quote_unavailable` can trigger alternative
+cards for the same dates and party. The calendar uses the same availability and quote
+checks as search results, with at most two concurrent candidates. Show up to two matches
+from the first successful group in editorial order. Check the same address first, then
+the same town, then the Frigiliana–Nerja pairing. Other destinations, including a change
+to or from Tarifa, require an explicit search. A failed check never justifies widening
+the destination. Editing the trip cancels pending suggestions and clears their prices.
+A card opens the localized rental page for a fresh quote before checkout.
+
 ### Migration principle
 
 A future provider migration should ideally change only:
