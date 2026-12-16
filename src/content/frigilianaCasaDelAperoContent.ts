@@ -37,35 +37,35 @@ export const frigilianaCasaDelAperoSeo: AmaraAuthoringSeo = {
     en: {
       title: 'Casa del Apero in Frigiliana: From Farm Store to the Village’s Cultural Heart',
       description:
-        'Built in the early 17th century as the farm annex of El Ingenio, the Casa del Apero is now Frigiliana’s cultural centre — library, archaeological museum, historical archive and tourist office.',
+        'Casa del Apero in Frigiliana houses the archaeology museum, library, archive and tourism office.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     de: {
       title: 'Casa del Apero in Frigiliana: Vom Wirtschaftshof zum kulturellen Herz des Dorfes',
       description:
-        'Anfang des 17. Jahrhunderts als Wirtschaftshof von El Ingenio gebaut, ist die Casa del Apero heute Frigilianas Kulturzentrum — Bibliothek, Archäologisches Museum, Gemeindearchiv und Tourismusbüro.',
+        'In der Casa del Apero in Frigiliana befinden sich das Archäologische Museum, die Bibliothek, das Archiv und das Tourismusbüro.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     es: {
       title: 'Casa del Apero en Frigiliana: del almacén agrícola al corazón cultural del pueblo',
       description:
-        'Construida a principios del siglo XVII como dependencia agrícola de El Ingenio, la Casa del Apero es hoy el centro cultural de Frigiliana: biblioteca, museo arqueológico, archivo histórico y oficina de turismo.',
+        'La Casa del Apero de Frigiliana alberga el museo arqueológico, la biblioteca, el archivo y la oficina de turismo.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     nl: {
       title: 'Casa del Apero in Frigiliana: van boerenopslag tot cultureel hart van het dorp',
       description:
-        'Begin 17e eeuw gebouwd als landbouwbijgebouw van El Ingenio, is de Casa del Apero vandaag het cultureel centrum van Frigiliana — bibliotheek, archeologisch museum, historisch archief en toeristenbureau.',
+        'In de Casa del Apero in Frigiliana zijn het archeologisch museum, de bibliotheek, het archief en het toeristenbureau gevestigd.',
       robots: 'index, follow',
       canonical: 'auto'
     },
     sv: {
       title: 'Casa del Apero i Frigiliana: från lantbruksmagasin till byns kulturella hjärta',
       description:
-        'Byggd i början av 1600-talet som El Ingenios lantbruksbyggnad är Casa del Apero i dag Frigilianas kulturcentrum — bibliotek, arkeologiskt museum, historiskt arkiv och turistbyrå.',
+        'I Casa del Apero i Frigiliana finns det arkeologiska museet, biblioteket, arkivet och turistbyrån.',
       robots: 'index, follow',
       canonical: 'auto'
     }
@@ -98,28 +98,28 @@ export const frigilianaCasaDelAperoCopy = {
     ),
     paragraphs: [
       l(
-        'Just below the church stands the Casa del Apero, once the farm annex of El Ingenio — the granary, stables and store for the apero, the sugar estate’s working gear. Restored in the 1990s, it is now the practical heart of the old town: the municipal library, the Frigiliana archaeological museum, the historical archive and the tourist office all share its courtyard. If you want current opening times, a festival programme or a village map, this is where to ask.',
-        'Gleich unterhalb der Kirche steht die Casa del Apero, einst der Wirtschaftshof von El Ingenio — Speicher, Ställe und Lager für das apero, das Arbeitsgerät des Zuckerguts. In den 1990ern saniert, ist sie heute das praktische Herz der Altstadt: Gemeindebibliothek, das Archäologische Museum von Frigiliana, das Gemeindearchiv und das Tourismusbüro teilen sich ihren Innenhof. Für aktuelle Öffnungszeiten, ein Festprogramm oder einen Ortsplan fragt ihr hier.',
-        'Justo debajo de la iglesia se encuentra la Casa del Apero, antaño dependencia agrícola de El Ingenio: granero, cuadras y almacén para el apero, los útiles del ingenio azucarero. Restaurada en los años 90, es hoy el corazón práctico del casco antiguo: la biblioteca municipal, el Museo Arqueológico de Frigiliana, el archivo histórico y la oficina de turismo comparten su patio. Para horarios actualizados, un programa de fiestas o un plano del pueblo, se pregunta aquí.',
-        'Net onder de kerk staat de Casa del Apero, ooit het landbouwbijgebouw van El Ingenio — graanopslag, stallen en berging voor het apero, het werkgereedschap van het suikergoed. Gerestaureerd in de jaren 90 is het nu het praktische hart van de oude kern: de gemeentebibliotheek, het archeologisch museum van Frigiliana, het historisch archief en het toeristenbureau delen de binnenplaats. Voor actuele openingstijden, een feestprogramma of een plattegrond vraag je hier.',
-        'Strax nedanför kyrkan står Casa del Apero, en gång El Ingenios lantbruksbyggnad — spannmålsbod, stall och förråd för aperot, sockergodsets redskap. Renoverad på 1990-talet är den i dag gamla stans praktiska hjärta: kommunbiblioteket, Frigilianas arkeologiska museum, det historiska arkivet och turistbyrån delar dess gårdsplan. För aktuella öppettider, ett festprogram eller en bykarta frågar ni här.'
+        'Just below the church is Casa del Apero, linked to Frigiliana’s sugar trade. Restored in the 1990s, it now houses the municipal library, archaeology museum, archive and tourism office. Ask at the tourist office for a map or current visiting times.',
+        'Unterhalb der Kirche steht die Casa del Apero. Ihre Geschichte ist mit Frigilianas Zuckerwirtschaft verbunden. Seit der Sanierung in den 1990er-Jahren beherbergt sie die Bibliothek, das Archäologische Museum, das Gemeindearchiv und das Tourismusbüro. Dort bekommt ihr einen Ortsplan und aktuelle Öffnungszeiten.',
+        'Bajo la iglesia está la Casa del Apero, vinculada a la historia de la producción azucarera de Frigiliana. Tras su restauración en los años noventa, alberga la biblioteca, el museo arqueológico, el archivo y la oficina de turismo. Allí podéis pedir un plano y consultar los horarios.',
+        'Net onder de kerk ligt de Casa del Apero, verbonden met de geschiedenis van de suikerproductie in Frigiliana. Sinds de restauratie in de jaren negentig zijn er de bibliotheek, het archeologisch museum, het archief en het toeristenbureau. Daar kunnen jullie een plattegrond en de actuele openingstijden vragen.',
+        'Nedanför kyrkan ligger Casa del Apero, som har koppling till Frigilianas sockertillverkning. Sedan renoveringen på 1990-talet rymmer huset bibliotek, arkeologiskt museum, arkiv och turistbyrå. Där kan ni få en karta över byn och aktuella öppettider.'
       )
     ]
   },
   keyFigures: {
     figures: [
       {
-        value: '17. Jh.',
+        value: l('17th century', '17. Jh.', 'siglo XVII', '17e eeuw', '1600-talet'),
         label: l(
-          'Built as El Ingenio’s farm annex',
-          'Als Wirtschaftshof von El Ingenio gebaut',
-          'Construida como dependencia de El Ingenio',
-          'Gebouwd als bijgebouw van El Ingenio',
-          'Byggd som El Ingenios lantbruksbyggnad'
+          'Likely construction period, according to the municipality',
+          'Vermutete Bauzeit laut Gemeinde',
+          'Fecha probable de construcción según el Ayuntamiento',
+          'Vermoedelijke bouwtijd volgens de gemeente',
+          'Trolig byggnadstid enligt kommunen'
         )
       },
       {
-        value: '1990er',
+        value: l('1990s', '1990er', 'años 90', 'jaren 90', '1990-talet'),
         label: l(
           'Restored into the cultural centre',
           'Saniert zum Kulturzentrum',
@@ -168,11 +168,11 @@ export const frigilianaCasaDelAperoCopy = {
         'Sockergodsets apero'
       ),
       text: l(
-        'Apero means the working gear of a farm — the tools, the tackle, the animals’ harness. In the early seventeenth century this building was exactly that for El Ingenio next door: a granary, stables and store that kept the cane estate running. The two buildings belong together, and reading them side by side is the quickest way to picture how sugar shaped the lower village.',
-        'Apero bezeichnet das Arbeitsgerät eines Hofs — Werkzeug, Geschirr, das Zaumzeug der Tiere. Anfang des 17. Jahrhunderts war dieser Bau genau das für das benachbarte El Ingenio: Speicher, Ställe und Lager, die das Zuckergut am Laufen hielten. Beide Gebäude gehören zusammen, und wer sie nebeneinander liest, versteht am schnellsten, wie der Zucker den unteren Ort prägte.',
-        'Apero es el conjunto de útiles de una explotación: herramientas, aparejos, los arreos de los animales. A principios del siglo XVII este edificio era justo eso para El Ingenio contiguo: granero, cuadras y almacén que mantenían en marcha el ingenio azucarero. Los dos edificios van juntos, y leerlos uno al lado del otro es la forma más rápida de imaginar cómo el azúcar dio forma a la parte baja del pueblo.',
-        'Apero staat voor het werkgereedschap van een boerderij — gereedschap, tuig, het harnas van de dieren. Begin zeventiende eeuw was dit gebouw precies dat voor het naastgelegen El Ingenio: graanopslag, stallen en berging die het suikergoed draaiende hielden. De twee gebouwen horen bij elkaar, en ze naast elkaar lezen is de snelste manier om te zien hoe suiker het lagere dorp vormde.',
-        'Apero betecknar en gårds redskap — verktyg, seldon, djurens sadelutrustning. I början av 1600-talet var denna byggnad just det för El Ingenio intill: spannmålsbod, stall och förråd som höll sockergodset i gång. De två byggnaderna hör ihop, och att läsa dem sida vid sida är snabbaste sättet att förstå hur sockret formade den nedre byn.'
+        'The municipality dates Casa del Apero to the early seventeenth century, with some uncertainty, and links it to the local sugar industry. It housed a granary, stables and a store. Today it is home to the archaeological museum and other services.',
+        'Die Gemeinde datiert die Casa del Apero vermutlich in das frühe 17. Jahrhundert und bringt sie mit der örtlichen Zuckerwirtschaft in Verbindung. Das Gebäude diente als Getreidespeicher, Stall und Lager. Heute beherbergt es unter anderem das Archäologische Museum.',
+        'El Ayuntamiento sitúa la Casa del Apero probablemente a principios del siglo XVII y la vincula a la actividad azucarera local. Sirvió como granero, caballerizas y almacén. Hoy alberga, entre otros servicios, el Museo Arqueológico.',
+        'Volgens de gemeente dateert Casa del Apero vermoedelijk uit het begin van de zeventiende eeuw en hield het gebouw verband met de plaatselijke suikerindustrie. Het diende als graanschuur, stal en opslag. Vandaag vinden jullie er onder meer het archeologisch museum.',
+        'Kommunen daterar Casa del Apero till troligen tidigt 1600-tal och kopplar huset till den lokala sockerindustrin. Här fanns sädesmagasin, stall och förråd. I dag finns bland annat det arkeologiska museet här.'
       )
     },
     {

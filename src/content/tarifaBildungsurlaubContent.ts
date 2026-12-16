@@ -1,3 +1,5 @@
+import type { LocalizedText } from '../types/content';
+
 /**
  * Educational-leave spoke of the Tarifa kitesurf cluster, German copy.
  *
@@ -21,25 +23,33 @@ export interface BildungsurlaubPriceRow {
   note: string;
 }
 
+export const tarifaBildungsurlaubRecognition: LocalizedText = {
+  en: 'Whether you can take educational leave for your seminar in Tarifa depends on the course, the dates and the German state whose rules apply to you. Work Surf Balance can tell you which approvals are available.',
+  de: 'Ob euer Seminar in Tarifa als Bildungsurlaub anerkannt ist, hängt vom jeweiligen Seminar, Termin und Bundesland ab. Work Surf Balance informiert euch über die verfügbaren Anerkennungen.',
+  es: 'Que el seminario de Tarifa esté reconocido a efectos de un permiso de formación depende del curso, la fecha y el estado federado alemán que os corresponda. Work Surf Balance os indica qué reconocimientos están disponibles.',
+  nl: 'Of jullie voor het seminar in Tarifa scholingsverlof kunnen krijgen, hangt af van het programma, de datum en de Duitse deelstaat die voor jullie geldt. Work Surf Balance kan jullie vertellen welke erkenningen er zijn.',
+  sv: 'Om ni kan få utbildningsledighet för ett seminarium i Tarifa beror på vilket seminarium ni väljer, datumet och reglerna i den tyska delstat som gäller för er. Work Surf Balance kan berätta vilka godkännanden som finns.'
+};
+
 export const tarifaBildungsurlaubDe = {
   seo: {
     title: 'Bildungsurlaub in Tarifa: Seminar am Meer, Kiten nebenbei | AMARA',
     description:
-      'Fünf Seminartage bei Work Surf Balance, anerkannt in dreizehn Bundesländern, neun Stunden Kiten beim Tarifa Surf Club dazu, wohnen bei AMARA mit Blick auf Los Lances. Preise und Termine mit Stand.'
+      'Fünftägige Seminare von Work Surf Balance in Tarifa. Termine für 2027 und Hinweise zur Anerkennung als Bildungsurlaub im jeweiligen Bundesland.'
   },
   hero: {
     eyebrow: 'Kitesurfen in Tarifa',
     title: 'Bildungsurlaub in Tarifa',
-    subtitle: 'Fünf Seminartage am Meer, anerkannt in dreizehn Bundesländern, und in der freien Zeit der Wind.',
+    subtitle: 'Fünf Seminartage am Meer.',
     lead:
-      'Fünf Tage Bildungsurlaub im Jahr stehen den meisten Angestellten in Deutschland zu, und in dreizehn Bundesländern dürft ihr sie in Tarifa nehmen. Work Surf Balance macht daraus eine Woche mit Seminar zu Künstlicher Intelligenz oder mentaler Gesundheit, der Tarifa Surf Club hängt das Kiten dran, und wohnen könnt ihr bei uns mit Blick auf Los Lances. **Der Arbeitgeber zahlt das Gehalt weiter, das Seminar zahlt ihr selbst**, und solange er nicht zugestimmt hat, entstehen keine Kosten.'
+      `Work Surf Balance bietet fünftägige Seminare in Tarifa an. ${tarifaBildungsurlaubRecognition.de}`
   },
   week: {
     eyebrow: 'Die Woche',
     title: 'Montag bis Freitag Seminar, dazwischen neun Stunden auf dem Wasser',
     intro: 'Das Seminar füllt die fünf Tage, das Kiten die freie Zeit.',
     paragraphs: [
-      'Der Bildungsurlaub läuft von Montag bis Freitag in Tarifa. Das Kiten liegt in der freien Zeit dazwischen: **neun Stunden an zwei bis drei Tagen beim Tarifa Surf Club**, Material und Theorie inklusive, und an Tagen mit ablandigem Levante liegt das Boot des Clubs draußen. Wer schon fährt, nimmt statt des Kurses Help 2 Kite und geht mit dem Club raus.',
+      'Das Seminar in Tarifa läuft von Montag bis Freitag. Das Kiten liegt in der freien Zeit dazwischen: **neun Stunden an zwei bis drei Tagen beim Tarifa Surf Club**, Material und Theorie inklusive, und an Tagen mit ablandigem Levante liegt das Boot des Clubs draußen. Wer schon fährt, nimmt statt des Kurses Help 2 Kite und geht mit dem Club raus.',
       'Einen festen Stundenplan veröffentlicht Work Surf Balance nicht; wie sich Seminar und Wasser über die Woche verteilen, besprecht ihr bei der Anmeldung. Abends bleibt die Altstadt, von unserer Wohnung zu Fuß.'
     ]
   },
@@ -77,38 +87,22 @@ export const tarifaBildungsurlaubDe = {
   },
   states: {
     eyebrow: 'Anerkennung',
-    title: 'In dreizehn Bundesländern anerkannt, in dreien entscheidet der Arbeitgeber',
-    intro: 'Bildungsurlaub ist Landesrecht. Ob euer Bundesland dabei ist, entscheidet, ob die Woche als Bildungsurlaub zählt oder als Urlaub.',
-    recognisedTitle: 'Anerkannt',
-    recognised: [
-      'Baden-Württemberg',
-      'Berlin',
-      'Brandenburg',
-      'Bremen',
-      'Hamburg',
-      'Hessen',
-      'Mecklenburg-Vorpommern, nur die KI-Seminare',
-      'Niedersachsen',
-      'Rheinland-Pfalz',
-      'Saarland',
-      'Sachsen-Anhalt',
-      'Schleswig-Holstein',
-      'Thüringen'
-    ],
+    title: 'Anerkennung für euren konkreten Termin',
+    intro: 'Für eine Freistellung gelten die Regeln des zuständigen Bundeslands. Work Surf Balance kann euch sagen, welchen Anerkennungsbescheid es für euren Termin gibt.',
     notes: [
       {
         id: 'nrw',
         title: 'Nordrhein-Westfalen',
-        text: 'Anerkannte Veranstaltungen müssen innerhalb von 500 Kilometern zur Landesgrenze liegen, Tarifa liegt weiter weg. Möglich bleibt eine freiwillige Freistellung durch den Arbeitgeber; für die Online-Seminare erwartet Work Surf Balance die Anerkennung 2026.'
+        text: 'Anerkannte Veranstaltungen müssen innerhalb von 500 Kilometern zur Landesgrenze liegen, Tarifa liegt weiter weg. Eine freiwillige Freistellung durch euren Arbeitgeber ist möglich.'
       },
       {
-        id: 'bayern-sachsen',
-        title: 'Bayern und Sachsen',
-        text: 'Beide Länder haben kein Bildungsurlaubsgesetz. Auch hier geht es über eine freiwillige Freistellung, in Sachsen mit der Anerkennung eines anderen Bundeslandes.'
+        id: 'sachsen',
+        title: 'Sachsen ab 2027',
+        text: 'Sachsen führt zum 1. Januar 2027 eine gesetzliche Qualifizierungszeit ein. Bei Vollzeitbeschäftigung beträgt der Anspruch unter den gesetzlichen Voraussetzungen drei Tage im Kalenderjahr. Klärt für die fünftägige Seminarwoche mit dem Anbieter und eurem Arbeitgeber, welche Freistellung möglich ist.'
       }
     ],
     howTo:
-      'So läuft es: Ihr sucht Termin und Seminar aus und holt die Zusage eures Arbeitgebers ein; **gebucht wird erst danach, vorher fällt nichts an**. Das Gehalt läuft in der Woche weiter, das Seminar zahlt ihr selbst, manche Arbeitgeber beteiligen sich. Bei Fragen zum Antrag hilft Work Surf Balance.'
+      'Gebt bei der Anfrage euer Bundesland, euer Seminar und euren Termin an. Reicht die Unterlagen mit der dort geltenden Frist beim Arbeitgeber ein und wartet vor einer verbindlichen Buchung auf seine Rückmeldung.'
   },
   prices: {
     eyebrow: 'Preise und Termine',
@@ -135,7 +129,7 @@ export const tarifaBildungsurlaubDe = {
       }
     ] satisfies BildungsurlaubPriceRow[],
     dates:
-      'Termine: **Alle Termine 2026 sind laut Anbieter ausgebucht**, die Termine 2027 kündigt Work Surf Balance an. Wer dabei sein will, schreibt unten, dann bekommt ihr Bescheid, sobald die neuen Termine stehen.'
+      'Die Termine für 2027 stehen im Kalender von Work Surf Balance. Fragt dort nach verfügbaren Plätzen und den Anerkennungsunterlagen für euren Termin.'
   },
   stay: {
     eyebrow: 'Wohnen bei AMARA',

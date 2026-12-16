@@ -174,7 +174,7 @@ export const frigilianaCalleRealCopy = {
       )
     },
     {
-      eyebrow: l('Two grains', 'Zwei Körnungen', 'Dos granos', 'Twee korrels', 'Två kornigheter'),
+      eyebrow: l('Two parts of the old town', 'Zwei Teile der Altstadt', 'Dos barrios del casco antiguo', 'Twee buurten in de oude stad', 'Två delar av gamla stan'),
       title: l(
         'Barribajo below, Barribarto above',
         'Barribajo unten, Barribarto oben',

@@ -298,7 +298,7 @@ export const climateMicroclimateContent: Partial<
       intro: 'I Tarifa frågar man inte först om solen, utan om vinden. Vid Gibraltarsundet möts två, och vilken som blåser gör samma dag till en helt annan semester. Det här är ingen väderprognos, utan vad vi lever med här.',
       summer: {
         label: 'Levante eller Poniente',
-        body: 'Den **Levante** kommer het och hård från öster: en fest för kitesurfare, men för alla andra flyger sanden över stranden. Den **Poniente** från väster är mildare och behagligare. Många dagar om året blåser det kraftigt — då är frågan inte om, utan var: beroende på riktning ligger en vik i lä medan de öppna stränderna dånar. Levanten kommer sällan bara för en eftermiddag: när den sätter in blåser den gärna tre till sju dagar i sträck innan den mojnar eller vänder till poniente — bra att veta när man planerar veckan. Heta Levante-dagar svalkar luftkonditioneringen inomhus.'
+        body: 'Levanten är den varma, starka ostvinden. Ponienten blåser från väster och känns ofta mildare. Vindriktningen kan avgöra vilken strand eller vik som ligger i lä.'
       },
       winter: {
         label: 'På vintern',

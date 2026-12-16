@@ -31,7 +31,7 @@ interface SpokeCopy {
     paragraphs: readonly LocalizedRow[];
   };
   keyFigures: {
-    figures: readonly { value: string; label: LocalizedRow }[];
+    figures: readonly { value: string | LocalizedRow; label: LocalizedRow }[];
     note: LocalizedRow;
   };
   sections: readonly { eyebrow: LocalizedRow; title: LocalizedRow; text: LocalizedRow }[];
@@ -92,7 +92,10 @@ const footerHighlights: LabeledLink[] = [
   }
 ];
 
-const keyFigures = copy.keyFigures.figures.map((figure) => ({ value: figure.value, label: t(figure.label) }));
+const keyFigures = copy.keyFigures.figures.map((figure) => ({
+  value: typeof figure.value === 'string' ? figure.value : t(figure.value),
+  label: t(figure.label)
+}));
 const keyFiguresNote = t(copy.keyFigures.note);
 const sections = copy.sections.map((section) => ({
   eyebrow: t(section.eyebrow),

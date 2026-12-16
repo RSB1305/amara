@@ -1,3 +1,4 @@
+import { tarifaBildungsurlaubRecognition } from './tarifaBildungsurlaubContent';
 import type { LinkToken } from '../lib/linkResolver';
 import type { LocalizedText, LocalizedTextList } from '../types/content';
 import type { AmaraAuthoringSeo } from '../types/seo';
@@ -229,7 +230,7 @@ export const tarifaKitePartnerContent: TarifaKitePartnerContent = {
         anchor: 'bildungsurlaub',
         eyebrow: l('Educational leave', 'Bildungsurlaub', 'Bildungsurlaub', 'Bildungsurlaub', 'Bildungsurlaub'),
         title: l('Seminar days by the sea, kiting on the side', 'Seminartage am Meer, Kiten nebenbei', 'Días de seminario junto al mar, kite aparte', 'Seminardagen aan zee, kiten erbij', 'Seminariedagar vid havet, kitesurfing vid sidan av'),
-        text: l('Recognised educational leave in 13 German states, run by Work Surf Balance GmbH: AI and mental health seminars, with kiting through the club as an add-on.', 'Anerkannter Bildungsurlaub in 13 Bundesländern, veranstaltet von der Work Surf Balance GmbH: Seminare zu KI und Mental Health, Kiten über den Club dazu buchbar.', 'Permiso de formación reconocido en 13 estados federados alemanes, organizado por Work Surf Balance GmbH: seminarios de IA y salud mental, con kite a través del club como extra.', 'Erkend Duits educatief verlof in 13 deelstaten, georganiseerd door Work Surf Balance GmbH: seminars over AI en mentale gezondheid, kiten via de club erbij te boeken.', 'Erkänd tysk bildningsledighet i 13 delstater, arrangerad av Work Surf Balance GmbH: seminarier om AI och mental hälsa, med kitesurfing via klubben som tillägg.')
+        text: l(`Work Surf Balance runs seminars here on AI and mental health. ${tarifaBildungsurlaubRecognition.en} Kite lessons can be booked separately with the club.`, `Work Surf Balance bietet hier Seminare zu KI und mentaler Gesundheit an. ${tarifaBildungsurlaubRecognition.de} Kitesurfkurse bucht ihr separat beim Club.`, `Work Surf Balance organiza en Tarifa seminarios sobre inteligencia artificial y salud mental. ${tarifaBildungsurlaubRecognition.es} Los cursos de kitesurf se reservan aparte con el club.`, `Work Surf Balance organiseert hier seminars over AI en mentale gezondheid. ${tarifaBildungsurlaubRecognition.nl} Kitelessen kunnen jullie apart bij de club boeken.`, `Work Surf Balance ordnar seminarier om AI och psykisk hälsa. ${tarifaBildungsurlaubRecognition.sv} Kitelektioner bokar ni separat hos klubben.`)
       },
       {
         id: 'gear',

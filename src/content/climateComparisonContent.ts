@@ -323,7 +323,7 @@ export const climateComparisonContent: Partial<
       winter: {
         eyebrow: 'På vintern',
         title: 'Mild — och fortsatt vind',
-        body: 'Även på vintern håller det sig milt: på dagen kring 14–15°, i Stockholm kring 0°. Och vinden består — Tarifa är en av få platser där **kiteturen** fortsätter genom den lugna lågsäsongen. Här är en längre vistelse värd det året runt.',
+        body: 'På vintern ligger dagstemperaturen i Tarifa ofta kring 14–15 grader. Det går att kitesurfa även under lågsäsongen när vinden och förhållandena är lämpliga.',
         linkLabel: 'Vintern i Tarifa',
         linkToken: 'tarifa_winter_stays'
       }

@@ -1,3 +1,4 @@
+import type { LocalizedText } from '../types/content';
 import type { AmaraAuthoringSeo } from '../types/seo';
 import {
   airbnbCheckedAtLabel,
@@ -47,11 +48,11 @@ export const guestReviewsSeo: AmaraAuthoringSeo = {
 export const guestReviewsCopy = {
   hero: {
     subtitle: {
-      en: 'Trust, earned stay by stay.',
-      de: 'Vertrauen entsteht mit jedem Aufenthalt.',
-      es: 'La confianza se gana estancia a estancia.',
-      nl: 'Vertrouwen groeit met elk verblijf.',
-      sv: 'Förtroende byggs vistelse för vistelse.'
+      en: 'What our guests enjoy at AMARA',
+      de: 'Was unsere Gäste bei AMARA besonders genießen.',
+      es: 'Lo que más disfrutan nuestros huéspedes en AMARA',
+      nl: 'Waar onze gasten bij AMARA van genieten',
+      sv: 'Vad våra gäster uppskattar hos AMARA'
     },
     title: {
       en: `${airbnbReviewEvidence.reviewCountLabel} Guest Reviews`,
@@ -61,11 +62,11 @@ export const guestReviewsCopy = {
       sv: `${airbnbReviewEvidence.reviewCountLabel} gästrecensioner`
     },
     lead: {
-      en: 'A good night’s sleep, spotless rooms, and someone who answers quickly. Those are the three things that keep coming up in our reviews.',
-      de: 'Gut geschlafen, alles sauber, und jemand, der schnell antwortet. Das sind die drei Dinge, die in unseren Bewertungen immer wieder auftauchen.',
-      es: 'Dormir bien, todo limpio y alguien que responde rápido. Son las tres cosas que más se repiten en nuestras reseñas.',
-      nl: 'Goed geslapen, alles schoon en iemand die snel reageert. Dat zijn de drie dingen die steeds terugkomen in onze beoordelingen.',
-      sv: 'En god natts sömn, skinande rena rum och någon som svarar snabbt. Det är de tre saker som återkommer i våra gästrecensioner.'
+      en: 'The people who have stayed with us know our places best. They write about the time they spent on the terrace, the feel of the rooms, a good night’s sleep and the care they received along the way.',
+      de: 'Die schönsten Einblicke in unsere Unterkünfte geben euch die Menschen, die schon bei uns gewohnt haben. Sie erzählen von schönen Stunden auf der Terrasse, gemütlichen Räumen, gutem Schlaf und der persönlichen Betreuung während ihres Aufenthalts.',
+      es: 'Quienes ya se han alojado con nosotros son quienes mejor conocen estos lugares. Nos hablan de las horas en la terraza, del ambiente de los espacios, de lo bien que durmieron y de la atención que recibieron durante la estancia.',
+      nl: 'Wie al eens bij ons heeft gelogeerd, kan het best vertellen hoe het hier is. Onze gasten schrijven over fijne uren op het terras, de sfeer in de kamers, hoe goed ze sliepen en het persoonlijke contact tijdens hun verblijf.',
+      sv: 'De som redan har bott hos oss berättar bäst hur det känns här. De skriver om stunderna på terrassen, ombonade rum, god sömn och det personliga bemötandet under vistelsen.'
     },
     supportText: {
       en: 'The reviews are available on our public Airbnb host profile, where you can read them directly.',
@@ -99,13 +100,6 @@ export const guestReviewsCopy = {
       nl: `Bron: openbaar Airbnb-hostprofiel · geraadpleegd op ${airbnbCheckedAtLabel.nl}`,
       sv: `Källa: offentlig värdprofil på Airbnb · kontrollerad ${airbnbCheckedAtLabel.sv}`
     },
-    summaryBodyOne: {
-      en: 'The figures give a quick overview. The individual guest experiences tell you more.',
-      de: 'Die Zahlen geben einen schnellen Überblick. Mehr erzählen die persönlichen Erfahrungen der einzelnen Gäste.',
-      es: 'Las cifras ofrecen una visión rápida. Las experiencias personales de cada huésped cuentan el resto.',
-      nl: 'De cijfers geven een snel overzicht. De persoonlijke ervaringen van gasten vertellen meer.',
-      sv: 'Siffrorna ger en snabb överblick. Gästernas personliga upplevelser berättar mer.'
-    },
     reviewsTitle: {
       en: 'Three guests, in their own words',
       de: 'Drei Stimmen von Gästen',
@@ -121,18 +115,11 @@ export const guestReviewsCopy = {
       sv: 'Översatt från originalet.'
     },
     mentionsTitle: {
-      en: 'What guests repeatedly mention',
-      de: 'Was Gäste immer wieder hervorheben',
-      es: 'Lo que los huéspedes mencionan una y otra vez',
-      nl: 'Wat gasten steeds opnieuw benoemen',
-      sv: 'Det som gäster återkommande lyfter fram'
-    },
-    mentionsNote: {
-      en: 'The same practical points come up most often: cleanliness, quiet nights, well-equipped apartments and quick replies.',
-      de: 'Am häufigsten lesen wir von Sauberkeit, ruhigen Nächten, gut ausgestatteten Apartments und schnellen Antworten.',
-      es: 'Lo que más se repite es muy concreto: limpieza, noches tranquilas, apartamentos bien equipados y respuestas rápidas.',
-      nl: 'Dezelfde praktische punten komen het vaakst terug: netheid, rustige nachten, goed uitgeruste appartementen en snelle antwoorden.',
-      sv: 'Samma praktiska saker nämns oftast: rent, lugna nätter, välutrustade lägenheter och snabba svar.'
+      en: 'What guests write about',
+      de: 'Worüber unsere Gäste schreiben',
+      es: 'De qué hablan nuestros huéspedes',
+      nl: 'Waar onze gasten over schrijven',
+      sv: 'Vad våra gäster skriver om'
     },
     awardsTitle: {
       en: 'Five awards — thanks to your reviews',
@@ -149,11 +136,11 @@ export const guestReviewsCopy = {
       sv: 'År 2026 fick fem AMARA-boenden en Booking.com Traveller Review Award. Utmärkelsen bygger på de erfarenheter ni delade efter er vistelse. Tack för att ni delar dem med andra par och med oss.'
     },
     awardsSource: {
-      en: 'Evidence: official Booking.com Traveller Review Awards 2026 certificates for five AMARA stays.',
-      de: 'Nachweis: offizielle Booking.com-Zertifikate der Traveller Review Awards 2026 für fünf AMARA-Unterkünfte.',
-      es: 'Prueba: certificados oficiales de los Traveller Review Awards 2026 de Booking.com para cinco alojamientos AMARA.',
-      nl: 'Bewijs: officiële Booking.com-certificaten van de Traveller Review Awards 2026 voor vijf AMARA-verblijven.',
-      sv: 'Underlag: officiella Booking.com-certifikat för Traveller Review Awards 2026 för fem AMARA-boenden.'
+      en: 'Here are the five awards and the rating each apartment received.',
+      de: 'Hier seht ihr die fünf Auszeichnungen mit der Bewertung der jeweiligen Unterkunft.',
+      es: 'Aquí podéis ver los cinco premios y la puntuación de cada alojamiento.',
+      nl: 'Hier zien jullie de vijf awards met de score per accommodatie.',
+      sv: 'Här ser ni de fem utmärkelserna och betyget för varje boende.'
     },
     awardImageAlt: {
       en: 'Booking.com Traveller Review Award 2026 for {stay}, rated {score} out of 10',
@@ -177,11 +164,11 @@ export const guestReviewsCopy = {
       sv: 'Boenden och tillgänglighet'
     },
     nextLead: {
-      en: 'Six stays in Frigiliana, Nerja and Tarifa, with current prices for your dates.',
-      de: 'Sechs Unterkünfte in Frigiliana, Nerja und Tarifa – mit aktuellen Preisen für eure Reisedaten.',
-      es: 'Seis alojamientos en Frigiliana, Nerja y Tarifa, con precios actuales para vuestras fechas.',
-      nl: 'Zes verblijven in Frigiliana, Nerja en Tarifa, met actuele prijzen voor jullie reisdata.',
-      sv: 'Sex boenden i Frigiliana, Nerja och Tarifa, med aktuella priser för era datum.'
+      en: 'Compare our six places to stay in Frigiliana, Nerja and Tarifa. Choose your dates to see what’s available and the total price.',
+      de: 'Vergleicht unsere sechs Unterkünfte in Frigiliana, Nerja und Tarifa. Wenn ihr Reisedaten auswählt, seht ihr verfügbare Unterkünfte und den Gesamtpreis.',
+      es: 'Comparad nuestros seis alojamientos en Frigiliana, Nerja y Tarifa. Elegid las fechas para ver cuáles están disponibles y cuánto cuesta la estancia.',
+      nl: 'Vergelijk onze zes accommodaties in Frigiliana, Nerja en Tarifa. Kies jullie reisdata om te zien wat er vrij is en wat het verblijf in totaal kost.',
+      sv: 'Jämför våra sex boenden i Frigiliana, Nerja och Tarifa. Välj era resdatum för att se vilka boenden som är lediga och vad vistelsen kostar.'
     },
     ctaBook: trustLabels.book,
     ctaExplore: trustLabels.romantic_hideaways,
@@ -189,6 +176,14 @@ export const guestReviewsCopy = {
   },
   reviews: [
     {
+      id: 'lina',
+      theme: {
+        en: 'A terrace to remember',
+        de: 'Eine Terrasse, die in Erinnerung bleibt',
+        es: 'Una terraza para recordar',
+        nl: 'Een terras dat je bijblijft',
+        sv: 'En terrass att minnas'
+      },
       meta: {
         en: 'Lina - Madrid, Spain',
         de: 'Lina - Madrid, Spanien',
@@ -205,6 +200,14 @@ export const guestReviewsCopy = {
       }
     },
     {
+      id: 'scott-michelle',
+      theme: {
+        en: 'Calm and time together',
+        de: 'Ruhe und gemeinsame Zeit',
+        es: 'Calma y tiempo juntos',
+        nl: 'Rust en tijd samen',
+        sv: 'Lugn och tid tillsammans'
+      },
       meta: {
         en: 'Scott & Michelle - Vancouver, Canada',
         de: 'Scott & Michelle - Vancouver, Kanada',
@@ -221,6 +224,14 @@ export const guestReviewsCopy = {
       }
     },
     {
+      id: 'linda',
+      theme: {
+        en: 'Design and hospitality',
+        de: 'Gestaltung und Gastfreundschaft',
+        es: 'Diseño y hospitalidad',
+        nl: 'Inrichting en gastvrijheid',
+        sv: 'Inredning och gästfrihet'
+      },
       meta: {
         en: 'Linda - Rosrath, Germany',
         de: 'Linda - Rösrath, Deutschland',
@@ -237,43 +248,127 @@ export const guestReviewsCopy = {
       }
     }
   ],
-  proofPoints: {
-    en: [
-      'Cleanliness - The one thing that comes up most often in the reviews.',
-      'Quiet nights - Guests write again and again about how well they slept.',
-      'The small things - What you need is there. You do not have to go looking for it.',
-      'Quick answers - Ask a question and Robert replies personally — and quickly.',
-      'Light, space and terraces - The reason people end up sitting outside longer than planned.'
-    ],
-    de: [
-      'Sauberkeit - Der Punkt, der in den Bewertungen am häufigsten auftaucht.',
-      'Ruhige Nächte - Gäste schreiben immer wieder, wie gut sie hier geschlafen haben.',
-      'Die kleinen Dinge - Was man braucht, ist da. Man muss nicht danach suchen.',
-      'Schnelle Antworten - Bei Fragen meldet sich Robert selbst, und zwar zügig.',
-      'Licht, Raum und Terrassen - Der Grund, warum viele länger draußen sitzen als geplant.'
-    ],
-    es: [
-      'Limpieza - Es lo que más se repite en las reseñas.',
-      'Noches tranquilas - Los huéspedes cuentan una y otra vez lo bien que han dormido.',
-      'Los pequeños detalles - Lo que hace falta está ahí. No hay que buscarlo.',
-      'Respuestas rápidas - Si preguntáis algo, Robert os responde personalmente y enseguida.',
-      'Luz, espacio y terrazas - Por eso muchos se quedan fuera más tiempo del previsto.'
-    ],
-    nl: [
-      'Netheid - Het punt dat het vaakst terugkomt in de beoordelingen.',
-      'Rustige nachten - Gasten schrijven keer op keer hoe goed ze geslapen hebben.',
-      'De kleine dingen - Wat jullie nodig hebben, is aanwezig. Jullie hoeven er niet naar te zoeken.',
-      'Snel antwoord - Wie iets vraagt, krijgt snel antwoord van Robert zelf.',
-      'Licht, ruimte en terrassen - Daarom blijven veel gasten langer buiten zitten dan gepland.'
-    ],
-    sv: [
-      'Rent och välstädat - Det som återkommer oftast i omdömena.',
-      'Lugna nätter - Gästerna skriver gång på gång hur bra de har sovit.',
-      'De små sakerna - Det man behöver finns där. Man behöver inte leta.',
-      'Snabba svar - Den som frågar får snabbt svar av Robert själv.',
-      'Ljus, rymd och terrasser - Därför blir många sittande ute längre än de tänkt.'
-    ]
-  },
+  proofPoints: [
+    {
+      id: 'time-together',
+      title: {
+        en: 'Time together',
+        de: 'Gemeinsame Zeit',
+        es: 'Tiempo juntos',
+        nl: 'Tijd samen',
+        sv: 'Tid tillsammans'
+      },
+      copy: {
+        en: 'Scott and Michelle remember the calm they found here and the feeling of being closer together.',
+        de: 'Scott und Michelle erzählen von der Ruhe und Verbundenheit, die sie bei ihrem Aufenthalt gespürt haben.',
+        es: 'Scott y Michelle recuerdan la calma y la cercanía que sintieron durante su estancia.',
+        nl: 'Scott en Michelle vertellen over de rust en verbondenheid die ze tijdens hun verblijf voelden.',
+        sv: 'Scott och Michelle berättar om lugnet och samhörigheten de kände under vistelsen.'
+      }
+    },
+    {
+      id: 'terraces',
+      title: {
+        en: 'Terraces',
+        de: 'Terrassen',
+        es: 'Terrazas',
+        nl: 'Terrassen',
+        sv: 'Terrasser'
+      },
+      copy: {
+        en: 'Both Lina and Linda single out the terrace in their reviews.',
+        de: 'Lina und Linda heben in ihren Bewertungen beide die Terrasse hervor.',
+        es: 'Tanto Lina como Linda destacan la terraza en sus reseñas.',
+        nl: 'Zowel Lina als Linda noemt het terras als een van de bijzonderheden van hun verblijf.',
+        sv: 'Både Lina och Linda lyfter fram terrassen i sina omdömen.'
+      }
+    },
+    {
+      id: 'character',
+      title: {
+        en: 'Character and atmosphere',
+        de: 'Charakter und Atmosphäre',
+        es: 'Carácter y ambiente',
+        nl: 'Karakter en sfeer',
+        sv: 'Karaktär och atmosfär'
+      },
+      copy: {
+        en: 'Linda writes that the design and atmosphere of the apartment and terrace made her feel at home.',
+        de: 'Linda schreibt, dass sie sich durch die Gestaltung und Atmosphäre von Wohnung und Terrasse wie zu Hause gefühlt hat.',
+        es: 'Linda cuenta que el diseño y el ambiente del apartamento y la terraza hicieron que se sintiera como en casa.',
+        nl: 'Linda schrijft dat de inrichting en sfeer van het appartement en het terras ervoor zorgden dat ze zich thuis voelde.',
+        sv: 'Linda beskriver hur inredningen och atmosfären i lägenheten och på terrassen fick henne att känna sig hemma.'
+      }
+    },
+    {
+      id: 'sleep',
+      title: {
+        en: 'Quiet nights',
+        de: 'Ruhige Nächte',
+        es: 'Noches tranquilas',
+        nl: 'Rustige nachten',
+        sv: 'Lugna nätter'
+      },
+      copy: {
+        en: 'Guests often mention how well they slept.',
+        de: 'Gäste schreiben immer wieder, wie gut sie bei uns geschlafen haben.',
+        es: 'Los huéspedes cuentan a menudo lo bien que han dormido.',
+        nl: 'Gasten schrijven geregeld hoe goed ze bij ons hebben geslapen.',
+        sv: 'Gäster nämner ofta hur bra de har sovit hos oss.'
+      }
+    },
+    {
+      id: 'hospitality',
+      title: {
+        en: 'Personal replies',
+        de: 'Persönliche Antworten',
+        es: 'Respuestas personales',
+        nl: 'Persoonlijk antwoord',
+        sv: 'Personliga svar'
+      },
+      copy: {
+        en: 'Guests appreciate Robert’s quick, personal replies.',
+        de: 'Gäste schätzen, dass Robert persönlich und zügig auf ihre Fragen antwortet.',
+        es: 'Los huéspedes agradecen que Robert responda en persona y con rapidez a sus preguntas.',
+        nl: 'Gasten waarderen het dat Robert hun vragen snel en persoonlijk beantwoordt.',
+        sv: 'Gäster uppskattar att Robert svarar snabbt och personligen på deras frågor.'
+      }
+    },
+    {
+      id: 'cleanliness',
+      title: {
+        en: 'Cleanliness',
+        de: 'Sauberkeit',
+        es: 'Limpieza',
+        nl: 'Netheid',
+        sv: 'Renlighet'
+      },
+      copy: {
+        en: 'Cleanliness is one of the details that keeps coming up in the reviews.',
+        de: 'Die Sauberkeit gehört zu den Punkten, die in den Bewertungen immer wieder auftauchen.',
+        es: 'La limpieza es uno de los detalles que se repiten en las reseñas.',
+        nl: 'Netheid is een van de punten die in de beoordelingen steeds terugkomen.',
+        sv: 'Renligheten är något som återkommer i omdömena.'
+      }
+    },
+    {
+      id: 'equipment',
+      title: {
+        en: 'Equipment that works well',
+        de: 'Ausstattung, die im Alltag funktioniert',
+        es: 'Equipamiento útil en el día a día',
+        nl: 'Voorzieningen die in de praktijk werken',
+        sv: 'Utrustning som fungerar i vardagen'
+      },
+      copy: {
+        en: 'Guests appreciate finding the things they need and being able to use them straight away.',
+        de: 'Gäste freuen sich, wenn sie die Dinge, die sie brauchen, gleich finden und benutzen können.',
+        es: 'Los huéspedes agradecen encontrar lo que necesitan y poder usarlo enseguida.',
+        nl: 'Gasten waarderen het dat ze meteen vinden wat ze nodig hebben en het direct kunnen gebruiken.',
+        sv: 'Gäster uppskattar att de hittar det de behöver och kan använda det direkt.'
+      }
+    }
+  ] satisfies { id: string; title: LocalizedText; copy: LocalizedText }[],
   awards: {
     frigiliana: [
       { name: 'AMARA Lounis', score: 9.8 },

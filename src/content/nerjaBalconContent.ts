@@ -107,7 +107,7 @@ export const nerjaBalconContent = {
   breadcrumbLabel: l("Balcón de Europa", "Balcón de Europa", "Balcón de Europa", "Balcón de Europa", "Balcón de Europa"),
   hero: {
     eyebrow: l("Nerja · Balcón de Europa", "Nerja · Balcón de Europa", "Nerja · Balcón de Europa", "Nerja · Balcón de Europa", "Nerja · Balcón de Europa"),
-    title: l("The Balcón de Europa is no hidden gem — which is exactly why it works", "Der Balcón de Europa ist kein Geheimtipp — und genau deshalb funktioniert er", "El Balcón de Europa no es ningún secreto — y precisamente por eso funciona", "De Balcón de Europa is geen geheime tip — en juist daarom werkt hij", "Balcón de Europa är inget smultronställe — och just därför fungerar den"),
+    title: l("The Balcón de Europa in Nerja", "Der Balcón de Europa in Nerja", "El Balcón de Europa en Nerja", "De Balcón de Europa in Nerja", "Balcón de Europa i Nerja"),
     standfirst: l("A viewing terrace on a rock spur at the end of the old town, with the open Mediterranean below it. Every guidebook names it and every visitor stands there, yet **it has not been ruined**. That has to do with what lies underneath it, and with what the people of Nerja still use it for.", "Eine Aussichtsterrasse auf einem Felsvorsprung am Ende der Altstadt, darunter das offene Mittelmeer. Jeder Reiseführer nennt ihn, jeder Besucher steht dort, und trotzdem **ist er nicht kaputtgegangen**. Das liegt an dem, was unter ihm liegt — und daran, wofür die Menschen in Nerja ihn bis heute benutzen.", "Un mirador sobre un espolón rocoso al final del casco antiguo, con el Mediterráneo abierto debajo. Toda guía lo menciona y todo visitante se asoma, y aun así **no se ha echado a perder**. Eso tiene que ver con lo que hay debajo y con el uso que los nerjeños siguen dándole.", "Een uitkijkterras op een rotspunt aan het einde van de oude stad, met daaronder de open Middellandse Zee. Elke reisgids noemt hem en elke bezoeker staat er, en toch **is hij niet kapotgegaan**. Dat komt door wat eronder ligt — en door waar de mensen van Nerja hem nog steeds voor gebruiken.", "En utsiktsterrass på en klippudde i slutet av gamla stan, med öppna Medelhavet nedanför. Varje guidebok nämner den och varje besökare står där, ändå **har den inte blivit förstörd**. Det beror på vad som ligger under den — och på vad Nerjaborna fortfarande använder den till."),
     note: l("From AMARA Playa it is a five-minute walk.", "Von AMARA Playa sind es fünf Minuten zu Fuß.", "Desde AMARA Playa son cinco minutos a pie.", "Vanaf AMARA Playa is het vijf minuten lopen.", "Från AMARA Playa är det fem minuters promenad."),
     updated: l("As of October 2026", "Stand Oktober 2026", "Actualizado en octubre de 2026", "Stand oktober 2026", "Uppdaterad oktober 2026")
@@ -218,8 +218,20 @@ export const nerjaBalconContent = {
   },
   closing: {
     eyebrow: l("Back to the stay", "Zurück zum Aufenthalt", "De vuelta a la estancia", "Terug naar het verblijf", "Tillbaka till vistelsen"),
-    title: l("The Balcón is not a sight you tick off. It is a walk you get into the habit of.", "Der Balcón ist keine Sehenswürdigkeit, die man abhakt. Er ist ein Weg, den man sich angewöhnt.", "El Balcón no es un monumento que se tacha de la lista. Es un paseo que se convierte en costumbre.", "De Balcón is geen bezienswaardigheid die je afvinkt. Het is een wandeling die een gewoonte wordt.", "Balcón är ingen sevärdhet man bockar av. Det är en promenad man vänjer sig vid."),
-    body: l("From our door it is five minutes. That is enough to see it empty in the morning and lit in the evening — and those are two different places.", "Von unserer Tür sind es fünf Minuten. Das reicht, um ihn morgens leer und abends beleuchtet zu sehen — und das sind zwei verschiedene Orte.", "Desde nuestra puerta son cinco minutos. Suficiente para verlo vacío por la mañana e iluminado por la noche — y son dos lugares distintos.", "Vanaf onze deur is het vijf minuten. Genoeg om hem ’s ochtends leeg en ’s avonds verlicht te zien — en dat zijn twee verschillende plekken.", "Från vår dörr tar det fem minuter. Det räcker för att se den tom på morgonen och upplyst på kvällen — och det är två olika platser."),
+    title: l(
+      'The Balcón on a morning walk or an evening stroll',
+      'Ein Spaziergang zum Balcón am Morgen oder am Abend',
+      'Un paseo al Balcón por la mañana o al anochecer',
+      'Een ochtend- of avondwandeling naar het Balcón',
+      'En morgon- eller kvällspromenad till Balcón'
+    ),
+    body: l(
+      'From AMARA Playa, walk through the old town to see the coves in the morning light. After dinner, you can stop by the Balcón again when the lights are on, then walk home.',
+      'Von AMARA Playa geht ihr morgens durch die Altstadt zum Balcón und seht die Buchten im Morgenlicht. Wenn ihr nach dem Essen noch eine Runde drehen möchtet, könnt ihr am beleuchteten Balcón vorbeischauen und von dort zu Fuß nach Hause gehen.',
+      'Desde AMARA Playa podéis cruzar el casco antiguo por la mañana y ver las calas con la primera luz. Si os apetece pasear un poco más después de cenar, pasad de nuevo por el Balcón iluminado y volved a casa a pie.',
+      'Vanaf AMARA Playa lopen jullie ’s ochtends door de oude stad naar het Balcón en zien jullie de baaien in het ochtendlicht. Zin in nog een rondje na het eten? Loop weer langs het verlichte Balcón en wandel vanaf daar naar huis.',
+      'Från AMARA Playa går ni genom gamla stan till Balcón och ser vikarna i morgonljuset. Vill ni ta en runda efter middagen kan ni stanna till vid den upplysta utsiktsplatsen på vägen hem.'
+    ),
     propertyLabel: l("View AMARA Playa", "AMARA Playa ansehen", "Ver AMARA Playa", "Bekijk AMARA Playa", "Se AMARA Playa"),
     locationLabel: l("Back to the Nerja location guide", "Zurück zum Nerja Lage-Guide", "Volver a la guía de Nerja", "Terug naar de Nerja-gids", "Tillbaka till Nerja-guiden")
   }

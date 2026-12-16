@@ -237,7 +237,7 @@ const profiles = {
     ),
     summaryItems: [
       {
-        label: l('Local lens', 'Lokaler Fokus', 'Clave local', 'Lokale lens', 'Lokalt fokus'),
+        label: l('Local lens', 'Lokaler Fokus', 'Clave local', 'Ligging en klimaat', 'Lokalt fokus'),
         value: l(
           'Hillside · sun · shade',
           'Hang · Sonne · Schatten',

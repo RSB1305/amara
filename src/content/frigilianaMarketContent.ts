@@ -99,7 +99,7 @@ export const frigilianaMarketCopy = {
       'Thursday is market day',
       'Donnerstag ist Markt',
       'El jueves es día de mercado',
-      'Donderdag is het markt',
+      'Donderdag is marktdag',
       'Torsdag är marknadsdag'
     ),
     lead: l(
@@ -186,7 +186,7 @@ export const frigilianaMarketCopy = {
           'A village market: walked in half an hour, enjoyed in two.',
           'Ein Dorfmarkt: in einer halben Stunde abgelaufen, in zwei Stunden genossen.',
           'Un mercado de pueblo: se recorre en media hora, se disfruta en dos.',
-          'Een dorpsmarkt: in een halfuur afgelopen, in twee uur genoten.',
+          'In een halfuur lopen jullie langs de kramen. Neem wat langer de tijd om te proeven of een praatje te maken.',
           'En bymarknad: avklarad på en halvtimme, avnjuten på två.'
         )
       }
@@ -277,7 +277,7 @@ export const frigilianaMarketCopy = {
           'This is where the market is most village.',
           'Hier ist der Markt am meisten Dorf.',
           'Aquí el mercado es más pueblo que nunca.',
-          'Hier is de markt het meest dorp.',
+          'Hier doen dorpsbewoners hun dagelijkse inkopen.',
           'Här är marknaden som mest by.'
         )
       },

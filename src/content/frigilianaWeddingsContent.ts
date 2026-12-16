@@ -1,3 +1,4 @@
+import type { LocalizedText } from '../types/content';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../types/seo';
 
 type WeddingPlanningLinkToken =
@@ -26,13 +27,11 @@ interface FrigilianaWeddingsCopy {
   };
   stayOptions: {
     title: string;
-    intro: string;
     items: Array<{
       eyebrow: string;
       title: string;
       text: string;
     }>;
-    note: string;
     cta: string;
     apartmentsCta: string;
   };
@@ -121,6 +120,23 @@ export const frigilianaWeddingsSeo: AmaraAuthoringSeo = {
   }
 };
 
+export const frigilianaWeddingStayCopy = {
+  intro: {
+    en: 'Casa AMARA has three apartments and the small Farah suite, each for up to two guests. Lounis still has its original tiles and historic walls. Lounis, Zaid and Maha each have a private terrace. Depending on availability, you can book one place for yourselves or several for your guests.',
+    de: 'In Casa AMARA gibt es drei Apartments und die kleine Suite Farah, jeweils für bis zu zwei Gäste. In Lounis sind alte Mauern und Originalfliesen erhalten. Lounis, Zaid und Maha haben jeweils eine private Terrasse. Je nach Verfügbarkeit könnt ihr eine Unterkunft für euch oder mehrere für eure Gäste buchen.',
+    es: 'Casa AMARA tiene tres apartamentos y la pequeña suite Farah, todos para un máximo de dos personas. En Lounis se conservan los muros históricos y las baldosas originales. Lounis, Zaid y Maha tienen terraza privada. Según la disponibilidad, podéis reservar un alojamiento para vosotros o varios para vuestros invitados.',
+    nl: 'Casa AMARA heeft drie appartementen en de compacte suite Farah, elk voor maximaal twee gasten. In Lounis zijn de oude muren en originele vloertegels bewaard gebleven. Lounis, Zaid en Maha hebben elk een privéterras. Afhankelijk van de beschikbaarheid kunnen jullie één accommodatie voor jullie tweeën boeken of meerdere voor jullie gasten.',
+    sv: 'Casa AMARA har tre lägenheter och den lilla sviten Farah, alla för upp till två gäster. I Lounis finns de gamla murarna och originalplattorna kvar. Lounis, Zaid och Maha har varsin privat terrass. Om det finns plats kan ni boka ett boende för er själva eller flera för era gäster.'
+  },
+  note: {
+    en: 'Talk to us directly about the apartments and your arrival. Arrange the ceremony with the parish and discuss the celebration with your chosen venue.',
+    de: 'Bei Fragen zu den Wohnungen und eurer Anreise erreicht ihr uns persönlich. Die Trauung besprecht ihr mit der Pfarrei und die Feier mit eurem Veranstaltungsort.',
+    es: 'Si tenéis dudas sobre los apartamentos o vuestra llegada, podéis hablar directamente con nosotros. Acordad la ceremonia con la parroquia y la celebración con el lugar que hayáis elegido.',
+    nl: 'Met vragen over de appartementen en jullie aankomst kunnen jullie rechtstreeks bij ons terecht. De trouwceremonie stemmen jullie af met de parochie en het feest met jullie feestlocatie.',
+    sv: 'Frågor om lägenheterna och er ankomst kan ni ta direkt med oss. Stäm av vigseln med församlingen och festen med den plats ni valt för firandet.'
+  }
+} satisfies { intro: LocalizedText; note: LocalizedText };
+
 export const frigilianaWeddingsContent: Record<
   AmaraLanguage,
   FrigilianaWeddingsCopy
@@ -157,8 +173,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Stay at AMARA',
-      intro:
-        'For couples and wedding guests looking for accommodation in Frigiliana, Casa AMARA offers four independent stays for two guests each. Depending on availability, a wedding booking can be kept small or bring a close group together in the same house.',
       items: [
         {
           eyebrow: 'ONE STAY',
@@ -179,15 +193,13 @@ export const frigilianaWeddingsContent: Record<
             'Subject to combined availability, all four stays in Casa AMARA can be reserved together for up to eight overnight guests.'
         }
       ],
-      note:
-        'Booking the whole house means: four independent apartments in the same old building for up to eight guests. The wedding and the celebration happen in the church and the restaurant; in the house you sleep.',
       cta: 'Check availability',
       apartmentsCta: 'Compare the AMARA stays'
     },
     prepare: {
       title: 'Get ready without a long journey',
       intro:
-        'This quiet preparation before the ceremony is often called getting ready. In the final hour, a booked AMARA stay gives you a private base next to the church rather than a hotel room or villa outside the village.',
+        'Take your time getting ready where you’re staying. From Casa AMARA it’s a short walk to the church.',
       items: [
         {
           title: 'A private place before the ceremony',
@@ -200,7 +212,7 @@ export const frigilianaWeddingsContent: Record<
             'The church is only a few steps away, so there is no need to plan a car or taxi for the final part of the journey.'
         },
         {
-          title: 'Close guests under one roof',
+          title: 'Stay under one roof with your guests',
           text:
             'Separate stays in the same house allow a small group to remain nearby without giving up privacy.'
         }
@@ -267,7 +279,7 @@ export const frigilianaWeddingsContent: Record<
         {
           question: 'Is Casa AMARA a wedding or reception venue?',
           answer:
-            'No. Casa AMARA is the home for the nights around the wedding, fifteen metres from the church of San Antonio; the ceremony and celebration take place in the church and the restaurant.'
+            'Casa AMARA offers accommodation for the days around your wedding. Arrange the ceremony with the parish and the reception with your chosen venue.'
         },
         {
           question: 'How do we arrange a church wedding in Frigiliana?',
@@ -279,8 +291,7 @@ export const frigilianaWeddingsContent: Record<
     closing: {
       title: 'Stay a few steps from your wedding in Frigiliana',
       paragraphs: [
-        'Choose one private stay, bring four guests together in two, or reserve all four AMARA stays for a close group of up to eight people.',
-        'The location stays the same: Casa AMARA in the old town, around 15 metres from San Antonio church.'
+        'Choose one private stay, bring four guests together in two, or reserve all four AMARA stays for a close group of up to eight people.'
       ],
       cta: 'Check wedding-stay availability'
     },
@@ -322,8 +333,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Übernachten bei AMARA',
-      intro:
-        'Als Unterkunft für Hochzeitsgäste in Frigiliana bietet Casa AMARA vier eigenständige Unterkünfte für jeweils zwei Gäste. Je nach Verfügbarkeit kann eure Hochzeitsbuchung klein bleiben oder eine enge Gruppe im selben Haus zusammenbringen.',
       items: [
         {
           eyebrow: 'EINE UNTERKUNFT',
@@ -344,15 +353,13 @@ export const frigilianaWeddingsContent: Record<
             'Wenn alle vier Unterkünfte gemeinsam verfügbar sind, könnt ihr Casa AMARA für bis zu acht Übernachtungsgäste zusammen reservieren.'
         }
       ],
-      note:
-        'Eine Buchung des ganzen Hauses heißt: vier eigene Wohnungen im selben alten Gebäude für bis zu acht Gäste. Getraut und gefeiert wird in der Kirche und im Restaurant; im Haus wird geschlafen.',
       cta: 'Verfügbarkeit prüfen',
       apartmentsCta: 'AMARA-Unterkünfte vergleichen'
     },
     prepare: {
       title: 'Vor der Hochzeit in Ruhe fertig machen',
       intro:
-        'Die ruhige Vorbereitung vor der Trauung wird häufig als Getting Ready bezeichnet. Gerade in der letzten Stunde gibt euch eine gebuchte AMARA-Unterkunft einen privaten Rückzugsort direkt neben der Kirche – statt eines Hotelzimmers oder einer Villa außerhalb des Dorfes.',
+        'Macht euch in eurer Unterkunft in Ruhe fertig. Wenn es so weit ist, sind es nur ein paar Schritte bis zur Kirche.',
       items: [
         {
           title: 'Ein privater Ort vor der Trauung',
@@ -365,7 +372,7 @@ export const frigilianaWeddingsContent: Record<
             'Bis zur Kirche sind es nur wenige Schritte. Für den letzten Teil des Weges müsst ihr deshalb weder Auto noch Taxi organisieren.'
         },
         {
-          title: 'Enge Gäste unter einem Dach',
+          title: 'Mit euren Gästen unter einem Dach',
           text:
             'Mehrere getrennte Unterkünfte im selben Haus halten eine kleine Gruppe nah beieinander, ohne dass ihr auf Privatsphäre verzichten müsst.'
         }
@@ -432,7 +439,7 @@ export const frigilianaWeddingsContent: Record<
         {
           question: 'Ist Casa AMARA eine Hochzeits- oder Feierlocation?',
           answer:
-            'Nein. Casa AMARA ist das Zuhause für die Nächte rund um die Hochzeit, fünfzehn Meter von der Kirche San Antonio; Trauung und Feier finden in Kirche und Restaurant statt.'
+            'Casa AMARA ist eine Unterkunft für die Tage rund um eure Hochzeit. Die kirchliche Trauung vereinbart ihr mit der Pfarrei, die Feier mit dem Veranstaltungsort eurer Wahl.'
         },
         {
           question: 'Wie organisiert man eine kirchliche Hochzeit in Frigiliana?',
@@ -444,8 +451,7 @@ export const frigilianaWeddingsContent: Record<
     closing: {
       title: 'Nur wenige Schritte von eurer Hochzeit in Frigiliana übernachten',
       paragraphs: [
-        'Wählt eine private Unterkunft, bringt vier Gäste in zwei Apartments zusammen oder reserviert alle vier AMARA-Unterkünfte für eine enge Gruppe von bis zu acht Personen.',
-        'Die Lage bleibt dieselbe: Casa AMARA in der Altstadt, rund 15 Meter von der Kirche San Antonio entfernt.'
+        'Wählt eine private Unterkunft, bringt vier Gäste in zwei Apartments zusammen oder reserviert alle vier AMARA-Unterkünfte für eine enge Gruppe von bis zu acht Personen.'
       ],
       cta: 'Verfügbarkeit zur Hochzeit prüfen'
     },
@@ -471,7 +477,7 @@ export const frigilianaWeddingsContent: Record<
       title: 'Por qué las parejas eligen Frigiliana para su boda',
       paragraphs: [
         'En Frigiliana la boda forma parte de un pueblo histórico andaluz. Las casas blancas, las calles estrechas y la pequeña plaza de la iglesia crean un entorno íntimo y natural.',
-        'La parroquia de San Antonio de Padua se construyó en el siglo XVII. Los requisitos religiosos, las fechas disponibles y la organización vigente deben acordarse siempre directamente con la parroquia.',
+        'La iglesia de San Antonio de Padua se construyó en el siglo XVII. Consultad directamente con la parroquia las fechas disponibles, la documentación y los requisitos para la ceremonia.',
         'Después llega la cuestión práctica para los invitados: dónde dormir, prepararse con calma y volver tras la celebración. Ahí es donde la ubicación de Casa AMARA resulta excepcional.'
       ],
     },
@@ -487,8 +493,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Alojarse en AMARA',
-      intro:
-        'Como alojamiento para invitados de boda en Frigiliana, Casa AMARA reúne cuatro alojamientos independientes para dos huéspedes cada uno. Según disponibilidad, la reserva puede ser pequeña o reunir a un grupo cercano dentro de la misma casa.',
       items: [
         {
           eyebrow: 'UN ALOJAMIENTO',
@@ -509,15 +513,13 @@ export const frigilianaWeddingsContent: Record<
             'Si los cuatro alojamientos están disponibles a la vez, podéis reservar Casa AMARA en conjunto para hasta ocho huéspedes.'
         }
       ],
-      note:
-        'Reservar la casa entera significa: cuatro apartamentos independientes en el mismo edificio antiguo para hasta ocho huéspedes. La boda y la celebración son en la iglesia y el restaurante; en la casa se dorme.',
       cta: 'Consultar disponibilidad',
       apartmentsCta: 'Comparar alojamientos AMARA'
     },
     prepare: {
       title: 'Prepararse con calma antes de la boda',
       intro:
-        'Esta preparación tranquila antes de la ceremonia suele llamarse getting ready. Durante la última hora, un alojamiento AMARA reservado os da una base privada junto a la iglesia, en lugar de un hotel o una villa fuera del pueblo.',
+        'Podéis vestiros y ultimar los preparativos en vuestro alojamiento. Cuando llegue el momento, tendréis la iglesia a pocos pasos.',
       items: [
         {
           title: 'Un espacio privado antes de la ceremonia',
@@ -530,7 +532,7 @@ export const frigilianaWeddingsContent: Record<
             'La iglesia está a pocos pasos, por lo que no hace falta organizar coche ni taxi para el último tramo.'
         },
         {
-          title: 'Invitados cercanos bajo el mismo techo',
+          title: 'Alojaos con vuestros invitados bajo un mismo techo',
           text:
             'Varios alojamientos separados dentro de la misma casa mantienen unido al grupo sin renunciar a la privacidad.'
         }
@@ -597,7 +599,7 @@ export const frigilianaWeddingsContent: Record<
         {
           question: '¿Casa AMARA es un lugar para bodas o celebraciones?',
           answer:
-            'No. Casa AMARA es el hogar para las noches en torno a la boda, a quince metros de la iglesia de San Antonio; la ceremonia y la celebración son en la iglesia y el restaurante.'
+            'Casa AMARA es un alojamiento para los días de vuestra boda. Para la ceremonia, hablad con la parroquia. La celebración podéis organizarla en el lugar que elijáis.'
         },
         {
           question: '¿Cómo se organiza una boda religiosa en Frigiliana?',
@@ -609,8 +611,7 @@ export const frigilianaWeddingsContent: Record<
     closing: {
       title: 'Alojaos a pocos pasos de vuestra boda en Frigiliana',
       paragraphs: [
-        'Elegid un alojamiento privado, reunid a cuatro huéspedes en dos o reservad los cuatro alojamientos AMARA para un grupo cercano de hasta ocho personas.',
-        'La ubicación siempre es la misma: Casa AMARA en el casco antiguo, a unos 15 metros de la iglesia de San Antonio.'
+        'Elegid un alojamiento privado, reunid a cuatro huéspedes en dos o reservad los cuatro alojamientos AMARA para un grupo cercano de hasta ocho personas.'
       ],
       cta: 'Consultar disponibilidad para la boda'
     },
@@ -652,8 +653,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Overnachten bij AMARA',
-      intro:
-        'Als accommodatie voor bruiloftsgasten in Frigiliana biedt Casa AMARA vier zelfstandige verblijven voor elk twee gasten. Afhankelijk van de beschikbaarheid kan de boeking klein blijven of een hechte groep in hetzelfde huis samenbrengen.',
       items: [
         {
           eyebrow: 'ÉÉN VERBLIJF',
@@ -674,15 +673,13 @@ export const frigilianaWeddingsContent: Record<
             'Wanneer alle vier de verblijven tegelijk beschikbaar zijn, kunnen jullie heel Casa AMARA reserveren voor maximaal acht overnachtende gasten.'
         }
       ],
-      note:
-        'Het hele huis boeken betekent: vier eigen appartementen in hetzelfde oude gebouw voor maximaal acht gasten. Getrouwd en gevierd wordt in de kerk en het restaurant; in het huis wordt geslapen.',
       cta: 'Bekijk beschikbaarheid',
       apartmentsCta: 'Vergelijk de AMARA-verblijven'
     },
     prepare: {
       title: 'Rustig klaarmaken voor de bruiloft',
       intro:
-        'Deze rustige voorbereiding voor de ceremonie wordt vaak de getting ready genoemd. In het laatste uur geeft een geboekt AMARA-verblijf jullie een privébasis naast de kerk, in plaats van een hotelkamer of villa buiten het dorp.',
+        'In jullie eigen verblijf hebben jullie alle rust om jullie klaar te maken. Vanaf Casa AMARA zijn het maar een paar stappen naar de kerk.',
       items: [
         {
           title: 'Een privéplek voor de ceremonie',
@@ -695,7 +692,7 @@ export const frigilianaWeddingsContent: Record<
             'De kerk ligt op slechts een paar stappen, zodat voor het laatste deel van de route geen auto of taxi nodig is.'
         },
         {
-          title: 'Naaste gasten onder één dak',
+          title: 'Met jullie gasten onder één dak',
           text:
             'Meerdere aparte verblijven in hetzelfde huis houden een kleine groep bij elkaar zonder dat iemand privacy hoeft op te geven.'
         }
@@ -762,7 +759,7 @@ export const frigilianaWeddingsContent: Record<
         {
           question: 'Is Casa AMARA een trouw- of feestlocatie?',
           answer:
-            'Nee. Casa AMARA is het thuis voor de nachten rond de bruiloft, vijftien meter van de kerk San Antonio; ceremonie en feest vinden plaats in de kerk en het restaurant.'
+            'Casa AMARA is een plek om te overnachten rond jullie bruiloft. De kerkelijke ceremonie regelen jullie met de parochie en het feest met de locatie van jullie keuze.'
         },
         {
           question: 'Hoe regel je een kerkelijk huwelijk in Frigiliana?',
@@ -774,8 +771,7 @@ export const frigilianaWeddingsContent: Record<
     closing: {
       title: 'Overnacht op een paar stappen van jullie bruiloft in Frigiliana',
       paragraphs: [
-        'Kies één privéverblijf, breng vier gasten samen in twee of reserveer alle vier AMARA-verblijven voor een hechte groep van maximaal acht personen.',
-        'De ligging blijft gelijk: Casa AMARA in de oude kern, op ongeveer 15 meter van de San Antonio-kerk.'
+        'Kies één privéverblijf, breng vier gasten samen in twee of reserveer alle vier AMARA-verblijven voor een hechte groep van maximaal acht personen.'
       ],
       cta: 'Bekijk beschikbaarheid voor de bruiloft'
     },
@@ -817,8 +813,6 @@ export const frigilianaWeddingsContent: Record<
     },
     stayOptions: {
       title: 'Bo hos AMARA',
-      intro:
-        'Som boende för bröllopsgäster i Frigiliana erbjuder Casa AMARA fyra fristående boenden för två gäster vardera. Beroende på tillgänglighet kan bokningen vara liten eller samla en nära grupp i samma hus.',
       items: [
         {
           eyebrow: 'ETT BOENDE',
@@ -839,15 +833,13 @@ export const frigilianaWeddingsContent: Record<
             'När alla fyra boenden är lediga samtidigt kan ni boka hela Casa AMARA för upp till åtta övernattande gäster.'
         }
       ],
-      note:
-        'Att boka hela huset betyder: fyra egna lägenheter i samma gamla byggnad för upp till åtta gäster. Vigseln och festen sker i kyrkan och på restaurangen; i huset sover man.',
       cta: 'Se tillgänglighet',
       apartmentsCta: 'Jämför AMARA-boendena'
     },
     prepare: {
       title: 'Gör er i ordning utan en lång resa',
       intro:
-        'Den lugna förberedelsen före vigseln kallas ofta getting ready. Under den sista timmen ger ett bokat AMARA-boende er en privat bas bredvid kyrkan i stället för ett hotellrum eller en villa utanför byn.',
+        'Gör er i ordning i lugn och ro i ert eget boende. När det är dags att gå ligger kyrkan bara några steg bort.',
       items: [
         {
           title: 'En privat plats före vigseln',
@@ -860,7 +852,7 @@ export const frigilianaWeddingsContent: Record<
             'Kyrkan ligger bara några steg bort, så ingen bil eller taxi behövs för den sista delen av vägen.'
         },
         {
-          title: 'Nära gäster under samma tak',
+          title: 'Bo med era gäster under samma tak',
           text:
             'Flera separata boenden i samma hus håller en liten grupp nära utan att någon behöver ge upp sin integritet.'
         }
@@ -927,7 +919,7 @@ export const frigilianaWeddingsContent: Record<
         {
           question: 'Är Casa AMARA en plats för bröllop eller fest?',
           answer:
-            'Nej. Casa AMARA är hemmet för nätterna kring bröllopet, femton meter från kyrkan San Antonio; vigsel och fest sker i kyrkan och på restaurangen.'
+            'Hos Casa AMARA kan ni övernatta under dagarna runt bröllopet. Vigseln ordnar ni med församlingen och festen med den plats ni väljer.'
         },
         {
           question: 'Hur ordnar man en kyrklig vigsel i Frigiliana?',
@@ -939,8 +931,7 @@ export const frigilianaWeddingsContent: Record<
     closing: {
       title: 'Bo några steg från ert bröllop i Frigiliana',
       paragraphs: [
-        'Välj ett privat boende, samla fyra gäster i två eller boka alla fyra AMARA-boenden för en nära grupp på upp till åtta personer.',
-        'Läget är alltid detsamma: Casa AMARA i gamla stan, cirka 15 meter från San Antonio-kyrkan.'
+        'Välj ett privat boende, samla fyra gäster i två eller boka alla fyra AMARA-boenden för en nära grupp på upp till åtta personer.'
       ],
       cta: 'Se tillgänglighet för bröllopet'
     },

@@ -281,6 +281,21 @@ A future provider migration should ideally change only:
 
 AMARA page content, property identity, booking UI, last-minute/promotion logic and future concierge tools should continue to consume the same AMARA-facing gateway contract wherever the replacement provider can supply equivalent capabilities.
 
+#### Open migration work package: AMARA-owned checkout
+
+**Status: open.** The operator’s target is to replace Lodgify completely with an AMARA-owned
+checkout and the booking services it depends on. Implementation and cutover need separate Class 3
+approval. `DR-BOOK-001` governs the current gateway and provider-owned checkout throughout the transition.
+
+- The AMARA booking system owns one authoritative source for rates, payment schedules and
+  cancellation and refund terms. Astro’s editorial pages point guests to the terms shown during
+  booking.
+- Show the concrete terms for the selected stay and rate before the guest completes the booking.
+  Preserve the individually agreed terms as part of the durable booking record. Later rate or
+  policy changes apply to future offers and leave the terms of confirmed bookings intact.
+- Derive the booking confirmation, applicable rental agreement and payment messages from that
+  same booking record so each carries the terms agreed at checkout.
+
 ---
 
 ## Cutover Runbook

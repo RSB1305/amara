@@ -165,11 +165,11 @@ export const frigilianaBarribartoCopy = {
     parts: [
       {
         text: l(
-          'The panels of 1569 are set into these same walls — follow the ',
-          'Die Tafeln von 1569 sind in eben diese Wände eingelassen — folgt dem ',
-          'Los paneles de 1569 están encajados en estos mismos muros —seguid la ',
-          'De panelen van 1569 zijn in diezelfde muren gezet — volg de ',
-          'Panelerna från 1569 är infällda i just dessa väggar — följ '
+          'The panels in these walls were installed in 1982 and tell the story of 1569. Follow the ',
+          'Die 1982 angebrachten Tafeln in diesen Wänden erzählen von den Ereignissen im Jahr 1569. Folgt dem ',
+          'Los azulejos de estos muros se colocaron en 1982 y cuentan lo que pasó en 1569. Seguid la ',
+          'De panelen in deze muren zijn in 1982 aangebracht en vertellen het verhaal van 1569. Volg de ',
+          'Panelerna i de här väggarna sattes upp 1982 och berättar om händelserna 1569. Följ '
         )
       },
       {

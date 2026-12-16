@@ -37,14 +37,14 @@ export const staySearchCopy = {
   calendarHelp: localized({ en: 'Choose arrival and departure — up to 45 nights.', de: 'Wählt An- und Abreise – für bis zu 45 Nächte.', es: 'Elegid la llegada y la salida, para un máximo de 45 noches.', nl: 'Kies aankomst en vertrek — voor maximaal 45 nachten.', sv: 'Välj ankomst och avresa — för högst 45 nätter.' }),
   selectionCompleteHelp: localized({ en: 'Your dates are set. Check availability or choose a new arrival.', de: 'Eure Reisedaten stehen. Prüft jetzt die Verfügbarkeit oder wählt eine neue Anreise.', es: 'Ya tenéis las fechas. Consultad la disponibilidad o elegid otra llegada.', nl: 'Jullie data staan vast. Bekijk de beschikbaarheid of kies een nieuwe aankomst.', sv: 'Era datum är valda. Se tillgängligheten eller välj en ny ankomst.' }),
   loadingCalendar: localized({ en: 'Loading live availability for your destination…', de: 'Live-Verfügbarkeit für euer Reiseziel wird geladen…', es: 'Cargando la disponibilidad actual para vuestro destino…', nl: 'Live beschikbaarheid voor jullie bestemming wordt geladen…', sv: 'Aktuell tillgänglighet för ert resmål hämtas…' }),
-  calendarError: localized({ en: 'We cannot load live availability right now, so dates are temporarily locked. Please reload the page and try again.', de: 'Wir können die Live-Verfügbarkeit gerade nicht laden. Deshalb ist die Datumsauswahl vorübergehend gesperrt. Bitte ladet die Seite neu und versucht es noch einmal.', es: 'Ahora mismo no podemos cargar la disponibilidad. Por eso, las fechas están bloqueadas temporalmente. Recargad la página e intentadlo de nuevo.', nl: 'We kunnen de live beschikbaarheid nu niet laden. Daarom kun je tijdelijk geen data kiezen. Laad de pagina opnieuw en probeer het nog eens.', sv: 'Vi kan inte hämta aktuell tillgänglighet just nu. Därför går det tillfälligt inte att välja datum. Ladda om sidan och försök igen.' }),
+  calendarError: localized({ en: 'We cannot load live availability right now, so dates are temporarily locked. Please reload the page and try again.', de: 'Wir können die Live-Verfügbarkeit gerade nicht laden. Deshalb ist die Datumsauswahl vorübergehend gesperrt. Bitte ladet die Seite neu und versucht es noch einmal.', es: 'Ahora mismo no podemos cargar la disponibilidad. Por eso, las fechas están bloqueadas temporalmente. Recargad la página e intentadlo de nuevo.', nl: 'We kunnen op dit moment niet zien welke data vrij zijn. Laad de pagina opnieuw en probeer het nog eens.', sv: 'Vi kan inte hämta aktuell tillgänglighet just nu. Därför går det tillfälligt inte att välja datum. Ladda om sidan och försök igen.' }),
   chooseDepartureHelp: localized({ en: 'Now choose a departure, up to 45 nights after arrival.', de: 'Wählt jetzt eine Abreise, höchstens 45 Nächte nach der Anreise.', es: 'Ahora elegid una salida, hasta 45 noches después de la llegada.', nl: 'Kies nu een vertrek, maximaal 45 nachten na aankomst.', sv: 'Välj nu avresa, högst 45 nätter efter ankomst.' }),
   minimumStayHelp: localized({
     en: 'Minimum stay from this arrival: {count} nights. Earliest possible departure: {departure}.',
     de: 'Mindestaufenthalt ab dieser Anreise: {count} Nächte. Früheste mögliche Abreise: {departure}.',
     es: 'Estancia mínima desde esta llegada: {count} noches. Primera salida posible: {departure}.',
     nl: 'Minimumverblijf vanaf deze aankomst: {count} nachten. Vroegst mogelijke vertrekdatum: {departure}.',
-    sv: 'Minsta vistelse från denna ankomst: {count} nätter. Tidigaste möjliga avresa: {departure}.'
+    sv: 'Om ni anländer den här dagen behöver ni boka minst {count} nätter. Tidigaste möjliga avresa är den {departure}.'
   }),
   minimumStayViolation: localized({
     en: 'A minimum stay of {count} nights applies for arrival on {arrival}. Please choose a departure on or after {departure}.',
@@ -98,8 +98,31 @@ export const staySearchCopy = {
     nl: 'vanaf {price}', sv: 'från {price}'
   }),
   invalidSearch: localized({ en: 'Choose arrival and departure to see available stays and total prices.', de: 'Wählt An- und Abreise. Dann seht ihr freie Unterkünfte mit Gesamtpreis.', es: 'Elegid la llegada y la salida para ver alojamientos disponibles y precios totales.', nl: 'Kies aankomst en vertrek om beschikbare verblijven en totaalprijzen te zien.', sv: 'Välj ankomst och avresa för att se lediga boenden och totalpriser.' }),
-  resultsEyebrow: localized({ en: 'Your AMARA stay', de: 'Euer AMARA-Aufenthalt', es: 'Vuestra estancia AMARA', nl: 'Jullie AMARA-verblijf', sv: 'Er AMARA-vistelse' }),
-  resultsTitle: localized({ en: 'See our availability and book direct with us', de: 'Seht unsere Verfügbarkeit und bucht direkt bei uns', es: 'Consultad nuestra disponibilidad y reservad directamente con nosotros', nl: 'Bekijk onze beschikbaarheid en boek rechtstreeks bij ons', sv: 'Se vår tillgänglighet och boka direkt hos oss' }),
+  resultsEyebrow: localized({
+    en: 'Your time away together starts here.',
+    de: 'Eure gemeinsame Auszeit beginnt hier.',
+    es: 'Vuestra escapada juntos empieza aquí.',
+    nl: 'Jullie tijd samen begint hier.',
+    sv: 'Er tid tillsammans börjar här.'
+  }),
+  resultsTitle: localized({
+    en: 'Availability & booking',
+    de: 'Verfügbarkeit & Buchung',
+    es: 'Disponibilidad y reservas',
+    nl: 'Beschikbaarheid en boeken',
+    sv: 'Tillgänglighet och bokning'
+  }),
+  resultsLead: localized({
+    en: 'Choose your travel dates to see which of our six AMARA stays are available and the total cost of your stay.',
+    de: 'Wählt eure Reisedaten und seht, welche unserer sechs AMARA-Unterkünfte verfügbar sind und was euer Aufenthalt insgesamt kostet.',
+    es: 'Elegid vuestras fechas y consultad cuáles de los seis alojamientos AMARA están disponibles y cuánto cuesta la estancia en total.',
+    nl: 'Kies jullie reisdata en bekijk welke van onze zes AMARA-verblijven beschikbaar zijn en wat jullie verblijf in totaal kost.',
+    sv: 'Välj era resedatum och se vilka av våra sex AMARA-boenden som är lediga och vad vistelsen kostar totalt.'
+  }),
+  availableResultsTitle: localized({
+    en: 'Available stays', de: 'Verfügbare Unterkünfte', es: 'Alojamientos disponibles',
+    nl: 'Beschikbare verblijven', sv: 'Lediga boenden'
+  }),
   directBookingNote: localized({
     en: 'Direct bookings include our lowest available price, with all applicable fees.',
     de: 'Bei einer Direktbuchung gilt unser niedrigster verfügbarer Preis inklusive aller anfallenden Gebühren.',
@@ -119,7 +142,13 @@ export const staySearchCopy = {
   viewStay: localized({ en: 'View {stay}', de: '{stay} ansehen', es: 'Ver {stay}', nl: 'Bekijk {stay}', sv: 'Se {stay}' }),
   night: localized({ en: '{count} night', de: '{count} Nacht', es: '{count} noche', nl: '{count} nacht', sv: '{count} natt' }),
   nights: localized({ en: '{count} nights', de: '{count} Nächte', es: '{count} noches', nl: '{count} nachten', sv: '{count} nätter' }),
-  empty: localized({ en: 'Unfortunately, none of our stays in {destination} is available for these dates. Try different dates.', de: 'Für diese Reisedaten ist in {destination} leider keine unserer Unterkünfte frei. Probiert andere Daten.', es: 'Por desgracia, ninguno de nuestros alojamientos en {destination} está disponible en esas fechas. Probad con otras fechas.', nl: 'Helaas is geen van onze verblijven in {destination} op deze data beschikbaar. Probeer andere data.', sv: 'Tyvärr är inget av våra boenden i {destination} ledigt under de här datumen. Prova andra datum.' }),
+  empty: localized({
+    en: 'There are no stays you can book for your chosen dates. Could a few days earlier or later work for you?',
+    de: 'Für eure gewählten Reisedaten ist gerade keine passende Unterkunft buchbar. Vielleicht passen auch ein paar Tage davor oder danach?',
+    es: 'Ahora mismo no hay ningún alojamiento que podáis reservar para las fechas elegidas. ¿Os vendrían bien unos días antes o después?',
+    nl: 'Op de gekozen reisdata is er op dit moment geen passend verblijf te boeken. Schikt het jullie om een paar dagen eerder of later te komen?',
+    sv: 'Just nu finns det inget boende att boka för de datum ni har valt. Skulle några dagar tidigare eller senare passa?'
+  }),
   allDestinationsCta: localized({ en: 'Show all destinations', de: 'Alle Reiseziele anzeigen', es: 'Ver todos los destinos', nl: 'Alle bestemmingen tonen', sv: 'Visa alla resmål' }),
   partialError: localized({ en: 'We could not check every stay right now. The available results shown are up to date.', de: 'Wir konnten gerade nicht alle Unterkünfte prüfen. Die angezeigten verfügbaren Ergebnisse sind aktuell.', es: 'Ahora mismo no hemos podido comprobar todos los alojamientos. Los resultados disponibles que se muestran están actualizados.', nl: 'We konden niet alle verblijven controleren. De getoonde beschikbare resultaten zijn actueel.', sv: 'Vi kunde inte kontrollera alla boenden just nu. De tillgängliga resultaten som visas är aktuella.' }),
   searchError: localized({ en: 'We cannot load availability and prices right now. Please reload the page and try again.', de: 'Wir können Verfügbarkeit und Preise gerade nicht laden. Bitte ladet die Seite neu und versucht es noch einmal.', es: 'Ahora mismo no podemos cargar la disponibilidad y los precios. Recargad la página e intentadlo de nuevo.', nl: 'We kunnen beschikbaarheid en prijzen nu niet laden. Laad de pagina opnieuw en probeer het nog eens.', sv: 'Vi kan inte hämta tillgänglighet och priser just nu. Ladda om sidan och försök igen.' }),

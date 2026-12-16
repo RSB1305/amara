@@ -94,18 +94,18 @@ const lp = (en: string[], de: string[], es: string[], nl: string[], sv: string[]
 
 const labels = {
   healthClosingTitle: l(
-    'Directions from your accommodation',
-    'Wege ab eurer Unterkunft',
-    'Cómo llegar desde vuestro alojamiento',
-    'De route vanaf jullie verblijf',
-    'Hitta från ert boende'
+    'Need directions to a pharmacy?',
+    'Fragen zum Weg zur Apotheke?',
+    '¿Buscáis una farmacia o el centro de salud?',
+    'Zoeken jullie een apotheek of gezondheidscentrum?',
+    'Behöver ni hjälp att hitta till apoteket?'
   ),
   healthClosingBody: l(
-    'If you want directions to a pharmacy or to the health centre for an appointment, message us and we can send you the address or a map link.',
-    'Wenn ihr für einen Termin den Weg zum Gesundheitszentrum sucht oder eine Apotheke finden möchtet, schreibt uns. Wir können euch die Adresse oder den Kartenlink schicken.',
-    'Si necesitáis llegar a una cita o encontrar una farmacia, escribidnos. Podemos enviaros la dirección o el enlace al mapa.',
-    'Zoeken jullie de weg naar een afspraak of een apotheek, stuur ons dan een bericht. We kunnen jullie het adres of een link naar de kaart sturen.',
-    'Om ni vill hitta till ett bokat besök eller till ett apotek, skriv till oss. Vi kan skicka adressen eller en kartlänk.'
+    'If you need help finding a pharmacy or health centre, message us on WhatsApp. In an emergency, call 112.',
+    'Wenn ihr wissen möchtet, wo die nächste Apotheke oder das Gesundheitszentrum ist, helfen wir euch gern per WhatsApp. In einem Notfall ruft ihr 112 an.',
+    'Si necesitáis indicaciones para llegar, escribidnos por WhatsApp. En caso de emergencia, llamad al 112.',
+    'Stuur ons gerust een WhatsApp-bericht als jullie de weg zoeken. Bel bij een noodgeval 112.',
+    'Skriv gärna till oss på WhatsApp om ni söker en vårdcentral eller ett apotek. Ring 112 vid en nödsituation.'
   ),
   nav: l(
     'Daily life & essentials',
@@ -349,11 +349,11 @@ const raw = {
         'Lidl högt upp i Nerja'
       ),
       l(
-        'Consultorio Frigiliana, Calle Príncipe de Asturias',
-        'Consultorio Frigiliana, Calle Príncipe de Asturias',
-        'Consultorio Frigiliana, calle Príncipe de Asturias',
-        'Consultorio Frigiliana, Calle Príncipe de Asturias',
-        'Consultorio Frigiliana, Calle Príncipe de Asturias'
+        'Village clinic and health centre in Nerja',
+        'Arztpraxis im Ort, Gesundheitszentrum in Nerja',
+        'Consultorio en Frigiliana, centro de salud en Nerja',
+        'Huisartsenpraktijk in het dorp, gezondheidscentrum in Nerja',
+        'Mottagning i byn, vårdcentral i Nerja'
       )
     ],
     shop: {
@@ -450,27 +450,27 @@ const raw = {
       ),
       intro: lp(
         [
-          'For an emergency, call **112**. For urgent medical help without immediate danger to life, call the Málaga provincial service on **+34 951 03 14 37**. The Consultorio Frigiliana is the public primary-care centre in the village. There are also local pharmacies, and Hospital La Axarquía in Torre del Mar serves the area for hospital care.'
+          'Find the village pharmacy, the local clinic and the numbers to call if you need urgent help. For an emergency, call **112**. For urgent medical help without immediate danger to life, call the Málaga provincial service on **+34 951 03 14 37**. The Consultorio Frigiliana is the public primary-care centre in the village. There are also local pharmacies, and Hospital La Axarquía in Torre del Mar serves the area for hospital care.'
         ],
         [
-          'Bei einem Notfall ruft ihr **112** an. Für dringende medizinische Hilfe ohne unmittelbare Lebensgefahr erreicht ihr den Dienst der Provinz Málaga unter **+34 951 03 14 37**. Das Consultorio Frigiliana ist die öffentliche Praxis im Dorf. Apotheken findet ihr im Ort. Das zuständige Krankenhaus ist das Hospital La Axarquía in Torre del Mar.'
+          'Hier findet ihr die Apotheke, die Arztpraxis im Dorf und die Nummern für dringende Hilfe. Bei einem Notfall ruft ihr **112** an. Für dringende medizinische Hilfe ohne unmittelbare Lebensgefahr erreicht ihr den Dienst der Provinz Málaga unter **+34 951 03 14 37**. Das Consultorio Frigiliana ist die öffentliche Praxis im Dorf. Apotheken findet ihr im Ort. Das zuständige Krankenhaus ist das Hospital La Axarquía in Torre del Mar.'
         ],
         [
-          'En una emergencia, llamad al **112**. Para una urgencia sanitaria sin peligro inmediato para la vida, llamad al servicio provincial de Málaga, **+34 951 03 14 37**. El Consultorio Frigiliana es el centro público de atención primaria del pueblo. También hay farmacias en el pueblo. El hospital de referencia es el Hospital La Axarquía, en Torre del Mar.'
+          'Aquí encontraréis la farmacia, el consultorio del pueblo y los teléfonos para pedir ayuda urgente. En una emergencia, llamad al **112**. Para una urgencia sanitaria sin peligro inmediato para la vida, llamad al servicio provincial de Málaga, **+34 951 03 14 37**. El Consultorio Frigiliana es el centro público de atención primaria del pueblo. También hay farmacias en el pueblo. El hospital de referencia es el Hospital La Axarquía, en Torre del Mar.'
         ],
         [
-          'Bel bij een noodsituatie **112**. Voor dringende medische hulp zonder direct levensgevaar bellen jullie de provinciale dienst van Málaga op **+34 951 03 14 37**. Het Consultorio Frigiliana is de openbare gezondheidscentrum in het dorp. Er zijn ook apotheken in het dorp. Het ziekenhuis voor de regio is Hospital La Axarquía in Torre del Mar.'
+          'Hier vinden jullie de apotheek, de huisartsenpraktijk in het dorp en de nummers voor dringende hulp. Bel bij een noodsituatie **112**. Voor dringende medische hulp zonder direct levensgevaar bellen jullie de provinciale dienst van Málaga op **+34 951 03 14 37**. Het Consultorio Frigiliana is de openbare gezondheidscentrum in het dorp. Er zijn ook apotheken in het dorp. Het ziekenhuis voor de regio is Hospital La Axarquía in Torre del Mar.'
         ],
         [
-          'Ring **112** vid en nödsituation. För brådskande vård utan omedelbar livsfara ringer ni Málagaprovinsens jour på **+34 951 03 14 37**. Consultorio Frigiliana är byns offentliga vårdmottagning. Det finns också apotek i byn. Sjukhuset som betjänar området är Hospital La Axarquía i Torre del Mar.'
+          'Här hittar ni byns apotek och vårdmottagning samt telefonnumren vid brådskande behov. Ring **112** vid en nödsituation. För brådskande vård utan omedelbar livsfara ringer ni Málagaprovinsens jour på **+34 951 03 14 37**. Consultorio Frigiliana är byns offentliga vårdmottagning. Det finns också apotek i byn. Sjukhuset som betjänar området är Hospital La Axarquía i Torre del Mar.'
         ]
       ),
       localTitle: l(
-        'One village pharmacy, healthcare in Nerja',
-        'Eine Apotheke im Dorf, medizinische Versorgung in Nerja',
-        'Una farmacia en el pueblo y atención en Nerja',
-        'Eén apotheek in het dorp, zorg in Nerja',
-        'Ett apotek i byn, vård i Nerja'
+        'A pharmacy and public clinic in Frigiliana',
+        'Apotheke und Arztpraxis in Frigiliana',
+        'Farmacia y consultorio en Frigiliana',
+        'Apotheek en huisartsenpraktijk in Frigiliana',
+        'Apotek och vårdmottagning i Frigiliana'
       ),
       local: lp(
         [
@@ -649,11 +649,11 @@ const raw = {
         'Carrefour Express, samma gata'
       ),
       l(
-        'Good Stuff, about 2 minutes',
-        'Good Stuff, etwa 2 Minuten',
-        'Good Stuff, unos 2 minutos',
-        'Good Stuff, circa 2 minuten',
-        'Good Stuff, cirka 2 minuter'
+        'Good Stuff Café & Bakery',
+        'Good Stuff Café & Bakery',
+        'Good Stuff Café & Bakery',
+        'Good Stuff Café & Bakery',
+        'Good Stuff Café & Bakery'
       ),
       l(
         'ALDI, Avenida Alcalde Antonio Villasclaras',
@@ -734,23 +734,23 @@ const raw = {
       amara: lp(
         [
           'From our door, you can do the small shop on foot. If you have driven in with several bags, there are ten steps to the lift when you carry them back upstairs.',
-          'At Good Stuff Cafe & Bakery you can pick up bread for breakfast before going back to the apartment.'
+          'For breakfast or fresh bread, try **Good Stuff Cafe & Bakery**. The map shows the way from AMARA Playa.'
         ],
         [
           'Den kleinen Einkauf erledigt ihr von unserer Haustür aus zu Fuß. Wenn ihr mit mehreren Taschen aus dem Auto kommt, rechnet auf dem Weg zur Wohnung mit zehn Stufen vor dem Aufzug.',
-          'Bei Good Stuff Cafe & Bakery könnt ihr Brot fürs Frühstück holen und es mit zurück in die Wohnung nehmen.'
+          'Für Frühstück oder frisches Brot empfehlen wir **Good Stuff Cafe & Bakery**. Den Weg ab AMARA Playa seht ihr auf der Karte.'
         ],
         [
           'Desde nuestro portal podéis hacer la compra pequeña a pie. Si volvéis en coche con varias bolsas, tenéis diez escalones antes del ascensor para subirlas al piso.',
-          'En Good Stuff Cafe & Bakery podéis comprar pan para desayunar y llevároslo al apartamento.'
+          'Para desayunar o comprar pan os recomendamos **Good Stuff Cafe & Bakery**. En el mapa podéis ver cómo llegar desde AMARA Playa.'
         ],
         [
           'De kleine boodschappen doen jullie vanaf onze voordeur te voet. Komen jullie met meerdere tassen uit de auto, reken dan op tien treden tot de lift.',
-          'Bij Good Stuff Cafe & Bakery kunnen jullie brood halen voor het ontbijt in jullie appartement.'
+          'Voor ontbijt of vers brood raden we **Good Stuff Cafe & Bakery** aan. Op de kaart staat de route vanaf AMARA Playa.'
         ],
         [
           'Från vår port kan ni göra småinköp till fots. Kommer ni tillbaka med flera kassar från bilen har ni tio trappsteg fram till hissen.',
-          'På Good Stuff Cafe & Bakery kan ni köpa frukostbröd med er tillbaka till lägenheten.'
+          'För frukost eller färskt bröd tipsar vi om **Good Stuff Cafe & Bakery**. Kartan visar vägen från AMARA Playa.'
         ]
       )
     },

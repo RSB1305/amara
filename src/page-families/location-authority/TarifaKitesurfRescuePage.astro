@@ -17,12 +17,11 @@ import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
 import { resolveLocale } from '../../types/content';
 import type { AmaraLanguage } from '../../types/seo';
 import KiteChapterHead from './KiteChapterHead.astro';
-import KiteVoice from './KiteVoice.astro';
 import LocationModule from './LocationModule.astro';
 
 /**
  * Rescue and emergency page of the Tarifa kitesurf cluster: the two private
- * rescue-boat providers with their own terms and Mark's word on them, then
+ * rescue-boat providers with their own terms, then
  * the state sea rescue with its numbers on the inverse surface — two systems
  * kept visibly apart, so a voucher never reads as the emergency service. The
  * page sits under the kitesurfing hub, is linked from the wind page and the
@@ -34,7 +33,6 @@ interface Props { lang?: string; }
 const { lang = 'es' } = Astro.props;
 const currentLang = normalizeLanguage(lang as AmaraLanguage);
 const hero = requireRouteImage('tarifa.kitesurfing.rescue', 'hero', currentLang);
-const markImage = requireRouteImage('tarifa.kitesurfing.surf-club', 'mark', currentLang);
 const content = resolveLocale(tarifaKitesurfRescueContent, currentLang);
 const requiredLink = createRequiredLinkResolver(currentLang, 'Tarifa kitesurf rescue spoke');
 const aboutHref = requiredLink('about');
@@ -78,7 +76,7 @@ const footerHighlights: LabeledLink[] = [
       />
     </LocationGuideHero>
 
-    {/* PRIVATE RESCUE-BOOTE — zwei Anbieter, eigene Bedingungen, Marks Wort dazu */}
+    {/* PRIVATE RESCUE-BOOTE — zwei Anbieter, eigene Bedingungen */}
     <LocationModule id="rescue-boote" labelledby="rescue-boote-title" surface="tint" spacing="compact" data-am-topic="rescue-private">
       <div class="mx-auto max-w-screen-2xl">
         <KiteChapterHead id="rescue-boote-title" label={content.providers.label} title={content.providers.title} subtitle={content.providers.subtitle} icon="boat" />
@@ -93,7 +91,6 @@ const footerHighlights: LabeledLink[] = [
           ))}
         </div>
 
-        <KiteVoice id={content.providers.quote.id} name={content.providers.mark.name} role={content.providers.mark.role} lead={content.providers.quote.lead} paragraphs={content.providers.quote.paragraphs} imageSrc={markImage.src} imageAlt={markImage.alt} focalPoint="50% 25%" class="mt-5" />
         <p class="am-text-body mt-6 max-w-3xl leading-relaxed text-on-surface-variant"><InlineEmphasis text={content.providers.context} /></p>
         <p class="am-text-subtitle mt-5 max-w-3xl border-l-2 border-on-surface bg-surface px-6 py-5 leading-relaxed text-on-surface" data-am-plan-b>{content.providers.planB}</p>
       </div>

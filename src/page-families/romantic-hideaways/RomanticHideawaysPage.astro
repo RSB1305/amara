@@ -154,6 +154,13 @@ const copy = {
     nl: 'Gasten noemen steeds weer de schoonmaak, rustige nachten en goed slapen, de terrassen en onze snelle persoonlijke antwoorden.',
     sv: 'Gästerna återkommer ofta till renligheten, lugna nätter och god sömn, terrasserna och snabba personliga svar på frågor.'
   } satisfies CopyRow,
+  reviewsFeaturesLabel: {
+    en: 'What guests often mention',
+    de: 'Häufig erwähnt in Gästebewertungen',
+    es: 'Lo que más mencionan los huéspedes',
+    nl: 'Wat gasten vaak noemen',
+    sv: 'Det här nämner gästerna ofta'
+  },
   reviewsCta: {
     en: 'Read all guest reviews',
     de: 'Alle Gästebewertungen lesen',
@@ -525,6 +532,7 @@ const wishRows = stayWishes.map(({ id, icon, matches }) => ({
             body={t(copy.reviewsBody)}
             reviewsHref={reviewsHref}
             reviewsCtaLabel={t(copy.reviewsCta)}
+            featuresLabel={t(copy.reviewsFeaturesLabel)}
             features={romanticHideawayReviewFeatures.map(({ icon, label }) => ({ icon, label: t(label) }))}
           />
         </AmaraSection>

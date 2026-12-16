@@ -1,4 +1,5 @@
 ---
+import { Heart } from '@lucide/astro';
 import { amenityIcons } from '../amenities/amenityIcons';
 import AmaraActionLink from '../actions/AmaraActionLink.astro';
 import AmaraSection from '../layout/AmaraSection.astro';
@@ -130,8 +131,8 @@ interface Props {
   directEyebrow: string;
   directTitle: string;
   directBenefits: string[];
-  cancellationBadge: string;
-  cancellationDetail: string;
+  bookingConditionsTitle: string;
+  bookingConditionsDetail: string;
   directHref: string | null;
   directCtaLabel: string;
   honeymoonTitle: string;
@@ -179,8 +180,8 @@ const {
   directEyebrow,
   directTitle,
   directBenefits,
-  cancellationBadge,
-  cancellationDetail,
+  bookingConditionsTitle,
+  bookingConditionsDetail,
   directHref,
   directCtaLabel,
   honeymoonTitle,
@@ -193,10 +194,10 @@ const hasPlaces = places.length > 0;
 ---
 
 <div class="bg-surface relative min-h-screen selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
-  <section
-    class="relative z-[2] grid min-h-[max(28rem,88vh)] w-full overflow-hidden bg-inverse-surface supports-[height:100svh]:min-h-[max(28rem,88svh)]"
-  >
-    <div class="absolute inset-0 h-full w-full" data-am-home-hero-rotator>
+  {/* The finder spans two equal rows. The photo ends between them, halfway
+      down the finder even when the controls wrap. */}
+  <section class="relative grid w-full grid-cols-1 grid-rows-[auto_1fr_1fr]">
+    <div class="absolute inset-0 row-start-1 row-end-3 overflow-hidden bg-inverse-surface" data-am-home-hero-rotator>
       {/* An always-opaque base frame sits behind the crossfading slides. The
           slides fade to and from zero opacity, so at the crossover, and for any
           slide not yet decoded, the near-black stage would otherwise show
@@ -233,35 +234,37 @@ const hasPlaces = places.length > 0;
           />
         ))
       }
-      <div class="absolute inset-0 bg-gradient-to-b from-inverse-surface/25 via-transparent to-inverse-surface/80"></div>
-      <div class="absolute left-1/2 top-1/2 h-[58%] w-[min(92%,52rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-inverse-surface/45 blur-3xl"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-inverse-surface/25 via-inverse-surface/40 to-inverse-surface/90 sm:via-inverse-surface/20"></div>
+      <div class="absolute left-1/2 top-1/2 h-[58%] w-[min(130%,52rem)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-inverse-surface/55 blur-3xl"></div>
     </div>
 
-    <div class="relative z-10 flex flex-col items-center justify-center px-6 pb-12 pt-28 text-center text-inverted-on-surface md:pb-16 md:pt-32">
-      <span class="mb-4 am-text-section-caption text-inverted-on-surface/90">
-        {heroKicker}
-      </span>
-      <h1 class="mb-5 am-text-display">
-        AMARA<span class="sr-only"> — {heroKicker}</span>
-      </h1>
-      <p class="am-home-hero-lead max-w-md am-text-body text-inverted-on-surface"><InlineEmphasis text={heroLead} /></p>
-      <p class="mt-4 max-w-lg am-text-body text-inverted-on-surface">{heroIntro}</p>
+    <div class="relative flex min-h-[76svh] flex-col items-center px-6 pb-6 pt-24 text-center text-inverted-on-surface lg:min-h-[79svh] lg:pb-8 lg:pt-28">
+      <div class="my-auto">
+        <span class="mb-4 am-text-section-caption text-inverted-on-surface/90">
+          {heroKicker}
+        </span>
+        <h1 class="mb-3 am-text-display">
+          AMARA<span class="sr-only"> — {heroKicker}</span>
+        </h1>
+        <p class="am-home-hero-lead am-text-body text-balance">
+          <InlineEmphasis text={heroLead} />&nbsp;<Heart class="inline-block align-middle" size="0.85em" stroke-width={1.6} aria-hidden="true" />
+        </p>
+        <p class="mx-auto mt-3 max-w-[29rem] am-kicker text-pretty">{heroIntro}</p>
+      </div>
+
+      <ul class="mt-6 flex flex-col items-center justify-center gap-x-8 gap-y-2 sm:flex-row sm:flex-wrap" data-am-home-proof>
+        {trustProof.map((proof) => (
+          <li class="am-text-annotation">
+            {proof.href
+              ? <AmaraActionLink href={proof.href} variant="editorial" external={proof.external}>{proof.label}</AmaraActionLink>
+              : proof.label}
+          </li>
+        ))}
+      </ul>
     </div>
+
+    <slot name="bookingFinder" />
   </section>
-
-  <div class="relative z-[2] bg-surface-container-low px-6 pb-14 pt-6 md:px-12" data-am-home-proof>
-    <ul class="mx-auto flex max-w-screen-xl flex-col items-center justify-center gap-x-8 gap-y-2 sm:flex-row sm:flex-wrap">
-      {trustProof.map((proof) => (
-        <li class="am-text-caption text-center text-on-surface-variant">
-          {proof.href
-            ? <AmaraActionLink href={proof.href} variant="editorial" external={proof.external}>{proof.label}</AmaraActionLink>
-            : proof.label}
-        </li>
-      ))}
-    </ul>
-  </div>
-
-  <slot name="bookingFinder" />
 
   <div class="relative z-[2] mx-auto max-w-screen-xl px-6 pt-6 md:px-12 md:pt-8">
     <AmaraSection labelledby="home-promise-title">
@@ -520,8 +523,8 @@ const hasPlaces = places.length > 0;
       </div>
 
       <div class="border border-outline-variant/40 p-8 md:p-10">
-        <p class="mb-3 am-text-subtitle text-on-surface">{cancellationBadge}</p>
-        <p class="mb-8 am-text-body text-on-surface-variant">{cancellationDetail}</p>
+        <p class="mb-3 am-text-subtitle text-on-surface">{bookingConditionsTitle}</p>
+        <p class="mb-8 am-text-body text-on-surface-variant">{bookingConditionsDetail}</p>
 
         <div class="flex flex-wrap gap-4">
           {
@@ -598,6 +601,25 @@ const hasPlaces = places.length > 0;
   .am-home-hero-lead.am-text-body {
     font-size: clamp(1.25rem, 1.175rem + 0.375vw, 1.5rem);
     line-height: 1.5;
+  }
+
+  [data-am-home-proof] :global(.am-cta-link) {
+    --am-cta-underline: color-mix(in srgb, currentColor 50%, transparent);
+    color: inherit;
+    font-size: inherit;
+  }
+
+  [data-am-home-proof] :global(.am-cta-link[target="_blank"]::after) {
+    content: "→";
+    rotate: -45deg;
+  }
+
+  [data-am-home-proof] :global(.am-cta-link:hover) {
+    --am-cta-underline: currentColor;
+  }
+
+  [data-am-home-proof] :global(.am-cta-link:focus-visible) {
+    outline-color: currentColor;
   }
 
   /**

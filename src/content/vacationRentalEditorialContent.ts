@@ -45,7 +45,7 @@ export const vacationRentalEditorial = {
     intro: {
       en: 'Linger over breakfast outside. On days you feel like staying in, take a book out onto the terrace and spend the evening in this old village house.',
       de: 'Lasst euch für das Frühstück draußen Zeit. Wenn euch nach einem ruhigen Tag ist, bleibt mit einem Buch auf der Terrasse und macht es euch abends im alten Dorfhaus gemütlich.',
-      es: 'Desayunad fuera sin prisas. Si os apetece un día tranquilo, podéis quedaros leyendo en la terraza y acabar la tarde en vuestra casa del pueblo.',
+      es: 'Desayunad fuera sin prisas. Si os apetece un día tranquilo, podéis quedaros leyendo en la terraza y terminar la jornada en vuestro apartamento del casco antiguo.',
       nl: 'Ontbijt uitgebreid buiten. Als jullie zin hebben in een rustige dag, neem dan een boek mee naar het terras en breng de avond door in het oude dorpshuis.',
       sv: 'Ät långfrukost ute. När ni vill ta det lugnt kan ni läsa en bok på terrassen och tillbringa kvällen i det gamla byhuset.'
     },

@@ -79,27 +79,27 @@ export const frigilianaHikingPlaceCopy = definePlaceCopy({
     },
     guide: {
       subtitle: {
-        en: "5.8 km · approx. 3 h · Out and back",
-        de: "5,8 km · ca. 3 Std. · Hin und zurück",
-        es: "5,8 km · aprox. 3 h · Ida y vuelta",
-        nl: "5,8 km · ca. 3 uur · Heen en terug",
-        sv: "5,8 km · ca 3 tim · Tur och retur"
+        en: "5.8 km · about 3 hours",
+        de: "5,8 km · etwa 3 Stunden",
+        es: "5,8 km · unas 3 horas",
+        nl: "5,8 km · ongeveer 3 uur",
+        sv: "5,8 km · cirka 3 timmar"
       },
       why: [
         {
-          en: "A panoramic loop above the village with open slopes and wide coastal views — one of the most dependable choices. Good after rain since the terrain drains quickly, but still wear shoes with grip. Officially 5.8 km from Plaza del Ingenio, via the Río Higuerón bed and back the same way.",
-          de: "Ein Panoramarundweg oberhalb des Dorfes mit weiten Hängen und herrlichem Blick auf die Küste – eine der besten und verlässlichsten Touren. Auch nach Regen gut machbar, da das Wasser hier schnell abfließt – zieht aber trotzdem Schuhe mit gutem Profil an. Offiziell 5,8 km ab Plaza del Ingenio, durch das Bett des Río Higuerón und auf demselben Weg zurück.",
-          es: "Una ruta circular panorámica por encima del pueblo con laderas abiertas y amplias vistas a la costa: una de las opciones más fiables. Buena opción después de llover porque el terreno suele drenar rápido, pero llevad calzado con buen agarre. Oficialmente 5,8 km desde la Plaza del Ingenio, por el cauce del río Higuerón y vuelta por el mismo camino.",
-          nl: "Een panoramische rondwandeling boven het dorp met open hellingen en weids uitzicht op de kust — een van de meest betrouwbare keuzes. Goed te doen na regen omdat het terrein snel droogt, maar draag wel schoenen met goede grip. Officieel 5,8 km vanaf Plaza del Ingenio, door de bedding van de Río Higuerón en langs dezelfde weg terug.",
-          sv: "En panoramisk rundslinga ovanför byn med öppna sluttningar och vidsträckt kustutsikt – ett av de mest pålitliga valen. Bra alternativ efter regn eftersom terrängen torkar snabbt, men använd ändå skor med bra grepp. Officiellt 5,8 km från Plaza del Ingenio, genom Río Higueróns flodbädd och tillbaka samma väg."
+          en: "The route from Plaza del Ingenio follows the Río Higuerón riverbed before climbing to the viewpoint. Most of the return retraces the outward route. In rain, after heavy rain or if the river is high, choose a walk in the village.",
+          de: "Ab der Plaza del Ingenio führt die Tour über das Bett des Río Higuerón zum Aussichtspunkt. Der Rückweg folgt größtenteils der Strecke vom Hinweg. Bei Regen, nach Starkregen oder bei erhöhtem Wasserstand wählt einen Weg im Ort.",
+          es: "La ruta sale de la Plaza del Ingenio y pasa por el cauce del río Higuerón antes de subir al mirador. La mayor parte de la vuelta coincide con la ida. Si llueve, ha llovido con fuerza o el río lleva mucha agua, elegid un paseo por el pueblo.",
+          nl: "Vanaf Plaza del Ingenio loopt de wandeling door de bedding van de Río Higuerón en daarna omhoog naar het uitzichtpunt. Jullie lopen grotendeels via dezelfde route terug. Wandel in het dorp als het regent, na zware regen of als de rivier hoog staat.",
+          sv: "Från Plaza del Ingenio går leden genom Río Higueróns flodbädd och sedan upp till utsiktsplatsen. På vägen tillbaka följer ni till stor del samma sträcka. Välj en promenad i byn vid regn, efter kraftigt regn eller när vattnet står högt."
         }
       ],
       planB: {
-        en: "After heavy rain or in midday heat: the Lizar & Acequia trail, flat along the old irrigation channels, about an hour.",
-        de: "Nach starkem Regen oder in der Mittagshitze: der Lizar-&-Acequia-Weg, flach entlang der alten Bewässerungskanäle, etwa eine Stunde.",
-        es: "Tras lluvias fuertes o con el calor del mediodía: el sendero de Lízar y la Acequia, llano junto a las antiguas acequias, alrededor de una hora.",
-        nl: "Na hevige regen of in de middaghitte: het Lizar & Acequia-pad, vlak langs de oude irrigatiekanalen, ongeveer een uur.",
-        sv: "Efter kraftigt regn eller i middagshettan: Lizar & Acequia-leden, plan längs de gamla bevattningskanalerna, ungefär en timme."
+        en: "After heavy rain, choose a walk in the village. Both the Río Higuerón and Cruz de Pinto routes cross the riverbed.",
+        de: "Nach Starkregen bleibt bei einem Spaziergang im Dorf. Sowohl die Higuerón-Route als auch die Cruz de Pinto führen durchs Flussbett.",
+        es: "Tras lluvias fuertes, pasead por el pueblo. Tanto la ruta del Higuerón como la de la Cruz de Pinto pasan por el cauce.",
+        nl: "Kies na hevige regen voor een wandeling in het dorp. Zowel de Higuerón-route als die naar Cruz de Pinto loopt door de rivierbedding.",
+        sv: "Efter kraftigt regn kan ni promenera i byn. Både Higuerónleden och vägen till Cruz de Pinto går genom flodbädden."
       }
     }
   },
@@ -204,11 +204,11 @@ export const frigilianaHikingPlaceCopy = definePlaceCopy({
         }
       ],
       planB: {
-        en: "After heavy rain the riverbed is out: take Cruz de Pinto instead, the same start from Plaza del Ingenio.",
-        de: "Nach starkem Regen fällt das Flussbett aus: nehmt stattdessen die Cruz de Pinto, gleicher Start an der Plaza del Ingenio.",
-        es: "Tras lluvias fuertes el cauce queda descartado: id a la Cruz de Pinto, mismo inicio en la Plaza del Ingenio.",
-        nl: "Na hevige regen valt de rivierbedding af: neem dan Cruz de Pinto, zelfde start op Plaza del Ingenio.",
-        sv: "Efter kraftigt regn utgår flodbädden: ta Cruz de Pinto i stället, samma start vid Plaza del Ingenio."
+        en: "After heavy rain, choose a walk in the village. Both the Río Higuerón and Cruz de Pinto routes cross the riverbed.",
+        de: "Nach Starkregen bleibt bei einem Spaziergang im Dorf. Sowohl die Higuerón-Route als auch die Cruz de Pinto führen durchs Flussbett.",
+        es: "Tras lluvias fuertes, pasead por el pueblo. Tanto la ruta del Higuerón como la de la Cruz de Pinto pasan por el cauce.",
+        nl: "Kies na hevige regen voor een wandeling in het dorp. Zowel de Higuerón-route als die naar Cruz de Pinto loopt door de rivierbedding.",
+        sv: "Efter kraftigt regn kan ni promenera i byn. Både Higuerónleden och vägen till Cruz de Pinto går genom flodbädden."
       }
     }
   },
@@ -320,11 +320,11 @@ export const frigilianaHikingPlaceCopy = definePlaceCopy({
         }
       ],
       planB: {
-        en: "If the rocky sections are wet or the day is too hot for the summit: Cruz de Pinto, the open panoramic circuit that drains quickly.",
-        de: "Wenn die felsigen Stellen nass sind oder der Tag zu heiß für den Gipfel ist: Cruz de Pinto, der offene Panoramaweg, der schnell abtrocknet.",
-        es: "Si los tramos rocosos están mojados o hace demasiado calor para la cima: la Cruz de Pinto, la ruta panorámica abierta que drena rápido.",
-        nl: "Als de rotsachtige stukken nat zijn of de dag te heet is voor de top: Cruz de Pinto, de open panoramaroute die snel droogt.",
-        sv: "Om de steniga partierna är blöta eller dagen är för het för toppen: Cruz de Pinto, den öppna panoramaturen som torkar snabbt."
+        en: "After heavy rain, choose a walk in the village. Both the Río Higuerón and Cruz de Pinto routes cross the riverbed.",
+        de: "Nach Starkregen bleibt bei einem Spaziergang im Dorf. Sowohl die Higuerón-Route als auch die Cruz de Pinto führen durchs Flussbett.",
+        es: "Tras lluvias fuertes, pasead por el pueblo. Tanto la ruta del Higuerón como la de la Cruz de Pinto pasan por el cauce.",
+        nl: "Kies na hevige regen voor een wandeling in het dorp. Zowel de Higuerón-route als die naar Cruz de Pinto loopt door de rivierbedding.",
+        sv: "Efter kraftigt regn kan ni promenera i byn. Både Higuerónleden och vägen till Cruz de Pinto går genom flodbädden."
       }
     }
   },

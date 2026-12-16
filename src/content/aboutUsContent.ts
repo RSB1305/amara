@@ -59,7 +59,6 @@ interface AboutUsContent {
     subtitle: LocalizedText;
     titleHtml: LocalizedText;
     lead: LocalizedText;
-    supportText: LocalizedText;
     ctaLinks: {
       token: LinkToken;
       label: LocalizedText;
@@ -99,31 +98,31 @@ export const aboutUsContent: AboutUsContent = {
     languages: {
       en: {
         title: 'About AMARA: Romantic Hideaways in Andalusia',
-        description: 'Discover AMARA — special places for shared time as a couple, shaped by clear standards and people who take responsibility.',
+        description: 'Six places to stay in Frigiliana, Nerja and Tarifa. Meet the people who look after your stay and find out how AMARA began.',
         robots: 'index, follow',
         canonical: 'auto'
       },
       de: {
         title: 'Über AMARA: Romantic Hideaways in Andalusien',
-        description: 'Entdeckt AMARA — besondere Orte für gemeinsame Zeit zu zweit, geprägt von klaren Standards und Menschen, die Verantwortung übernehmen.',
+        description: 'Sechs Unterkünfte in Frigiliana, Nerja und Tarifa. Lernt die Geschichte von AMARA und die Menschen kennen, die euch während eures Aufenthalts betreuen.',
         robots: 'index, follow',
         canonical: 'auto'
       },
       es: {
         title: 'Sobre AMARA: refugios románticos en Andalucía',
-        description: 'Descubrid AMARA: lugares especiales para compartir tiempo en pareja, con estándares claros y personas que asumen la responsabilidad.',
+        description: 'Seis alojamientos en Frigiliana, Nerja y Tarifa. Conoced la historia de AMARA y a quienes os atienden durante vuestra estancia.',
         robots: 'index, follow',
         canonical: 'auto'
       },
       nl: {
         title: 'Over AMARA: Romantic Hideaways in Andalusië',
-        description: 'Ontdek AMARA: bijzondere plekken voor tijd samen, gevormd door duidelijke standaarden en mensen die verantwoordelijkheid nemen.',
+        description: 'Zes accommodaties in Frigiliana, Nerja en Tarifa. Lees hoe AMARA is ontstaan en maak kennis met de mensen die jullie verblijf verzorgen.',
         robots: 'index, follow',
         canonical: 'auto'
       },
       sv: {
         title: 'Om AMARA: Romantic Hideaways i Andalusien',
-        description: 'Upptäck AMARA: särskilda platser för gemensam tid som par, formade av tydliga standarder och människor som tar ansvar.',
+        description: 'Sex boenden i Frigiliana, Nerja och Tarifa. Läs hur AMARA började och lär känna dem som tar hand om er under vistelsen.',
         robots: 'index, follow',
         canonical: 'auto'
       }
@@ -177,18 +176,11 @@ export const aboutUsContent: AboutUsContent = {
       sv: 'AMARA, Romantic Hideaways'
     },
     lead: {
-      en: 'Six apartments in Frigiliana, Nerja and Tarifa, made for two and looked after by us ourselves.',
-      de: 'Sechs Wohnungen in Frigiliana, Nerja und Tarifa, für zwei gemacht und von uns selbst betreut.',
-      es: 'Seis apartamentos en Frigiliana, Nerja y Tarifa, hechos para dos y atendidos por nosotros mismos.',
-      nl: 'Zes appartementen in Frigiliana, Nerja en Tarifa, gemaakt voor twee en door onszelf verzorgd.',
-      sv: 'Sex lägenheter i Frigiliana, Nerja och Tarifa, gjorda för två och skötta av oss själva.'
-    },
-    supportText: {
-      en: 'We choose places where we like spending time ourselves and furnish them the way we would live in them. The rest is here.',
-      de: 'Wir wählen Orte, an denen wir selbst gern Zeit verbringen, und richten sie so ein, wie wir selbst wohnen würden. Der Rest steht hier.',
-      es: 'Elegimos lugares en los que nos gusta pasar tiempo y los preparamos como viviríamos nosotros. El resto está aquí.',
-      nl: 'We kiezen plekken waar we zelf graag tijd doorbrengen en richten ze in zoals we er zelf zouden wonen. De rest staat hier.',
-      sv: 'Vi väljer platser där vi själva gärna är och inreder dem som vi själva skulle bo. Resten står här.'
+      en: 'Six places to stay in Frigiliana, Nerja and Tarifa, looked after by us and our local partners.',
+      de: 'Sechs Unterkünfte in Frigiliana, Nerja und Tarifa, die wir gemeinsam mit unseren Partnern vor Ort betreuen.',
+      es: 'Seis alojamientos en Frigiliana, Nerja y Tarifa, que cuidamos junto con nuestros colaboradores locales.',
+      nl: 'Zes vakantieverblijven in Frigiliana, Nerja en Tarifa. Samen met onze lokale partners zorgen we dat alles klaarstaat voor jullie.',
+      sv: 'Sex boenden i Frigiliana, Nerja och Tarifa. Vi tar hand om dem tillsammans med våra lokala samarbetspartner.'
     },
     ctaLinks: [
       {
@@ -202,7 +194,13 @@ export const aboutUsContent: AboutUsContent = {
     ]
   },
   philosophy: {
-    title: { en: 'What guests can expect from us', de: 'Was ihr von uns erwarten könnt', es: 'Qué podéis esperar de nosotros', nl: 'Wat jullie van ons kunnen verwachten', sv: 'Vad ni kan förvänta er av oss' },
+    title: {
+      en: 'Places we love spending time in ourselves',
+      de: 'Orte, an denen wir selbst gerne Zeit verbringen.',
+      es: 'Lugares donde nosotros también disfrutamos pasando el tiempo',
+      nl: 'Plekken waar we zelf graag tijd doorbrengen',
+      sv: 'Platser där vi själva gärna tillbringar tid'
+    },
     imageAlt: {
       en: 'Colourful AMARA artwork with two painted hearts',
       de: 'Farbenfrohes AMARA-Gemälde mit zwei gemalten Herzen',
@@ -211,72 +209,58 @@ export const aboutUsContent: AboutUsContent = {
       sv: 'Färgstark AMARA-målning med två målade hjärtan'
     },
     lead: {
-      en: 'A good stay runs in the background.',
-      de: 'Ein guter Aufenthalt läuft nebenbei.',
-      es: 'Una buena estancia funciona sin que se note.',
-      nl: 'Een goed verblijf loopt vanzelf.',
-      sv: 'En bra vistelse sköter sig själv.'
+      en: 'A good break starts somewhere you feel at home.',
+      de: 'Eine schöne Auszeit beginnt für uns an einem Ort, an dem ihr euch gerne aufhaltet.',
+      es: 'Para nosotros, una buena escapada empieza en un lugar donde os apetece quedaros.',
+      nl: 'Een fijne vakantie begint voor ons op een plek waar jullie graag zijn.',
+      sv: 'För oss börjar en fin semester på en plats där ni gärna stannar en stund.'
     },
     paragraphs: [
       {
-        en: 'The shower is hot, the wifi fast, the bed wide, and what you look for is where you expect it. What interests us are the things that count after the photos: how well you sleep, whether the terrace has shade in the morning and whether you find the way to the bakery without us.',
-        de: 'Die Dusche ist heiß, das WLAN schnell, das Bett breit, und was ihr sucht, liegt da, wo ihr es vermutet. Was uns interessiert, sind die Dinge, die nach den Fotos zählen: wie gut ihr schlaft, ob die Terrasse morgens Schatten hat und ob ihr den Weg zur Bäckerei ohne uns findet.',
-        es: 'La ducha está caliente, el wifi va rápido, la cama es ancha, y lo que buscáis está donde lo esperáis. Lo que nos interesa son las cosas que cuentan después de las fotos: lo bien que dormís, si la terraza tiene sombra por la mañana y si encontráis el camino a la panadería sin nosotros.',
-        nl: 'De douche is heet, de wifi snel, het bed breed, en wat je zoekt ligt waar je het verwacht. Wat ons interesseert zijn de dingen die na de foto’s tellen: hoe goed jullie slapen, of het terras ’s ochtends schaduw heeft en of jullie de weg naar de bakker zonder ons vinden.',
-        sv: 'Duschen är varm, wifit snabbt, sängen bred, och det ni letar efter ligger där ni väntar er det. Det som intresserar oss är sådant som räknas efter bilderna: hur bra ni sover, om terrassen har skugga på morgonen och om ni hittar till bageriet utan oss.'
+        en: 'That might be breakfast on your own terrace at Zaid, dinner cooked outside at Maha, or watching the sun go down over the Atlantic from the balcony at Family & Surf. In winter, there’s a fireplace there to come in to.',
+        de: 'Vielleicht ist es das Frühstück auf eurer Terrasse bei Zaid, ein gemeinsames Abendessen aus der Außenküche bei Maha oder der Sonnenuntergang über dem Atlantik bei Family & Surf. Im Winter könnt ihr es euch dort drinnen am Kamin gemütlich machen.',
+        es: 'Puede ser un desayuno en vuestra terraza de Zaid, una cena preparada juntos en la cocina exterior de Maha o la puesta de sol sobre el Atlántico en Family & Surf. En invierno os espera allí la chimenea.',
+        nl: 'Misschien is het een ontbijt op jullie terras bij Zaid, samen buiten koken bij Maha of de zon zien ondergaan boven de Atlantische Oceaan bij Family & Surf. ’s Winters kunnen jullie daar binnen bij de haard zitten.',
+        sv: 'Det kan vara frukost på er terrass i Zaid, middag som ni lagar tillsammans i uteköket i Maha eller solnedgång över Atlanten från Family & Surf. På vintern kan ni gå in och sätta er vid brasan där.'
       },
       {
-        en: 'Clean, always. Steps, access and anything that is missing are in the description before you book. Replies usually come within an hour, from Robert himself.',
-        de: 'Sauber, immer. Stufen, Zugang und alles, was fehlt, stehen in der Beschreibung, bevor ihr bucht. Antworten kommen meist innerhalb einer Stunde, von Robert selbst.',
-        es: 'Limpio, siempre. Escalones, accesos y todo lo que falta están en la descripción antes de reservar. Las respuestas suelen llegar en menos de una hora, del propio Robert.',
-        nl: 'Schoon, altijd. Treden, toegang en alles wat ontbreekt staan in de beschrijving voordat jullie boeken. Antwoorden komen meestal binnen een uur, van Robert zelf.',
-        sv: 'Rent, alltid. Trappsteg, tillgång och allt som saknas står i beskrivningen innan ni bokar. Svar kommer oftast inom en timme, från Robert själv.'
-      },
-      {
-        en: '',
-        de: '',
-        es: '',
-        nl: '',
-        sv: ''
-      },
-      {
-        en: '',
-        de: '',
-        es: '',
-        nl: '',
-        sv: ''
+        en: 'Every stay has a character of its own. We furnish each one the way we would like to live on holiday ourselves, with a good bed, a hot shower, fast Wi-Fi and a clean space to come home to. You’ll find the access details, steps and practical limits in the description before you book. Robert answers your questions personally, usually within an hour.',
+        de: 'Jede Unterkunft hat ihren eigenen Charakter. Wir richten sie so ein, wie wir selbst gerne Urlaub machen würden. Dazu gehören für uns ein gutes Bett, eine heiße Dusche, schnelles WLAN und eine saubere Wohnung. Zugang, Stufen und praktische Einschränkungen stehen vor der Buchung in der Beschreibung. Robert beantwortet eure Fragen persönlich, meist innerhalb einer Stunde.',
+        es: 'Cada alojamiento tiene su carácter. Lo preparamos como nos gustaría encontrarlo en vacaciones, con una buena cama, agua caliente en la ducha, wifi rápido y todo limpio. Antes de reservar, en la descripción podéis consultar el acceso, los escalones y las limitaciones prácticas. Robert responde personalmente, normalmente en el plazo de una hora.',
+        nl: 'Elk verblijf heeft zijn eigen karakter. We richten het in zoals we zelf graag vakantie vieren, met een goed bed, een warme douche, snelle wifi en een schoon appartement. In de beschrijving vinden jullie vóór het boeken de toegang, eventuele treden en praktische beperkingen. Robert beantwoordt jullie vragen persoonlijk, meestal binnen een uur.',
+        sv: 'Varje boende har sin egen karaktär. Vi inreder det som vi själva vill ha det på semestern, med en bra säng, varm dusch, snabbt wifi och en ren lägenhet. I beskrivningen finns information om tillträde, trappsteg och praktiska begränsningar innan ni bokar. Robert svarar personligen, oftast inom en timme.'
       }
     ],
-    subtitle: { en: 'AMARA means love', de: 'AMARA bedeutet Liebe', es: 'AMARA significa amor', nl: 'AMARA betekent liefde', sv: 'AMARA betyder kärlek' },
+    subtitle: { en: 'What AMARA means to us', de: 'Was AMARA für uns bedeutet', es: 'Lo que AMARA significa para nosotros', nl: 'Wat AMARA voor ons betekent', sv: 'Vad AMARA betyder för oss' },
     items: [
       {
         title: { en: '', de: '', es: '', nl: '', sv: '' },
         copy: {
-          en: '**Guests ask us about the name more often than about anything else.** Frigiliana was shaped by three cultures — Christian, Jewish and Muslim — and the Muslims here spoke Andalusi Arabic. So the name lives in both languages: Spanish gives **amar, to love**, and the Andalusi Arabic root means to inhabit a place and make it flourish.',
-          de: '**Gäste fragen uns häufiger nach dem Namen als nach allem anderen.** Frigiliana ist von drei Kulturen geprägt – christlich, jüdisch und muslimisch –, und die Muslime sprachen hier andalusisches Arabisch. Der Name lebt deshalb in beiden Sprachen: Aus dem Spanischen kommt **amar, lieben**, und die andalusisch-arabische Wurzel bedeutet, einen Ort zu bewohnen und aufblühen zu lassen.',
-          es: '**Los huéspedes nos preguntan por el nombre más que por ninguna otra cosa.** A Frigiliana la formaron tres culturas — cristiana, judía y musulmana — y los musulmanes hablaban aquí árabe andalusí. Por eso el nombre vive en los dos idiomas: del español viene **amar**, y la raíz árabe andalusí significa habitar un lugar y hacerlo florecer.',
-          nl: '**Gasten vragen ons vaker naar de naam dan naar iets anders.** Frigiliana is gevormd door drie culturen — christelijk, joods en islamitisch — en de moslims spraken hier Andalusisch Arabisch. Daarom leeft de naam in beide talen: uit het Spaans komt **amar, liefhebben**, en de Andalusisch-Arabische stam betekent een plek bewonen en tot bloei brengen.',
-          sv: '**Gäster frågar oss om namnet oftare än om något annat.** Frigiliana har formats av tre kulturer — kristen, judisk och muslimsk — och muslimerna talade här andalusisk arabiska. Därför lever namnet i båda språken: från spanskan kommer **amar, att älska**, och den andalusisk-arabiska roten betyder att bebo en plats och få den att blomstra.'
+          en: 'Guests often ask us about our name. AMARA reminds us of the Spanish word **amar**, meaning “to love”. We chose it for places where you can spend time together.',
+          de: 'Viele Gäste fragen uns nach unserem Namen. AMARA erinnert uns an das spanische Wort **amar**. Es bedeutet „lieben“ und passt zu den Orten, an denen ihr Zeit miteinander verbringen könnt.',
+          es: 'Muchos huéspedes nos preguntan por nuestro nombre. AMARA nos recuerda al verbo **amar**, que encaja con lo que queremos ofreceros: un lugar donde compartir tiempo.',
+          nl: 'Gasten vragen ons vaak naar onze naam. AMARA doet ons denken aan het Spaanse **amar**, ‘liefhebben’. Het past bij de plekken waar jullie tijd met elkaar kunnen doorbrengen.',
+          sv: 'Många gäster frågar oss om namnet. AMARA påminner oss om det spanska ordet **amar**, som betyder ”att älska”. Det passar de platser där ni kan tillbringa tid tillsammans.'
         }
       },
       {
         title: { en: '', de: '', es: '', nl: '', sv: '' },
         copy: {
-          en: '**Love sits at the centre of that on purpose.** People do their best work on what they love. We choose places we want to spend time in ourselves and furnish them as we would live. Robert takes personal responsibility for the AMARA standard; established local partners prepare the stays and look after them on site.',
-          de: '**Liebe steht dabei bewusst im Zentrum.** Man macht das am besten, was man gern macht. Wir wählen Orte, an denen wir selbst Zeit verbringen möchten, und richten sie so ein, wie wir selbst wohnen würden. Robert trägt persönlich die Verantwortung für den AMARA-Standard; feste Partner bereiten die Unterkünfte vor und betreuen sie vor Ort.',
-          es: '**El amor está en el centro a propósito.** Uno hace mejor aquello que quiere. Elegimos lugares en los que nosotros mismos queremos pasar tiempo y los amueblamos como viviríamos. Robert asume personalmente la responsabilidad del estándar AMARA; colaboradores locales fijos preparan y atienden los alojamientos sobre el terreno.',
-          nl: '**Liefde staat daarbij bewust in het midden.** Je doet het beste werk aan wat je graag doet. We kiezen plekken waar we zelf tijd willen doorbrengen en richten ze in zoals we zelf zouden wonen. Robert draagt persoonlijk de verantwoordelijkheid voor de AMARA-standaard; vaste lokale partners bereiden de verblijven voor en verzorgen ze ter plaatse.',
-          sv: '**Kärleken står medvetet i centrum.** Man gör bäst det man tycker om att göra. Vi väljer platser där vi själva vill tillbringa tid och inreder dem som vi själva skulle bo. Robert har det personliga ansvaret för AMARA-standarden; fasta lokala partner förbereder boendena och tar hand om dem på plats.'
+          en: '**That care is part of the name.** Robert takes personal responsibility for the standard of our stays. Our long-standing local partners prepare the apartments and look after them on site.',
+          de: '**Diese Sorgfalt steckt für uns auch im Namen.** Robert trägt persönlich die Verantwortung für die Qualität der Unterkünfte. Unsere festen Partner bereiten die Wohnungen vor und betreuen sie vor Ort.',
+          es: '**Ese cuidado también está en el nombre.** Robert asume personalmente la responsabilidad por la calidad de los alojamientos. Nuestros colaboradores de confianza preparan y atienden los apartamentos allí mismo.',
+          nl: '**Die zorg zit voor ons ook in de naam.** Robert is persoonlijk verantwoordelijk voor de kwaliteit van de verblijven. Onze vaste lokale partners bereiden de appartementen voor en zorgen er ter plaatse voor.',
+          sv: '**Den omsorgen ligger också i namnet.** Robert tar personligt ansvar för boendenas kvalitet. Våra fasta lokala samarbetspartner gör i ordning lägenheterna och tar hand om dem på plats.'
         }
       },
       {
         title: { en: '', de: '', es: '', nl: '', sv: '' },
         copy: {
-          en: '**In the end that is what reaches you** — not as a line on a feature list, but as a stay where the small things are right. It is also why AMARA is made for two: a honeymoon, a wedding anniversary, the days around a wedding in Frigiliana, or simply time together worth taking off work for.',
-          de: '**Am Ende kommt genau das bei euch an** – nicht als Zeile in einer Ausstattungsliste, sondern daran, dass die Kleinigkeiten stimmen. Und es ist der Grund, warum AMARA für zwei gemacht ist: Flitterwochen, ein Hochzeitstag, die Tage rund um eine Hochzeit in Frigiliana oder einfach gemeinsame Zeit, für die es sich lohnt freizunehmen.',
-          es: '**Al final es eso lo que os llega**: no como una línea en una lista de servicios, sino en que los pequeños detalles están bien. Y es la razón por la que AMARA está hecha para dos: una luna de miel, un aniversario de boda, los días alrededor de una boda en Frigiliana o simplemente tiempo juntos por el que merece la pena pedir vacaciones.',
-          nl: '**Uiteindelijk is dat wat bij jullie aankomt** — niet als regel in een voorzieningenlijst, maar doordat de kleine dingen kloppen. En het is de reden dat AMARA voor twee gemaakt is: een huwelijksreis, een huwelijksverjaardag, de dagen rond een bruiloft in Frigiliana, of gewoon tijd samen waarvoor het de moeite waard is vrij te nemen.',
-          sv: '**Till slut är det just det som når fram till er** — inte som en rad i en utrustningslista, utan genom att de små sakerna stämmer. Och det är skälet till att AMARA är gjort för två: en smekmånad, en bröllopsdag, dagarna kring ett bröllop i Frigiliana, eller helt enkelt tid tillsammans som är värd att ta ledigt för.'
+          en: 'Good information before you arrive and a place you’re happy to come back to give you more time together. That matters on a honeymoon, on an anniversary, around a wedding in Frigiliana or on a weekend away.',
+          de: 'Mit klaren Informationen vor der Anreise und einer Unterkunft, in die ihr gerne zurückkommt, bleibt mehr Zeit füreinander. Das ist bei einer Hochzeitsreise, zum Hochzeitstag und rund um eine Hochzeit in Frigiliana genauso schön wie an einem freien Wochenende.',
+          es: 'Con información clara antes de llegar y un lugar al que os apetece volver, tenéis más tiempo para vosotros. Eso se agradece en una luna de miel, en un aniversario, durante los días de una boda en Frigiliana o en un fin de semana libre.',
+          nl: 'Met duidelijke informatie vóór aankomst en een plek waar jullie graag thuiskomen, blijft er meer tijd voor elkaar. Dat is fijn tijdens een huwelijksreis, op jullie huwelijksverjaardag, rond een bruiloft in Frigiliana of gewoon in een vrij weekend.',
+          sv: 'Med tydlig information inför ankomsten och ett boende ni gärna kommer tillbaka till får ni mer tid för varandra. Det är fint på bröllopsresan, på årsdagen, under dagarna runt ett bröllop i Frigiliana eller under en ledig helg.'
         }
       }
     ],
@@ -297,8 +281,8 @@ export const aboutUsContent: AboutUsContent = {
           en: 'Wedding anniversary in Andalusia',
           de: 'Hochzeitstag in Andalusien',
           es: 'Aniversario de boda en Andalucía',
-          nl: 'Huwelijksverjaardag in Andalusië',
-          sv: 'Bröllopsdag i Andalusien'
+          nl: 'Jullie huwelijksverjaardag vieren in Andalusië',
+          sv: 'Fira årsdagen av ert bröllop i Andalusien'
         }
       },
       {
@@ -421,9 +405,36 @@ export const aboutUsContent: AboutUsContent = {
       sv: 'De sex boendena finns på tre platser som ger helt olika semesterdagar.'
     },
     locations: [
-      { name: 'Frigiliana', copy: { en: 'Four individual stays in the historic old town; Lounis, Zaid and Maha have private terraces.', de: 'Vier individuelle Unterkünfte in der historischen Altstadt; Lounis, Zaid und Maha haben private Terrassen.', es: 'Cuatro alojamientos distintos en el casco antiguo; Lounis, Zaid y Maha tienen terraza privada.', nl: 'Vier verschillende verblijven in de historische oude kern; Lounis, Zaid en Maha hebben een privéterras.', sv: 'Fyra olika boenden i den historiska gamla stan; Lounis, Zaid och Maha har privat terrass.' } },
-      { name: 'Nerja', copy: { en: 'One fifth-floor apartment with a lift, 200 metres from Torrecilla beach and 500 metres from the Balcón de Europa.', de: 'Ein Apartment im fünften Stock mit Aufzug, 200 Meter vom Strand Torrecilla und 500 Meter vom Balcón de Europa entfernt.', es: 'Un apartamento en la quinta planta con ascensor, a 200 metros de la playa de Torrecilla y 500 del Balcón de Europa.', nl: 'Eén appartement op de vijfde verdieping met lift, op 200 meter van het strand van Torrecilla en 500 meter van het Balcón de Europa.', sv: 'En lägenhet på femte våningen med hiss, 200 meter från Torrecillastranden och 500 meter från Balcón de Europa.' } },
-      { name: 'Tarifa', copy: { en: 'A two-floor penthouse for up to four guests, with two bedrooms and a balcony facing the Atlantic.', de: 'Ein Penthouse über zwei Etagen für bis zu vier Gäste, mit zwei Schlafzimmern und einem Balkon zum Atlantik.', es: 'Un ático de dos plantas para un máximo de cuatro personas, con dos dormitorios y balcón frente al Atlántico.', nl: 'Een penthouse over twee verdiepingen voor maximaal vier gasten, met twee slaapkamers en een balkon aan de Atlantische Oceaan.', sv: 'Ett penthouse i två våningar för upp till fyra gäster, med två sovrum och en balkong mot Atlanten.' } }
+      {
+        name: 'Frigiliana',
+        copy: {
+          en: 'Four individual stays in one historic house in the old town. Lounis, Zaid and Maha have private terraces where you can take your time over breakfast or a book.',
+          de: 'Vier individuelle Unterkünfte in einem historischen Haus in der Altstadt. Bei Lounis, Zaid und Maha könnt ihr auf eurer privaten Terrasse in Ruhe frühstücken oder noch ein Kapitel lesen.',
+          es: 'Cuatro alojamientos distintos en una casa histórica del casco antiguo. En Lounis, Zaid y Maha podéis desayunar sin prisas o leer un capítulo más en vuestra terraza privada.',
+          nl: 'Vier verschillende verblijven in één historisch huis in de oude dorpskern. Bij Lounis, Zaid en Maha kunnen jullie rustig ontbijten of nog een hoofdstuk lezen op jullie privéterras.',
+          sv: 'Fyra olika boenden i ett historiskt hus i gamla stan. I Lounis, Zaid och Maha kan ni äta långfrukost eller läsa ett kapitel till på er privata terrass.'
+        }
+      },
+      {
+        name: 'Nerja',
+        copy: {
+          en: 'Playa is on the fifth floor, with a lift. Torrecilla beach is 200 metres away and the Balcón de Europa is 500 metres away. Walk down to the sea whenever you feel like it and stay out for tapas in the evening.',
+          de: 'Playa liegt im fünften Stock mit Aufzug. Zum Strand Torrecilla sind es rund 200 Meter, zum Balcón de Europa rund 500 Meter. So könnt ihr zwischendurch ans Meer und abends zu Fuß auf Tapas ausgehen.',
+          es: 'Playa está en una quinta planta con ascensor, a unos 200 metros de la playa de Torrecilla y a 500 del Balcón de Europa. Podéis bajar al mar cuando os apetezca y salir de tapas a pie por la noche.',
+          nl: 'Playa ligt op de vijfde verdieping met lift. Het strand van Torrecilla ligt op zo’n 200 meter en het Balcón de Europa op zo’n 500 meter. Jullie kunnen tussendoor naar zee en ’s avonds te voet tapas gaan eten.',
+          sv: 'Playa ligger på femte våningen med hiss. Det är omkring 200 meter till Torrecillastranden och 500 meter till Balcón de Europa. Ni kan gå ner till havet när det passar och promenera ut på tapas på kvällen.'
+        }
+      },
+      {
+        name: 'Tarifa',
+        copy: {
+          en: 'Family & Surf is a two-floor penthouse with two bedrooms for up to four guests. After a day out in Tarifa, you can watch the light change over the Atlantic from your own balcony.',
+          de: 'Family & Surf ist ein Penthouse über zwei Etagen mit zwei Schlafzimmern für bis zu vier Gäste. Nach einem Tag in Tarifa könnt ihr von eurem Balkon aus zuschauen, wie sich das Licht über dem Atlantik verändert.',
+          es: 'Family & Surf es un ático de dos plantas, con dos dormitorios y espacio para hasta cuatro huéspedes. Tras un día en Tarifa, podéis ver desde vuestro balcón cómo cambia la luz sobre el Atlántico.',
+          nl: 'Family & Surf is een penthouse over twee verdiepingen met twee slaapkamers voor maximaal vier gasten. Na een dag in Tarifa zien jullie vanaf jullie balkon hoe het licht boven de oceaan verandert.',
+          sv: 'Family & Surf är ett penthouse i två våningar med två sovrum för upp till fyra gäster. Efter en dag i Tarifa kan ni se ljuset skifta över Atlanten från er balkong.'
+        }
+      }
     ]
   },
   host: {
@@ -439,6 +450,13 @@ export const aboutUsContent: AboutUsContent = {
         es: 'Frigiliana iba a ser solo una parada en el camino. Viajaba hacia Tarifa con mi pareja de entonces y quería ver de paso los famosos pueblos blancos. Me bajé en Frigiliana y ya no seguí del todo: **fue la calma**. Justo esos días había una casa en venta en el casco antiguo y la compré durante aquella misma estancia. Era 2020, en plena pandemia: no era el momento evidente para ser valiente, pero sí uno bueno para decidir. Lo que tenía era un proyecto de restauración.',
         nl: 'Frigiliana was eigenlijk maar een tussenstop. Ik was met mijn toenmalige vriendin op weg naar Tarifa en wilde onderweg de beroemde witte dorpen zien. In Frigiliana stapte ik uit en ben eigenlijk nooit meer echt verder gereden — **het was de rust**. Toevallig stond juist in die dagen een huis in de oude kern te koop, en ik heb het tijdens datzelfde verblijf gekocht. Dat was in 2020, midden in de coronatijd: geen voor de hand liggend moment voor lef, maar wel een goed moment om te beslissen. Wat ik had, was een restauratieproject.',
         sv: 'Frigiliana var egentligen bara ett stopp på vägen. Jag var på väg till Tarifa med min dåvarande flickvän och ville se de berömda vita byarna på vägen. I Frigiliana klev jag av och åkte aldrig riktigt vidare — **det var lugnet**. Av en slump låg ett hus i gamla stan ute till försäljning just då, och jag köpte det under samma vistelse. Det var 2020, mitt under pandemin: ingen självklar tid för mod, men en bra tid för beslut. Det jag hade var ett renoveringsprojekt.'
+      },
+      {
+        en: 'During the restoration from 2020 to 2022, we uncovered and preserved Moorish masonry and original floor tiles in the oldest part of the house. You can still see them in Lounis today.',
+        de: 'Bei der Restaurierung von 2020 bis 2022 haben wir im ältesten Teil des Hauses maurisches Mauerwerk und Originalfliesen freigelegt und erhalten. Beides könnt ihr heute in Lounis sehen.',
+        es: 'Durante la restauración, entre 2020 y 2022, sacamos a la luz y conservamos la mampostería morisca y las baldosas originales de la parte más antigua de la casa. Hoy podéis ver ambas en Lounis.',
+        nl: 'Tijdens de restauratie van 2020 tot 2022 legden we in het oudste deel van het huis Moors metselwerk en originele vloertegels bloot. We hebben beide behouden en jullie kunnen ze vandaag in Lounis zien.',
+        sv: 'Under restaureringen 2020–2022 tog vi fram och bevarade moriskt murverk och ursprungliga golvplattor i husets äldsta del. Ni kan fortfarande se båda i Lounis.'
       },
       {
         en: 'While the building work was going on, we kept coming back to the area and used to stay in Nerja. That apartment turned out to be for sale too, so it became the second — and because Frigiliana was still a building site, it was the one that welcomed **the first guests, in May 2021**. I became a Superhost that same year. Nerja, to me, is the uncomplicated, honest Spain: sitting down in a tapas bar in the evening, ordering a beer and getting the small tapa with it, free.',
@@ -483,26 +501,29 @@ export const aboutUsContent: AboutUsContent = {
     subtitle: { en: 'The same partners since the first guest.', de: 'Feste Partner, seit dem ersten Gast.', es: 'Los mismos colaboradores desde el primer huésped.', nl: 'Dezelfde partners sinds de eerste gast.', sv: 'Samma partner sedan första gästen.' },
     teamItems: [
       { title: { en: 'The same people since 2021', de: 'Dieselben Menschen seit 2021', es: 'Las mismas personas desde 2021', nl: 'Dezelfde mensen sinds 2021', sv: 'Samma människor sedan 2021' }, copy: { en: 'Cleaning, maintenance, laundry and guest support are handled by established local partners — the same ones since the first guest. People who have known the houses for years notice things before a guest has to report them.', de: 'Reinigung, Instandhaltung, Wäsche und Gästebetreuung liegen bei festen Dienstleistern vor Ort – denselben seit dem ersten Gast. Wer die Häuser über Jahre kennt, sieht Dinge, bevor ein Gast sie melden muss.', es: 'La limpieza, el mantenimiento, la lavandería y la atención a los huéspedes están en manos de colaboradores locales fijos, los mismos desde el primer huésped. Quien conoce las casas desde hace años detecta las cosas antes de que un huésped tenga que avisar.', nl: 'Schoonmaak, onderhoud, was en gastenservice liggen bij vaste lokale partners — dezelfde sinds de eerste gast. Wie de huizen al jaren kent, ziet dingen voordat een gast ze hoeft te melden.', sv: 'Städning, underhåll, tvätt och gästservice sköts av fasta lokala partner — desamma sedan första gästen. Den som känt husen i flera år ser saker innan en gäst behöver säga till.' } },
-      { title: { en: 'Self check-in, still a direct line', de: 'Selbst einchecken, persönlich betreut', es: 'Entrada autónoma y contacto directo', nl: 'Zelf inchecken, toch direct contact', sv: 'Självincheckning, ändå direktkontakt' }, copy: { en: 'We introduced self check-in in 2020 and kept it because it works: you arrive when you arrive, with no handover appointment. If you book directly with AMARA, you are still writing to me before and during the stay.', de: 'Mit unserem Self Check-in könnt ihr ohne festen Übergabetermin anreisen. Vor und während eures Aufenthalts erreicht ihr uns direkt.', es: 'Introdujimos la entrada autónoma en 2020 y la mantuvimos porque funciona: llegáis cuando llegáis, sin cita para la entrega de llaves. Si reserváis directamente con AMARA, seguís escribiéndome a mí antes y durante la estancia.', nl: 'Zelf inchecken hebben we in 2020 ingevoerd en gehouden omdat het werkt: jullie komen aan wanneer jullie aankomen, zonder overdrachtsafspraak. Wie rechtstreeks bij AMARA boekt, schrijft voor en tijdens het verblijf nog steeds met mij.', sv: 'Vi införde självincheckning 2020 och behöll den för att den fungerar: ni kommer när ni kommer, utan överlämningstid. Bokar ni direkt hos AMARA skriver ni fortfarande med mig före och under vistelsen.' } },
+      { title: { en: 'Self check-in, still a direct line', de: 'Selbst einchecken, persönlich betreut', es: 'Entrada autónoma y contacto directo', nl: 'Zelf inchecken, toch direct contact', sv: 'Självincheckning, ändå direktkontakt' }, copy: { en: 'We introduced self check-in in 2020. You can let yourselves in from the check-in time stated in your booking confirmation. If you book direct with AMARA, you can still message me before and during your stay.', de: 'Mit unserem Self Check-in könnt ihr ohne festen Übergabetermin anreisen. Vor und während eures Aufenthalts erreicht ihr uns direkt.', es: 'Introdujimos la entrada autónoma en 2020. Podéis entrar a partir de la hora que figura en vuestra confirmación, sin concertar una cita para recoger las llaves. Si reserváis directamente con AMARA, podéis escribirme antes y durante vuestra estancia.', nl: 'Sinds 2020 kunnen jullie zelf inchecken vanaf het tijdstip dat in jullie boekingsbevestiging staat. Een afspraak voor de sleuteloverdracht is overbodig. Als jullie rechtstreeks bij AMARA boeken, kunnen jullie mij vóór en tijdens jullie verblijf schrijven.', sv: 'Sedan 2020 kan ni checka in själva från den tid som står i bokningsbekräftelsen. Ni kan gå in på egen hand utan att boka tid för att hämta nyckeln. Bokar ni direkt hos AMARA kan ni skriva till mig före och under vistelsen.' } },
       { title: { en: 'Practical solutions', de: 'Praktische Lösungen', es: 'Soluciones prácticas', nl: 'Praktische oplossingen', sv: 'Praktiska lösningar' }, copy: { en: 'If something is not right, it is not passed around. The person who can resolve it takes it on as quickly as possible.', de: 'Wenn etwas nicht stimmt, wird es nicht weitergereicht. Die Person, die es lösen kann, kümmert sich so schnell wie möglich darum.', es: 'Si algo no está bien, no se deriva de una persona a otra. Quien puede resolverlo se ocupa de ello lo antes posible.', nl: 'Als iets niet in orde is, wordt het niet doorgeschoven. Degene die het kan oplossen, pakt het zo snel mogelijk op.', sv: 'Om något inte stämmer skickas det inte vidare. Den som kan lösa det tar hand om det så snabbt som möjligt.' } }
     ]
   },
   sustainability: {
-    title: { en: 'Responsible by design', de: 'Verantwortung gehört dazu', es: 'Responsabilidad en cada decisión', nl: 'Verant\u00ADwoordelijkheid hoort erbij', sv: 'Ansvar är en självklar del' },
-    subtitle: { en: 'Sustainable by choice.', de: 'Nachhaltig aus Überzeugung.', es: 'Sostenible por convicción.', nl: 'Duurzaam uit overtuiging.', sv: 'Hållbart av övertygelse.' },
+    title: {
+      en: 'Energy, water and packaging',
+      de: 'Energie, Wasser und Verpackungen',
+      es: 'Energía, agua y envases',
+      nl: 'Energie, water en verpakkingen',
+      sv: 'Energi, vatten och förpackningar'
+    },
     lead: {
-      en: 'What we do for it is below. At most you will notice it at the coffee machine.',
-      de: 'Was wir dafür tun, steht unten. Ihr merkt es höchstens an der Kaffeemaschine.',
-      es: 'Lo que hacemos para ello está abajo. Como mucho lo notaréis en la cafetera.',
-      nl: 'Wat we ervoor doen staat hieronder. Jullie merken het hoogstens aan het koffiezetapparaat.',
-      sv: 'Vad vi gör för det står nedan. Ni märker det på sin höjd på kaffemaskinen.'
+      en: 'When choosing what goes into our apartments, we look for ways to save energy and water and reduce packaging waste.',
+      de: 'Bei der Ausstattung achten wir darauf, im Alltag Energie und Wasser zu sparen und Verpackungsmüll zu vermeiden.',
+      es: 'Al equipar nuestros alojamientos, buscamos ahorrar energía y agua y generar menos residuos de envases.',
+      nl: 'Bij de inrichting van onze verblijven letten we op het verbruik van energie en water en proberen we verpakkingsafval te beperken.',
+      sv: 'Vi utrustar våra boenden så att det går åt mindre energi och vatten och blir mindre förpackningsavfall.'
     },
     listColumns: [
       {
         label: { en: 'Energy', de: 'Energie', es: 'Energía', nl: 'Energie', sv: 'Energi' },
         items: [
-          { en: 'Solar hot water', de: 'Solar erwärmtes Warmwasser', es: 'Agua caliente solar', nl: 'Zonneverwarmd warm water', sv: 'Soluppvärmt varmvatten' },
-          { en: 'Renewable electricity', de: 'Erneuerbarer Strom', es: 'Electricidad renovable', nl: 'Hernieuwbare elektriciteit', sv: 'Förnybar el' },
           { en: 'LED lighting', de: 'LED-Beleuchtung', es: 'Iluminación LED', nl: 'LED-verlichting', sv: 'LED-belysning' },
           { en: 'Efficient appliances', de: 'Effiziente Geräte', es: 'Electrodomésticos eficientes', nl: 'Efficiënte apparaten', sv: 'Effektiva apparater' }
         ]
@@ -512,8 +533,7 @@ export const aboutUsContent: AboutUsContent = {
         items: [
           { en: 'Low-flow showers', de: 'Wassersparende Duschen', es: 'Duchas de bajo caudal', nl: 'Waterbesparende douches', sv: 'Snålspolande duschar' },
           { en: 'Recycling', de: 'Recycling', es: 'Reciclaje', nl: 'Recycling', sv: 'Återvinning' },
-          { en: 'Refillable amenities', de: 'Nachfüllbare Pflegeprodukte', es: 'Amenities recargables', nl: 'Navulbare voorzieningen', sv: 'Påfyllningsbara produkter' },
-          { en: 'No capsule coffee systems', de: 'Keine Kapsel-Kaffeesysteme', es: 'Sin cafeteras de cápsulas', nl: 'Geen koffiecapsulesystemen', sv: 'Inga kaffekapselsystem' }
+          { en: 'Toiletries in refillable containers', de: 'Nachfüllbare Pflegeprodukte', es: 'Productos de aseo en envases recargables', nl: 'Verzorgingsproducten in navulbare verpakkingen', sv: 'Hygienprodukter i påfyllningsbara behållare' },
         ]
       }
     ]
@@ -525,8 +545,8 @@ export const aboutUsContent: AboutUsContent = {
         en: 'AMARA is made for two: a honeymoon, an anniversary, a few days off.',
         de: 'AMARA ist für zwei gemacht: Flitterwochen, ein Hochzeitstag, ein paar freie Tage.',
         es: 'AMARA está hecho para dos: una luna de miel, un aniversario, unos días libres.',
-        nl: 'AMARA is gemaakt voor twee: een huwelijksreis, een trouwdag, een paar vrije dagen.',
-        sv: 'AMARA är gjort för två: en smekmånad, en bröllopsdag, några lediga dagar.'
+        nl: 'Bij AMARA kunnen jullie samen op huwelijksreis, jullie huwelijksverjaardag vieren of er een paar dagen tussenuit.',
+        sv: 'Hos AMARA kan ni fira årsdagen av ert bröllop, åka på smekmånad eller ta några lediga dagar tillsammans.'
       },
       {
         en: 'The exception is Tarifa, where two adults with small children also fit.',
@@ -569,7 +589,6 @@ export function getAboutUsPageData(lang: AmaraLanguage) {
       subtitle: aboutUsContent.hero.subtitle[lang],
       titleHtml: aboutUsContent.hero.titleHtml[lang],
       lead: aboutUsContent.hero.lead[lang],
-      supportText: aboutUsContent.hero.supportText[lang],
       ctaLinks: aboutUsContent.hero.ctaLinks.map((link) => ({ token: link.token, label: link.label[lang] }))
     },
     content: aboutUsContent,

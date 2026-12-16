@@ -148,6 +148,23 @@ export const frigilianaRestaurantsSeo: AmaraAuthoringSeo = {
  * Localizations preserve every recommendation, caveat and practical detail
  * while using native guest-facing language for each market.
  */
+const frigilianaRestaurantClosing = {
+  title: {
+    en: 'After dinner, walk home through the village',
+    de: 'Nach dem Essen zu Fuß durch die Altstadt zurück',
+    es: 'Después de cenar, volved a casa a pie',
+    nl: 'Na het eten te voet door het dorp naar huis',
+    sv: 'Gå hem genom byn efter middagen'
+  },
+  lead: {
+    en: 'After dinner in Frigiliana’s old town, you can walk back to Casa AMARA by San Antonio. At Lounis, Zaid or Maha, there’s a private terrace waiting if you feel like sitting outside a little longer. On festival or procession evenings, the lanes fill up and road access changes. Our page on local festivities explains when to set out.',
+    de: 'Nach dem Essen in Frigilianas Altstadt geht ihr zu Fuß zurück zu Casa AMARA bei San Antonio. Bei Lounis, Zaid und Maha könnt ihr euch noch auf eure eigene Terrasse setzen. An Festabenden und bei Prozessionen werden die Gassen voll und die Zufahrten ändern sich. Auf der Festeseite steht, wann ihr losgehen solltet.',
+    es: 'Después de cenar en el casco antiguo de Frigiliana, podéis volver andando a Casa AMARA, junto a San Antonio. En Lounis, Zaid o Maha os queda vuestra terraza privada para sentaros un rato más fuera. En las noches de fiesta o procesión, se llenan las calles y cambian los accesos. En nuestra página de fiestas os contamos cuándo conviene salir.',
+    nl: 'Na het eten in de oude kern van Frigiliana lopen jullie terug naar Casa AMARA bij San Antonio. Bij Lounis, Zaid en Maha kunnen jullie nog even op je eigen terras zitten. Bij feesten en processies lopen de straatjes vol en verandert de bereikbaarheid met de auto. Op onze pagina over dorpsfeesten lezen jullie wanneer je het best kunt vertrekken.',
+    sv: 'Efter middagen i Frigilianas gamla by kan ni gå tillbaka till Casa AMARA vid San Antonio. I Lounis, Zaid och Maha kan ni sätta er ute en stund till på er egen terrass. Under fester och processioner fylls gränderna och bilvägarna in ändras. På vår sida om byns fester står det när det passar att ge sig av.'
+  }
+};
+
 export const frigilianaRestaurantsContent: Record<
   AmaraLanguage,
   FrigilianaRestaurantsPageCopy
@@ -343,9 +360,9 @@ export const frigilianaRestaurantsContent: Record<
       ]
     },
     closing: {
-      title: 'When dinner falls on a festival evening',
+      title: frigilianaRestaurantClosing.title.en,
       lead:
-        'If your evening falls on a procession or a festival, the lanes are full and the access routes different. We tell you when to set off.',
+        frigilianaRestaurantClosing.lead.en,
       nextCta: 'To the festivals'
     }
   },
@@ -540,9 +557,9 @@ export const frigilianaRestaurantsContent: Record<
       ]
     },
     closing: {
-      title: 'Wenn euer Abendessen auf einen Festabend fällt',
+      title: frigilianaRestaurantClosing.title.de,
       lead:
-        'Fällt euer Abend auf eine Prozession oder ein Fest, sind die Gassen voll und die Zufahrten anders. Wir sagen euch, wann ihr losgehen solltet.',
+        frigilianaRestaurantClosing.lead.de,
       nextCta: 'Zu den Festen'
     }
   },
@@ -591,7 +608,7 @@ export const frigilianaRestaurantsContent: Record<
       planning: 'Preparar la velada'
     },
     overview: {
-      title: 'Empieza por la velada que te apetece',
+      title: 'Ideas para salir a cenar',
       intro:
         'Para la noche lo que cuenta es cómo queréis que sea: ruidosa o tranquila, corta o larga, en el pueblo o junto al mar.',
       reviewed: 'Actualizado en octubre de 2026',
@@ -680,12 +697,12 @@ export const frigilianaRestaurantsContent: Record<
       }
     ],
     planning: {
-      title: 'Prepara la velada y después déjate llevar',
+      title: 'Reservas y horarios',
       intro:
         'Unas pocas decisiones prácticas evitan la mayoría de decepciones sin convertir la cena en un horario rígido.',
       items: [
         {
-          title: 'Reserva donde importa',
+          title: 'Cuándo conviene reservar',
           text:
             'Reserva con tiempo las terrazas y las cenas especiales. Para tapas informales suelen servir más la flexibilidad y llegar pronto que una reserva formal.'
         },
@@ -700,7 +717,7 @@ export const frigilianaRestaurantsContent: Record<
             'Si el alcohol forma parte de la noche, decidid el regreso antes de reservar y concretad la ruta a pie o el taxi para ese restaurante.'
         },
         {
-          title: 'Cuenta con un ritmo más tardío',
+          title: 'A qué hora se cena',
           text:
             'En España se cena más tarde que en el norte de Europa. Si prefieres calma, elige el primer turno en vez de la hora de mayor ambiente local.'
         }
@@ -737,9 +754,9 @@ export const frigilianaRestaurantsContent: Record<
       ]
     },
     closing: {
-      title: 'Cuando vuestra cena coincide con una fiesta',
+      title: frigilianaRestaurantClosing.title.es,
       lead:
-        'Si vuestra noche coincide con una procesión o una fiesta, las calles están llenas y los accesos cambian. Os decimos cuándo salir.',
+        frigilianaRestaurantClosing.lead.es,
       nextCta: 'A las fiestas'
     }
   },
@@ -934,9 +951,9 @@ export const frigilianaRestaurantsContent: Record<
       ]
     },
     closing: {
-      title: 'Wanneer jullie diner op een feestavond valt',
+      title: frigilianaRestaurantClosing.title.nl,
       lead:
-        'Valt jullie avond op een processie of een feest, dan zijn de steegjes vol en de toegangswegen anders. We zeggen jullie wanneer je moet vertrekken.',
+        frigilianaRestaurantClosing.lead.nl,
       nextCta: 'Naar de feesten'
     }
   },
@@ -1131,9 +1148,9 @@ export const frigilianaRestaurantsContent: Record<
       ]
     },
     closing: {
-      title: 'När middagen sammanfaller med ett firande',
+      title: frigilianaRestaurantClosing.title.sv,
       lead:
-        'Infaller er kväll på en procession eller en fest är gränderna fulla och tillfarterna annorlunda. Vi säger när ni bör gå.',
+        frigilianaRestaurantClosing.lead.sv,
       nextCta: 'Till festerna'
     }
   }

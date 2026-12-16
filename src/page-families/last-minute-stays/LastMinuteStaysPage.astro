@@ -12,6 +12,7 @@ import {
   lastMinuteStaysCopy,
   lastMinuteStaysSeo
 } from '../../content/lastMinuteStaysContent';
+import { legalIdentity } from '../../content/legalIdentity';
 import { vacationRentalEntities } from '../../content/vacationRentalEntities';
 import { resolveLink, resolveOptionalLink, type LabeledLink } from '../../lib/linkResolver';
 import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
@@ -59,11 +60,15 @@ const destinationLinks = lastMinuteStaysCopy.destinations.map((destination) => (
   <AmaraPageShell family="last-minute-stays" dataLang={currentLang}>
     <AmaraSection variant="hero" labelledby="last-minute-title" dataComponent="last-minute-hero" class="am-last-minute-hero">
       <div class="max-w-4xl">
+        <p class="am-text-eyebrow mb-4 text-primary">{t(lastMinuteStaysCopy.hero.eyebrow)}</p>
         <h1 id="last-minute-title" class="am-text-display text-on-surface">
           {t(lastMinuteStaysCopy.hero.title)}
         </h1>
         <p class="am-text-subtitle mt-4 text-on-surface">
           {t(lastMinuteStaysCopy.hero.lead)}
+        </p>
+        <p class="am-text-body mt-5 max-w-2xl text-on-surface-variant">
+          {t(lastMinuteStaysCopy.hero.support)}
         </p>
       </div>
     </AmaraSection>
@@ -147,6 +152,9 @@ const destinationLinks = lastMinuteStaysCopy.destinations.map((destination) => (
               </ApartmentCard>
             ))}
           </div>
+          <p class="am-last-minute-price-note am-text-caption mt-8 max-w-3xl text-on-surface-variant">
+            {t(lastMinuteStaysCopy.live.priceNote)}
+          </p>
           <a class="am-btn am-btn--secondary mt-6" href={regularSearchHref}>
             {t(lastMinuteStaysCopy.live.regularSearch)}
           </a>
@@ -169,8 +177,8 @@ const destinationLinks = lastMinuteStaysCopy.destinations.map((destination) => (
         <noscript>
           <div class="mt-8 max-w-2xl pt-7">
             <p class="am-text-body text-on-surface">{t(lastMinuteStaysCopy.live.noScript)}</p>
-            <a class="am-btn am-btn--secondary mt-6" href={regularSearchHref}>
-              {t(lastMinuteStaysCopy.live.regularSearch)}
+            <a class="am-inline-link mt-3 inline-block" href={`mailto:${legalIdentity.email}`}>
+              {t(lastMinuteStaysCopy.live.noScriptContact)}
             </a>
           </div>
         </noscript>
@@ -238,6 +246,11 @@ const destinationLinks = lastMinuteStaysCopy.destinations.map((destination) => (
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
+  }
+
+  /* The standard-rate note only applies when all visible offers are undiscounted. */
+  .am-last-minute-grid:has(.am-apartment-card:not([hidden]) [data-am-last-minute-discount]:not([hidden])) + .am-last-minute-price-note {
+    display: none;
   }
 
   .am-last-minute-grid .am-apartment-card {

@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import type { ArrivalJourneyGraphicData } from '../components/location/ArrivalJourneyGraphic.astro';
 import type { LocationGuideIconName } from '../components/location/locationGuideIconContract';
 import {
+  frigilianaAirportDrive,
   gettingToFrigilianaCopy,
   gettingToFrigilianaExternalLinks,
   gettingToFrigilianaSeo
@@ -370,7 +371,12 @@ function arrivalHeroVisual(
       ...shared,
       destination: 'Frigiliana',
       region: labels.frigilianaRegion,
-      primaryAirport: { code: 'AGP', name: 'Málaga', distance: '≈ 160 km', time: '≈ 2 h' },
+      primaryAirport: {
+        code: 'AGP',
+        name: 'Málaga',
+        distance: `≈ ${frigilianaAirportDrive.distanceKm} km`,
+        time: `≈ ${frigilianaAirportDrive.durationMinutes} min`
+      },
       routeLabels: {
         carRental: labels.carRental,
         bus: labels.bus,
