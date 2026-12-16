@@ -13,6 +13,7 @@ import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
 import type { AmaraLanguage } from '../../types/seo';
 import imgAmaraHearts from '../../assets/images/content/amara-hearts-painting.png';
 import '@fontsource/newsreader/latin-700.css';
+import '@fontsource/caveat/latin-400.css';
 
 const { lang = 'es' } = Astro.props;
 const currentLang = normalizeLanguage(lang as AmaraLanguage);
@@ -91,17 +92,23 @@ const heroCtaLinks = page.hero.ctaLinks
       imageSrc="/images/robert-amara-host.jpg"
       imageAlt={content.host.imageAlt[currentLang]}
       title={content.host.title?.[currentLang] ?? ''}
-      role={content.host.role[currentLang]}
       intro={content.host.paragraphs?.[currentLang]}
       contextLinks={hostLinks}
       stats={hostStats}
     >
-      <div class="mt-8 grid gap-2">
-        <p class="am-text-body text-subtle m-0">{content.host.contact[currentLang]}</p>
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span class="am-text-label text-on-surface-variant">{content.host.contactLabel[currentLang]}</span>
-          <a class="am-inline-link" href="mailto:hola@amara-lodging.es">hola@amara-lodging.es</a>
-        </div>
+      <p class="am-text-body text-subtle mt-5 mb-0">{content.host.contact[currentLang]}</p>
+      <div class="mt-5 break-inside-avoid">
+        <p class="am-text-body text-subtle text-pretty m-0">{content.host.signOff.wish[currentLang]}</p>
+        <p class="am-text-body text-subtle mt-5 mb-0">
+          {content.host.signOff.greeting[currentLang]}
+          <span class="host-first-name am-text-subtitle text-on-surface-variant mt-1 block">
+            {content.host.signOff.firstName}
+          </span>
+        </p>
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span class="am-text-label text-on-surface-variant">{content.host.contactLabel[currentLang]}</span>
+        <a class="am-inline-link" href="mailto:hola@amara-lodging.es">hola@amara-lodging.es</a>
       </div>
     </EditorialHostProfile>
   </AmaraSection>
@@ -179,3 +186,9 @@ const heroCtaLinks = page.hero.ctaLinks
     lang={currentLang}
   />
 </TrustPageLayout>
+
+<style>
+  .host-first-name {
+    font-family: 'Caveat', var(--font-headline);
+  }
+</style>

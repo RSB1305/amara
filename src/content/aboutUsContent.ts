@@ -79,7 +79,11 @@ interface AboutUsContent {
   locations: AboutUsSection;
   host: AboutUsSection & {
     imageAlt: LocalizedText;
-    role: LocalizedText;
+    signOff: {
+      wish: LocalizedText;
+      greeting: LocalizedText;
+      firstName: string;
+    };
     contactLabel: LocalizedText;
     contact: LocalizedText;
     rating: LocalizedText;
@@ -426,8 +430,30 @@ export const aboutUsContent: AboutUsContent = {
     ]
   },
   host: {
-    title: { en: 'Hi, I’m Robert', de: 'Hallo, ich bin Robert', es: 'Hola, soy Robert', nl: 'Hoi, ik ben Robert', sv: 'Hej, jag heter Robert' },
-    role: { en: 'Robert Sebastian Böhmer · Your host at AMARA', de: 'Robert Sebastian Böhmer · Euer Gastgeber bei AMARA', es: 'Robert Sebastian Böhmer · Vuestro anfitrión en AMARA', nl: 'Robert Sebastian Böhmer · Jullie gastheer bij AMARA', sv: 'Robert Sebastian Böhmer · Er värd på AMARA' },
+    title: {
+      en: 'A warm welcome to AMARA',
+      de: 'Herzlich willkommen bei AMARA',
+      es: '¡Bienvenidos a AMARA!',
+      nl: 'Van harte welkom bij AMARA',
+      sv: 'Varmt välkomna till AMARA'
+    },
+    signOff: {
+      wish: {
+        en: 'I hope you’ll fall in love with this little corner of Andalusia just as I did.',
+        de: 'Ich hoffe, ihr verliebt euch genauso in dieses kleine Stück Andalusien wie ich damals.',
+        es: 'Espero que os enamoréis de este rinconcito de Andalucía tanto como me enamoré yo.',
+        nl: 'Ik hoop dat jullie net zo verliefd worden op dit stukje Andalusië als ik destijds.',
+        sv: 'Jag hoppas att ni blir lika förälskade i det här lilla hörnet av Andalusien som jag blev.'
+      },
+      greeting: {
+        en: 'Warm wishes,',
+        de: 'Alles Liebe,',
+        es: 'Un abrazo,',
+        nl: 'Hartelijke groet,',
+        sv: 'Varma hälsningar'
+      },
+      firstName: 'Robert'
+    },
     imageAlt: { en: 'Robert, your host at AMARA', de: 'Robert, euer Gastgeber bei AMARA', es: 'Robert, vuestro anfitrión en AMARA', nl: 'Robert, jullie gastheer bij AMARA', sv: 'Robert, er värd på AMARA' },
     contactLabel: { en: 'Write to me', de: 'Schreibt mir', es: 'Escribidme', nl: 'Mail me gerust', sv: 'Skriv till mig' },
     contact: {
