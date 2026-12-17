@@ -11,12 +11,14 @@ import AmaraImage from '../AmaraImage.astro';
 import type { ResolvedRouteImage } from '../../lib/images/routeImages';
 
 interface Props {
+  /** The surrounding section supplies the label for these images. */
+  captionContext?: 'section';
   images: ResolvedRouteImage[];
   /** Surface tint of the band, matching the sections around it. */
   tone?: 'surface' | 'low';
 }
 
-const { images, tone = 'surface' } = Astro.props;
+const { images, captionContext, tone = 'surface' } = Astro.props;
 const count = images.length;
 const gridClass =
   count >= 3 ? 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3' : count === 2 ? 'grid gap-5 sm:grid-cols-2' : 'grid gap-5';
@@ -36,13 +38,14 @@ const imageClass =
         {images.map((image) => (
           <figure class="m-0">
             <AmaraImage
+              captionContext={captionContext}
               src={image.src}
               alt={image.alt}
               profile="gallery"
               focalPoint={image.focalPoint}
               class={imageClass}
             />
-            {image.caption && (
+            {!captionContext && image.caption && (
               <PhotoCaption>{image.caption}</PhotoCaption>
             )}
           </figure>

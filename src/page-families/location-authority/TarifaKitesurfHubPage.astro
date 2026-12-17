@@ -1,5 +1,4 @@
 ---
-import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
 import AmaraActionLink from '../../components/actions/AmaraActionLink.astro';
 import EditorialSources from '../../components/editorial/EditorialSources.astro';
@@ -130,7 +129,7 @@ const footerHighlights: LabeledLink[] = [
       paragraphs={[t(content.hero.lead)]}
       imageSrc={hero.src}
       imageAlt={hero.alt}
-      imageCaption={hero.caption}
+      captionContext="section"
       focalPoint={hero.focalPoint}
       role="hub"
       topic="kitesurfing"
@@ -163,8 +162,8 @@ const footerHighlights: LabeledLink[] = [
     {/* The wave band is the panorama moment of this page; the first section rises into it. */}
     {content.sections.slice(0, 1).map((section) => (
       <section id={section.id} aria-labelledby={`${section.id}-title`} class="scroll-mt-28 bg-surface" data-am-topic={section.id}>
-        <AmaraMediaFrame role="panorama" caption={waveImage.caption} captionClass="px-6 md:px-12 lg:ml-auto lg:w-[30%] lg:pl-0 lg:text-right">
-          <AmaraImage src={waveImage.src} alt={waveImage.alt} profile="background" class="h-full w-full object-cover" focalPoint={waveImage.focalPoint} />
+        <AmaraMediaFrame role="panorama">
+          <AmaraImage captionContext="section" src={waveImage.src} alt={waveImage.alt} profile="background" class="h-full w-full object-cover" focalPoint={waveImage.focalPoint} />
         </AmaraMediaFrame>
         <div class="mx-auto max-w-screen-2xl px-6 md:px-12 lg:flex lg:items-start lg:gap-8">
           <div class="am-overlap-up bg-surface pb-16 pt-10 md:pb-24">
@@ -192,8 +191,7 @@ const footerHighlights: LabeledLink[] = [
             <div class="mx-auto max-w-screen-2xl">
               <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
                 <figure class="am-bleed-start lg:col-span-5">
-                  <AmaraImage src={jumpImage.src} alt={jumpImage.alt} profile="card" class="aspect-[4/5] w-full object-cover" focalPoint={jumpImage.focalPoint} />
-                  <PhotoCaption class="pl-6">{jumpImage.caption}</PhotoCaption>
+                  <AmaraImage captionContext="section" src={jumpImage.src} alt={jumpImage.alt} profile="card" class="aspect-[4/5] w-full object-cover" focalPoint={jumpImage.focalPoint} />
                 </figure>
                 <div class:list={['am-overlap-start lg:col-span-7', tint ? 'bg-surface-container-low' : 'bg-surface']}>
                   <div class="flex items-center gap-2.5">
