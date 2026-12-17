@@ -10,7 +10,7 @@ const familySurf = vacationRentalEntitiesByKey['amara-family-surf'];
 const hasTarifaAmenity = (name: string) =>
   familySurf.amenityFeatures.some((feature) => feature.name === name && feature.value === true);
 
-if (!['heating', 'fireplace', 'kitchen', 'washingMachine', 'wifi', 'elevator'].every(hasTarifaAmenity)) {
+if (!['ac', 'heating', 'fireplace', 'kitchen', 'washingMachine', 'wifi', 'elevator'].every(hasTarifaAmenity)) {
   throw new Error('[Tarifa Winter Stays] AMARA Family & Surf copy is out of sync with vacationRentalEntities.');
 }
 
@@ -29,14 +29,14 @@ if (!['heating', 'fireplace', 'kitchen', 'washingMachine', 'wifi', 'elevator'].e
 
 const article = {
   datePublished: '2026-08-13',
-  dateModified: '2026-08-29',
+  dateModified: '2026-12-17',
   authorName: 'Robert Sebastian Böhmer',
   authorType: 'Person' as const,
   authorRoute: 'about'
 };
 
 export const tarifaWinterStaysSeo: AmaraAuthoringSeo = {
-  version: '2026-08-29-tarifa-winter-stays-v3.0',
+  version: '2026-12-17-tarifa-winter-stays-v3.1',
   pageType: 'A',
   entityKey: 'amara-brand',
   article,
@@ -45,7 +45,7 @@ export const tarifaWinterStaysSeo: AmaraAuthoringSeo = {
     de: { title: 'Tarifa im Winter: Der Wind entscheidet den Tag', description: 'Winter in Tarifa: ruhigerer Ort, Levante und Poniente bestimmen jeden Tag, dazu 75 m² mit Kamin, Küche und reserviertem Tiefgaragenplatz in AMARA Family & Surf.', robots: 'index, follow', canonical: 'auto' },
     es: { title: 'Tarifa en invierno: el viento decide el día', description: 'Invierno en Tarifa: pueblo más tranquilo, Levante y Poniente deciden cada día, y 75 m² con chimenea, cocina y garaje reservado en AMARA Family & Surf.', robots: 'index, follow', canonical: 'auto' },
     nl: { title: 'Tarifa in de winter: de wind bepaalt de dag', description: 'Winter in Tarifa: een rustiger stad, Levante en Poniente bepalen elke dag, en 75 m² met haard, keuken en gereserveerde garageplaats in AMARA Family & Surf.', robots: 'index, follow', canonical: 'auto' },
-    sv: { title: 'Tarifa på vintern: vinden avgör dagen', description: 'Vinter i Tarifa: en lugnare stad, Levante och Poniente avgör varje dag, och 75 m² med öppen spis, kök och reserverad garageplats i AMARA Family & Surf.', robots: 'index, follow', canonical: 'auto' }
+    sv: { title: 'Tarifa på vintern: vinden avgör dagen', description: 'Vinter i Tarifa: en lugnare stad, Levante och Poniente avgör varje dag, och 75 m² med braskamin, kök och reserverad garageplats i AMARA Family & Surf.', robots: 'index, follow', canonical: 'auto' }
   }
 };
 
@@ -73,11 +73,11 @@ export const tarifaWinterStaysContent = {
       "Atlantpromenader och en brasa hemma"
     ),
     standfirst: l(
-      "On a winter morning you can walk about 500 metres from Family & Surf to Los Lances. When the wind picks up, a walk through the lanes behind the old town walls gives you another way to get outside. Back at our apartment there is heating and a wood-burning fireplace, a kitchen and a washing machine. It is 75 m² over two floors, with a supermarket across the road and a reserved garage space for days when you drive out of town.",
-      "An einem Wintermorgen geht ihr von Family & Surf rund 500 Meter bis Los Lances. Wenn der Wind auffrischt, könnt ihr durch die Gassen hinter den Altstadtmauern spazieren. Zurück in unserer Wohnung habt ihr Heizung, einen Holzkamin, eine Küche und eine Waschmaschine. Auf zwei Etagen habt ihr 75 m² Platz. Der Supermarkt liegt gegenüber und für Ausflüge mit dem Auto habt ihr einen reservierten Stellplatz in der Tiefgarage.",
-      "Una mañana de invierno podéis andar unos 500 metros desde Family & Surf hasta Los Lances. Si arrecia el viento, podéis pasear por las calles al abrigo de las murallas. Al volver a nuestro apartamento tenéis calefacción, chimenea de leña, cocina y lavadora. Son 75 m² en dos plantas, con el supermercado enfrente y una plaza reservada en el garaje para los días de excursión.",
-      "Op een winterochtend lopen jullie vanuit Family & Surf zo’n 500 meter naar Los Lances. Trekt de wind aan, dan kunnen jullie door de straatjes achter de stadsmuren wandelen. Terug in ons appartement hebben jullie verwarming, een haard, een keuken en een wasmachine. Het is 75 m² over twee verdiepingen, met een supermarkt tegenover en een gereserveerde plek in de garage voor uitstapjes met de auto.",
-      "En vintermorgon går ni cirka 500 meter från Family & Surf till Los Lances. Friskar vinden i kan ni promenera i gränderna innanför stadsmuren. Tillbaka i vår lägenhet finns värme, vedeldad öppen spis, kök och tvättmaskin. Lägenheten är 75 m² på två plan, med mataffären mittemot och en reserverad garageplats inför utflykter med bil."
+      "From Family & Surf it’s about 500 metres to Los Lances beach. On windy days you can walk through the sheltered lanes of the old town. The air conditioning units heat our apartment in winter, and you can light a fire in the living room for extra warmth. You have 75 m² over two floors, a kitchen, a washing machine and a reserved garage space. The supermarket is just across the road.",
+      "Von Family & Surf geht ihr rund 500 Meter bis zum Strand von Los Lances. An windigen Tagen könnt ihr durch die geschützten Gassen der Altstadt spazieren. Im Winter heizt ihr unsere Wohnung mit den Klimaanlagen. Im Wohnzimmer sorgt der Holzkamin für zusätzliche Wärme. Auf zwei Etagen habt ihr 75 m² Platz, eine Küche und eine Waschmaschine. Der Supermarkt liegt gegenüber und in der Tiefgarage ist ein Stellplatz für euch reserviert.",
+      "Desde Family & Surf tenéis unos 500 metros hasta la playa de Los Lances. Si sopla el viento, podéis pasear al abrigo de las murallas del casco antiguo. En invierno, los equipos de aire acondicionado calientan nuestro apartamento y la chimenea de leña aporta calor extra en el salón. Tenéis 75 m² en dos plantas, cocina, lavadora y una plaza de garaje reservada. El supermercado está justo enfrente.",
+      "Vanuit Family & Surf lopen jullie zo’n 500 meter naar het strand van Los Lances. Op winderige dagen wandelen jullie beschut door de straatjes van de oude stad. In de winter verwarmen jullie ons appartement met de airco’s. De houthaard in de woonkamer zorgt voor extra warmte. Jullie hebben 75 m² verdeeld over twee verdiepingen, een keuken, een wasmachine en een eigen plek in de parkeergarage. De supermarkt ligt aan de overkant.",
+      "Från Family & Surf har ni ungefär 500 meter till stranden Los Lances. När det blåser kan ni promenera i lä bland gränderna i gamla stan. På vintern värmer ni upp vår lägenhet med luftkonditioneringen. Braskaminen ger extra värme i vardagsrummet. Ni har 75 m² på två plan, kök, tvättmaskin och en reserverad plats i garaget. Mataffären ligger tvärs över gatan."
     ),
     note: l(
       "If one detail decides it for you, ask us before you book. We know the apartment.",
@@ -87,11 +87,11 @@ export const tarifaWinterStaysContent = {
       "Om en detalj avgör för er, fråga oss innan ni bokar. Vi känner lägenheten."
     ),
     updated: l(
-      "As of October 2026",
-      "Stand Oktober 2026",
-      "Actualizado en octubre de 2026",
-      "Stand oktober 2026",
-      "Uppdaterad oktober 2026"
+      "As of December 2026",
+      "Stand Dezember 2026",
+      "Actualizado en diciembre de 2026",
+      "Stand december 2026",
+      "Uppdaterad december 2026"
     ),
     mark: l("WINTER", "WINTER", "INVIERNO", "WINTER", "VINTER")
   },
@@ -170,21 +170,21 @@ export const tarifaWinterStaysContent = {
     },
     {
       id: "inside-family-surf",
-      eyebrow: l("In the evening", "Abends", "Por la tarde", "'s Avonds", "På kvällen"),
+      eyebrow: l("Family & Surf", "Family & Surf", "Family & Surf", "Family & Surf", "Family & Surf"),
       title: l(
-        "75 m² over two floors, with a real fire",
-        "75 m² auf zwei Etagen, mit echtem Feuer",
-        "75 m² en dos plantas, con fuego de verdad",
-        "75 m² over twee verdiepingen, met echt vuur",
-        "75 m² i två plan, med riktig eld"
+        "75 m² over two floors",
+        "75 m² auf zwei Etagen",
+        "75 m² en dos plantas",
+        "75 m² verdeeld over twee verdiepingen",
+        "75 m² i två plan"
       ),
       paragraphs: [
         l(
-          "Family & Surf has a wood-burning fireplace, heating and air conditioning that also heats — after a day in the wind, the evening belongs to the fire. The 75 m² are spread over two floors with two bedrooms and two bathrooms, plus a 12 m² balcony facing the Atlantic under a wooden canopy.",
-          "Family & Surf hat einen Holzkamin, Heizung und eine Klimaanlage, die auch heizt — nach einem Tag im Wind gehört der Abend dem Feuer. Die 75 m² verteilen sich auf zwei Etagen mit zwei Schlafzimmern und zwei Bädern, dazu kommt ein 12 m² großer Balkon zum Atlantik unter einer Holzüberdachung.",
-          "Family & Surf tiene chimenea de leña, calefacción y aire acondicionado que también calienta — tras un día de viento, la tarde es para el fuego. Los 75 m² se reparten en dos plantas con dos dormitorios y dos baños, más un balcón de 12 m² hacia el Atlántico bajo una cubierta de madera.",
-          "Family & Surf heeft een houtkachel, verwarming en airconditioning die ook verwarmt — na een dag in de wind is de avond voor het vuur. De 75 m² zijn verdeeld over twee verdiepingen met twee slaapkamers en twee badkamers, plus een balkon van 12 m² op de Atlantische Oceaan onder een houten overkapping.",
-          "Family & Surf har braskamin, värme och luftkonditionering som även värmer — efter en dag i vinden hör kvällen elden till. De 75 m² fördelas på två plan med två sovrum och två badrum, plus en 12 m² balkong mot Atlanten under ett trätak."
+          "Our apartment has two bedrooms and two bathrooms. The 12 m² balcony faces the Atlantic and has a wooden roof.",
+          "In unserer Wohnung habt ihr zwei Schlafzimmer und zwei Bäder. Vom 12 m² großen Balkon mit Holzdach schaut ihr auf den Atlantik.",
+          "Nuestro apartamento tiene dos dormitorios y dos baños. Desde el balcón de 12 m², cubierto con un techo de madera, se ve el Atlántico.",
+          "Ons appartement heeft twee slaapkamers en twee badkamers. Vanaf het balkon van 12 m² met houten overkapping kijken jullie uit op de Atlantische Oceaan.",
+          "Vår lägenhet har två sovrum och två badrum. Från balkongen på 12 m² med trätak har ni utsikt över Atlanten."
         ),
         l(
           "There are no steps outside and the lift goes to the apartment door. **Inside, steps lead up to the bedrooms** — worth knowing if stairs are a concern.",
@@ -199,19 +199,26 @@ export const tarifaWinterStaysContent = {
       id: "fire-and-wood",
       eyebrow: l("Fire & wood", "Feuer & Holz", "Fuego y leña", "Vuur & hout", "Eld & ved"),
       title: l(
-        "The first fire is lit without any lifting",
-        "Das erste Kaminfeuer brennt ohne Schleppen",
-        "El primer fuego se enciende sin cargar nada",
-        "Het eerste haardvuur brandt zonder sjouwen",
-        "Den första brasan tänds utan att släpa"
+        "An evening by the fire",
+        "Ein Abend am Kamin",
+        "Una tarde junto a la chimenea",
+        "Een avond bij de haard",
+        "En kväll vid brasan"
       ),
       paragraphs: [
         l(
-          "A real wood-burning fireplace is what makes winter evenings on the coast truly cosy. So you don't have to head straight out after arriving, **the first firewood is ready for you**. When you fetch more for the evenings that follow, the layout makes it easy: unload the wood sacks from the petrol station in the underground garage and take the lift straight to the apartment door — no stairs.",
-          "Ein echter Holzkamin macht die Winterabende an der Küste erst richtig gemütlich. Damit ihr nach der Anreise nicht direkt losmüsst, **liegt das erste Brennholz für euch bereit**. Wenn ihr für die nächsten Abende Nachschub holt, macht es unsere Infrastruktur leicht: Die Holzsäcke von der Tankstelle ladet ihr in der Tiefgarage aus und fahrt sie mit dem Aufzug direkt vor die Wohnungstür — ohne Treppensteigen.",
-          "Una auténtica chimenea de leña es lo que hace de verdad acogedoras las tardes de invierno en la costa. Para que no tengáis que salir nada más llegar, **la primera leña os espera lista**. Cuando vayáis a por más para las siguientes tardes, nuestra infraestructura lo pone fácil: descargáis los sacos de leña de la gasolinera en el garaje y subís con el ascensor directamente hasta la puerta del apartamento, sin escaleras.",
-          "Een echte houtkachel maakt de winteravonden aan de kust pas echt gezellig. Zodat jullie na aankomst niet meteen op pad moeten, **ligt het eerste brandhout voor jullie klaar**. Halen jullie bijvulling voor de volgende avonden, dan maakt onze indeling het makkelijk: de houtzakken van het tankstation laad je uit in de parkeergarage en breng je met de lift rechtstreeks tot aan de voordeur — zonder trappen.",
-          "En riktig braskamin är det som gör vinterkvällarna vid kusten riktigt mysiga. För att ni inte ska behöva ge er iväg direkt efter ankomsten **ligger den första veden framme åt er**. När ni hämtar påfyllning till kvällarna som följer gör vår planlösning det enkelt: vedsäckarna från bensinstationen lastar ni av i garaget och tar hissen ända fram till lägenhetsdörren — utan trappor."
+          "The air conditioning units heat the apartment in winter. After a walk along Los Lances, you can light the wood-burning fireplace in the living room for extra warmth.",
+          "Im Winter heizt ihr die Wohnung mit den Klimaanlagen. Nach einem Spaziergang am Strand von Los Lances könnt ihr im Wohnzimmer zusätzlich den Holzkamin anfeuern.",
+          "En invierno podéis calentar el apartamento con el aire acondicionado. Al volver de un paseo por Los Lances, podéis encender la chimenea de leña para darle un poco más de calor al salón.",
+          "In de winter verwarmen jullie het appartement met de airco’s. Na een wandeling over het strand van Los Lances kunnen jullie voor wat extra warmte de houthaard in de woonkamer aansteken.",
+          "På vintern kan ni ställa in luftkonditioneringen på värme. Efter en promenad längs Los Lances kan ni också tända en brasa i vardagsrummet för extra värme."
+        ),
+        l(
+          "We leave **wood for your first fire** in the apartment. You can buy more at the petrol station and take the bags straight from the underground garage to your door in the lift.",
+          "**Das Holz fürs erste Feuer** legen wir euch bereit. Nachschub bekommt ihr an der Tankstelle. Von der Tiefgarage aus bringt ihr die Holzsäcke mit dem Aufzug direkt bis zur Wohnungstür.",
+          "Os dejamos **leña para el primer fuego**. Si necesitáis más, podéis comprarla en la gasolinera y subir los sacos en ascensor desde el garaje hasta la puerta del apartamento.",
+          "We leggen **hout voor het eerste vuur** voor jullie klaar. Bij het tankstation kunnen jullie extra hout kopen. Vanuit de parkeergarage nemen jullie de zakken met de lift mee tot aan de voordeur.",
+          "Vi lägger fram **ved till den första brasan**. Behöver ni mer kan ni köpa ved på bensinstationen och ta med säckarna i hissen från garaget direkt till lägenhetsdörren."
         )
       ]
     },
@@ -228,7 +235,7 @@ export const tarifaWinterStaysContent = {
       paragraphs: [
         l(
           "Anyone who goes out on the water in winter brings back a thick, soaking wetsuit. The covered, 12 m² balcony is made for exactly that: **hang your gear here and let it drip**. The clammy Atlantic damp stays right outside the door, and inside by the fire it stays pleasantly dry.",
-          "Auf dem überdachten, 12 m² großen Balkon könnt ihr nach dem Wassersport eure Neoprenanzüge aufhängen und abtropfen lassen. Drinnen sorgt der Holzofen für Wärme.",
+          "Auf dem überdachten, 12 m² großen Balkon könnt ihr nach dem Wassersport eure Neoprenanzüge aufhängen und abtropfen lassen. Drinnen könnt ihr euch am Kamin aufwärmen.",
           "Quien sale al agua en invierno vuelve con un traje grueso y empapado. El balcón cubierto de 12 m² está pensado justo para eso: **aquí colgáis el material y lo dejáis escurrir**. Así la humedad pegajosa del Atlántico se queda en la puerta, y dentro, junto al fuego, todo se mantiene agradablemente seco.",
           "Wie in de winter het water op gaat, komt terug met een dik, kletsnat pak. Het overdekte balkon van 12 m² is daar precies voor: **hang je materiaal hier op en laat het uitlekken**. Zo blijft de klamme Atlantische vochtigheid buiten de deur, en binnen bij het vuur blijft het aangenaam droog.",
           "Den som ger sig ut på vattnet på vintern kommer hem med en tjock, dyblöt dräkt. Den överbyggda balkongen på 12 m² är gjord just för det: **häng upp utrustningen här och låt den rinna av**. Så stannar den råa Atlantfukten utanför dörren, och inne vid elden håller det sig behagligt torrt."
@@ -247,18 +254,18 @@ export const tarifaWinterStaysContent = {
       ),
       paragraphs: [
         l(
-          "The kitchen is complete, and there is a washing machine and fast fibre Wi-Fi with a place to work and power sockets within reach. Everyday shopping is directly opposite the building, Los Lances beach is about 500 metres away and the old town is a walk, not a drive.",
-          "Die Küche ist vollständig, dazu Waschmaschine und schnelles Glasfaser-WLAN mit einem Platz zum Arbeiten und Steckdosen in Reichweite. Der tägliche Einkauf liegt direkt gegenüber, zum Strand Los Lances sind es rund 500 Meter, und in die Altstadt geht ihr zu Fuß statt zu fahren.",
-          "La cocina está completa, y hay lavadora y wifi de fibra rápida con un sitio para trabajar y enchufes a mano. La compra diaria está justo enfrente del edificio, la playa de Los Lances a unos 500 metros y al casco antiguo se va andando, no en coche.",
-          'Het appartement heeft een complete keuken, een wasmachine en snelle wifi via glasvezel. Er is een werkplek met stopcontacten binnen handbereik. De supermarkt ligt tegenover het gebouw, Los Lances op ongeveer 500 meter. Jullie lopen in tien tot vijftien minuten naar de oude stad.',
-          "Köket är komplett, med tvättmaskin och snabbt fiber-wifi med en plats att arbeta på och eluttag inom räckhåll. Vardagshandeln ligger mitt emot huset, stranden Los Lances cirka 500 meter bort och till gamla stan går man i stället för att köra."
+          "Our apartment has a fully equipped kitchen and a washing machine. There’s a place to work with fast fibre Wi-Fi and power sockets close at hand. The supermarket is across the road, Los Lances beach is about 500 metres away and you can walk into the old town.",
+          "In unserer Wohnung habt ihr eine voll ausgestattete Küche und eine Waschmaschine. Am Arbeitsplatz gibt es schnelles Glasfaser-WLAN und Steckdosen in Reichweite. Der Supermarkt liegt gegenüber, zum Strand von Los Lances sind es rund 500 Meter und in die Altstadt kommt ihr zu Fuß.",
+          "En nuestro apartamento tenéis cocina equipada, lavadora y un espacio para trabajar con wifi de fibra y enchufes a mano. El supermercado está enfrente y la playa de Los Lances, a unos 500 metros. Al casco antiguo podéis ir andando.",
+          "In ons appartement hebben jullie een volledig uitgeruste keuken en een wasmachine. Bij de werkplek zijn stopcontacten binnen handbereik en er is snelle wifi via glasvezel. De supermarkt ligt aan de overkant, het strand van Los Lances op zo’n 500 meter. Jullie lopen in tien tot vijftien minuten naar de oude stad.",
+          "I vår lägenhet har ni ett fullt utrustat kök, tvättmaskin och en arbetsplats med snabbt wifi via fiber och eluttag inom räckhåll. Mataffären ligger mitt emot huset och det är ungefär 500 meter till stranden Los Lances. Till gamla stan kan ni promenera."
         ),
         l(
-          "**A reserved space in the underground garage comes with the apartment**, so the daily hunt for parking disappears. From eight nights a direct booking also includes one cleaning around the middle of the stay.",
-          "**Ein reservierter Tiefgaragenplatz gehört zur Wohnung** — die tägliche Parkplatzsuche entfällt. Ab acht Nächten ist bei Direktbuchung zusätzlich eine Reinigung zur Mitte des Aufenthalts dabei.",
-          "**Con el apartamento va una plaza reservada en el garaje**, así que desaparece la búsqueda diaria de aparcamiento. A partir de ocho noches, la reserva directa incluye además una limpieza a mitad de estancia.",
-          "**Bij het appartement hoort een gereserveerde plaats in de parkeergarage**, dus het dagelijkse zoeken naar parkeerruimte vervalt. Vanaf acht nachten hoort bij een directe boeking bovendien één schoonmaak halverwege het verblijf.",
-          "**En reserverad plats i garaget hör till lägenheten**, så det dagliga letandet efter parkering försvinner. Från åtta nätter ingår dessutom en städning mitt i vistelsen vid direktbokning."
+          "**You have a reserved space in the underground garage.** If you book directly with us for eight nights or more, we also clean the apartment once about halfway through your stay.",
+          "**In der Tiefgarage ist ein Stellplatz für euch reserviert.** Wenn ihr direkt bei uns bucht und mindestens acht Nächte bleibt, ist eine Reinigung etwa zur Hälfte eures Aufenthalts inklusive.",
+          "**Tenéis una plaza reservada en el garaje subterráneo.** Si reserváis directamente con nosotros ocho noches o más, incluimos una limpieza del apartamento hacia la mitad de la estancia.",
+          "**In de parkeergarage is een plek voor jullie gereserveerd.** Boeken jullie rechtstreeks bij ons voor acht nachten of langer, dan maken we het appartement halverwege jullie verblijf een keer schoon.",
+          "**Ni har en reserverad plats i garaget under huset.** När ni bokar direkt hos oss och stannar minst åtta nätter ingår en städning ungefär halvvägs genom vistelsen."
         )
       ]
     },

@@ -66,6 +66,7 @@ import { tarifaKitesurfingWindImages } from './tarifa-kitesurfing-wind';
 import { tarifaKitesurfingRescueImages } from './tarifa-kitesurfing-rescue';
 import { tarifaKitesurfingImages } from './tarifa-kitesurfing';
 import { tarifaWhereToStayImages } from './tarifa-where-to-stay';
+import { tarifaWinterImages } from './tarifa-winter';
 import { tarifaImages } from './tarifa';
 
 const sets: readonly RouteImageSet[] = [
@@ -136,6 +137,7 @@ const sets: readonly RouteImageSet[] = [
   tarifaKitesurfingRescueImages,
   tarifaKitesurfingImages,
   tarifaWhereToStayImages,
+  tarifaWinterImages,
   tarifaImages
 ];
 
