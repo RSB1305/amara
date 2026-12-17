@@ -67,6 +67,7 @@ interface OrientedLocale extends AuthorityArticleLocale {
 /** A closing call to action, in the order the page renders it. */
 interface ClosingCta {
   token: LinkToken;
+  destination?: 'nerja' | 'tarifa';
   /** Label held in the page's own closing copy. */
   labelKey?: string;
   /** Label held outside that copy, as the shared stay-bridge chrome is. */
@@ -217,7 +218,7 @@ const AUTHORITY_PAGES: AuthorityPage[] = [
     closingCtas: [
       { token: 'playa', labelKey: 'propertyLabel', className: DECISION_PRIMARY_CLASS },
       {
-        token: 'book',
+        token: 'book', destination: 'nerja',
         label: experienceStayBridge.availabilityLabel[SWEEP_LANGUAGE],
         className: DECISION_SECONDARY_CLASS
       }
@@ -238,7 +239,7 @@ const AUTHORITY_PAGES: AuthorityPage[] = [
     closingCtas: [
       { token: 'playa', labelKey: 'propertyLabel', className: DECISION_PRIMARY_CLASS },
       {
-        token: 'book',
+        token: 'book', destination: 'nerja',
         label: experienceStayBridge.availabilityLabel[SWEEP_LANGUAGE],
         className: DECISION_SECONDARY_CLASS
       }
@@ -257,7 +258,7 @@ const AUTHORITY_PAGES: AuthorityPage[] = [
     interleaved: [],
     sectionMarkerAttribute: 'data-am-daily-life-section',
     closingCtas: [
-      { token: 'book', labelKey: 'availabilityLabel', className: RESTRAINED_PRIMARY_CLASS },
+      { token: 'book', destination: 'nerja', labelKey: 'availabilityLabel', className: RESTRAINED_PRIMARY_CLASS },
       { token: 'location_nerja', labelKey: 'locationLabel', className: RESTRAINED_SECONDARY_CLASS }
     ]
   },
@@ -274,7 +275,7 @@ const AUTHORITY_PAGES: AuthorityPage[] = [
     interleaved: [],
     sectionMarkerAttribute: 'data-am-daily-life-section',
     closingCtas: [
-      { token: 'book', labelKey: 'availabilityLabel', className: RESTRAINED_PRIMARY_CLASS },
+      { token: 'book', destination: 'tarifa', labelKey: 'availabilityLabel', className: RESTRAINED_PRIMARY_CLASS },
       { token: 'location_tarifa', labelKey: 'locationLabel', className: RESTRAINED_SECONDARY_CLASS }
     ]
   },
@@ -565,7 +566,9 @@ for (const entry of AUTHORITY_PAGES) {
     for (const [index, cta] of entry.closingCtas.entries()) {
       const ctaLink = closingCtas.nth(index);
       await expect(ctaLink).toHaveClass(cta.className);
-      await expect(ctaLink).toHaveAttribute('href', resolveLink(cta.token, SWEEP_LANGUAGE));
+      const path = resolveLink(cta.token, SWEEP_LANGUAGE);
+      const expectedHref = cta.destination ? `${path}?destination=${cta.destination}` : path;
+      await expect(ctaLink).toHaveAttribute('href', expectedHref);
       await expect(ctaLink).toHaveText(cta.label ?? (locale.closing[cta.labelKey!] as string));
     }
   });

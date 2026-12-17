@@ -41,7 +41,7 @@ const enumerateDays = (start: string, end: string) => {
 
 type MockOptions = {
   blocked?: Set<string>;
-  minStay?: number;
+  minStay?: number | ((date: string) => number);
   maxStay?: number;
   calendarError?: boolean;
   quoteError?: boolean;
@@ -123,7 +123,7 @@ const mockGateway = async (page: Page, options: MockOptions = {}) => {
               options: [
                 {
                   nightlyRate: index % 2 === 0 ? 117 : 129,
-                  minStay: options.minStay ?? 3,
+                  minStay: typeof options.minStay === 'function' ? options.minStay(date) : options.minStay ?? 3,
                   maxStay: options.maxStay ?? 14,
                   additionalGuestsFrom: null,
                   additionalGuestRate: 0
@@ -188,7 +188,10 @@ test('desktop calendar loads only on open, enforces stay rules and quotes a vali
   await page.setViewportSize(DESKTOP);
   const arrival = futureIso(3);
   const blocked = futureIso(10);
-  const requests = await mockGateway(page, { blocked: new Set([blocked]), minStay: 3 });
+  // A higher minimum on the second night must also constrain the departure.
+  const requests = await mockGateway(page, {
+    blocked: new Set([blocked]), minStay: date => date === arrival ? 2 : 3
+  });
 
   await page.goto(ORIGIN + '/en/stays/frigiliana/la-amara-maha', { waitUntil: 'domcontentloaded' });
   expect(requests).toHaveLength(0);

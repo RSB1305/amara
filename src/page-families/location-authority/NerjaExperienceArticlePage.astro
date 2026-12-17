@@ -1,4 +1,5 @@
 ---
+import { staySearchHref } from '../../lib/staySearchHref';
 import { routeImages } from '../../lib/images/routeImages';
 import { resolveLocale } from '../../types/content';
 import AmaraImage from '../../components/AmaraImage.astro';
@@ -89,7 +90,7 @@ const vrCaption = {
     sources={content.sources}
     closing={content.closing}
     primaryCta={{ href: propertyHref, label: content.closing.propertyLabel }}
-    secondaryCta={{ href: requiredLink('book'), label: experienceStayBridge.availabilityLabel[currentLang] }}
+    secondaryCta={{ href: staySearchHref(currentLang, 'nerja'), label: experienceStayBridge.availabilityLabel[currentLang] }}
   >
     {content.sections.map((section, index) => (
       <AuthorityTextSection section={section} index={index} />

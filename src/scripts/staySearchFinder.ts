@@ -1,7 +1,9 @@
+import { MAX_CALENDAR_DAYS } from '../lib/bookingLimits.mjs';
 import { trackFinderSearch } from './analyticsConsent';
 import { allDestinationsHref, destinationOf, discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
 import {
   MAX_NIGHTS,
+  departureChoices,
   MAX_ADVANCE_DAYS,
   isoDay,
   dateFromIso,
@@ -316,13 +318,6 @@ export function enhanceStaySearchFinders() {
         ))
       );
     };
-    const optionAllows = (option: SearchRateOption, nights: number) => {
-      const minimum = option.minStay && option.minStay > 0 ? option.minStay : 1;
-      const maximum = option.maxStay && option.maxStay > 0
-        ? Math.min(option.maxStay, MAX_NIGHTS)
-        : MAX_NIGHTS;
-      return minimum <= maximum && nights >= minimum && nights <= maximum;
-    };
     const canChooseArrival = (value: string) => {
       if (value < today || value > latest) return false;
       return [...stayDays.values()].some((days) => {
@@ -330,24 +325,14 @@ export function enhanceStaySearchFinders() {
         return day?.available === true && day.options.some(validRateOption);
       });
     };
-    const availableArrivalOptions = () => [...stayDays.values()].flatMap((days) => {
-      const day = days.get(arrival.value);
-      return day?.available === true ? day.options.filter(validRateOption) : [];
-    });
-    const minimumStayForArrival = () => {
-      const options = availableArrivalOptions();
-      if (!options.length) return 1;
-      return Math.min(...options.map((option) =>
-        option.minStay && option.minStay > 0 ? option.minStay : 1
-      ));
-    };
+    let departures = departureChoices('', latest, []);
     const isMinimumStayViolation = (value: string) => {
       if (!arrival.value || value <= arrival.value) return false;
       const nights = nightsBetween(arrival.value, value);
-      return nights >= 1 && nights < minimumStayForArrival();
+      return nights >= 1 && nights < departures.minimum;
     };
     const minimumStayFeedback = () => {
-      const minimumStay = minimumStayForArrival();
+      const minimumStay = departures.minimum;
       return copy.minimumStayViolation
         .replace('{arrival}', formatDate(arrival.value))
         .replace('{count}', String(minimumStay))
@@ -383,21 +368,7 @@ export function enhanceStaySearchFinders() {
         amount: formatted
       };
     };
-    const canChooseDepartureForStay = (
-      days: Map<string, SearchCalendarDay>,
-      nights: number
-    ) => {
-      for (let index = 0; index < nights; index += 1) {
-        if (days.get(addDays(arrival.value, index))?.available !== true) return false;
-      }
-      return days.get(arrival.value)?.options.some((option) => optionAllows(option, nights)) === true;
-    };
-    const canChooseDeparture = (value: string) => {
-      if (!arrival.value || value <= arrival.value || value > latest) return false;
-      const nights = nightsBetween(arrival.value, value);
-      return nights >= 1 && nights <= MAX_NIGHTS &&
-        [...stayDays.values()].some((days) => canChooseDepartureForStay(days, nights));
-    };
+    const canChooseDeparture = (value: string) => departures.dates.has(value);
     const canRestartArrival = (value: string) => selectionMode === 'departure' &&
       value <= arrival.value && canChooseArrival(value);
     const selectable = (value: string) => selectionMode === 'departure'
@@ -588,7 +559,8 @@ export function enhanceStaySearchFinders() {
         const explainsMinimumStay = !unresolved && selectionMode === 'departure' &&
           hasAvailableDay(value) && !isSelectable && isMinimumStayViolation(value);
         const explainsStayContinuity = !unresolved && selectionMode === 'departure' &&
-          value > arrival.value && hasAvailableDay(value) && !isSelectable && !explainsMinimumStay;
+          value > arrival.value && nightsBetween(arrival.value, value) <= MAX_NIGHTS &&
+          hasAvailableDay(value) && !isSelectable && !explainsMinimumStay;
         button.type = 'button';
         button.className = 'am-booking-calendar__day';
         button.dataset.amBookingDay = value;
@@ -651,6 +623,7 @@ export function enhanceStaySearchFinders() {
     };
     const render = () => {
       clampAnchor();
+      departures = departureChoices(arrival.value, latest, [...stayDays.values()]);
       monthsRoot.replaceChildren(...visibleMonthDates().map(renderMonth));
       previous.disabled = anchorMonth <= firstMonth || visibleLoading();
       next.disabled = anchorMonth >= maxAnchor() || visibleLoading();
@@ -672,9 +645,9 @@ export function enhanceStaySearchFinders() {
         }
       }
       else if (selectionMode === 'departure') {
-        const minimumStay = minimumStayForArrival();
+        const minimumStay = departures.minimum;
         status.textContent = minimumStay > 1
-          ? copy.minimumStayHelp
+          ? (departures.pending ? copy.minimumStayPending : copy.minimumStayHelp)
             .replace('{count}', String(minimumStay))
             .replace('{departure}', formatDate(addDays(arrival.value, minimumStay)))
           : copy.chooseDepartureHelp;
@@ -774,6 +747,8 @@ export function enhanceStaySearchFinders() {
       }
       if (!canChooseDeparture(value)) {
         if (button.dataset.amBookingRestriction === 'minimum-stay') {
+          // The provisional minimum is already visible. Keep it live as the next month loads.
+          if (departures.pending) return;
           calendarFeedback = minimumStayFeedback();
           calendarFeedbackState = 'minimum-stay';
           render();
@@ -832,7 +807,7 @@ export function enhanceStaySearchFinders() {
       event.preventDefault();
       const direction = Math.sign(offsets[event.key]) || 1;
       let candidate = addDays(currentDate, offsets[event.key]);
-      for (let step = 0; step < MAX_NIGHTS; step += 1) {
+      for (let step = 0; step < MAX_CALENDAR_DAYS; step += 1) {
         const nextButton = monthsRoot.querySelector<HTMLButtonElement>(
           '[data-am-booking-day="' + candidate + '"]:not(:disabled)'
         );

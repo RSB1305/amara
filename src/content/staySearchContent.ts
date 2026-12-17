@@ -1,3 +1,4 @@
+import { MAX_STAY_NIGHTS } from '../lib/bookingLimits.mjs';
 import type { LocalizedText } from '../types/content';
 import type { AmaraLanguage } from '../types/seo';
 
@@ -50,17 +51,24 @@ export const staySearchCopy = {
   guestsPlural: localized({ en: '{count} guests', de: '{count} Gäste', es: '{count} huéspedes', nl: '{count} gasten', sv: '{count} gäster' }),
   guestsCompact: localized({ en: '{count} P.', de: '{count} P.', es: '{count} P.', nl: '{count} P.', sv: '{count} P.' }),
   calendarTitle: localized({ en: 'Choose your stay', de: 'Aufenthalt wählen', es: 'Elegid vuestra estancia', nl: 'Kies jullie verblijf', sv: 'Välj er vistelse' }),
-  calendarHelp: localized({ en: 'Choose arrival and departure — up to 45 nights.', de: 'Wählt An- und Abreise – für bis zu 45 Nächte.', es: 'Elegid la llegada y la salida, para un máximo de 45 noches.', nl: 'Kies aankomst en vertrek — voor maximaal 45 nachten.', sv: 'Välj ankomst och avresa — för högst 45 nätter.' }),
+  calendarHelp: localized({ en: `Choose arrival and departure — up to ${MAX_STAY_NIGHTS} nights.`, de: `Wählt eure Reisedaten für bis zu ${MAX_STAY_NIGHTS} Nächte.`, es: `Elegid las fechas de vuestra estancia de hasta ${MAX_STAY_NIGHTS} noches.`, nl: `Kies aankomst en vertrek — voor maximaal ${MAX_STAY_NIGHTS} nachten.`, sv: `Välj ankomst och avresa — för högst ${MAX_STAY_NIGHTS} nätter.` }),
   selectionCompleteHelp: localized({ en: 'Your dates are set. Check availability or choose a new arrival.', de: 'Eure Reisedaten stehen. Prüft jetzt die Verfügbarkeit oder wählt eine neue Anreise.', es: 'Ya tenéis las fechas. Consultad la disponibilidad o elegid otra llegada.', nl: 'Jullie data staan vast. Bekijk de beschikbaarheid of kies een nieuwe aankomst.', sv: 'Era datum är valda. Se tillgängligheten eller välj en ny ankomst.' }),
   loadingCalendar: localized({ en: 'Loading live availability for your destination…', de: 'Live-Verfügbarkeit für euer Reiseziel wird geladen…', es: 'Cargando la disponibilidad actual para vuestro destino…', nl: 'Live beschikbaarheid voor jullie bestemming wordt geladen…', sv: 'Aktuell tillgänglighet för ert resmål hämtas…' }),
   calendarError: localized({ en: 'We cannot load live availability right now, so dates are temporarily locked. Please reload the page and try again.', de: 'Wir können die Live-Verfügbarkeit gerade nicht laden. Deshalb ist die Datumsauswahl vorübergehend gesperrt. Bitte ladet die Seite neu und versucht es noch einmal.', es: 'Ahora mismo no podemos cargar la disponibilidad. Por eso, las fechas están bloqueadas temporalmente. Recargad la página e intentadlo de nuevo.', nl: 'We kunnen op dit moment niet zien welke data vrij zijn. Laad de pagina opnieuw en probeer het nog eens.', sv: 'Vi kan inte hämta aktuell tillgänglighet just nu. Därför går det tillfälligt inte att välja datum. Ladda om sidan och försök igen.' }),
-  chooseDepartureHelp: localized({ en: 'Now choose a departure, up to 45 nights after arrival.', de: 'Wählt jetzt eine Abreise, höchstens 45 Nächte nach der Anreise.', es: 'Ahora elegid una salida, hasta 45 noches después de la llegada.', nl: 'Kies nu een vertrek, maximaal 45 nachten na aankomst.', sv: 'Välj nu avresa, högst 45 nätter efter ankomst.' }),
+  chooseDepartureHelp: localized({ en: `Now choose a departure, up to ${MAX_STAY_NIGHTS} nights after arrival.`, de: `Wählt euren Abreisetag. Ihr könnt bis zu ${MAX_STAY_NIGHTS} Nächte bleiben.`, es: `Ahora elegid una salida, hasta ${MAX_STAY_NIGHTS} noches después de la llegada.`, nl: `Kies nu een vertrek, maximaal ${MAX_STAY_NIGHTS} nachten na aankomst.`, sv: `Välj nu avresa, högst ${MAX_STAY_NIGHTS} nätter efter ankomst.` }),
   minimumStayHelp: localized({
     en: 'Minimum stay from this arrival: {count} nights. Earliest possible departure: {departure}.',
     de: 'Bei dieser Anreise bleibt ihr mindestens {count} Nächte. Früheste Abreise am {departure}.',
     es: 'Si llegáis ese día, la estancia mínima es de {count} noches. Podéis salir a partir del {departure}.',
     nl: 'Bij aankomst op deze dag blijven jullie minimaal {count} nachten. Vertrek kan vanaf {departure}.',
     sv: 'Om ni anländer den här dagen behöver ni boka minst {count} nätter. Tidigaste möjliga avresa är den {departure}.'
+  }),
+  minimumStayPending: localized({
+    en: 'You’ll need at least {count} nights. Open the next month to see which departure dates are available.',
+    de: 'Bei dieser Anreise bleibt ihr mindestens {count} Nächte. Im nächsten Monat seht ihr, wann ihr abreisen könnt.',
+    es: 'Tendréis que quedaros al menos {count} noches. Pasad al mes siguiente para ver las fechas de salida disponibles.',
+    nl: 'Jullie verblijven minimaal {count} nachten. Kijk in de volgende maand op welke dagen jullie kunnen vertrekken.',
+    sv: 'Ni behöver stanna minst {count} nätter. Gå till nästa månad för att se vilka avresedagar som är lediga.'
   }),
   minimumStayViolation: localized({
     en: 'A minimum stay of {count} nights applies for arrival on {arrival}. Please choose a departure on or after {departure}.',

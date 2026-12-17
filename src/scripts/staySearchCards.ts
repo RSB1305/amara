@@ -32,8 +32,7 @@ export async function fillStayCard(
   const nights = nightsBetween(input.arrival, input.departure);
   const stay = card.dataset.amStayResult || '';
   try {
-    // The gateway includes both endpoints. A 45-night trip needs exactly
-    // 45 occupied dates, excluding the morning of departure.
+    // The gateway includes both endpoints. Exclude the morning of departure.
     const lastNight = addDays(input.departure, -1);
     const availabilityPayload = await fetchJson('/api/booking/availability', new URLSearchParams({
       stay, start: input.arrival, end: lastNight
