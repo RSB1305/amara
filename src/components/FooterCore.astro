@@ -11,6 +11,7 @@
  * methods the guest meets in the governed external checkout.
  */
 import { MessageCircle } from '@lucide/astro';
+import { whatsappHref, whatsappNumber } from '../content/amaraContact';
 import { resolveLink } from '../lib/linkResolver';
 import type { AmaraLanguage } from '../types/seo';
 import PaymentMethodLogos from './conversion/PaymentMethodLogos.astro';
@@ -23,8 +24,6 @@ const { currentLang } = Astro.props;
 
 /** Casa AMARA is the registered address and the brand's postal identity. */
 const postalAddress = 'Calle Chorruelo 5 · 29788 Frigiliana';
-const whatsappNumber = '+34 604 440 964';
-const whatsappHref = 'https://wa.me/34604440964';
 const instagramHref = 'https://www.instagram.com/amaralodging/';
 
 const copy: Record<
