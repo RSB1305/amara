@@ -34,7 +34,7 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
       }
     },
     {
-      role: 'gallery',
+      role: 'editorial',
       id: 'club-couple',
       src: '/images/tarifa/IMG_8741.jpg',
       focalPoint: '50% 40%',
@@ -44,17 +44,10 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         es: "Dos personas con camisetas de Tarifa Surf Club en el paseo marítimo",
         nl: "Twee mensen in Tarifa-Surf-Club-shirts op de strandboulevard",
         sv: "Två personer i Tarifa Surf Club-tröjor på strandpromenaden"
-      },
-      caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
       }
     },
     {
-      role: 'gallery',
+      role: 'editorial',
       id: 'club-dog',
       src: '/images/tarifa/IMG_9004.jpg',
       focalPoint: '35% 55%',
@@ -64,17 +57,10 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         es: "Un perro pequeño llevando un leash de barra en el paseo de Tarifa",
         nl: "Een klein hondje met een bar-leash op de promenade van Tarifa",
         sv: "En liten hund som bär en bar-leash på Tarifas promenad"
-      },
-      caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
       }
     },
     {
-      role: 'gallery',
+      role: 'editorial',
       id: 'club-afterwork',
       src: '/images/tarifa/IMG_9007.jpg',
       focalPoint: '50% 40%',
@@ -84,17 +70,10 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         es: "Dos del club con un longboard después de la sesión",
         nl: "Twee van de club met een longboard na de sessie",
         sv: "Två från klubben med en longboard efter passet"
-      },
-      caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
       }
     },
     {
-      role: 'gallery',
+      role: 'editorial',
       id: 'club-jump',
       src: '/images/tarifa/kite-jump-turquoise-water-2026.webp',
       focalPoint: '50% 35%',
@@ -104,17 +83,10 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         es: "Un kiter muy alto en el aire sobre agua turquesa, con una colina verde con aerogeneradores detrás",
         nl: "Een kiter hoog in de lucht boven turquoise water, met een groene heuvel met windturbines erachter",
         sv: "En kiter högt i luften över turkost vatten, med en grön kulle med vindkraftverk bakom"
-      },
-      caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
       }
     },
     {
-      role: 'gallery',
+      role: 'editorial',
       id: 'club-beach-walk',
       src: '/images/tarifa/kite-rider-town-beach-2026.webp',
       focalPoint: '50% 50%',
@@ -124,17 +96,10 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         es: "Un rider lleva la tabla y la bolsa del kite por una playa ancha, con las casas del pueblo detrás",
         nl: "Een rider draagt board en kitetas over een breed strand, met de huizen van de stad erachter",
         sv: "En rider bär bräda och kiteväska längs en bred strand, med stadens hus bakom"
-      },
-      caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
       }
     },
     {
-      role: 'gallery',
+      role: 'editorial',
       id: 'club-rider-board',
       src: '/images/tarifa/surf-club-rider-board-2026.webp',
       focalPoint: '50% 30%',
@@ -144,13 +109,6 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         es: "Un rider con camiseta de neopreno de Tarifa Surf Club, de pie en la playa junto a una tabla Vaerial",
         nl: "Een rider in een neopreen shirt van Tarifa Surf Club staat op het strand naast een Vaerial-board",
         sv: "En rider i Tarifa Surf Clubs neoprentröja står på stranden bredvid en Vaerial-bräda"
-      },
-      caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
       }
     },
     {
