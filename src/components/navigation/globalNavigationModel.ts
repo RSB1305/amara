@@ -7,6 +7,7 @@
  * are guaranteed to describe the same resolved routes.
  */
 import { vacationRentalEntities } from '../../content/vacationRentalEntities';
+import { routeImageSrc } from '../../lib/images/routeImages';
 import { resolveLink, resolveOptionalLink, type LinkToken } from '../../lib/linkResolver';
 import { isPublicLinkEnabled } from '../../lib/routeOwnership';
 import type { AmaraLanguage } from '../../types/seo';
@@ -25,7 +26,7 @@ import {
 export type ResolvedGlobalNavItem = GlobalNavItem & {
   href: string | null;
   isActive: boolean;
-  stayImageSrc?: string;
+  thumbnailSrc?: string;
 };
 
 export type ResolvedBookingNavLink = {
@@ -78,6 +79,12 @@ export type GlobalNavigationModelInput = {
 // where availability, dates and the authoritative quote are resolved. The
 // external booking site is reached only through a validated checkout handoff.
 const CTA_TOKEN: LinkToken = 'stay_search_results';
+
+const destinationThumbnails: Partial<Record<LinkToken, string>> = {
+  location_frigiliana: routeImageSrc('frigiliana.experience', 'hero'),
+  location_nerja: routeImageSrc('nerja.experience.beaches', 'calahonda'),
+  location_tarifa: routeImageSrc('tarifa', 'walk')
+};
 
 const normalizePath = (path: string) => {
   if (path === '/') return '/';
@@ -136,10 +143,9 @@ export function createGlobalNavigationModel({
   const groups: ResolvedGlobalNavGroup[] = createGlobalNavGroups(currentLang).map((group) => {
     const items = group.items.map((item) => ({
       ...resolveGlobalNavItem(item),
-      // Use the photograph guests see first when they open the stay page.
-      stayImageSrc: group.id === 'stays'
+      thumbnailSrc: group.id === 'stays'
         ? vacationRentalEntities.find((rental) => rental.token === item.token)?.images[0]
-        : undefined
+        : destinationThumbnails[item.token]
     }));
 
     return {
