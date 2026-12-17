@@ -3,7 +3,6 @@
  * Tarifa local context navigation with explicit parent and child levels.
  */
 import ContextNavigation, {
-  type ContextNavigationBreadcrumb,
   type ContextNavigationGroup
 } from '../navigation/ContextNavigation.astro';
 import {
@@ -13,7 +12,6 @@ import {
   type TarifaAuthorityChildId,
   type TarifaAuthoritySubnavId
 } from '../../lib/tarifa/tarifaAuthoritySubnav';
-import { resolveOptionalLink } from '../../lib/linkResolver';
 import { getDestinationContextNavigation } from '../../lib/location/destinationBranchNavigation';
 import { getDestinationContextGroups } from '../../lib/location/destinationContextNavigation';
 import {
@@ -47,38 +45,32 @@ const experienceBranch = navigationItems.find((branch) => branch.id === 'experie
 const labels: Record<
   AmaraLanguage,
   {
-    experience: string;
     experienceDining: string;
     experienceNature: string;
     experienceCulture: string;
   }
 > = {
   en: {
-    experience: 'Experience',
     experienceDining: 'Dining & Taste',
     experienceNature: 'Nature & Outdoors',
     experienceCulture: 'Culture & Day Trips'
   },
   de: {
-    experience: 'Erlebnisse',
     experienceDining: 'Kulinarik & Genuss',
     experienceNature: 'Natur & Outdoor',
     experienceCulture: 'Kultur & Ausflüge'
   },
   es: {
-    experience: 'Experiencias',
     experienceDining: 'Gastronomía & Sabor',
     experienceNature: 'Naturaleza & Aire Libre',
     experienceCulture: 'Cultura & Excursiones'
   },
   nl: {
-    experience: 'Ervaringen',
     experienceDining: 'Culinair & Genieten',
     experienceNature: 'Natuur & Buitenleven',
     experienceCulture: 'Cultuur & Dagtrips'
   },
   sv: {
-    experience: 'Upplevelser',
     experienceDining: 'Mat & Smaker',
     experienceNature: 'Natur & Friluftsliv',
     experienceCulture: 'Kultur & Dagsutflykter'
@@ -160,40 +152,6 @@ const activeTopicId = inferredChildId
   : undefined;
 const contextNavigation = getDestinationContextNavigation('tarifa', lang);
 const branchGroups = getDestinationContextGroups('tarifa', lang);
-const experienceHref = resolveOptionalLink('tarifa_experience_hub', lang, {
-  suppressMissing: true
-});
-
-const breadcrumbs: ContextNavigationBreadcrumb[] = [
-  {
-    label: 'AMARA',
-    href: contextNavigation.homeHref ?? undefined
-  },
-  {
-    label: contextNavigation.destinationName,
-    href:
-      activeBranchId === 'location' && !inferredChildId
-        ? undefined
-        : contextNavigation.destinationHref ?? undefined
-  }
-];
-
-if (activeBranchId === 'experience' && activeId !== 'experience') {
-  breadcrumbs.push({
-    label:
-      navigationItems.find((item) => item.id === 'experience')?.label ??
-      copy.experience,
-    href: experienceHref ?? undefined
-  });
-}
-
-if (activeId !== 'overview') {
-  breadcrumbs.push({ label: currentLabel });
-}
-
-if (childLabel) {
-  breadcrumbs.push({ label: childLabel });
-}
 ---
 
 <ContextNavigation
@@ -203,7 +161,7 @@ if (childLabel) {
   branchSwitcherAriaLabel={contextNavigation.branchNavigation.ariaLabel}
   branchGroups={branchGroups}
   breadcrumbAriaLabel={contextNavigation.breadcrumbAriaLabel}
-  breadcrumbs={breadcrumbs}
+  currentLabel={childLabel ?? currentLabel}
   context="location"
   groups={navigationGroups}
   retainActiveItem={true}

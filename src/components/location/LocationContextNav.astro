@@ -2,9 +2,7 @@
 /**
  * Frigiliana location-family wrapper for the shared AMARA context navigation.
  */
-import ContextNavigation, {
-  type ContextNavigationBreadcrumb
-} from '../navigation/ContextNavigation.astro';
+import ContextNavigation from '../navigation/ContextNavigation.astro';
 import {
   getFrigilianaAuthorityActiveTopic,
   getFrigilianaAuthorityCurrentPageLabel,
@@ -32,21 +30,6 @@ const isOverview = activeId === 'intro';
 
 const contextNavigation = getDestinationContextNavigation('frigiliana', lang);
 const branchGroups = getDestinationContextGroups('frigiliana', lang);
-
-const breadcrumbs: ContextNavigationBreadcrumb[] = [
-  {
-    label: 'AMARA',
-    href: contextNavigation.homeHref ?? undefined
-  },
-  {
-    label: contextNavigation.destinationName,
-    href: !isOverview ? contextNavigation.destinationHref ?? undefined : undefined
-  }
-];
-
-if (!isOverview) {
-  breadcrumbs.push({ label: currentLabel ?? contextNavigation.destinationName });
-}
 ---
 
 <ContextNavigation
@@ -56,7 +39,7 @@ if (!isOverview) {
   branchSwitcherAriaLabel={contextNavigation.branchNavigation.ariaLabel}
   branchGroups={branchGroups}
   breadcrumbAriaLabel={contextNavigation.breadcrumbAriaLabel}
-  breadcrumbs={breadcrumbs}
+  currentLabel={isOverview ? contextNavigation.destinationName : currentLabel ?? contextNavigation.destinationName}
   context="location"
   groups={navigationGroups}
   items={items ? navigationItems : []}

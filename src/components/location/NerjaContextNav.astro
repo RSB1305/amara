@@ -3,7 +3,6 @@
  * Nerja location-family wrapper for the shared AMARA context navigation.
  */
 import ContextNavigation, {
-  type ContextNavigationBreadcrumb,
   type ContextNavigationGroup
 } from '../navigation/ContextNavigation.astro';
 import {
@@ -18,11 +17,10 @@ import type { AmaraLanguage } from '../../types/seo';
 interface Props {
   activeId: NerjaAuthoritySubnavId;
   childLabel?: string;
-  currentLabel?: string;
   lang: AmaraLanguage;
 }
 
-const { activeId, childLabel, currentLabel, lang } = Astro.props;
+const { activeId, childLabel, lang } = Astro.props;
 
 const navigationItems = getNerjaAuthoritySubnav(lang);
 const navigationGroups = getNerjaAuthoritySubnavGroups(lang);
@@ -31,31 +29,7 @@ const contextNavigation = getDestinationContextNavigation('nerja', lang);
 const branchGroups = getDestinationContextGroups('nerja', lang);
 
 const activeTopicLabel = navigationItems.find((topic) => topic.id === activeId)?.label;
-const currentTopicLabel =
-  activeId === 'intro'
-    ? currentLabel
-    : activeTopicLabel;
-
-const breadcrumbs: ContextNavigationBreadcrumb[] = [
-  {
-    label: 'AMARA',
-    href: contextNavigation.homeHref ?? undefined
-  },
-  {
-    label: contextNavigation.destinationName,
-    href:
-      childLabel || activeId !== 'intro'
-        ? contextNavigation.destinationHref ?? undefined
-        : undefined
-  }
-];
-
-if (childLabel) {
-  breadcrumbs.push({ label: childLabel });
-} else if (activeId !== 'intro' && currentTopicLabel) {
-  breadcrumbs.push({ label: currentTopicLabel });
-}
-
+const currentLabel = childLabel ?? (activeId === 'intro' ? contextNavigation.destinationName : activeTopicLabel);
 const groups: ContextNavigationGroup[] = navigationGroups;
 ---
 
@@ -66,7 +40,7 @@ const groups: ContextNavigationGroup[] = navigationGroups;
   branchSwitcherAriaLabel={contextNavigation.branchNavigation.ariaLabel}
   branchGroups={branchGroups}
   breadcrumbAriaLabel={contextNavigation.breadcrumbAriaLabel}
-  breadcrumbs={breadcrumbs}
+  currentLabel={currentLabel ?? contextNavigation.destinationName}
   context="location"
   groups={groups}
   items={[]}

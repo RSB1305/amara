@@ -1,8 +1,7 @@
 ---
 /** Destination-specific, crawlable navigation for experience hubs and spokes. */
-import { resolveLocale } from '../../types/content';
+import { resolveLocale, type LocalizedText } from '../../types/content';
 import ContextNavigation, {
-  type ContextNavigationBreadcrumb,
   type ContextNavigationGroup,
   type ContextNavigationItem
 } from '../navigation/ContextNavigation.astro';
@@ -19,6 +18,9 @@ import {
 import { resolveOptionalLink, type LinkToken } from '../../lib/linkResolver';
 import { getDestinationBranchNavigation } from '../../lib/location/destinationBranchNavigation';
 import { getDestinationContextGroups } from '../../lib/location/destinationContextNavigation';
+import { getOwnedRouteFromPathname } from '../../lib/routeOwnership';
+import { tarifaKiteLabels } from '../../content/tarifaKiteLabels';
+import { tarifaKitesurfBeginnerGuide } from '../../content/tarifaKitesurfGuideContent';
 import { getTarifaAuthoritySubnav } from '../../lib/tarifa/tarifaAuthoritySubnav';
 import type { AmaraLanguage } from '../../types/seo';
 
@@ -218,24 +220,6 @@ const destinationSpecificExperienceCopy: Record<
   }
 };
 
-const destinationLabel: Record<'frigiliana' | 'nerja' | 'tarifa', string> = {
-  frigiliana: 'Frigiliana',
-  nerja: 'Nerja',
-  tarifa: 'Tarifa'
-};
-
-const destinationHubToken: Record<'frigiliana' | 'nerja' | 'tarifa', LinkToken> = {
-  frigiliana: 'frigiliana_experience_hub',
-  nerja: 'nerja_experience_hub',
-  tarifa: 'tarifa_experience_hub'
-};
-
-const destinationLocationToken: Record<'frigiliana' | 'nerja' | 'tarifa', LinkToken> = {
-  frigiliana: 'location_frigiliana',
-  nerja: 'location_nerja',
-  tarifa: 'location_tarifa'
-};
-
 const frigilianaDestinationLabels: Record<
   FrigilianaAdditionalExperienceId,
   Record<AmaraLanguage, string>
@@ -248,11 +232,6 @@ const frigilianaDestinationLabels: Record<
     sv: 'Historia & arkitektur'
   }
 };
-
-const locationToken = destinationLocationToken[destination];
-const hubToken = destinationHubToken[destination];
-const locationHref = resolveOptionalLink(locationToken, lang, { suppressMissing: true });
-const hubHref = resolveOptionalLink(hubToken, lang, { suppressMissing: true });
 
 const frigilianaSiblingLinks: ContextNavigationItem[] = [
   ...experienceHubContent[lang].catalog.order
@@ -442,23 +421,15 @@ const items =
 const experienceBreadcrumb = destinationSpecificExperienceCopy[destination].breadcrumb;
 const switcherLabel = destinationSpecificExperienceCopy[destination].switcher;
 const currentItem = currentId ? items.find((item) => item.id === currentId) : undefined;
-const currentLabel = currentItem?.label;
-const currentHref = currentItem?.href;
 
-const homeHref = resolveOptionalLink('home', lang, { suppressMissing: true });
-const breadcrumbs: ContextNavigationBreadcrumb[] = [
-  { label: 'AMARA', href: homeHref ?? undefined },
-  { label: destinationLabel[destination], href: locationHref ?? undefined },
-  {
-    label: experienceBreadcrumb,
-    href: currentId ? hubHref ?? undefined : undefined
-  },
-  // On a spoke, the topic crumb links back to its own page and the spoke is the terminal crumb.
-  ...(currentId && currentLabel
-    ? [{ label: currentLabel, href: currentSpokeLabel ? currentHref ?? undefined : undefined }]
-    : []),
-  ...(currentSpokeLabel ? [{ label: currentSpokeLabel }] : [])
-];
+// The context switcher stays on the kite hub even on its individual pages.
+const kitePageLabels: Partial<Record<string, LocalizedText>> = {
+  ...tarifaKiteLabels,
+  'tarifa.kitesurfing.beginner-guide': tarifaKitesurfBeginnerGuide.breadcrumbLabel
+};
+const kiteRoute = currentId === 'kitesurfing' ? getOwnedRouteFromPathname(Astro.url.pathname)?.route : undefined;
+const kiteLabel = kiteRoute && kitePageLabels[kiteRoute.key]?.[lang];
+const currentLabel = currentSpokeLabel ?? kiteLabel ?? currentItem?.label ?? experienceBreadcrumb;
 ---
 
 <ContextNavigation
@@ -468,7 +439,8 @@ const breadcrumbs: ContextNavigationBreadcrumb[] = [
   branchSwitcherAriaLabel={branchNavigation.ariaLabel}
   branchGroups={branchGroups}
   breadcrumbAriaLabel={sharedNavigation.breadcrumbAriaLabel}
-  breadcrumbs={breadcrumbs}
+  currentLabel={currentLabel}
+  parentLabel={currentSpokeLabel ? currentItem?.label : undefined}
   context="experience"
   groups={navigationGroups}
   items={[]}

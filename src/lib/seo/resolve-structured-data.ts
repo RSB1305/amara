@@ -2,6 +2,7 @@ import type {
   AmaraAuthoringSeo,
   AmaraLanguage
 } from '../../types/seo';
+import { tarifaKiteLabels } from '../../content/tarifaKiteLabels';
 import { magazineLabels } from '../../content/magazineLabels';
 import {
   toVacationRentalPriceRange,
@@ -302,34 +303,10 @@ const PUBLIC_ROUTE_LABELS: Partial<Record<string, Record<AmaraLanguage, string>>
     nl: 'Kitesurfen',
     sv: 'Kitesurfing'
   },
-  'tarifa.kitesurfing.wind': {
-    en: 'Wind & safety',
-    de: 'Wind & Sicherheit',
-    es: 'Viento y seguridad',
-    nl: 'Wind & veiligheid',
-    sv: 'Vind & säkerhet'
-  },
-  'tarifa.kitesurfing.rescue': {
-    en: 'Rescue & emergency',
-    de: 'Rettung & Notruf',
-    es: 'Rescate y emergencias',
-    nl: 'Redding & noodoproep',
-    sv: 'Räddning & nödsamtal'
-  },
-  'tarifa.kitesurfing.surf-club': {
-    en: 'AMARA × Tarifa Surf Club',
-    de: 'AMARA × Tarifa Surf Club',
-    es: 'AMARA × Tarifa Surf Club',
-    nl: 'AMARA × Tarifa Surf Club',
-    sv: 'AMARA × Tarifa Surf Club'
-  },
-  'tarifa.kitesurfing.bildungsurlaub': {
-    en: 'Educational leave',
-    de: 'Bildungsurlaub',
-    es: 'Bildungsurlaub',
-    nl: 'Bildungsurlaub',
-    sv: 'Bildungsurlaub'
-  },
+  'tarifa.kitesurfing.wind': tarifaKiteLabels['tarifa.kitesurfing.wind'],
+  'tarifa.kitesurfing.rescue': tarifaKiteLabels['tarifa.kitesurfing.rescue'],
+  'tarifa.kitesurfing.surf-club': tarifaKiteLabels['tarifa.kitesurfing.surf-club'],
+  'tarifa.kitesurfing.bildungsurlaub': tarifaKiteLabels['tarifa.kitesurfing.bildungsurlaub'],
   'tarifa.experience.beaches': {
     en: 'Beaches',
     de: 'Strände',
@@ -496,13 +473,7 @@ const PUBLIC_ROUTE_LABELS: Partial<Record<string, Record<AmaraLanguage, string>>
  */
 const ANCESTOR_LABELS: Partial<Record<string, Record<AmaraLanguage, string>>> = {
   about: trustSectionLabels,
-  stays: {
-    en: 'Stays',
-    de: 'Unterkünfte',
-    es: 'Alojamientos',
-    nl: 'Verblijven',
-    sv: 'Boenden'
-  }
+  stays: stayCollectionLabels.shortLabel
 };
 
 function getBase(origin: string): string {
@@ -559,18 +530,22 @@ function resolveAncestorLabel(route: PublicRoute, currentLang: AmaraLanguage): s
   return override ?? resolveRouteLabel(route.key, currentLang, humanizeSlug(route.paths.en));
 }
 
-/** Ancestors of a route from the top of its branch down, excluding the homepage. */
-function resolveAncestors(route: PublicRoute): PublicRoute[] {
-  const ancestors: PublicRoute[] = [];
-  let parentKey = route.parent;
+/** Shared localized links for the visible navigation and the BreadcrumbList. */
+export function resolveBreadcrumbParents(route: PublicRoute | null, lang: AmaraLanguage) {
+  const links = [];
+  let parentKey = route?.parent;
 
   while (parentKey) {
     const parent = getOwnedPublicRoute(parentKey);
-    ancestors.unshift(parent);
+    links.unshift({
+      label: resolveAncestorLabel(parent, lang),
+      href: buildOwnedLocalizedPath(parent.key, lang)
+    });
     parentKey = parent.parent;
   }
 
-  return ancestors;
+  links.unshift({ label: 'AMARA', href: buildOwnedLocalizedPath('home', lang) });
+  return links;
 }
 
 /**
@@ -591,24 +566,14 @@ function buildBreadcrumbNode(
   }
 
   const base = getBase(origin);
-  const homeUrl = new URL(buildOwnedLocalizedPath('home', currentLang), base).href;
-  const itemListElement: SchemaNode[] = [
-    {
+  const itemListElement: SchemaNode[] = resolveBreadcrumbParents(route, currentLang).map(
+    ({ label, href }, index) => ({
       '@type': 'ListItem',
-      position: 1,
-      name: 'AMARA',
-      item: homeUrl
-    }
-  ];
-
-  for (const ancestor of route ? resolveAncestors(route) : []) {
-    itemListElement.push({
-      '@type': 'ListItem',
-      position: itemListElement.length + 1,
-      name: resolveAncestorLabel(ancestor, currentLang),
-      item: new URL(buildOwnedLocalizedPath(ancestor.key, currentLang), base).href
-    });
-  }
+      position: index + 1,
+      name: label,
+      item: new URL(href, base).href
+    })
+  );
 
   itemListElement.push({
     '@type': 'ListItem',

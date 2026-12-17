@@ -1,4 +1,4 @@
-import { resolveLink, resolveOptionalLink, type LinkToken } from '../linkResolver';
+import { resolveLink, type LinkToken } from '../linkResolver';
 import type { AmaraLanguage } from '../../types/seo';
 
 export type DestinationBranchId = 'location' | 'experience';
@@ -192,12 +192,6 @@ export function getDestinationContextNavigation(
     branchNavigation: getDestinationBranchNavigation(destination, lang),
     breadcrumbAriaLabel: copy.breadcrumb,
     switcherAriaLabel: copy.guideNavigation(destinationName),
-    homeHref: resolveOptionalLink('home', lang, {
-      suppressMissing: true
-    }),
-    destinationHref: resolveOptionalLink(tokens[destination].location, lang, {
-      suppressMissing: true
-    }),
     destinationName
   };
 }
