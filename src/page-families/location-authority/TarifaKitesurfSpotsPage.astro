@@ -1,5 +1,4 @@
 ---
-import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
 import EditorialByline from '../../components/editorial/EditorialByline.astro';
 import ExperienceContextNav from '../../components/experience/ExperienceContextNav.astro';
@@ -54,7 +53,6 @@ const spotNumber = (index: number) => String(index + 1).padStart(2, '0');
     <KiteClusterNav lang={currentLang} currentId="spots" />
 
     <LocationGuideHero
-      imageCaption={hero.caption}
       eyebrow={content.hero.eyebrow}
       title={content.hero.headline}
       subtitle={content.hero.subtitle}
@@ -66,6 +64,7 @@ const spotNumber = (index: number) => String(index + 1).padStart(2, '0');
     >
       <EditorialByline slot="meta" lang={currentLang} authorName="Robert Sebastian Böhmer" authorHref={aboutHref} updated={content.hero.updated} note={content.hero.note} />
       <AmaraImage
+        captionContext="section"
         slot="visual"
         src={hero.src}
         alt={hero.alt}
@@ -88,11 +87,13 @@ const spotNumber = (index: number) => String(index + 1).padStart(2, '0');
             <p class="am-text-eyebrow text-primary">{content.ui.orientationEyebrow}</p>
           </div>
           <h2 id="spot-map-title" class="am-text-title mt-5 text-balance text-on-surface">{content.orientation.title}</h2>
+          {mapImage?.caption && <p class="am-text-body mt-6 leading-relaxed text-on-surface-variant">{mapImage.caption}</p>}
         </div>
 
         {mapImage && (
           <figure class="am-mobile-full-bleed mt-10 md:mx-0 md:w-auto" data-am-spot-map>
             <AmaraImage
+              captionContext="diagram"
               src={mapImage.src}
               alt={mapImage.alt}
               profile="hero"
@@ -101,7 +102,6 @@ const spotNumber = (index: number) => String(index + 1).padStart(2, '0');
               sizes="(max-width: 1535px) 100vw, 1440px"
               class="w-full bg-surface-container-lowest"
             />
-            <PhotoCaption class="max-w-3xl px-6 sm:px-0">{mapImage.caption}</PhotoCaption>
           </figure>
         )}
 
@@ -207,8 +207,7 @@ const spotNumber = (index: number) => String(index + 1).padStart(2, '0');
 
     <LocationModule spacing="compact" data-am-topic="editorial-photo">
       <figure class="mx-auto max-w-3xl">
-        <AmaraImage src={actionImage.src} alt={actionImage.alt} profile="hero" width={1200} widths={[480, 720, 960, 1200]} sizes="(max-width: 767px) 100vw, 48rem" class="aspect-[4/5] w-full object-cover" focalPoint={actionImage.focalPoint} />
-        <PhotoCaption>{actionImage.caption}</PhotoCaption>
+        <AmaraImage captionContext="section" src={actionImage.src} alt={actionImage.alt} profile="hero" width={1200} widths={[480, 720, 960, 1200]} sizes="(max-width: 767px) 100vw, 48rem" class="aspect-[4/5] w-full object-cover" focalPoint={actionImage.focalPoint} />
       </figure>
     </LocationModule>
 

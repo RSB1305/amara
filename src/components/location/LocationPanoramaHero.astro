@@ -11,6 +11,8 @@ import InlineEmphasis from '../text/InlineEmphasis.astro';
 import { getAmaraHeroAttributes, type AmaraHeroFamily } from '../hero/heroContract';
 
 interface Props {
+  /** The surrounding section supplies the label for these images. */
+  captionContext?: 'section';
   eyebrow: string;
   title: string;
   subtitle?: string;
@@ -34,6 +36,7 @@ const {
   imageSrc,
   imageAlt,
   imageCaption,
+  captionContext,
   focalPoint = '50% 50%',
   family = 'location',
   role = 'hub',
@@ -48,6 +51,7 @@ const hasMetaSlot = Astro.slots.has('meta');
 <header {...heroAttributes} class="am-panorama-hero" data-am-panorama-hero>
   <figure>
     <AmaraImage
+      captionContext={captionContext}
       src={imageSrc}
       alt={imageAlt}
       profile="hero"
@@ -57,7 +61,9 @@ const hasMetaSlot = Astro.slots.has('meta');
       fetchpriority="high"
       focalPoint={focalPoint}
     />
-    <PhotoCaption class="px-6 md:px-12 lg:ml-auto lg:w-[30%] lg:pl-0 lg:text-right">{imageCaption}</PhotoCaption>
+    {!captionContext && (
+      <PhotoCaption class="px-6 md:px-12 lg:ml-auto lg:w-[30%] lg:pl-0 lg:text-right">{imageCaption}</PhotoCaption>
+    )}
   </figure>
   <div class="mx-auto max-w-screen-2xl px-6 md:px-12">
     <div class:list={['am-panorama-hero__panel', panelSurface === 'white' ? 'bg-surface-white' : 'bg-surface']}>

@@ -51,7 +51,6 @@ const footerHighlights: LabeledLink[] = [
     <KiteClusterNav lang={currentLang} currentId="guide" />
 
     <LocationGuideHero
-      imageCaption={hero.caption}
       eyebrow={content.hero.eyebrow}
       title={content.hero.title}
       subtitle={content.hero.subtitle}
@@ -63,6 +62,7 @@ const footerHighlights: LabeledLink[] = [
     >
       <EditorialByline slot="meta" lang={currentLang} authorName="Robert Sebastian Böhmer" authorHref={aboutHref} updated={content.hero.updated} note={content.hero.note} />
       <AmaraImage
+        captionContext="section"
         slot="visual"
         src={hero.src}
         alt={hero.alt}

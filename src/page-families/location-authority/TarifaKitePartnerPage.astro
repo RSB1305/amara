@@ -1,5 +1,4 @@
 ---
-import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
 import AmaraActionLink from '../../components/actions/AmaraActionLink.astro';
 import EditorialByline from '../../components/editorial/EditorialByline.astro';
@@ -76,7 +75,6 @@ const pathIcons: Record<string, LocationGuideIconName> = {
     <KiteClusterNav lang={currentLang} currentId="partner" />
 
     <LocationGuideHero
-      imageCaption={hero.caption}
       eyebrow={content.hero.eyebrow}
       title={content.hero.title}
       subtitle={content.hero.subtitle}
@@ -88,6 +86,7 @@ const pathIcons: Record<string, LocationGuideIconName> = {
     >
       <EditorialByline slot="meta" lang={currentLang} authorName="Robert Sebastian Böhmer" authorHref={aboutHref} updated={content.hero.updated} note={content.hero.note} />
       <AmaraImage
+        captionContext="section"
         slot="visual"
         src={hero.src}
         alt={hero.alt}
@@ -266,8 +265,7 @@ const pathIcons: Record<string, LocationGuideIconName> = {
     <LocationModule id="story" labelledby="story-title" spacing="compact" data-am-topic="partnership">
       <div class="mx-auto grid max-w-screen-2xl items-center gap-12 lg:grid-cols-12 lg:gap-20">
         <figure class="lg:col-span-5">
-          <AmaraImage src={storyImage.src} alt={storyImage.alt} profile="hero" class="aspect-video w-full object-cover" widths={[480, 720, 960, 1200]} sizes="(max-width: 1023px) 100vw, 42vw" />
-          <PhotoCaption>{storyImage.caption}</PhotoCaption>
+          <AmaraImage captionContext="section" src={storyImage.src} alt={storyImage.alt} profile="hero" class="aspect-video w-full object-cover" widths={[480, 720, 960, 1200]} sizes="(max-width: 1023px) 100vw, 42vw" />
         </figure>
         <div class="lg:col-span-7">
           <div class="flex items-center gap-5">

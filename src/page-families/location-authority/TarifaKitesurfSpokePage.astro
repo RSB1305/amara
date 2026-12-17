@@ -1,5 +1,4 @@
 ---
-import PhotoCaption from '../../components/media/PhotoCaption.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
 import AmaraMediaFrame from '../../components/media/AmaraMediaFrame.astro';
 import AmaraActionLink from '../../components/actions/AmaraActionLink.astro';
@@ -83,7 +82,6 @@ const footerHighlights: LabeledLink[] = [
     <KiteClusterNav lang={currentLang} currentId={clusterPageId} />
 
     <LocationGuideHero
-      imageCaption={heroPhoto.caption}
       eyebrow={content.hero.eyebrow}
       title={content.hero.title}
       subtitle={content.hero.subtitle}
@@ -95,6 +93,7 @@ const footerHighlights: LabeledLink[] = [
     >
       <EditorialByline slot="meta" lang={currentLang} authorName="Robert Sebastian Böhmer" authorHref={aboutHref} updated={t(ui.updated)} note={t(ui.note)} />
       <AmaraImage
+        captionContext="section"
         slot="visual"
         src={heroPhoto.src}
         alt={heroPhoto.alt}
@@ -183,8 +182,7 @@ const footerHighlights: LabeledLink[] = [
       <LocationModule id="from-mark" labelledby="from-mark-title" spacing="compact" data-am-topic="partner-voice">
         <div class="mx-auto grid max-w-screen-2xl gap-10 lg:grid-cols-12 lg:gap-20">
           <figure class="m-0 lg:col-span-4" data-am-voice="mark">
-            <AmaraImage src={markImage.src} alt={markImage.alt} profile="card" width={900} widths={[320, 480, 600, 900]} sizes="(max-width: 1023px) calc(100vw - 3rem), 30vw" class="aspect-[3/4] w-full max-w-sm object-cover" />
-            <PhotoCaption>{content.partnerQuotes[0].name} · {content.partnerQuotes[0].role}</PhotoCaption>
+            <AmaraImage captionContext="profile" src={markImage.src} alt={markImage.alt} profile="card" width={900} widths={[320, 480, 600, 900]} sizes="(max-width: 1023px) calc(100vw - 3rem), 30vw" class="aspect-[3/4] w-full max-w-sm object-cover" />
           </figure>
           <div class="lg:col-span-8">
             <h2 id="from-mark-title" class="am-text-title text-balance text-on-surface">{t(ui.partnerVoiceTitle)}</h2>
@@ -195,13 +193,14 @@ const footerHighlights: LabeledLink[] = [
                 </blockquote>
               ))}
             </div>
+            <p class="am-text-label am-text-label--sm mt-5 text-primary">— {content.partnerQuotes[0].name} · {content.partnerQuotes[0].role}</p>
           </div>
         </div>
       </LocationModule>
     )}
 
     {/* First-hand photographs of the offer between the offer and its explanation; omitted while the route has none. */}
-    <LocationPhotoGallery images={galleryImages} />
+    <LocationPhotoGallery captionContext="section" images={galleryImages} />
 
     {content.sections.map((section, index) => (
       <LocationModule id={section.id} labelledby={`${section.id}-title`} surface={index % 2 === 0 ? 'tint' : 'white'} spacing="compact" data-am-topic="explanation">
@@ -227,8 +226,8 @@ const footerHighlights: LabeledLink[] = [
 
     {/* Panorama band with the voice of the house rising into it (Tarifa art direction). */}
     <section class="bg-surface" data-am-topic="editorial-photo">
-      <AmaraMediaFrame role="panorama" caption={photo.caption} captionClass="px-6 md:px-12 lg:ml-auto lg:w-[30%] lg:pl-0 lg:text-right">
-        <AmaraImage src={photo.src} alt={photo.alt} profile="background" class="h-full w-full object-cover" focalPoint={photo.focalPoint} />
+      <AmaraMediaFrame role="panorama">
+        <AmaraImage captionContext="section" src={photo.src} alt={photo.alt} profile="background" class="h-full w-full object-cover" focalPoint={photo.focalPoint} />
       </AmaraMediaFrame>
       <div class="mx-auto max-w-screen-2xl px-6 md:px-12 lg:flex lg:items-start lg:gap-8">
         {content.quote ? (
