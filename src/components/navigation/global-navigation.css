@@ -838,14 +838,8 @@ html.am-nav-lock {
     justify-content: flex-start;
   }
 
-  /* Every destination page with the town + experiences disclosures: on mobile
-     the breadcrumb only ever shows the home mark and the town (deeper crumbs are
-     hidden above), and that town crumb duplicates the "<Town> \25be" tab beside
-     it. So collapse the breadcrumb to the home mark and lift the two tabs onto
-     the same row — one flatter line instead of breadcrumb-over-tabs. Gated to the
-     grouped disclosures band via :has(), so it covers both the location context
-     and the experience context (kite pages etc.); simple grouped strips without
-     the two-branch disclosures are untouched. */
+  /* The mobile destination tabs already identify the town. Keep the home
+     link and both tabs in a single row in the collapsed strip. */
   [data-am-navigation]
     .am-nav-mobile--contextual[data-am-contextual-closed]
     [data-am-context-layout]:has([data-am-destination-context-disclosures]) {
