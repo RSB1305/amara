@@ -1,0 +1,49 @@
+---
+import type { honeymoonContent } from '../../content/honeymoonContent';
+import { vacationRentalEntitiesByToken } from '../../content/vacationRentalEntities';
+import type { RequiredLinkResolver } from '../../lib/linkResolver';
+import type { Resolved } from '../../types/content';
+
+interface Props {
+  id: string;
+  options: Resolved<typeof honeymoonContent.stayOptions>;
+  stays: Resolved<typeof honeymoonContent.frigilianaStays>;
+  requiredLink: RequiredLinkResolver;
+}
+
+const { id, options, stays, requiredLink } = Astro.props;
+---
+
+<div class="mt-16 border-t border-outline-variant/10 pt-12">
+  <h2 id={id} class="am-text-title max-w-3xl scroll-mt-36 text-on-surface">
+    {options.title}
+  </h2>
+  <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-8 lg:grid-cols-[1.75fr_1fr_1fr]">
+    <article class="border-t border-outline-variant/20 pt-6 md:col-span-2 lg:col-span-1">
+      <p class="am-text-caption text-primary">{options.frigilianaEyebrow}</p>
+      <h3 class="am-text-subtitle mt-4 text-on-surface">{options.frigilianaTitle}</h3>
+      <ul class="mt-4 space-y-4">
+        {stays.map((stay) => (
+          <li class="am-text-body leading-relaxed text-on-surface-variant">
+            <a class="am-inline-link" href={requiredLink(stay.token)}>{vacationRentalEntitiesByToken[stay.token].shortName}</a>
+            {' – '}{stay.text}
+          </li>
+        ))}
+      </ul>
+      <p class="am-text-body mt-5 leading-relaxed text-on-surface-variant">{options.terraceNote}</p>
+    </article>
+    {options.items.map((item) => (
+      <article class="border-t border-outline-variant/20 pt-6">
+        <p class="am-text-caption text-primary">{item.eyebrow}</p>
+        <h3 class="am-text-subtitle mt-4 text-on-surface">{item.title}</h3>
+        <p class="am-text-body mt-4 leading-relaxed text-on-surface-variant">{item.text}</p>
+        <a class="am-inline-link block mt-5 w-fit" href={requiredLink(item.linkToken)}>
+          {item.linkLabel}<span aria-hidden="true"> →</span>
+        </a>
+      </article>
+    ))}
+  </div>
+  <a class="am-inline-link block mt-10 w-fit" href={requiredLink('romantic_hideaways')}>
+    {options.collectionCta}<span aria-hidden="true"> →</span>
+  </a>
+</div>
