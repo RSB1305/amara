@@ -8,6 +8,7 @@
  * differ: this view is a button-driven dropdown, the mobile view is a details
  * disclosure list. Both consume the same resolved model.
  */
+import { Percent } from '@lucide/astro';
 import AmaraImage from '../AmaraImage.astro';
 import type { ResolvedGlobalNavGroup } from './globalNavigationModel';
 import GlobalNavigationItemTitle from './GlobalNavigationItemTitle.astro';
@@ -57,13 +58,14 @@ const { groups, navigationLabel } = Astro.props;
                     class:list={[
                       'am-nav__dropdown-link am-text-nav-primary',
                       item.description && 'am-nav__dropdown-link--detailed',
-                      group.id === 'stays' && !item.overview && 'am-nav__dropdown-link--nested',
-                      item.overview && 'am-nav__dropdown-link--overview',
-                      item.stayImageSrc && 'am-nav-stay-link'
+                      group.id === 'stays' && !item.overview && 'am-nav__dropdown-link--nested am-nav-stay-link',
+                      item.overview && 'am-nav__dropdown-link--overview'
                     ]}
                     aria-current={item.isActive ? 'page' : undefined}
                   >
-                    {item.stayImageSrc && (
+                    {item.token === 'last_minute_stays' ? (
+                      <Percent class="am-nav-stay-image" stroke-width={1.75} aria-hidden="true" />
+                    ) : item.stayImageSrc && (
                       <AmaraImage
                         src={item.stayImageSrc}
                         alt=""

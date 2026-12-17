@@ -745,6 +745,12 @@
   object-fit: cover;
 }
 
+[data-am-navigation] svg.am-nav-stay-image {
+  padding: 0.375rem;
+  color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
 [data-am-navigation] .am-nav-mobile__links a:hover,
 [data-am-navigation] .am-nav-mobile__links a[aria-current="page"] {
   color: var(--color-primary);
