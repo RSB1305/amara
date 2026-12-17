@@ -38,82 +38,52 @@ const labels: Record<
   AmaraLanguage,
   {
     breadcrumb: string;
-    discover: string;
-    stays: string;
     switcher: string;
-    destinations: string;
     allStays: string;
     amenities: string;
     reviews: string;
-    directBookingBenefits: string;
     faq: string;
-    arrival: string;
   }
 > = {
   en: {
     breadcrumb: 'Breadcrumb',
-    discover: 'Discover AMARA',
-    stays: 'Stays',
     switcher: 'Explore AMARA',
-    destinations: 'Destinations',
     allStays: 'Stays',
     amenities: 'Amenities',
     reviews: 'Reviews',
-    directBookingBenefits: trustLabels.direct_booking_benefits.en,
-    faq: 'FAQ',
-    arrival: 'Arrival Guide'
+    faq: 'FAQ'
   },
   de: {
     breadcrumb: 'Brotkrümelnavigation',
-    discover: 'AMARA entdecken',
-    stays: 'Unterkünfte',
     switcher: 'AMARA entdecken',
-    destinations: 'Reiseziele',
     allStays: 'Unterkünfte',
     amenities: 'Ausstattung',
     reviews: 'Bewertungen',
-    directBookingBenefits: trustLabels.direct_booking_benefits.de,
-    faq: 'FAQ',
-    arrival: 'Anreise-Guide'
+    faq: 'FAQ'
   },
   es: {
     breadcrumb: 'Migas de pan',
-    discover: 'Descubrir AMARA',
-    stays: 'Alojamientos',
     switcher: 'Descubrir AMARA',
-    destinations: 'Destinos',
     allStays: 'Alojamientos',
     amenities: 'Equipamiento',
     reviews: 'Reseñas',
-    directBookingBenefits: trustLabels.direct_booking_benefits.es,
-    faq: 'FAQ',
-    arrival: 'Guía de llegada'
+    faq: 'FAQ'
   },
   nl: {
     breadcrumb: 'Broodkruimelnavigatie',
-    discover: 'AMARA ontdekken',
-    stays: 'Verblijven',
     switcher: 'AMARA ontdekken',
-    destinations: 'Bestemmingen',
     allStays: 'Verblijven',
     amenities: 'Voorzieningen',
     reviews: 'Beoordelingen',
-    directBookingBenefits: trustLabels.direct_booking_benefits.nl,
-    faq: 'FAQ',
-    arrival: 'Aankomstgids'
+    faq: 'FAQ'
   },
   sv: {
     breadcrumb: 'Brödsmulenavigering',
-    discover: 'Upptäck AMARA',
-    stays: 'Boenden',
     switcher: 'Upptäck AMARA',
-    destinations: 'Resmål',
     allStays: 'Boenden',
     amenities: 'Bekvämligheter',
     reviews: 'Omdömen',
-    directBookingBenefits: trustLabels.direct_booking_benefits.sv,
-    faq: 'FAQ',
-    arrival: 'Ankomstguide'
+    faq: 'FAQ'
   }
 };
 
@@ -121,8 +91,6 @@ const copy = labels[lang];
 const normalizePath = (value: string) =>
   (value.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '').replace(/\/$/, '') || '/');
 const currentPath = normalizePath(pathname);
-const homeHref = resolveLink('home', lang);
-const isHome = currentPath === normalizePath(homeHref);
 const cleanPageTitle = pageTitle.replace(/\s*[|–—-]\s*AMARA(?:\s+Lodging)?\s*$/i, '').trim();
 const isDirectBookingBenefits =
   currentPath === normalizePath(resolveLink('direct_booking_benefits', lang));
@@ -130,8 +98,6 @@ const isReviewsHub = currentPath === normalizePath(resolveLink('reviews_hub', la
 const isCollection = currentPath === normalizePath(resolveLink('romantic_hideaways', lang));
 const isAmenities = currentPath === normalizePath(resolveLink('amenities', lang));
 const isAbout = currentPath === normalizePath(resolveLink('about', lang));
-// The Guest Guide marketing landing now lives under About, so it reads as part
-// of the trust section rather than "Discover AMARA".
 const isAmaraExperience = currentPath === normalizePath(resolveLink('amara_experience', lang));
 const isFaq = currentPath === normalizePath(resolveLink('faq_general', lang));
 const isStaySearchResults =
@@ -139,9 +105,6 @@ const isStaySearchResults =
 const isLegalNotice = currentPath === normalizePath(resolveLink('legal_notice', lang));
 const isBookingStayTerms = currentPath === normalizePath(resolveLink('booking_stay_terms', lang));
 const isLegalDocument = isLegalNotice || isBookingStayTerms;
-// The site map is a brand-level orientation page reachable from the footer of
-// every page, so it sits directly under AMARA rather than inside a section.
-const isSitemap = currentPath === normalizePath(resolveLink('sitemap', lang));
 const isPrimaryTrustPage =
   isAbout ||
   isAmaraExperience ||
@@ -170,13 +133,8 @@ const navLabelForPage =
   : isBookingStayTerms ? trustLabels.booking_stay_terms[lang]
   : undefined;
 
-const breadcrumbSection = isStay && !isCollection ? copy.stays : copy.discover;
-
 const resolvedBreadcrumbTitle =
-  navLabelForPage || breadcrumbTitleOverride?.trim() || cleanPageTitle || breadcrumbSection;
-const breadcrumbSectionHref = isStay && breadcrumbTitleOverride
-  ? resolveLink('romantic_hideaways', lang)
-  : undefined;
+  navLabelForPage || breadcrumbTitleOverride?.trim() || cleanPageTitle;
 
 // Keep link identity and the icon key in sync with the global menu.
 const item = (
@@ -224,20 +182,12 @@ const branchGroups = isStay && destination
 const activeId = items.find(
   (item) => item.href !== undefined && normalizePath(item.href) === currentPath
 )?.id;
-// The menu already names the section. Keep the current page visible even on narrow screens.
-const breadcrumbs = isHome ? [] : [
-  { label: 'AMARA', href: homeHref },
-  ...(!isTrustFamilyPage && !isCollection && !isStaySearchResults && !isSitemap
-    ? [{ label: breadcrumbSection, href: breadcrumbSectionHref }]
-    : []),
-  { label: resolvedBreadcrumbTitle }
-];
 ---
 
 <ContextNavigation
   activeId={activeId}
   breadcrumbAriaLabel={copy.breadcrumb}
-  breadcrumbs={breadcrumbs}
+  currentLabel={resolvedBreadcrumbTitle}
   branches={branchNavigation?.items}
   branchSwitcherAriaLabel={branchNavigation?.ariaLabel}
   branchGroups={branchGroups}

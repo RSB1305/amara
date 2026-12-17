@@ -522,6 +522,12 @@
     text-transform: uppercase;
   }
 
+  @media (width < 390px) {
+    .am-text-nav-breadcrumb {
+      letter-spacing: normal;
+    }
+  }
+
   /* Orientation-graphic roles. The two location graphics draw one label system
    * on the inverse surface and had spelled it four ways across six call sites:
    * 9px at 0.22em, 0.15em and 0.12em plus an 8px note at 0.16em. The eyebrow and
