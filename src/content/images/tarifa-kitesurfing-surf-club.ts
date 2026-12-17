@@ -46,11 +46,11 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         sv: "Två personer i Tarifa Surf Club-tröjor på strandpromenaden"
       },
       caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
+        en: "Simone and Robert on Tarifa’s seafront promenade",
+        de: "Simone und Robert auf Tarifas Strandpromenade",
+        es: "Simone y Robert en el paseo marítimo de Tarifa",
+        nl: "Simone en Robert op de boulevard van Tarifa",
+        sv: "Simone och Robert på strandpromenaden i Tarifa"
       }
     },
     {
@@ -66,11 +66,11 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         sv: "En liten hund som bär en bar-leash på Tarifas promenad"
       },
       caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
+        en: "Arne, the family dog, carrying the kite leash",
+        de: "Familienhund Arne mit der Leash im Maul",
+        es: "Arne, el perro de la familia, con el leash en la boca",
+        nl: "Familiehond Arne met de leash in zijn bek",
+        sv: "Familjehunden Arne med leashen i munnen"
       }
     },
     {
@@ -86,11 +86,11 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         sv: "Två från klubben med en longboard efter passet"
       },
       caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
+        en: "Mark and Robert unwinding after the session",
+        de: "Mark und Robert nach der Session",
+        es: "Mark y Robert después de la sesión",
+        nl: "Mark en Robert na het kiten",
+        sv: "Mark och Robert efter kitepasset"
       }
     },
     {
@@ -106,11 +106,11 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         sv: "En kiter högt i luften över turkost vatten, med en grön kulle med vindkraftverk bakom"
       },
       caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
+        en: "Mark high above the waves",
+        de: "Mark hoch über den Wellen",
+        es: "Mark en pleno salto sobre las olas",
+        nl: "Mark hoog boven de golven",
+        sv: "Mark högt över vågorna"
       }
     },
     {
@@ -126,11 +126,11 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         sv: "En rider bär bräda och kiteväska längs en bred strand, med stadens hus bakom"
       },
       caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
+        en: "A guest carrying his board into the wind",
+        de: "Ein Gast trägt sein Board gegen den Wind",
+        es: "Un huésped avanza contra el viento con la tabla bajo el brazo",
+        nl: "Een gast loopt met zijn board tegen de wind in",
+        sv: "En gäst bär sin bräda i motvinden"
       }
     },
     {
@@ -146,11 +146,11 @@ export const tarifaKitesurfingSurfClubImages = defineRouteImages({
         sv: "En rider i Tarifa Surf Clubs neoprentröja står på stranden bredvid en Vaerial-bräda"
       },
       caption: {
-        en: "Mark and Robert in Tarifa",
-        de: "Mark und Robert in Tarifa",
-        es: "Mark y Robert en Tarifa",
-        nl: "Mark en Robert in Tarifa",
-        sv: "Mark och Robert i Tarifa"
+        en: "One of our guests strikes a playful pose",
+        de: "Gut gelaunt wirft sich einer unserer Gäste in Pose",
+        es: "Uno de nuestros huéspedes se divierte posando para la foto",
+        nl: "Een van onze gasten poseert vrolijk voor de foto",
+        sv: "En av våra gäster spexar framför kameran"
       }
     },
     {
