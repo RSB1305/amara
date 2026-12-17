@@ -509,6 +509,20 @@ test('mobile finder uses one month and results stay in a single column without o
   await expect(page.locator('[data-am-booking-calendar]')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Start over' })).toBeDisabled();
 
+  // A minimum spanning the month boundary must not clear the selected arrival.
+  await page.locator('[data-am-booking-calendar-next]').click();
+  const monthDays = page.locator('[data-am-booking-day]');
+  const penultimate = monthDays.nth(-2);
+  const selectedArrival = await penultimate.getAttribute('data-am-booking-day');
+  await penultimate.click();
+  await expect(monthDays.last()).toHaveAttribute('data-am-booking-restriction', 'minimum-stay');
+  await monthDays.last().click();
+  await expect(page.locator('[data-am-stay-search-arrival]')).toHaveValue(selectedArrival!);
+  await expect(page.locator('[data-am-booking-calendar-status]')).toContainText('at least 3 nights');
+  await page.locator('[data-am-booking-calendar-next]').click();
+  await expect(page.locator('[data-am-booking-calendar-status]')).toContainText('Earliest possible departure');
+  await expect(monthDays.nth(1)).toHaveAttribute('aria-label', /Available/);
+
   await page.goto(searchUrl('nerja', futureIso(50), futureIso(57)));
   await expect(page.locator('[data-am-stay-result]:visible')).toHaveCount(1);
   const boxes = await page.locator('[data-am-stay-result]:visible').evaluateAll((items) => items.map((item) => item.getBoundingClientRect().width));

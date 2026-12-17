@@ -63,6 +63,13 @@ export const staySearchCopy = {
     nl: 'Bij aankomst op deze dag blijven jullie minimaal {count} nachten. Vertrek kan vanaf {departure}.',
     sv: 'Om ni anländer den här dagen behöver ni boka minst {count} nätter. Tidigaste möjliga avresa är den {departure}.'
   }),
+  minimumStayPending: localized({
+    en: 'You’ll need at least {count} nights. Open the next month to see which departure dates are available.',
+    de: 'Bei dieser Anreise bleibt ihr mindestens {count} Nächte. Im nächsten Monat seht ihr, wann ihr abreisen könnt.',
+    es: 'Tendréis que quedaros al menos {count} noches. Pasad al mes siguiente para ver las fechas de salida disponibles.',
+    nl: 'Jullie verblijven minimaal {count} nachten. Kijk in de volgende maand op welke dagen jullie kunnen vertrekken.',
+    sv: 'Ni behöver stanna minst {count} nätter. Gå till nästa månad för att se vilka avresedagar som är lediga.'
+  }),
   minimumStayViolation: localized({
     en: 'A minimum stay of {count} nights applies for arrival on {arrival}. Please choose a departure on or after {departure}.',
     de: 'Bei einer Anreise am {arrival} beträgt der Mindestaufenthalt {count} Nächte. Bitte wählt eine Abreise ab dem {departure}.',

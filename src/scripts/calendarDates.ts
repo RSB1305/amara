@@ -54,16 +54,21 @@ type StayDay = {
 
 // Each occupied night must offer a rate for the full length of this trip.
 // The departure day itself can be occupied by the next guest.
-export function allowsStay(arrival: string, departure: string, days: ReadonlyMap<string, StayDay>) {
+function stayStatus(arrival: string, departure: string, days: ReadonlyMap<string, StayDay>) {
   const nights = nightsBetween(arrival, departure);
-  if (!Number.isInteger(nights) || nights < 1 || nights > MAX_NIGHTS) return false;
+  if (!Number.isInteger(nights) || nights < 1 || nights > MAX_NIGHTS) return 'blocked';
   for (let date = arrival; date < departure; date = addDays(date, 1)) {
     const day = days.get(date);
-    if (!day?.available || !day.options.some(option =>
+    if (!day) return date === arrival ? 'blocked' : 'incomplete';
+    if (!day.available || !day.options.some(option =>
       nights >= (option.minStay || 1) && nights <= (option.maxStay || MAX_NIGHTS)
-    )) return false;
+    )) return 'blocked';
   }
-  return true;
+  return 'eligible';
+}
+
+export function allowsStay(arrival: string, departure: string, days: ReadonlyMap<string, StayDay>) {
+  return stayStatus(arrival, departure, days) === 'eligible';
 }
 
 // Keep the earliest departure and the selectable dates in sync, even when
@@ -77,11 +82,14 @@ export function departureChoices(
     for (let nights = 1; nights <= MAX_NIGHTS; nights++) {
       const departure = addDays(arrival, nights);
       if (departure > latest) break;
-      if (calendars.some(days => allowsStay(arrival, departure, days))) {
-        dates.add(departure);
-        if (!minimum) minimum = nights;
+      const states = calendars.map(days => stayStatus(arrival, departure, days));
+      if (states.includes('eligible')) dates.add(departure);
+      // A partial month gives a lower bound, never a selectable departure.
+      if (!minimum && (states.includes('eligible') || states.includes('incomplete'))) {
+        minimum = nights;
       }
     }
   }
-  return { dates, minimum };
+  const pending = minimum > 0 && !dates.has(addDays(arrival, minimum));
+  return { dates, minimum, pending };
 }

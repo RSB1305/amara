@@ -647,7 +647,7 @@ export function enhanceStaySearchFinders() {
       else if (selectionMode === 'departure') {
         const minimumStay = departures.minimum;
         status.textContent = minimumStay > 1
-          ? copy.minimumStayHelp
+          ? (departures.pending ? copy.minimumStayPending : copy.minimumStayHelp)
             .replace('{count}', String(minimumStay))
             .replace('{departure}', formatDate(addDays(arrival.value, minimumStay)))
           : copy.chooseDepartureHelp;
@@ -747,6 +747,8 @@ export function enhanceStaySearchFinders() {
       }
       if (!canChooseDeparture(value)) {
         if (button.dataset.amBookingRestriction === 'minimum-stay') {
+          // The provisional minimum is already visible. Keep it live as the next month loads.
+          if (departures.pending) return;
           calendarFeedback = minimumStayFeedback();
           calendarFeedbackState = 'minimum-stay';
           render();
