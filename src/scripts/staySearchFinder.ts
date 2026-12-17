@@ -1,4 +1,5 @@
 import { trackFinderSearch } from './analyticsConsent';
+import { allDestinationsHref, destinationOf, discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
 import {
   MAX_NIGHTS,
   MAX_ADVANCE_DAYS,
@@ -10,7 +11,6 @@ import {
   monthEnd,
   monthKey,
   nightsBetween,
-  validIsoDay,
   mondayFirstWeekday
 } from './calendarDates';
 
@@ -189,11 +189,14 @@ export function enhanceStaySearchFinders() {
     const close = element<HTMLButtonElement>(container, '[data-am-booking-calendar-close]');
     const submit = element<HTMLButtonElement>(container, '[data-am-booking-calendar-submit]');
     const error = element<HTMLElement>(container, '[data-am-stay-search-error]');
+    const actions = element<HTMLElement>(container, '[data-am-search-actions]');
+    const resume = element<HTMLButtonElement>(container, '[data-am-search-resume]');
+    const clear = element<HTMLButtonElement>(container, '[data-am-search-clear]');
     if (!form || !destination || !arrival || !departure || !guests || !destinationMenuRoot ||
       !guestsMenuRoot || !arrivalWrap ||
       !departureWrap || !arrivalTrigger || !departureTrigger || !arrivalValue ||
       !departureValue || !calendar || !status || !monthsRoot || !previous || !next ||
-      !reset || !close || !submit || !error) return;
+      !reset || !close || !submit || !error || !actions || !resume || !clear) return;
 
     const homeVariant = container.dataset.amStaySearchVariant === 'home';
     container.dataset.amStaySearchEnhanced = 'true';
@@ -228,6 +231,7 @@ export function enhanceStaySearchFinders() {
     let activeTrigger = arrivalTrigger;
     let hoverDate = '';
     let calendarFeedback = '';
+    let otherPlacesHref = '';
     let calendarFeedbackState: '' | 'minimum-stay' | 'stay-continuity' = '';
     let availabilityGeneration = 0;
     const monthCache = new Map<string, MonthCacheEntry>();
@@ -238,27 +242,35 @@ export function enhanceStaySearchFinders() {
     departure.min = addDays(today, 1);
     departure.max = latest;
 
-    const params = new URLSearchParams(window.location.search);
-    const initialArrival = validIsoDay(params.get('arrival'));
-    const initialDeparture = validIsoDay(params.get('departure'));
-    const initialGuests = Number(params.get('guests'));
-    const initialDestination = params.get('destination');
-    if (destination.querySelector('option[value="' + initialDestination + '"]')) {
-      destination.value = initialDestination || 'all';
-    }
-    if (Number.isInteger(initialGuests) && initialGuests >= 1 && initialGuests <= 2) {
-      guests.value = String(initialGuests);
-    }
-    if (initialArrival >= today && initialDeparture > initialArrival &&
-      initialDeparture <= latest && nightsBetween(initialArrival, initialDeparture) <= MAX_NIGHTS) {
-      arrival.value = initialArrival;
-      departure.value = initialDeparture;
-      departure.min = addDays(initialArrival, 1);
+    const { selection, explicit, destination: linkedDestination, remembered } = readSelection();
+    destination.value = selection.destination;
+    guests.value = String(selection.guests);
+    arrival.value = selection.arrival;
+    departure.value = selection.departure;
+    if (selection.arrival) {
+      departure.min = addDays(selection.arrival, 1);
       selectionMode = 'complete';
-      anchorMonth = monthStart(initialArrival);
+      anchorMonth = monthStart(selection.arrival);
     }
+    if (explicit || linkedDestination || remembered) rememberSelection(selection);
+    let submitted = !homeVariant && explicit;
+    const updateActions = () => {
+      resume.hidden = submitted || !calendar.hidden || !arrival.value || !departure.value;
+      actions.hidden = !departure.value && destination.value === 'all' && guests.value === '2';
+    };
+    const selectionChanged = () => {
+      submitted = false;
+      discardLinkedSelection();
+      const choice = {
+        destination: destinationOf(destination.value) ?? 'all',
+        arrival: arrival.value, departure: departure.value, guests: Number(guests.value)
+      };
+      rememberSelection(choice);
+      updateActions();
+      form.dispatchEvent(new CustomEvent('am:search-edited', { detail: choice }));
+    };
 
-    enhanceSelectMenu(container, destinationMenuRoot, destination, compactGuestLabels);
+    const destinationMenu = enhanceSelectMenu(container, destinationMenuRoot, destination, compactGuestLabels);
     guestsMenu = enhanceSelectMenu(container, guestsMenuRoot, guests, compactGuestLabels);
 
     const visibleMonths = () => desktopQuery.matches ? 2 : 1;
@@ -577,9 +589,6 @@ export function enhanceStaySearchFinders() {
           hasAvailableDay(value) && !isSelectable && isMinimumStayViolation(value);
         const explainsStayContinuity = !unresolved && selectionMode === 'departure' &&
           value > arrival.value && hasAvailableDay(value) && !isSelectable && !explainsMinimumStay;
-        const availableForMode = selectionMode === 'departure'
-          ? isSelectedArrival || isSelectable || explainsMinimumStay || explainsStayContinuity
-          : hasAvailableDay(value);
         button.type = 'button';
         button.className = 'am-booking-calendar__day';
         button.dataset.amBookingDay = value;
@@ -596,22 +605,11 @@ export function enhanceStaySearchFinders() {
         button.disabled = !isSelectable && !explainsMinimumStay && !explainsStayContinuity;
         button.setAttribute('aria-disabled', String(button.disabled));
         if (loading) button.setAttribute('aria-busy', 'true');
-        const availabilityLabel = availableForMode
-          ? isSelectedArrival
-            ? [copy.availableDay, copy.selectedArrival].join(', ')
-            : canRestartArrival(value)
-              ? [copy.availableDay, copy.newArrivalDay].join(', ')
-            : !isSelectable && selectionMode === 'departure'
-              ? [
-                  copy.availableDay,
-                  explainsMinimumStay
-                    ? copy.minimumStayDeparture
-                    : explainsStayContinuity
-                      ? copy.stayContinuityDeparture
-                      : copy.invalidDeparture
-                ].join(', ')
-              : copy.availableDay
-          : copy.unavailableDay;
+        let availabilityLabel = isSelectable ? copy.availableDay : copy.unavailableDay;
+        if (isSelectedArrival) availabilityLabel = copy.selectedArrival;
+        else if (canRestartArrival(value)) availabilityLabel = copy.newArrivalDay;
+        else if (explainsMinimumStay) availabilityLabel = copy.minimumStayDeparture;
+        else if (explainsStayContinuity) availabilityLabel = copy.stayContinuityDeparture;
         const price = !unresolved && selectionMode !== 'departure' && hasAvailableDay(value)
           ? priceDetails(value)
           : undefined;
@@ -662,6 +660,13 @@ export function enhanceStaySearchFinders() {
       else if (visibleError()) status.textContent = copy.calendarError;
       else if (calendarFeedback) {
         status.textContent = calendarFeedback;
+        if (calendarFeedbackState === 'stay-continuity' && otherPlacesHref) {
+          const link = document.createElement('a');
+          link.className = 'am-link';
+          link.href = otherPlacesHref;
+          link.textContent = copy.otherDestinations;
+          status.append(' ', link);
+        }
         if (calendarFeedbackState) {
           status.dataset.amBookingCalendarStatusState = calendarFeedbackState;
         }
@@ -693,6 +698,7 @@ export function enhanceStaySearchFinders() {
       const selected = mode === 'departure' && arrival.value ? arrival.value : arrival.value || today;
       anchorMonth = monthStart(selected);
       calendar.hidden = false;
+      updateActions();
       arrivalTrigger.setAttribute('aria-expanded', String(trigger === arrivalTrigger));
       departureTrigger.setAttribute('aria-expanded', String(trigger === departureTrigger));
       await ensureVisibleMonths();
@@ -708,6 +714,7 @@ export function enhanceStaySearchFinders() {
     };
     const closeCalendar = (restoreFocus = true) => {
       calendar.hidden = true;
+      updateActions();
       arrivalTrigger.setAttribute('aria-expanded', 'false');
       departureTrigger.setAttribute('aria-expanded', 'false');
       if (restoreFocus) activeTrigger.focus();
@@ -723,6 +730,7 @@ export function enhanceStaySearchFinders() {
       calendarFeedbackState = '';
       error.hidden = true;
       updateTriggers();
+      selectionChanged();
       if (rerender) render();
     };
 
@@ -760,6 +768,7 @@ export function enhanceStaySearchFinders() {
         calendarFeedbackState = '';
         error.hidden = true;
         updateTriggers();
+        selectionChanged();
         render();
         return;
       }
@@ -769,7 +778,11 @@ export function enhanceStaySearchFinders() {
           calendarFeedbackState = 'minimum-stay';
           render();
         } else if (button.dataset.amBookingRestriction === 'stay-continuity') {
+          // Retain the attempted range only in the opt-in link, never as a valid local stay.
           const feedback = stayContinuityFeedback(value);
+          const capacity = Number(destination.selectedOptions[0]?.dataset.amOtherCapacity);
+          otherPlacesHref = capacity >= Number(guests.value) && validRange(arrival.value, value)
+            ? allDestinationsHref(form.action, arrival.value, value, Number(guests.value)) : '';
           resetDateSelection(false);
           calendarFeedback = feedback;
           calendarFeedbackState = 'stay-continuity';
@@ -784,6 +797,7 @@ export function enhanceStaySearchFinders() {
       calendarFeedbackState = '';
       error.hidden = true;
       updateTriggers();
+      selectionChanged();
       render();
     });
     monthsRoot.addEventListener('pointerover', (event) => {
@@ -840,6 +854,7 @@ export function enhanceStaySearchFinders() {
         calendar.hidden ||
         !(target instanceof Node) ||
         calendar.contains(target) ||
+        actions.contains(target) ||
         arrivalTrigger.contains(target) ||
         departureTrigger.contains(target)
       ) return;
@@ -850,13 +865,34 @@ export function enhanceStaySearchFinders() {
       closeCalendar(false);
     });
     const resetLiveCalendar = (openAfterReset = false) => {
-      resetDateSelection(false);
+      const refreshResults = submitted && validRange(arrival.value, departure.value);
+      if (!departure.value) resetDateSelection(false);
+      else {
+        selectionMode = 'complete';
+        calendarFeedback = '';
+        calendarFeedbackState = '';
+        selectionChanged();
+      }
       availabilityGeneration += 1;
       monthCache.clear();
       stayDays.clear();
-      if (openAfterReset) void openCalendar('arrival', arrivalTrigger);
+      if (refreshResults) {
+        form.requestSubmit();
+        return;
+      }
+      if (openAfterReset && !departure.value) void openCalendar('arrival', arrivalTrigger);
       else if (!calendar.hidden) void ensureVisibleMonths();
     };
+    clear.addEventListener('click', () => {
+      destination.value = 'all';
+      guests.value = '2';
+      destinationMenu?.render();
+      guestsMenu?.render();
+      closeCalendar(false);
+      departure.value = '';
+      resetLiveCalendar();
+      arrivalTrigger.focus();
+    });
     destination.addEventListener('change', () => {
       resetLiveCalendar(container.dataset.amStaySearchVariant === 'home');
     });
@@ -867,8 +903,7 @@ export function enhanceStaySearchFinders() {
     form.addEventListener('submit', (event) => {
       const nights = nightsBetween(arrival.value, departure.value);
       const valid = ['all', 'frigiliana', 'nerja', 'tarifa'].includes(destination.value) &&
-        arrival.value >= today && departure.value > arrival.value && departure.value <= latest &&
-        nights >= 1 && nights <= MAX_NIGHTS && Number(guests.value) >= 1 && Number(guests.value) <= 4;
+        validRange(arrival.value, departure.value) && Number(guests.value) >= 1 && Number(guests.value) <= 4;
       if (valid) {
         if (!event.defaultPrevented) trackFinderSearch(destination.value, nights);
         return;
@@ -882,5 +917,9 @@ export function enhanceStaySearchFinders() {
     });
 
     updateTriggers();
+    updateActions();
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) location.reload();
+    });
   });
 }

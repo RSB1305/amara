@@ -3,13 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import StaySearchFinder from '../../components/booking/StaySearchFinder.astro';
 import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
-import ApartmentCard from '../../components/location/ApartmentCard.astro';
+import StaySearchCards from '../../components/booking/StaySearchCards.astro';
 import { staySearchCopy, staySearchLocale } from '../../content/staySearchContent';
-import { romanticHideawayCards } from '../../content/romanticHideawaysContent';
-import { requireRouteImage } from '../../lib/images/routeImages';
 import { trustLabels } from '../../content/trustLabels';
-import { vacationRentalEntities } from '../../content/vacationRentalEntities';
-import { resolveLink, resolveOptionalLink, type LabeledLink } from '../../lib/linkResolver';
+import { resolveLink, type LabeledLink } from '../../lib/linkResolver';
 import { normalizeLanguage } from '../../lib/seo/resolve-seo-head';
 import type { AmaraAuthoringSeo, AmaraLanguage } from '../../types/seo';
 
@@ -49,37 +46,30 @@ const seo: AmaraAuthoringSeo = {
     sv: { title: 'Tillgänglighet och priser hos AMARA', description: 'Aktuell tillgänglighet och totalpriser för AMARA-boenden i Frigiliana, Nerja och Tarifa.', robots: 'noindex, follow', canonical: 'auto' }
   }
 };
-const guestCapacity = (count: number) => {
-  const template = t(count === 1 ? staySearchCopy.guest : staySearchCopy.guestsPlural);
-  return template.replace('{count}', String(count));
-};
-const cards = vacationRentalEntities.flatMap((rental) => {
-  const href = resolveOptionalLink(rental.token, currentLang, { suppressMissing: true });
-  if (!href) return [];
-  return [{
-    rental,
-    href,
-    destination: rental.city.toLowerCase(),
-    photo: requireRouteImage(rental.slug, 'card', currentLang)
-  }];
-});
 ---
 
 <BaseLayout seo={seo} pageLang={currentLang} footerHighlights={footerHighlights} pageFamily="stay-search-results" navigationLanguageToken="stay_search_results">
   <AmaraPageShell family="stay-search-results" dataLang={currentLang}>
-    <AmaraSection variant="hero" labelledby="stay-search-title">
+    <AmaraSection variant="hero" labelledby="stay-search-title" data-am-search-header="">
       <div class="max-w-3xl">
-        <p class="am-text-eyebrow text-primary">{t(staySearchCopy.resultsEyebrow)}</p>
-        <h1 id="stay-search-title" class="am-text-title am-text-title--answer mt-4 text-on-surface">
+        <p data-am-search-intro class="am-text-eyebrow text-primary">{t(staySearchCopy.resultsEyebrow)}</p>
+        <h1 id="stay-search-title" aria-live="polite" class="am-text-title am-text-title--answer mt-4 text-on-surface">
           {t(staySearchCopy.resultsTitle)}
         </h1>
-        <p class="am-text-body mt-4 max-w-2xl text-on-surface-variant">
+        <p data-am-search-intro class="am-text-body mt-4 max-w-2xl text-on-surface-variant">
           {t(staySearchCopy.resultsLead)}
         </p>
       </div>
 
-      <div class="mt-8">
+      <div hidden data-am-search-trip class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
+        <p class="am-text-body text-on-surface-variant" data-am-stay-search-summary></p>
+        <button type="button" class="am-link min-h-11" data-am-search-edit
+          aria-controls="stay-search-editor" aria-expanded="false">{t(staySearchCopy.editTrip)}</button>
+      </div>
+      <div id="stay-search-editor" class="mt-6">
         <StaySearchFinder lang={currentLang} action={action} variant="results" />
+      </div>
+      <div data-am-search-benefits>
         <p class="am-text-caption mt-4 max-w-2xl text-on-surface-variant">
           {t(staySearchCopy.directBookingNote)}{' '}
           <a class="am-link" href={directBookingBenefitsHref}>
@@ -96,14 +86,11 @@ const cards = vacationRentalEntities.flatMap((rental) => {
         data-am-stay-search-language={staySearchLocale[currentLang]}
         data-am-stay-search-copy={JSON.stringify(copy)}
       >
-        <div class="max-w-3xl border-b border-border-subtle pb-7">
-          <p class="am-text-body text-on-surface-variant" data-am-stay-search-summary></p>
-          <p class="am-text-body mt-4 text-on-surface" role="status" aria-live="polite" data-am-stay-search-state>
-            {t(staySearchCopy.invalidSearch)}
-          </p>
-        </div>
+        <p class="am-text-body text-on-surface empty:hidden" role="status" data-am-stay-search-state>
+          {t(staySearchCopy.invalidSearch)}
+        </p>
 
-        <div class="mt-8 border border-border-subtle bg-surface-container-low p-5" hidden data-am-stay-search-warning>
+        <div class="mb-6 border border-border-subtle bg-surface-container-low p-5" hidden data-am-stay-search-warning>
           <p class="am-text-body text-on-surface">{t(staySearchCopy.partialError)}</p>
         </div>
 
@@ -116,27 +103,11 @@ const cards = vacationRentalEntities.flatMap((rental) => {
             {t(staySearchCopy.availableResultsTitle)}
           </h2>
           <div class="am-stay-results-grid mt-8" data-am-stay-search-grid>
-            {cards.map(({ rental, href, destination, photo }) => (
-              <ApartmentCard
-                href={href}
-                imageSrc={photo.src}
-                imageAlt={photo.alt}
-                meta={`${rental.city} · ${guestCapacity(rental.occupancy)}`}
-                title={rental.name}
-                description={t(romanticHideawayCards[rental.token].character)}
-                ctaLabel={t(staySearchCopy.viewStay).replace('{stay}', rental.name)}
-                linkAriaLabel={t(staySearchCopy.viewStay).replace('{stay}', rental.name)}
-                dataStay={rental.bookingKey}
-                dataDestination={destination}
-                dataOccupancy={rental.occupancy}
-                totalPriceLabel={t(staySearchCopy.totalPrice)}
-                hidden
-              />
-            ))}
+            <StaySearchCards lang={currentLang} />
           </div>
         </div>
 
-        <div class="mt-10 max-w-2xl border-t border-border-subtle pt-7" hidden data-am-stay-search-empty>
+        <div class="max-w-2xl" hidden data-am-stay-search-empty role="status">
           <p class="am-text-body text-on-surface" data-am-stay-search-empty-copy></p>
           <a
             class="am-btn am-btn--secondary mt-6"
@@ -144,7 +115,7 @@ const cards = vacationRentalEntities.flatMap((rental) => {
             hidden
             data-am-stay-search-all-link
           >
-            {t(staySearchCopy.allDestinationsCta)}
+            {t(staySearchCopy.otherDestinations)}
           </a>
         </div>
       </div>
@@ -153,52 +124,13 @@ const cards = vacationRentalEntities.flatMap((rental) => {
 </BaseLayout>
 
 <style is:global>
-  .am-stay-results-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 3rem 2rem;
+  [data-am-search-header]:has([data-am-search-trip]:not([hidden])) {
+    padding-block: 1.5rem;
   }
 
-  .am-stay-results-grid .am-apartment-card[hidden] {
-    display: none;
-  }
-
-  .am-stay-results-grid .am-apartment-card__cta-wrap .am-btn {
-    width: fit-content;
-    min-width: 0;
-    min-height: 2.5rem;
-    justify-content: flex-start;
-    border: 1px solid var(--color-outline-variant);
-    border-radius: var(--radius-control);
-    background: transparent;
-    padding: 0.625rem 1rem;
-    color: var(--color-on-surface);
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
-    letter-spacing: inherit;
-    text-transform: none;
-    white-space: normal;
-    text-decoration: none;
-  }
-
-  .am-stay-results-grid .am-apartment-card__cta-wrap .am-btn:hover {
-    border-color: var(--color-on-surface);
-    background: var(--color-surface-container-low);
-    color: var(--color-on-surface);
-    transform: translateY(-1px);
-  }
-
-  @media (min-width: 48rem) {
-    .am-stay-results-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .am-stay-results-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+  [data-am-stay-search-results][data-submitted] [data-am-stay-search-available],
+  [data-am-stay-search-results][data-submitted] [data-am-stay-search-grid] {
+    margin-top: 0;
   }
 </style>
 

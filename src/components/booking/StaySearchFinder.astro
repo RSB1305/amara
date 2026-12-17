@@ -1,5 +1,6 @@
 ---
-import { staySearchCopy, staySearchDestinations } from '../../content/staySearchContent';
+import { vacationRentalEntities } from '../../content/vacationRentalEntities';
+import { resetTripLabel, staySearchCopy, staySearchDestinations } from '../../content/staySearchContent';
 import type { AmaraLanguage } from '../../types/seo';
 import { ChevronDown } from '@lucide/astro';
 import AmaraActionButton from '../actions/AmaraActionButton.astro';
@@ -85,7 +86,12 @@ const controlLabelClasses = [
           data={{ 'data-am-stay-search-destination': '', 'data-am-select-menu-native': '' }}
         >
           {staySearchDestinations.map((destination) => (
-            <option value={destination.value}>{t(destination.label)}</option>
+            <option
+              value={destination.value}
+              data-am-other-capacity={destination.value === 'all' ? 0 : Math.max(0, ...vacationRentalEntities
+                .filter(rental => rental.city.toLowerCase() !== destination.value)
+                .map(rental => rental.occupancy))}
+            >{t(destination.label)}</option>
           ))}
         </AmaraFormControl>
         <button
@@ -203,6 +209,13 @@ const controlLabelClasses = [
           <div id={guestsListboxId} role="listbox" aria-labelledby={guestsLabelId} data-am-select-menu-listbox></div>
         </div>
       </div>
+    </div>
+
+    <div hidden data-am-search-actions class="mt-4 flex flex-wrap items-center gap-4">
+      <AmaraActionButton hidden data-am-search-resume variant="primary" type="submit">
+        {t(staySearchCopy.submit)}
+      </AmaraActionButton>
+      <button type="button" class="am-link am-text-caption min-h-11 text-on-surface-variant" data-am-search-clear>{t(resetTripLabel)}</button>
     </div>
 
     <BookingDateRangeCalendar

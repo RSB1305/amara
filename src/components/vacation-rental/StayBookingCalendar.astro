@@ -1,6 +1,10 @@
 ---
 import type { AmaraLanguage } from '../../types/seo';
-import type { VacationRentalBookingKey } from '../../content/vacationRentalEntities';
+import { vacationRentalEntities, type VacationRentalBookingKey } from '../../content/vacationRentalEntities';
+import StaySearchCards from '../booking/StaySearchCards.astro';
+import { staySearchHref } from '../../lib/staySearchHref';
+import { resetTripLabel, staySearchCopy } from '../../content/staySearchContent';
+import AmaraActionButton from '../actions/AmaraActionButton.astro';
 import BookingDateRangeCalendar from '../booking/BookingDateRangeCalendar.astro';
 import PaymentMethodLogos from '../conversion/PaymentMethodLogos.astro';
 import AmaraSection from '../layout/AmaraSection.astro';
@@ -94,6 +98,17 @@ const copy = {
     nl: '{count} P.',
     sv: '{count} P.'
   },
+  checkPrice: {
+    en: 'Check total price', de: 'Gesamtpreis prüfen', es: 'Consultar el precio total',
+    nl: 'Totaalprijs bekijken', sv: 'Visa totalpris'
+  },
+  capacity: {
+    en: '{stay} sleeps up to {max} guests. Please change the number of guests or choose another stay.',
+    de: 'In {stay} ist Platz für höchstens {max} Gäste. Ändert die Gästezahl oder wählt eine andere Unterkunft.',
+    es: 'En {stay} pueden alojarse hasta {max} personas. Cambiad el número de huéspedes o elegid otro alojamiento.',
+    nl: 'In {stay} is plaats voor maximaal {max} gasten. Pas het aantal gasten aan of kies een ander verblijf.',
+    sv: '{stay} har plats för högst {max} gäster. Ändra antalet gäster eller välj ett annat boende.'
+  },
   loading: {
     en: 'Checking the current total price…',
     de: 'Aktueller Gesamtpreis wird geprüft…',
@@ -116,19 +131,93 @@ const copy = {
     sv: 'Inte tillgängligt'
   },
   unavailableBody: {
-    en: '{stay} is not available for this stay. Please choose different dates.',
-    de: '{stay} ist für diesen Aufenthalt nicht verfügbar. Bitte wählt andere Reisedaten.',
-    es: '{stay} no está disponible para esta estancia. Elegid otras fechas.',
-    nl: '{stay} is niet beschikbaar voor dit verblijf. Kies andere data.',
-    sv: '{stay} är inte tillgängligt för denna vistelse. Välj andra datum.'
+    en: 'You can’t book {stay} for these dates.',
+    de: 'Für eure Reisedaten könnt ihr {stay} leider nicht buchen.',
+    es: 'No podéis reservar {stay} para esas fechas.',
+    nl: 'Voor deze data kunnen jullie {stay} helaas niet boeken.',
+    sv: 'Det går tyvärr inte att boka {stay} de här datumen.'
   },
-  totalPrice: {
-    en: 'Total price',
-    de: 'Gesamtpreis',
-    es: 'Precio total',
-    nl: 'Totaalprijs',
-    sv: 'Totalpris'
+  checkingAlternatives: {
+    en: 'We’re checking other places for the same dates…',
+    de: 'Wir prüfen, welche anderen Unterkünfte für eure Reisedaten frei sind …',
+    es: 'Estamos buscando otros alojamientos para esas fechas…',
+    nl: 'We kijken welke andere verblijven op die data vrij zijn…',
+    sv: 'Vi ser vilka andra boenden som är lediga samma datum …'
   },
+  sameHouse: {
+    en: 'Available in the same house', de: 'Im selben Haus für euch frei',
+    es: 'Disponibilidad en la misma casa', nl: 'Vrij in hetzelfde huis',
+    sv: 'Ledigt i samma hus'
+  },
+  sameCity: {
+    en: 'Available in {city}', de: 'Für euch frei in {city}',
+    es: 'Disponibilidad en {city}', nl: 'Vrij in {city}', sv: 'Ledigt i {city}'
+  },
+  nearby: {
+    en: 'How about {city} for the same dates?', de: 'Wie wäre es zur selben Zeit mit {city}?',
+    es: '¿Qué os parece {city} para esas mismas fechas?', nl: 'Is {city} iets voor jullie op diezelfde data?',
+    sv: 'Vad sägs om {city} samma datum?'
+  },
+  alternativesError: {
+    en: 'We couldn’t check all the alternatives. Please try again later.',
+    de: 'Wir konnten gerade nicht alle Alternativen prüfen. Versucht es bitte später noch einmal.',
+    es: 'No hemos podido comprobar todas las alternativas. Volved a intentarlo más tarde.',
+    nl: 'We konden niet alle alternatieven controleren. Probeer het later nog eens.',
+    sv: 'Vi kunde inte kontrollera alla alternativ. Försök igen lite senare.'
+  },
+  flexibleTitle: {
+    en: 'Other dates for {stay}', de: 'Andere Termine für {stay}',
+    es: 'Otras fechas para {stay}', nl: 'Andere data voor {stay}', sv: 'Andra datum för {stay}'
+  },
+  originalDates: {
+    en: 'For your original dates', de: 'Für eure ursprünglichen Reisedaten',
+    es: 'Para las fechas que elegisteis', nl: 'Voor jullie oorspronkelijke reisdata',
+    sv: 'För de datum ni valde'
+  },
+  flexibleHelp: {
+    en: 'We’ll check arrivals up to three days earlier or later for the same number of nights.',
+    de: 'Wir prüfen, ob ihr bis zu drei Tage früher oder später anreisen und genauso lange bleiben könnt.',
+    es: 'Miramos si podéis quedaros las mismas noches llegando hasta tres días antes o después.',
+    nl: 'We kijken of jullie tot drie dagen eerder of later kunnen aankomen en even lang kunnen blijven.',
+    sv: 'Vi ser om ni kan komma upp till tre dagar tidigare eller senare och stanna lika länge.'
+  },
+  flexibleCheck: {
+    en: 'Check other dates for {stay}', de: 'Andere Termine für {stay} prüfen',
+    es: 'Buscar otras fechas para {stay}', nl: 'Andere data voor {stay} bekijken',
+    sv: 'Se andra datum för {stay}'
+  },
+  flexibleLoading: {
+    en: 'We’re checking dates and prices…', de: 'Wir prüfen Termine und Preise …',
+    es: 'Estamos consultando fechas y precios…', nl: 'We kijken welke data vrij zijn en wat jullie verblijf kost…',
+    sv: 'Vi kollar lediga datum och priser …'
+  },
+  flexibleFound: {
+    en: 'Available dates for {stay}', de: 'Freie Termine für {stay}',
+    es: 'Fechas disponibles en {stay}', nl: 'Beschikbare data voor {stay}', sv: 'Lediga datum för {stay}'
+  },
+  flexibleEmpty: {
+    en: 'We couldn’t find a stay of the same length within three days of your arrival date.',
+    de: 'Auch bei einer Anreise bis zu drei Tage früher oder später ist {stay} für diese Reisedauer leider nicht frei.',
+    es: 'Tampoco hay disponibilidad para el mismo número de noches si llegáis hasta tres días antes o después.',
+    nl: 'Ook als jullie tot drie dagen eerder of later aankomen, is {stay} helaas niet vrij voor hetzelfde aantal nachten.',
+    sv: 'Tyvärr finns det ingen ledig period med lika många nätter om ni kommer upp till tre dagar tidigare eller senare.'
+  },
+  flexibleError: {
+    en: 'We couldn’t check every date. Please try again in a moment.',
+    de: 'Wir konnten nicht alle Termine prüfen. Bitte versucht es gleich noch einmal.',
+    es: 'No hemos podido comprobar todas las fechas. Volved a intentarlo en unos instantes.',
+    nl: 'We konden niet alle data controleren. Probeer het zo nog eens.',
+    sv: 'Vi kunde inte kontrollera alla datum. Försök igen om en liten stund.'
+  },
+  flexibleSelect: {
+    en: 'Use these dates', de: 'Zeitraum wählen', es: 'Elegir estas fechas',
+    nl: 'Deze data kiezen', sv: 'Välj de här datumen'
+  },
+  changeDates: {
+    en: 'Choose different dates', de: 'Andere Reisedaten wählen', es: 'Elegir otras fechas',
+    nl: 'Andere data kiezen', sv: 'Välj andra datum'
+  },
+  totalPrice: staySearchCopy.totalPrice,
   night: {
     en: '{count} night',
     de: '{count} Nacht',
@@ -201,20 +290,8 @@ const copy = {
     nl: 'Nu boeken',
     sv: 'Boka nu'
   },
-  minimumStayHelp: {
-    en: 'Minimum stay from this arrival: {count} nights. Available dates remain visible; choose a valid departure.',
-    de: 'Mindestaufenthalt ab dieser Anreise: {count} Nächte. Verfügbare Tage bleiben sichtbar; wählt eine mögliche Abreise.',
-    es: 'Estancia mínima desde esta llegada: {count} noches. Las fechas disponibles siguen visibles; elegid una salida válida.',
-    nl: 'Minimumverblijf vanaf deze aankomst: {count} nachten. Beschikbare data blijven zichtbaar; kies een geldig vertrek.',
-    sv: 'Minsta vistelse från denna ankomst: {count} nätter. Tillgängliga datum förblir synliga; välj en giltig avresa.'
-  },
-  minimumStayViolation: {
-    en: 'A minimum stay of {count} nights applies for arrival on {arrival}. Please choose a departure on or after {departure}.',
-    de: 'Bei einer Anreise am {arrival} beträgt der Mindestaufenthalt {count} Nächte. Bitte wählt eine Abreise ab dem {departure}.',
-    es: 'Para una llegada el {arrival}, la estancia mínima es de {count} noches. Elegid una salida a partir del {departure}.',
-    nl: 'Bij aankomst op {arrival} geldt een minimumverblijf van {count} nachten. Kies een vertrek vanaf {departure}.',
-    sv: 'Vid ankomst den {arrival} gäller minst {count} nätter. Välj avresa tidigast den {departure}.'
-  },
+  minimumStayHelp: staySearchCopy.minimumStayHelp,
+  minimumStayViolation: staySearchCopy.minimumStayViolation,
   loadingCalendar: {
     en: 'Loading current availability and nightly prices…',
     de: 'Aktuelle Verfügbarkeit und Übernachtungspreise werden geladen…',
@@ -247,20 +324,8 @@ const copy = {
   unavailableDay: {
     en: 'not available', de: 'nicht verfügbar', es: 'no disponible', nl: 'niet beschikbaar', sv: 'inte tillgängligt'
   },
-  invalidDeparture: {
-    en: 'not selectable as departure',
-    de: 'nicht als Abreise auswählbar',
-    es: 'no seleccionable como salida',
-    nl: 'niet selecteerbaar als vertrek',
-    sv: 'kan inte väljas som avresa'
-  },
-  minimumStayDeparture: {
-    en: 'minimum stay not reached; select for details',
-    de: 'Mindestaufenthalt noch nicht erreicht; für Details auswählen',
-    es: 'no se alcanza la estancia mínima; seleccionad para ver los detalles',
-    nl: 'minimumverblijf nog niet bereikt; selecteer voor uitleg',
-    sv: 'minsta vistelse har inte uppnåtts; välj för mer information'
-  },
+  invalidDeparture: staySearchCopy.invalidDeparture,
+  minimumStayDeparture: staySearchCopy.minimumStayDeparture,
   selectedArrival: {
     en: 'selected arrival',
     de: 'gewählte Anreise',
@@ -284,6 +349,16 @@ const t = (value: LocalizedText) => value[lang] ?? value.en;
 const clientCopy = Object.fromEntries(
   Object.entries(copy).map(([key, value]) => [key, t(value).replace('{stay}', stayName)])
 );
+const current = vacationRentalEntities.find(rental => rental.bookingKey === bookingKey)!;
+const others = vacationRentalEntities.filter(rental => rental.bookingKey !== bookingKey);
+const sameCity = others.filter(rental => rental.city === current.city);
+// Only the village and the nearby coast form a pair. Tarifa needs an explicit choice.
+const nearbyCity = current.city === 'Frigiliana' ? 'Nerja' : current.city === 'Nerja' ? 'Frigiliana' : undefined;
+const groups = [
+  { title: t(copy.sameHouse), rentals: sameCity.filter(rental => rental.street === current.street) },
+  { title: t(copy.sameCity).replace('{city}', current.city), rentals: sameCity.filter(rental => rental.street !== current.street) },
+  { title: t(copy.nearby).replace('{city}', nearbyCity ?? ''), rentals: others.filter(rental => rental.city === nearbyCity) }
+].filter(group => group.rentals.length > 0);
 const guestOptions = Array.from({ length: occupancy }, (_, index) => index + 1);
 const titleId = `${bookingKey}-booking-calendar-title`;
 ---
@@ -386,6 +461,12 @@ const titleId = `${bookingKey}-booking-calendar-title`;
             </AmaraFormControl>
           </label>
         </div>
+        <div hidden data-am-trip-actions class="mt-4 flex flex-wrap items-center gap-4">
+          <AmaraActionButton hidden data-am-trip-quote type="submit" variant="primary">
+            {t(copy.checkPrice)}
+          </AmaraActionButton>
+          <button type="button" class="am-link" data-am-trip-clear>{t(resetTripLabel)}</button>
+        </div>
       </form>
 
       <p class="am-text-caption mt-5 font-normal leading-relaxed text-on-surface-variant">
@@ -395,6 +476,7 @@ const titleId = `${bookingKey}-booking-calendar-title`;
       <div
         class="am-stay-booking-calendar__result mt-6 border border-border-subtle bg-surface p-5"
         role="status"
+        tabindex="-1"
         aria-live="polite"
         hidden
         data-am-booking-result
@@ -430,10 +512,64 @@ const titleId = `${bookingKey}-booking-calendar-title`;
       resetLabel={t(copy.resetDates)}
       closeLabel={t(copy.closeCalendar)}
     />
+
+    <div hidden data-am-alternatives class="mt-8">
+      <div class="grid gap-8 lg:gap-12" data-am-alternative-columns>
+        <div class="min-w-0 max-w-2xl">
+          <h3 class="am-text-functional-heading text-on-surface">{clientCopy.flexibleTitle}</h3>
+          <p class="am-text-body mt-2 text-on-surface-variant" data-am-flexible-help>{clientCopy.flexibleHelp}</p>
+          <button type="button" class="am-link mt-2 min-h-11 text-start" data-am-flexible-check>{clientCopy.flexibleCheck}</button>
+          <p class="am-text-body mt-3 text-on-surface-variant empty:hidden" role="status" tabindex="-1" data-am-flexible-status></p>
+          <template data-am-flexible-option>
+            <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+              <div>
+                <p class="am-text-body text-on-surface" data-am-flexible-summary></p>
+                <p class="am-text-caption text-on-surface-variant">
+                  {t(copy.totalPrice)} <strong class="am-text-body text-on-surface" data-am-flexible-total></strong>
+                </p>
+              </div>
+              <AmaraActionButton variant="secondary">{t(copy.flexibleSelect)}</AmaraActionButton>
+            </li>
+          </template>
+          <ul class="mt-2 divide-y divide-border-subtle empty:hidden" data-am-flexible-options></ul>
+        </div>
+        <div class="min-w-0" data-am-original-dates hidden>
+          <h3 class="am-text-functional-heading text-on-surface">{t(copy.originalDates)}</h3>
+          <p class="am-text-body mt-2 text-on-surface-variant" role="status" data-am-alternatives-status></p>
+          {groups.map(group => (
+            <template data-am-alternative-group={group.title}>
+              <StaySearchCards lang={lang} rentals={group.rentals} alternative />
+            </template>
+          ))}
+          <div class="am-stay-results-grid empty:hidden" data-am-alternatives-grid></div>
+          <p hidden class="am-text-caption mt-4 text-on-surface-variant" data-am-alternatives-error>
+            {t(copy.alternativesError)}
+          </p>
+        </div>
+      </div>
+      <div class="mt-5 flex flex-wrap items-center gap-5">
+        <a hidden class="am-link" data-am-alternatives-all
+          data-am-other-capacity={Math.max(...others.map(rental => rental.occupancy))}
+          href={staySearchHref(lang)}>{t(staySearchCopy.otherDestinations)}</a>
+        <button type="button" class="am-link" data-am-alternatives-dates>{t(copy.changeDates)}</button>
+      </div>
+    </div>
   </div>
 </AmaraSection>
 
 <style is:global>
+  [data-am-flexible-options] .am-btn {
+    min-width: 0;
+    padding-inline: 1rem;
+    white-space: normal;
+  }
+
+  @media (min-width: 64rem) {
+    [data-am-alternative-columns]:has([data-am-original-dates]:not([hidden])) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
   /* Page-level calls to action scroll here, so the fixed header must not cover
      the heading the guest was sent to. */
   [data-am-component='stay-booking-calendar'],

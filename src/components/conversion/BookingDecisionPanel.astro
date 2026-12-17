@@ -41,8 +41,8 @@ const moduleAttributes = getAmaraContentModuleAttributes({
 
 <div {...moduleAttributes} class="am-booking-decision" data-am-component="booking-decision">
   <div class="am-booking-decision__price">
-    <p class="am-text-label text-on-surface-variant">{priceLabel}</p>
-    <p class="am-text-subtitle mt-1 text-on-surface">{price}</p>
+    <p class="am-text-label text-on-surface-variant" data-am-decision-price-label>{priceLabel}</p>
+    <p class="am-text-subtitle mt-1 text-on-surface" data-am-decision-price>{price}</p>
   </div>
 
   {(primary || secondary) && (

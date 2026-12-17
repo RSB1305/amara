@@ -13,6 +13,7 @@ import KiteClusterNav from '../../components/experience/KiteClusterNav.astro';
 import KitePartnerLogoBand from '../../components/experience/KitePartnerLogoBand.astro';
 import InlineEmphasis from '../../components/text/InlineEmphasis.astro';
 import { tarifaGuideContent, type LocalizedText, type TarifaTopicGuideContent } from '../../content/tarifaGuideContent';
+import { staySearchHref } from '../../lib/staySearchHref';
 import { experienceStayBridge } from '../../content/experienceStayBridgeContent';
 import LocationAuthorityLayout from '../../layouts/LocationAuthorityLayout.astro';
 import { createRequiredLinkResolver, type LabeledLink } from '../../lib/linkResolver';
@@ -301,7 +302,7 @@ const footerHighlights: LabeledLink[] = [
       reason={t(ui.bridgeReason)}
       stayHref={propertyHref}
       stayLabel={t(ui.propertyLabel)}
-      availabilityHref={requiredLink('book')}
+      availabilityHref={staySearchHref(currentLang, 'tarifa')}
       availabilityLabel={experienceStayBridge.availabilityLabel[currentLang]}
     />
 

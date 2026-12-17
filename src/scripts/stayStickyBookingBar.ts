@@ -12,6 +12,10 @@ export function enhanceStayStickyBookingBar(): void {
   const heroDecision = document.querySelector<HTMLElement>('[data-am-component="booking-decision"]');
   const bookingModule = document.querySelector<HTMLElement>('[data-am-stay-booking-calendar]');
   const price = bar?.querySelector<HTMLElement>('[data-am-stay-sticky-price]');
+  const priceLabel = bar?.querySelector<HTMLElement>('[data-am-stay-sticky-price-label]');
+  const heroPrice = heroDecision?.querySelector<HTMLElement>('[data-am-decision-price]');
+  const heroLabel = heroDecision?.querySelector<HTMLElement>('[data-am-decision-price-label]');
+  const currentPrice = bookingModule?.querySelector<HTMLElement>('[data-am-booking-price]');
   const action = bar?.querySelector<HTMLAnchorElement>('[data-am-stay-sticky-action]');
   const actionLabel = action?.querySelector<HTMLElement>('[data-am-stay-sticky-action-label]');
 
@@ -20,12 +24,18 @@ export function enhanceStayStickyBookingBar(): void {
     !heroDecision ||
     !bookingModule ||
     !price ||
+    !priceLabel ||
+    !heroPrice ||
+    !heroLabel ||
+    !currentPrice ||
     !action ||
     !actionLabel ||
     !('IntersectionObserver' in window)
   ) return;
 
   const defaultPrice = price.textContent || '';
+  const defaultHeroPrice = heroPrice.textContent || '';
+  const defaultHeroLabel = heroLabel.textContent || '';
   const defaultHref = action.getAttribute('href') || '';
   const defaultLabel = actionLabel.textContent || '';
   const bookingLabel = action.dataset.amStayStickyBookingLabel || defaultLabel;
@@ -37,9 +47,13 @@ export function enhanceStayStickyBookingBar(): void {
     bar.hidden = !heroPassed || moduleVisible || bookingState === 'loading';
   };
 
-  const showDefaultAction = () => {
-    bookingState = 'idle';
+  const showDefaultAction = (state: 'idle' | 'loading' = 'idle') => {
+    bookingState = state;
     price.textContent = defaultPrice;
+    priceLabel.hidden = true;
+    priceLabel.textContent = '';
+    heroLabel.textContent = defaultHeroLabel;
+    heroPrice.textContent = defaultHeroPrice;
     action.href = defaultHref;
     actionLabel.textContent = defaultLabel;
     action.setAttribute('data-am-booking-open', '');
@@ -48,7 +62,9 @@ export function enhanceStayStickyBookingBar(): void {
 
   const showBookingAction = (totalPrice: string, checkoutHref: string) => {
     bookingState = 'available';
-    price.textContent = totalPrice;
+    price.textContent = heroPrice.textContent = totalPrice;
+    priceLabel.textContent = heroLabel.textContent = currentPrice.dataset.amBookingPriceLabel!;
+    priceLabel.hidden = false;
     action.href = checkoutHref;
     actionLabel.textContent = bookingLabel;
     action.removeAttribute('data-am-booking-open');
@@ -62,8 +78,7 @@ export function enhanceStayStickyBookingBar(): void {
       checkoutHref?: string;
     }>).detail;
     if (detail?.state === 'loading') {
-      bookingState = 'loading';
-      update();
+      showDefaultAction('loading');
       return;
     }
     if (detail?.state === 'available' && detail.price && detail.checkoutHref) {
@@ -76,7 +91,6 @@ export function enhanceStayStickyBookingBar(): void {
   // The calendar can start a quote from URL dates before this module runs.
   // Synchronize once from its rendered state so no early event is lost.
   const currentResult = bookingModule.querySelector<HTMLElement>('[data-am-booking-result]');
-  const currentPrice = bookingModule.querySelector<HTMLElement>('[data-am-booking-price]');
   const currentCheckout = bookingModule.querySelector<HTMLAnchorElement>(
     '[data-am-booking-checkout]'
   );

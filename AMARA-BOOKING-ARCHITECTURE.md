@@ -276,6 +276,34 @@ package or global booking script is added.
 
 The [Workers ADR](docs/adr/001-workers-static-assets.md) records the hosting decision and the private Guest Guide asset boundary. Staging and production secrets and deployment targets are covered in the [deployment runbook](docs/CLOUDFLARE-WORKERS-DEPLOY.md).
 
+### Trip selection across booking surfaces
+
+`src/scripts/bookingSelection.ts` keeps destination, dates, party size and last activity in
+tab-scoped `sessionStorage` for up to 24 hours of inactivity. Guests can clear the selection.
+A valid dated link with a guest count takes priority. A destination-only link keeps the
+dates and party size. Without storage, forms and explicit links still work.
+
+Remembered dates only prefill controls. A guest action or a complete dated link starts a
+fresh price check. Never persist quotes, availability, checkout links or personal details.
+A party above capacity needs an explicit change before pricing. Calendar queries cover
+the occupied nights through the day before departure. Quotes use the actual departure.
+
+A rental quote declined with HTTP 409 and `quote_unavailable` can trigger alternative
+cards for the same dates and party. The calendar uses the same availability and quote
+checks as search results, with at most two concurrent candidates. Show up to two matches
+from the first successful group in editorial order. Check the same address first, then
+the same town, then the Frigiliana–Nerja pairing. Other destinations, including a change
+to or from Tarifa, require an explicit search. A failed check never justifies widening
+the destination. Editing the trip cancels pending suggestions and clears their prices.
+A card opens the localized rental page for a fresh quote before checkout.
+
+After the same decline, guests can explicitly check dates for the original rental.
+Shift both dates together by one to three days in either direction, keeping the party
+and number of nights. Reuse the calendar's occupied-night and stay-rule checks, then
+request current quotes nearest first. Show at most two confirmed totals. Leave the
+original trip intact until a guest selects a date range. Selection starts a fresh
+quote through the normal rental calendar. Trip changes cancel outstanding checks.
+
 ### Migration principle
 
 A future provider migration should ideally change only:

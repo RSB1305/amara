@@ -21,7 +21,10 @@ const { price, href, label, bookingLabel } = Astro.props;
 */}
 <div class="am-stay-sticky-cta" data-am-stay-sticky-cta hidden>
   <div class="am-stay-sticky-cta__inner">
-    <p class="am-text-price am-stay-sticky-cta__price" data-am-stay-sticky-price>{price}</p>
+    <div class="min-w-0">
+      <p class="am-text-caption text-on-surface-variant" data-am-stay-sticky-price-label hidden></p>
+      <p class="am-text-price am-stay-sticky-cta__price" data-am-stay-sticky-price>{price}</p>
+    </div>
     <AmaraActionLink
       variant="primary"
       class="am-stay-sticky-cta__action"
@@ -62,11 +65,16 @@ const { price, href, label, bookingLabel } = Astro.props;
 
   .am-stay-sticky-cta__price {
     color: var(--color-on-surface);
-    white-space: nowrap;
+    overflow-wrap: anywhere;
   }
 
-  .am-stay-sticky-cta__action {
-    flex: 0 1 auto;
+  .am-stay-sticky-cta__inner :global(.am-stay-sticky-cta__action) {
+    flex: 0 0 auto;
+    max-width: 52%;
+    min-width: 0;
+    padding-inline: 1rem;
+    white-space: normal;
+    text-align: center;
   }
 
   @media (min-width: 48rem) {
