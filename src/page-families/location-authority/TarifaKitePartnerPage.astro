@@ -55,7 +55,7 @@ const galleryTitle = {
   nl: 'Een club, niet alleen een school',
   sv: 'En klubb, inte bara en skola'
 }[currentLang];
-const galleryImages = routeImages('tarifa.kitesurfing.surf-club', 'gallery', currentLang);
+const clubImages = routeImages('tarifa.kitesurfing.surf-club', 'editorial', currentLang);
 
 /** One guide-vocabulary icon per "way in" card, keyed by its stable id. */
 const pathIcons: Record<string, LocationGuideIconName> = {
@@ -202,16 +202,13 @@ const pathIcons: Record<string, LocationGuideIconName> = {
       </div>
     </LocationModule>
 
-    <LocationModule spacing="compact" data-am-topic="club-life">
+    <LocationModule spacing="compact" labelledby="club-life-title" data-am-topic="club-life">
       <div class="mx-auto max-w-screen-2xl">
         <p class="am-text-eyebrow text-primary">{galleryEyebrow}</p>
-        <h2 class="am-text-title mt-5 max-w-3xl text-balance text-on-surface">{galleryTitle}</h2>
+        <h2 id="club-life-title" class="am-text-title mt-5 max-w-3xl text-balance text-on-surface">{galleryTitle}</h2>
         <div class="mt-10 grid gap-5 md:grid-cols-3">
-          {galleryImages.map((image) => (
-            <figure class="m-0">
-              <AmaraImage src={image.src} alt={image.alt} profile="hero" width={900} widths={[360, 540, 720, 900]} sizes="(max-width: 767px) 100vw, 30vw" class="aspect-[4/3] w-full object-cover" focalPoint={image.focalPoint} />
-              <PhotoCaption>{image.caption}</PhotoCaption>
-            </figure>
+          {clubImages.map((image) => (
+            <AmaraImage captionContext="section" src={image.src} alt={image.alt} profile="hero" width={900} widths={[360, 540, 720, 900]} sizes="(max-width: 767px) 100vw, 30vw" class="aspect-[4/3] w-full object-cover" focalPoint={image.focalPoint} />
           ))}
         </div>
       </div>
