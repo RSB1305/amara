@@ -100,7 +100,7 @@ export const weddingAnniversaryContent = {
         'Take your morning coffee out to the hammock and gaze out towards the Mediterranean. Inside there’s a 180 × 200 cm bed and a double rain shower.',
         'Trinkt euren Morgenkaffee in der Hängematte mit Blick bis zum Mittelmeer. Drinnen habt ihr ein 180 × 200 cm großes Bett und eine Regendusche für zwei.',
         'Tomad el primer café de la mañana en la hamaca con vistas al Mediterráneo. Dentro tenéis una cama de 180 × 200 cm y una ducha de lluvia para dos.',
-        'Drink je eerste koffie in de hangmat met uitzicht op de Middellandse Zee. Binnen hebben jullie een bed van 180 × 200 cm en een dubbele regendouche.',
+        'Geniet samen van jullie eerste kop koffie in de hangmat met uitzicht op de Middellandse Zee. Binnen hebben jullie een bed van 180 × 200 cm en een dubbele regendouche.',
         'Ta med morgonkaffet ut till hängmattan och blicka ut mot Medelhavet. Inne finns en säng på 180 × 200 cm och en regndusch för två.'
       )
     },
