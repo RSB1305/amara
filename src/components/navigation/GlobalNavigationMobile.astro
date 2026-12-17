@@ -85,15 +85,15 @@ const mobileGroups = groups.map((group) => ({
                       item.description && 'am-nav-mobile__detailed-link',
                       group.id === 'stays' && !item.overview && 'am-nav-mobile__nested-link',
                       item.overview && 'am-nav-mobile__overview-link',
-                      item.stayImageSrc && 'am-nav-stay-link'
+                      item.thumbnailSrc && 'am-nav-thumbnail-link'
                     ]}
                     aria-current={item.isActive ? 'page' : undefined}
                   >
-                    {item.stayImageSrc && (
+                    {item.thumbnailSrc && (
                       <AmaraImage
-                        src={item.stayImageSrc}
+                        src={item.thumbnailSrc}
                         alt=""
-                        class="am-nav-stay-image"
+                        class="am-nav-thumbnail"
                         width={48}
                         widths={[48, 96, 144]}
                         sizes="48px"

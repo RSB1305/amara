@@ -58,18 +58,19 @@ const { groups, navigationLabel } = Astro.props;
                     class:list={[
                       'am-nav__dropdown-link am-text-nav-primary',
                       item.description && 'am-nav__dropdown-link--detailed',
-                      group.id === 'stays' && !item.overview && 'am-nav__dropdown-link--nested am-nav-stay-link',
+                      group.id === 'stays' && !item.overview && 'am-nav__dropdown-link--nested',
+                      (item.thumbnailSrc || item.token === 'last_minute_stays') && 'am-nav-thumbnail-link',
                       item.overview && 'am-nav__dropdown-link--overview'
                     ]}
                     aria-current={item.isActive ? 'page' : undefined}
                   >
                     {item.token === 'last_minute_stays' ? (
-                      <Percent class="am-nav-stay-image" stroke-width={1.75} aria-hidden="true" />
-                    ) : item.stayImageSrc && (
+                      <Percent class="am-nav-thumbnail" stroke-width={1.75} aria-hidden="true" />
+                    ) : item.thumbnailSrc && (
                       <AmaraImage
-                        src={item.stayImageSrc}
+                        src={item.thumbnailSrc}
                         alt=""
-                        class="am-nav-stay-image"
+                        class="am-nav-thumbnail"
                         width={48}
                         widths={[48, 96, 144]}
                         sizes="48px"
