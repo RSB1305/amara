@@ -1,11 +1,12 @@
 import {
-  BookOpen, CircleQuestionMark, Compass, ConciergeBell, Gift, House, MapPin, Star, UsersRound,
+  BookOpen, Newspaper, CircleQuestionMark, Compass, ConciergeBell, Gift, House, MapPin, Star, UsersRound,
   type AstroComponent
 } from '@lucide/astro';
 import type { LinkToken } from '../../lib/linkResolver';
 
 export const aboutIcons: Partial<Record<LinkToken, AstroComponent>> = {
   about: UsersRound,
+  amara_magazine: Newspaper,
   amara_experience: BookOpen,
   reviews_hub: Star,
   direct_booking_benefits: Gift,

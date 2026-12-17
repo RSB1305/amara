@@ -194,6 +194,23 @@ const definitions = [
     paths: { es: 'sobre-nosotros', en: 'about-us', de: 'ueber-uns', nl: 'over-ons', sv: 'om-oss' }
   },
   {
+    key: 'about.magazine',
+    legacySlug: 'amara-magazine',
+    family: 'magazine',
+    parent: 'about',
+    segment: { es: 'revista-amara', en: 'amara-magazine', de: 'amara-magazin', nl: 'amara-magazine', sv: 'amara-magasin' }
+  },
+  {
+    key: 'about.magazine.southern-spain',
+    legacySlug: 'southern-spain-itinerary',
+    family: 'southern-spain-itinerary',
+    parent: 'about.magazine',
+    segment: {
+      es: 'ruta-por-andalucia', en: 'southern-spain-itinerary', de: 'andalusien-rundreise',
+      nl: 'rondreis-andalusie', sv: 'rundresa-i-andalusien'
+    }
+  },
+  {
     key: 'about.reviews',
     legacySlug: 'guest-reviews',
     family: 'guest-reviews',

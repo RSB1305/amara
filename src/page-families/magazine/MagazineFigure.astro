@@ -1,0 +1,37 @@
+---
+import AmaraImage from '../../components/AmaraImage.astro';
+import type { ResolvedRouteImage } from '../../lib/images/routeImages';
+
+interface Props {
+  image: ResolvedRouteImage;
+  label?: string;
+  cover?: boolean;
+  format?: 'portrait' | 'landscape' | 'wide';
+}
+
+const { image, label, cover = false, format = 'landscape' } = Astro.props;
+const sizes = format === 'wide'
+  ? '(min-width: 1440px) 1280px, 94vw'
+  : '(min-width: 1440px) 640px, (min-width: 1024px) 45vw, 92vw';
+---
+
+<figure class="min-w-0">
+  <AmaraImage
+    src={image.src}
+    alt={image.alt}
+    sizes={sizes}
+    profile={cover ? 'hero' : 'gallery'}
+    mediaRole={cover ? 'hero' : 'editorial'}
+    loading={cover ? 'eager' : 'lazy'}
+    fetchpriority={cover ? 'high' : 'auto'}
+    class={format === 'portrait'
+      ? 'aspect-4/5 w-full object-cover'
+      : format === 'wide'
+        ? 'aspect-4/3 w-full object-cover md:aspect-2/1'
+        : 'aspect-3/2 w-full object-cover'}
+  />
+  <figcaption class="am-text-caption mt-3 flex flex-wrap justify-between gap-2 text-on-surface-variant" data-am-photo-caption>
+    {label && <span>{label}</span>}
+    <span>{image.caption ?? image.credit}</span>
+  </figcaption>
+</figure>

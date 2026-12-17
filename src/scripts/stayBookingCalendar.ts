@@ -1,3 +1,4 @@
+import { startStaySearch, trackCheckout } from './analyticsConsent';
 import { allDestinationsHref, discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
 import { CONCURRENCY, fillStayCard } from './staySearchCards';
 import { buildCheckoutHandoffUrl } from '../lib/directBooking';
@@ -174,6 +175,7 @@ export function enhanceStayBookingCalendars() {
     let activeTrigger = arrivalTrigger;
     let hoverDate = '';
     let quoteSignature = '';
+    let activeOffer: { nights: number; value: number; currency: string } | undefined;
     let quoteGeneration = 0;
     let calendarFeedback = '';
 
@@ -353,6 +355,7 @@ export function enhanceStayBookingCalendars() {
       detail: string;
       checkoutHref?: string;
     }) => {
+      activeOffer = undefined;
       clearAlternatives();
       checkout.hidden = true;
       checkout.removeAttribute('href');
@@ -378,6 +381,7 @@ export function enhanceStayBookingCalendars() {
     };
 
     const clearResult = () => {
+      activeOffer = undefined;
       clearAlternatives();
       quoteGeneration += 1;
       form.removeAttribute('aria-busy');
@@ -935,8 +939,8 @@ export function enhanceStayBookingCalendars() {
       return failure.status === 409 && failure.code === 'quote_unavailable';
     };
 
-    // Restored dates have no local month data. The gateway must still confirm them.
-    const requestQuote = async (restored = false) => {
+    // Only calendar picks have local month data. Only an incoming trip starts a quote automatically.
+    const requestQuote = async (source: 'calendar' | 'selected' | 'prefilled' = 'calendar') => {
       if (exceedsCapacity()) {
         showCapacity();
         return;
@@ -944,14 +948,16 @@ export function enhanceStayBookingCalendars() {
       const arrival = arrivalInput.value;
       const departure = departureInput.value;
       const guests = Number(guestsInput.value);
-      if (!validRange(arrival, departure) || (!restored && !canSelectDeparture(departure))) {
+      if (!validRange(arrival, departure) || (source === 'calendar' && !canSelectDeparture(departure))) {
         showState({ state: 'error', title: copy.invalidDates, body: '', detail: '' });
         return;
       }
       const signature = [arrival, departure, guests].join('|');
-      if (quoteSignature === signature && result.dataset.state === 'available') return;
+      if (quoteSignature === signature && (result.dataset.state === 'available' || result.dataset.state === 'loading')) return;
       quoteSignature = signature;
       const generation = ++quoteGeneration;
+      const nights = nightsBetween(arrival, departure);
+      const received = startStaySearch(stay, nights, source === 'prefilled');
       form.setAttribute('aria-busy', 'true');
       showState({ state: 'loading', title: copy.loading, body: '', detail: '' });
       try {
@@ -977,6 +983,8 @@ export function enhanceStayBookingCalendars() {
           detail: copy.quoteNote,
           checkoutHref
         });
+        activeOffer = { nights, currency: String(quote.currency), value: Number(quote.grossTotal) };
+        received();
         revealBookingResultOnMobile();
       } catch (error) {
         if (generation !== quoteGeneration) return;
@@ -1025,7 +1033,7 @@ export function enhanceStayBookingCalendars() {
         updateTriggerValues();
         saveChoice();
         // Only a new quote for the guest's choice can enable checkout.
-        void requestQuote(true);
+        void requestQuote('selected');
         result.focus({ preventScroll: true });
         result.scrollIntoView({ block: 'center' });
       });
@@ -1098,6 +1106,20 @@ export function enhanceStayBookingCalendars() {
     alternatives.querySelector('[data-am-alternatives-dates]')?.addEventListener('click', () => {
       void openCalendar('arrival', arrivalTrigger);
     });
+    const onCheckout = (event: MouseEvent) => {
+      const action = event.currentTarget;
+      if (!(action instanceof HTMLAnchorElement) || !action.hasAttribute('href') ||
+          action.hasAttribute('data-am-booking-open') || event.defaultPrevented ||
+          event.button > 1 || event.detail > 1 || !activeOffer || checkout.hidden ||
+          result.dataset.state !== 'available') return;
+      trackCheckout(stay, activeOffer, action !== checkout);
+    };
+    const sticky = document.querySelector<HTMLAnchorElement>('[data-am-stay-sticky-action]');
+    for (const action of [checkout, sticky]) {
+      action?.addEventListener('click', onCheckout);
+      action?.addEventListener('auxclick', onCheckout);
+    }
+
     arrivalTrigger.addEventListener('click', () => void openCalendar('arrival', arrivalTrigger));
     departureTrigger.addEventListener('click', () =>
       void openCalendar('departure', departureTrigger)
@@ -1217,7 +1239,7 @@ export function enhanceStayBookingCalendars() {
       quoteSignature = '';
       guestsInput.querySelector('option:disabled')?.remove();
       saveChoice();
-      if (arrivalInput.value && departureInput.value) void requestQuote(true);
+      if (arrivalInput.value && departureInput.value) void requestQuote('selected');
       else clearResult();
     });
     // A remembered selection waits for an explicit price check.
@@ -1231,7 +1253,7 @@ export function enhanceStayBookingCalendars() {
         void openCalendar('departure', departureTrigger);
         return;
       }
-      void requestQuote(true);
+      void requestQuote('selected');
     });
 
     // Page-level calls to action hand over to this module in place: they scroll
@@ -1277,7 +1299,7 @@ export function enhanceStayBookingCalendars() {
     // and still be able to change the dates in the same place.
     updateActions();
     if (exceedsCapacity()) showCapacity();
-    else if (explicit) void requestQuote(true);
+    else if (explicit) void requestQuote('prefilled');
     window.addEventListener('pagehide', clearResult);
     window.addEventListener('pageshow', event => {
       if (event.persisted) location.reload();

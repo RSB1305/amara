@@ -136,8 +136,10 @@ test('the header exposes three calm desktop groups with the Guest Guide inside A
   await expect(triggers.nth(2)).toHaveText('About us');
   await expect(aboutLinks.nth(0).locator('.am-nav__dropdown-item-title')).toHaveText('Our story');
   await expect(aboutLinks.nth(0)).toHaveAttribute('href', resolveLink('about', 'en'));
-  await expect(aboutLinks.nth(1).locator('.am-nav__dropdown-item-title')).toHaveText('AMARA Guest Guide');
-  await expect(aboutLinks.locator('.am-nav__item-title-icon[aria-hidden="true"]')).toHaveCount(6);
+  await expect(aboutLinks.nth(1).locator('.am-nav__dropdown-item-title')).toHaveText('AMARA Magazine');
+  await expect(aboutLinks.nth(1)).toHaveAttribute('href', resolveLink('amara_magazine', 'en'));
+  await expect(aboutLinks.nth(2).locator('.am-nav__dropdown-item-title')).toHaveText('AMARA Guest Guide');
+  await expect(aboutLinks.locator('.am-nav__item-title-icon[aria-hidden="true"]')).toHaveCount(7);
   await expect(aboutLinks.locator('.lucide-gift')).toHaveCount(1);
 });
 

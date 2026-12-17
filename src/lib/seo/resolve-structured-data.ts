@@ -2,6 +2,7 @@ import type {
   AmaraAuthoringSeo,
   AmaraLanguage
 } from '../../types/seo';
+import { magazineLabels } from '../../content/magazineLabels';
 import {
   toVacationRentalPriceRange,
   vacationRentalEntitiesByKey,
@@ -37,6 +38,8 @@ const BRAND_ENTITY: BrandEntity = {
 
 const PUBLIC_ROUTE_LABELS: Partial<Record<string, Record<AmaraLanguage, string>>> = {
   'about': trustLabels.about,
+  'about.magazine': magazineLabels.magazine,
+  'about.magazine.southern-spain': magazineLabels.itinerary,
   'about.amenities': trustLabels.amenities,
   'about.direct-booking': trustLabels.direct_booking_benefits,
   'frigiliana.directions': {

@@ -1,3 +1,4 @@
+import { trackFinderSearch } from './analyticsConsent';
 import { allDestinationsHref, destinationOf, discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
 import {
   MAX_NIGHTS,
@@ -903,7 +904,10 @@ export function enhanceStaySearchFinders() {
       const nights = nightsBetween(arrival.value, departure.value);
       const valid = ['all', 'frigiliana', 'nerja', 'tarifa'].includes(destination.value) &&
         validRange(arrival.value, departure.value) && Number(guests.value) >= 1 && Number(guests.value) <= 4;
-      if (valid) return;
+      if (valid) {
+        if (!event.defaultPrevented) trackFinderSearch(destination.value, nights);
+        return;
+      }
       event.preventDefault();
       error.hidden = false;
       if (!arrival.value) void openCalendar('arrival', arrivalTrigger);
