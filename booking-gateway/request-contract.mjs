@@ -1,3 +1,4 @@
+import { MAX_CALENDAR_DAYS, MAX_STAY_NIGHTS } from '../src/lib/bookingLimits.mjs';
 import { validIsoDay } from './lodgify-adapter.mjs';
 import {
   getLodgifyStayMapping,
@@ -7,8 +8,6 @@ import {
 } from './stays.mjs';
 
 const DAY_MS = 86_400_000;
-const MAX_CALENDAR_DAYS = 45;
-const MAX_STAY_NIGHTS = 45;
 const MAX_ADVANCE_DAYS = 730;
 const CHECKOUT_LANGUAGES = new Set(['en', 'de', 'es', 'nl', 'sv']);
 const CHECKOUT_CURRENCIES = new Set(['EUR']);

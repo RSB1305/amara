@@ -3,8 +3,10 @@
 // only: no DOM, no state, no locale. Both controllers previously carried
 // byte-identical copies of these.
 
+import { MAX_STAY_NIGHTS as MAX_NIGHTS } from '../lib/bookingLimits.mjs';
+
 export const DAY_MS = 86_400_000;
-export const MAX_NIGHTS = 45;
+export { MAX_NIGHTS };
 export const MAX_ADVANCE_DAYS = 730;
 
 export const isoDay = (date: Date): string => date.toISOString().slice(0, 10);
@@ -44,3 +46,42 @@ export const validIsoDay = (value: string | null): string => {
 // Weekday index with Monday as 0 (JS getUTCDay uses Sunday as 0), used to place
 // the leading blanks of a month grid.
 export const mondayFirstWeekday = (date: Date): number => (date.getUTCDay() + 6) % 7;
+
+type StayDay = {
+  available: boolean;
+  options: { minStay: number | null; maxStay: number | null }[];
+};
+
+// Each occupied night must offer a rate for the full length of this trip.
+// The departure day itself can be occupied by the next guest.
+export function allowsStay(arrival: string, departure: string, days: ReadonlyMap<string, StayDay>) {
+  const nights = nightsBetween(arrival, departure);
+  if (!Number.isInteger(nights) || nights < 1 || nights > MAX_NIGHTS) return false;
+  for (let date = arrival; date < departure; date = addDays(date, 1)) {
+    const day = days.get(date);
+    if (!day?.available || !day.options.some(option =>
+      nights >= (option.minStay || 1) && nights <= (option.maxStay || MAX_NIGHTS)
+    )) return false;
+  }
+  return true;
+}
+
+// Keep the earliest departure and the selectable dates in sync, even when
+// the minimum changes mid-trip. Never join nights from different properties.
+export function departureChoices(
+  arrival: string, latest: string, calendars: ReadonlyMap<string, StayDay>[]
+) {
+  const dates = new Set<string>();
+  let minimum = 0;
+  if (arrival) {
+    for (let nights = 1; nights <= MAX_NIGHTS; nights++) {
+      const departure = addDays(arrival, nights);
+      if (departure > latest) break;
+      if (calendars.some(days => allowsStay(arrival, departure, days))) {
+        dates.add(departure);
+        if (!minimum) minimum = nights;
+      }
+    }
+  }
+  return { dates, minimum };
+}

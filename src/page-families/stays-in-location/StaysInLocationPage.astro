@@ -8,6 +8,7 @@
  * manifest and the entity data; the editorial frame comes from
  * staysInLocationContent, keyed by location.
  */
+import { staySearchHref } from '../../lib/staySearchHref';
 import AmaraImage from '../../components/AmaraImage.astro';
 import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
@@ -87,7 +88,7 @@ const handoffLinks = {
 
 const requiredLink = createRequiredLinkResolver(currentLang, `AMARA stays in ${cityByLocation[location]}`);
 const closingLinks = {
-  book: requiredLink('book'),
+  book: staySearchHref(currentLang, location),
   stays: requiredLink('romantic_hideaways')
 };
 

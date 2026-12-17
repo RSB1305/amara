@@ -1,10 +1,12 @@
+import { MAX_CALENDAR_DAYS } from '../lib/bookingLimits.mjs';
 import { startStaySearch, trackCheckout } from './analyticsConsent';
 import { allDestinationsHref, discardLinkedSelection, readSelection, rememberSelection, validRange } from './bookingSelection';
 import { CONCURRENCY, fillStayCard } from './staySearchCards';
 import { buildCheckoutHandoffUrl } from '../lib/directBooking';
 import type { AmaraLanguage } from '../types/seo';
 import {
-  MAX_NIGHTS,
+  allowsStay,
+  departureChoices,
   MAX_ADVANCE_DAYS,
   isoDay,
   dateFromIso,
@@ -301,6 +303,8 @@ export function enhanceStayBookingCalendars() {
       const trip = { arrival, departure, guests };
       const description = tripSummary(arrival, departure, guests);
       const groups = alternatives.querySelectorAll<HTMLTemplateElement>('[data-am-alternative-group]');
+      flexibleHelp.textContent = validRange(arrival, addDays(departure, 1))
+        ? copy.flexibleHelp : copy.shiftOnlyHelp;
       alternatives.hidden = false;
       originalDates.hidden = !groups.length;
       alternativeStatus.textContent = groups.length ? copy.checkingAlternatives : '';
@@ -529,39 +533,17 @@ export function enhanceStayBookingCalendars() {
       }
     };
 
-    const stayOptionAllows = (option: RateOption, nights: number) => {
-      const minimum =
-        Number.isInteger(option.minStay) && Number(option.minStay) > 0
-          ? Number(option.minStay)
-          : 1;
-      const maximum =
-        Number.isInteger(option.maxStay) && Number(option.maxStay) > 0
-          ? Math.min(Number(option.maxStay), MAX_NIGHTS)
-          : MAX_NIGHTS;
-      return minimum <= maximum && nights >= minimum && nights <= maximum;
-    };
-
-    const minimumStayForArrival = () => {
-      const options = dayData.get(arrivalInput.value)?.options ?? [];
-      if (!options.length) return 1;
-      return Math.min(
-        ...options.map((option) =>
-          Number.isInteger(option.minStay) && Number(option.minStay) > 0
-            ? Number(option.minStay)
-            : 1
-        )
-      );
-    };
+    let departures = departureChoices('', latest, [dayData]);
 
     const isMinimumStayViolation = (value: string) => {
       const arrival = arrivalInput.value;
       if (!arrival || value <= arrival) return false;
       const nights = nightsBetween(arrival, value);
-      return nights >= 1 && nights < minimumStayForArrival();
+      return nights >= 1 && nights < departures.minimum;
     };
 
     const minimumStayFeedback = () => {
-      const minimumStay = minimumStayForArrival();
+      const minimumStay = departures.minimum;
       return copy.minimumStayViolation
         .replace('{arrival}', formatDate(arrivalInput.value))
         .replace('{count}', String(minimumStay))
@@ -578,20 +560,7 @@ export function enhanceStayBookingCalendars() {
       );
     };
 
-    const allowsStay = (arrival: string, value: string, days: Map<string, CalendarDay>) => {
-      if (!arrival || value <= arrival || value > latest) return false;
-      const nights = nightsBetween(arrival, value);
-      if (!Number.isInteger(nights) || nights < 1 || nights > MAX_NIGHTS) return false;
-      for (let index = 0; index < nights; index += 1) {
-        const night = days.get(addDays(arrival, index));
-        if (!night || night.available !== true) return false;
-      }
-      return (
-        days.get(arrival)?.options.some((option) => stayOptionAllows(option, nights)) === true
-      );
-    };
-
-    const canSelectDeparture = (value: string) => allowsStay(arrivalInput.value, value, dayData);
+    const canSelectDeparture = (value: string) => departures.dates.has(value);
 
     const canRestartArrival = (value: string) =>
       selectionMode === 'departure' &&
@@ -780,6 +749,7 @@ export function enhanceStayBookingCalendars() {
     const renderResetButton = resetButton;
 
     function renderCalendar() {
+      departures = departureChoices(renderArrivalInput.value, latest, [dayData]);
       renderMonthsRoot.replaceChildren(...visibleMonths().map(renderMonth));
       renderPreviousButton.disabled = anchorMonth <= firstMonth || visibleLoading();
       renderNextButton.disabled = anchorMonth >= maxAnchorMonth() || visibleLoading();
@@ -791,7 +761,7 @@ export function enhanceStayBookingCalendars() {
         renderCalendarStatus.dataset.amBookingCalendarStatusState = 'minimum-stay';
       }
       else if (renderArrivalInput.value && !renderDepartureInput.value) {
-        const minimumStay = minimumStayForArrival();
+        const minimumStay = departures.minimum;
         renderCalendarStatus.textContent = minimumStay > 1
           ? copy.minimumStayHelp
             .replace('{count}', String(minimumStay))
@@ -1017,11 +987,12 @@ export function enhanceStayBookingCalendars() {
       const row = optionTemplate.content.cloneNode(true) as DocumentFragment;
       const label = tripSummary(arrival, departure, guests);
       const range = shortDate.formatRange(dateFromIso(arrival), dateFromIso(departure));
+      const extraNight = departure === addDays(departureInput.value, 1) && arrival === arrivalInput.value;
       element(row, '[data-am-flexible-summary]')!.textContent =
-        [range, nightLabel(nightsBetween(arrival, departure))].join(' · ');
+        [extraNight && copy.extraNight, range, nightLabel(nightsBetween(arrival, departure))].filter(Boolean).join(' · ');
       element(row, '[data-am-flexible-total]')!.textContent = total;
       const select = element<HTMLButtonElement>(row, 'button')!;
-      select.setAttribute('aria-label', [copy.flexibleSelect, label, copy.totalPrice, total].join(' · '));
+      select.setAttribute('aria-label', [copy.flexibleSelect, extraNight && copy.extraNight, label, copy.totalPrice, total].filter(Boolean).join(' · '));
       select.addEventListener('click', () => {
         if (signal.aborted) return;
         closeCalendar(false);
@@ -1044,10 +1015,13 @@ export function enhanceStayBookingCalendars() {
       const signal = alternativeRequest?.signal;
       if (!signal || signal.aborted || flexibleCheck.hasAttribute('aria-busy')) return;
       const guests = Number(guestsInput.value);
-      const candidates = [-1, 1, -2, 2, -3, 3].map(offset => ({
-        arrival: addDays(arrivalInput.value, offset),
-        departure: addDays(departureInput.value, offset)
-      })).filter(trip => validRange(trip.arrival, trip.departure));
+      const candidates = [
+        { arrival: arrivalInput.value, departure: addDays(departureInput.value, 1) },
+        ...[-1, 1, -2, 2, -3, 3].map(offset => ({
+          arrival: addDays(arrivalInput.value, offset),
+          departure: addDays(departureInput.value, offset)
+        }))
+      ].filter(trip => validRange(trip.arrival, trip.departure));
       flexibleCheck.setAttribute('aria-disabled', 'true');
       flexibleCheck.setAttribute('aria-busy', 'true');
       flexibleOptions.replaceChildren();
@@ -1060,11 +1034,10 @@ export function enhanceStayBookingCalendars() {
           flexibleStatus.textContent = copy.invalidDates;
           return;
         }
-        const starts = candidates.map(trip => trip.arrival).sort();
-        const nights = nightsBetween(arrivalInput.value, departureInput.value);
-        const lastNight = addDays(starts[starts.length - 1], nights - 1);
-        for (let start = starts[0]; start <= lastNight; start = addDays(start, MAX_NIGHTS)) {
-          const end = addDays(start, MAX_NIGHTS - 1);
+        const firstNight = candidates.map(trip => trip.arrival).sort()[0];
+        const lastNight = addDays(candidates.map(trip => trip.departure).sort().pop()!, -1);
+        for (let start = firstNight; start <= lastNight; start = addDays(start, MAX_CALENDAR_DAYS)) {
+          const end = addDays(start, MAX_CALENDAR_DAYS - 1);
           await loadDays({ start, end: end < lastNight ? end : lastNight }, days, signal);
           if (signal.aborted) return;
         }
@@ -1221,7 +1194,7 @@ export function enhanceStayBookingCalendars() {
       event.preventDefault();
       const direction = Math.sign(offsets[event.key]) || 1;
       let candidate = addDays(currentDate, offsets[event.key]);
-      for (let step = 0; step < MAX_NIGHTS; step += 1) {
+      for (let step = 0; step < MAX_CALENDAR_DAYS; step += 1) {
         const selector =
           '[data-am-booking-day="' + candidate + '"]:not(:disabled)';
         const next = monthsRoot.querySelector<HTMLButtonElement>(selector);

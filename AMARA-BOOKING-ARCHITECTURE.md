@@ -183,8 +183,10 @@ They expose only the matching AMARA-facing operations:
 
 Single-stay inputs use a known AMARA stay key; the search calendar uses a known AMARA destination
 and guest count to select its fixed candidate set server-side. All operations use strict ISO dates.
-Calendar windows are limited to 45 days, quotes require departure after arrival, dates are limited
-to a plausible future horizon, and adult/child/pet counts are bounded. Unknown query parameters,
+Calendar windows cover up to 45 days. Quotes and checkout allow 1–28 nights. The calendars,
+guest-facing limits and Worker use the same public limits in `src/lib/bookingLimits.mjs`.
+Dates are limited to a plausible future horizon, and adult/child/pet counts are bounded.
+Unknown query parameters,
 duplicate values, arbitrary URLs and provider IDs are rejected. Future write capabilities require
 a separate explicitly approved contract.
 
@@ -286,7 +288,9 @@ dates and party size. Without storage, forms and explicit links still work.
 Remembered dates only prefill controls. A guest action or a complete dated link starts a
 fresh price check. Never persist quotes, availability, checkout links or personal details.
 A party above capacity needs an explicit change before pricing. Calendar queries cover
-the occupied nights through the day before departure. Quotes use the actual departure.
+the occupied nights through the day before departure. For each of those nights at least one
+rate option must accept the trip's full length in the same property. The first matching
+departure sets the minimum shown. Quotes use the actual departure.
 
 A rental quote declined with HTTP 409 and `quote_unavailable` can trigger alternative
 cards for the same dates and party. The calendar uses the same availability and quote
@@ -298,8 +302,9 @@ the destination. Editing the trip cancels pending suggestions and clears their p
 A card opens the localized rental page for a fresh quote before checkout.
 
 After the same decline, guests can explicitly check dates for the original rental.
-Shift both dates together by one to three days in either direction, keeping the party
-and number of nights. Reuse the calendar's occupied-night and stay-rule checks, then
+Prioritize one extra night with the original arrival, then shift both dates together
+by one to three days in either direction at the original length. Keep the party unchanged.
+Reuse the calendar's occupied-night and stay-rule checks, then
 request current quotes nearest first. Show at most two confirmed totals. Leave the
 original trip intact until a guest selects a date range. Selection starts a fresh
 quote through the normal rental calendar. Trip changes cancel outstanding checks.

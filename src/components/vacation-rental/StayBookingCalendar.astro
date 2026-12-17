@@ -2,6 +2,7 @@
 import type { AmaraLanguage } from '../../types/seo';
 import { vacationRentalEntities, type VacationRentalBookingKey } from '../../content/vacationRentalEntities';
 import StaySearchCards from '../booking/StaySearchCards.astro';
+import { MAX_STAY_NIGHTS } from '../../lib/bookingLimits.mjs';
 import { staySearchHref } from '../../lib/staySearchHref';
 import { resetTripLabel, staySearchCopy } from '../../content/staySearchContent';
 import AmaraActionButton from '../actions/AmaraActionButton.astro';
@@ -175,11 +176,22 @@ const copy = {
     sv: 'För de datum ni valde'
   },
   flexibleHelp: {
-    en: 'We’ll check arrivals up to three days earlier or later for the same number of nights.',
-    de: 'Wir prüfen, ob ihr bis zu drei Tage früher oder später anreisen und genauso lange bleiben könnt.',
+    en: 'We’ll check whether you can stay one more night or move your trip by up to three days.',
+    de: 'Wir prüfen, ob ihr eine Nacht länger bleiben oder eure Reise um bis zu drei Tage verschieben könnt.',
+    es: 'Miramos si podéis quedaros una noche más o adelantar o retrasar el viaje hasta tres días.',
+    nl: 'We kijken of jullie een nacht langer kunnen blijven of de reis tot drie dagen kunnen verschuiven.',
+    sv: 'Vi ser om ni kan stanna en natt till eller flytta resan upp till tre dagar åt något håll.'
+  },
+  shiftOnlyHelp: {
+    en: 'We’ll check the same number of nights up to three days earlier or later.',
+    de: 'Wir prüfen, ob ihr bei gleicher Reisedauer bis zu drei Tage früher oder später anreisen könnt.',
     es: 'Miramos si podéis quedaros las mismas noches llegando hasta tres días antes o después.',
     nl: 'We kijken of jullie tot drie dagen eerder of later kunnen aankomen en even lang kunnen blijven.',
     sv: 'Vi ser om ni kan komma upp till tre dagar tidigare eller senare och stanna lika länge.'
+  },
+  extraNight: {
+    en: 'One extra night', de: 'Eine Nacht länger', es: 'Una noche más',
+    nl: 'Een nacht langer', sv: 'En natt till'
   },
   flexibleCheck: {
     en: 'Check other dates for {stay}', de: 'Andere Termine für {stay} prüfen',
@@ -196,11 +208,11 @@ const copy = {
     es: 'Fechas disponibles en {stay}', nl: 'Beschikbare data voor {stay}', sv: 'Lediga datum för {stay}'
   },
   flexibleEmpty: {
-    en: 'We couldn’t find a stay of the same length within three days of your arrival date.',
-    de: 'Auch bei einer Anreise bis zu drei Tage früher oder später ist {stay} für diese Reisedauer leider nicht frei.',
-    es: 'Tampoco hay disponibilidad para el mismo número de noches si llegáis hasta tres días antes o después.',
-    nl: 'Ook als jullie tot drie dagen eerder of later aankomen, is {stay} helaas niet vrij voor hetzelfde aantal nachten.',
-    sv: 'Tyvärr finns det ingen ledig period med lika många nätter om ni kommer upp till tre dagar tidigare eller senare.'
+    en: 'We couldn’t find any other dates for {stay} that close to your trip.',
+    de: 'Für {stay} haben wir leider keinen passenden Alternativtermin gefunden.',
+    es: 'No hemos encontrado otras fechas disponibles para {stay} en esos días.',
+    nl: 'We hebben helaas geen andere geschikte data gevonden voor {stay}.',
+    sv: 'Tyvärr hittade vi inga andra datum som passar för {stay}.'
   },
   flexibleError: {
     en: 'We couldn’t check every date. Please try again in a moment.',
@@ -240,11 +252,11 @@ const copy = {
     sv: 'Aktuellt totalpris för dessa datum. Inget är reserverat förrän ni slutför bokningen.'
   },
   invalidDates: {
-    en: 'Choose a valid stay of no more than 45 nights.',
-    de: 'Wählt einen gültigen Aufenthalt von höchstens 45 Nächten.',
-    es: 'Elegid una estancia válida de un máximo de 45 noches.',
-    nl: 'Kies een geldig verblijf van maximaal 45 nachten.',
-    sv: 'Välj en giltig vistelse på högst 45 nätter.'
+    en: `Choose a valid stay of no more than ${MAX_STAY_NIGHTS} nights.`,
+    de: `Wählt einen Zeitraum von höchstens ${MAX_STAY_NIGHTS} Nächten.`,
+    es: `Elegid una estancia válida de un máximo de ${MAX_STAY_NIGHTS} noches.`,
+    nl: `Kies een geldig verblijf van maximaal ${MAX_STAY_NIGHTS} nachten.`,
+    sv: `Välj en giltig vistelse på högst ${MAX_STAY_NIGHTS} nätter.`
   },
   error: {
     en: 'We cannot load availability and the total price right now. Please try again shortly.',

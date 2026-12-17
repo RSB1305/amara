@@ -1,4 +1,5 @@
 ---
+import { staySearchHref } from '../../lib/staySearchHref';
 import { resolveLocale } from '../../types/content';
 import Navigation from '../../components/Navigation.astro';
 import ExperienceContextNav from '../../components/experience/ExperienceContextNav.astro';
@@ -63,7 +64,7 @@ const footerHighlights: LabeledLink[] = [
     sources={content.sources}
     closing={content.closing}
     primaryCta={{ href: propertyHref, label: content.closing.propertyLabel }}
-    secondaryCta={{ href: requiredLink('book'), label: experienceStayBridge.availabilityLabel[currentLang] }}
+    secondaryCta={{ href: staySearchHref(currentLang, 'nerja'), label: experienceStayBridge.availabilityLabel[currentLang] }}
   >
     <section id="trailer" class="am-section bg-surface">
       <div class="max-w-4xl mx-auto w-full">

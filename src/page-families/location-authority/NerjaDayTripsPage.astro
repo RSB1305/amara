@@ -1,4 +1,5 @@
 ---
+import { staySearchHref } from '../../lib/staySearchHref';
 import LocationExperienceHero from '../../components/location/LocationExperienceHero.astro';
 import DayTripRadiusGraphic, { type DayTripRadiusGraphicData } from '../../components/location/DayTripRadiusGraphic.astro';
 import Navigation from '../../components/Navigation.astro';
@@ -153,7 +154,7 @@ const dayTripGraphicData = dayTripGraphicByLang[currentLang];
       reason={copy.closing.lead}
       stayHref={requiredLink('playa')}
       stayLabel={copy.closing.propertyLabel}
-      availabilityHref={requiredLink('book')}
+      availabilityHref={staySearchHref(currentLang, 'nerja')}
       availabilityLabel={experienceStayBridge.availabilityLabel[currentLang]}
     />
   </div>

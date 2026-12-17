@@ -349,7 +349,7 @@ test('finder retries transient live-calendar failures once', async ({ page }) =>
 test('candidate sets issue only availability plus quotes with controlled destination counts', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   const arrival = futureIso(20);
-  const departure = futureIso(65); // 45 occupied nights, not 46 calendar days.
+  const departure = futureIso(48); // The maximum stay covers 28 occupied nights.
   for (const [destination, expected] of [['nerja', 2], ['tarifa', 2], ['all', 12]] as const) {
     const requests = await mockGateway(page);
     await page.goto(searchUrl(destination, arrival, departure));
@@ -358,11 +358,11 @@ test('candidate sets issue only availability plus quotes with controlled destina
     await expect(page.locator('#stay-search-title')).toHaveText(
       cards === 1 ? 'One place is available' : '6 places are available'
     );
-    await expect(page.locator('[data-am-stay-search-summary]')).toContainText('45 nights');
+    await expect(page.locator('[data-am-stay-search-summary]')).toContainText('28 nights');
     await expect(page.locator('[data-am-stay-result-price]:visible').first()).toBeInViewport();
     expect(requests).toHaveLength(expected);
     for (const request of requests) {
-      if (request.pathname.endsWith('/availability')) expect(request.searchParams.get('end')).toBe(futureIso(64));
+      if (request.pathname.endsWith('/availability')) expect(request.searchParams.get('end')).toBe(futureIso(47));
       else expect(request.searchParams.get('departure')).toBe(departure);
     }
     expect(Math.max(...STAYS.map((stay) => requests.filter((url) => url.searchParams.get('stay') === stay).length))).toBeLessThanOrEqual(2);
@@ -576,7 +576,9 @@ test('mobile finder uses one month and results stay in a single column without o
   const options = page.locator('[data-am-flexible-options] li');
   await expect(options).toHaveCount(2);
   await expect(options.first()).toContainText('865');
-  await expect(options.first()).toContainText('7 nights');
+  await expect(options.first()).toContainText('One extra night');
+  await expect(options.first()).toContainText('8 nights');
+  await expect(options.last()).toContainText('7 nights');
   await expect(page.locator('[data-am-flexible-help]')).toBeHidden();
   await expect(page.locator('[data-am-original-dates]')).toBeHidden();
   await expect(page.locator('[data-am-booking-arrival]')).toHaveValue(futureIso(50));
@@ -585,14 +587,15 @@ test('mobile finder uses one month and results stay in a single column without o
   const shifted = checks.slice(beforeTarifa + 1);
   expect(shifted.every(url => url.searchParams.get('stay') === 'tarifa')).toBe(true);
   expect(shifted.filter(url => url.pathname.endsWith('/quote'))
-    .map(url => url.searchParams.get('arrival')).sort()).toEqual([futureIso(49), futureIso(51)]);
+    .map(url => [url.searchParams.get('arrival'), url.searchParams.get('departure')]).sort())
+    .toEqual([[futureIso(49), futureIso(56)], [futureIso(50), futureIso(58)]]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(MOBILE.width);
 
   const beforeChoice = checks.length;
-  await options.last().getByRole('button').click();
+  await options.first().getByRole('button').click();
   await expect(page.locator('[data-am-booking-result]')).toHaveAttribute('data-state', 'available');
   expect(checks).toHaveLength(beforeChoice + 1);
-  expect(checks[beforeChoice].searchParams.get('arrival')).toBe(futureIso(51));
+  expect(checks[beforeChoice].searchParams.get('arrival')).toBe(futureIso(50));
   expect(checks[beforeChoice].searchParams.get('departure')).toBe(futureIso(58));
   expect(checks[beforeChoice].searchParams.get('adults')).toBe('2');
   await expect(options).toHaveCount(0);
