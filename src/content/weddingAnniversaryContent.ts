@@ -55,7 +55,7 @@ export const weddingAnniversaryContent = {
       ['Uitslapen, uitgebreid ontbijten, samen door de oude stad wandelen of de zon zien ondergaan boven de Atlantische Oceaan.', 'Bij AMARA vinden jullie zes verschillende verblijven voor zo’n vakantie in Frigiliana, Nerja en Tarifa.'],
       ['Sov ut tillsammans, ät långfrukost, strosa i gamla stan eller se solen gå ner över Atlanten. Kanske är en plats ni båda tycker om och några dagar med tid för varandra precis vad ni önskar er på bröllopsdagen.', 'Hos AMARA finns sex individuella boenden för en sådan paus i Frigiliana, Nerja och Tarifa.']
     ),
-    cta: l('See which stay fits', 'Schaut, welche Unterkunft passt', 'Ver qué alojamiento encaja', 'Bekijk welk verblijf past', 'Se vilket boende som passar'),
+    cta: l('Explore places to stay for your anniversary', 'Unterkünfte für euren Hochzeitstag entdecken', 'Ver alojamientos para vuestro aniversario', 'Ontdek onze verblijven voor jullie trouwdag', 'Hitta boende för er bröllopsdag'),
   },
   choice: {
     title: l(
@@ -66,25 +66,57 @@ export const weddingAnniversaryContent = {
       'Er bröllopsdag i er egen takt'
     ),
     paragraphs: lp(
-      ['Book a table for two or see which tapas bar looks inviting when you’re out in the evening. A walk through the white lanes or along the water makes a good afternoon together, even outside the summer months.', 'When the days are cooler, find somewhere cosy to come back to. The stay options below show you where to find a terrace for the two of you, a big bed or a place by the fire.'],
-      ['Reserviert einen Tisch für zwei oder schaut abends, welche Tapas-Bar euch gefällt. Ein Spaziergang durch die weißen Gassen oder am Wasser ist auch außerhalb der Hauptsaison ein schöner gemeinsamer Nachmittag.', 'An kühleren Tagen ist es schön, in eine gemütliche Unterkunft zurückzukommen. In der Auswahl seht ihr, wo euch eine private Terrasse, ein großes Bett oder ein Platz am Feuer erwartet.'],
-      ['Reservad una mesa para dos o elegid el bar de tapas que más os apetezca al salir por la noche. Pasear entre las calles blancas o junto al agua es una buena forma de pasar la tarde juntos también fuera del verano.', 'Cuando refresca, da gusto volver a un alojamiento acogedor. En la selección podéis ver dónde os esperan una terraza privada, una cama grande o un rincón junto al fuego.'],
-      ['Reserveer een tafel voor twee of kijk ’s avonds welke tapasbar jullie aanspreekt. Wandelen door de witte straatjes of langs het water is ook buiten de zomer een fijne manier om samen de middag door te brengen.', 'Als het wat frisser is, komen jullie graag terug in een knus verblijf. In de keuze hieronder zien jullie waar een privéterras, een groot bed of een plek bij het vuur op jullie wacht.'],
-      ['Boka ett bord för två eller se vilken tapasbar som lockar när ni går ut på kvällen. En promenad genom de vita gränderna eller längs vattnet är en fin eftermiddag tillsammans även utanför sommaren.', 'När det är svalare är det skönt att komma hem till ett ombonat boende. I urvalet nedan ser ni var det finns en egen terrass, en stor säng eller en plats vid brasan.']
+      ['Book a table for two or see which tapas bar looks inviting when you’re out in the evening. A walk through the white lanes or along the water makes a good afternoon together, even outside the summer months.', 'When the days are cooler, find somewhere cosy to come back to. The stay options below show you where to find a terrace for the two of you, a big bed or a sea view.'],
+      ['Reserviert einen Tisch für zwei oder schaut abends, welche Tapas-Bar euch gefällt. Auch außerhalb der Hauptsaison könnt ihr nachmittags durch die weißen Gassen oder am Wasser entlang spazieren.', 'An kühleren Tagen ist es schön, in eine gemütliche Unterkunft zurückzukommen. In der Auswahl seht ihr, wo euch eine private Terrasse, ein großes Bett oder Meerblick erwartet.'],
+      ['Reservad una mesa para dos o elegid el bar de tapas que más os apetezca al salir por la noche. Pasear entre las calles blancas o junto al agua es una buena forma de pasar la tarde juntos también fuera del verano.', 'Cuando refresca, da gusto volver a un alojamiento acogedor. En la selección podéis ver dónde os esperan una terraza privada, una cama grande o vistas al mar.'],
+      ['Reserveer een tafel voor twee of kijk ’s avonds welke tapasbar jullie aanspreekt. Wandelen door de witte straatjes of langs het water is ook buiten de zomer een fijne manier om samen de middag door te brengen.', 'Als het wat frisser is, komen jullie graag terug in een knus verblijf. In de keuze hieronder zien jullie waar een privéterras, een groot bed of uitzicht op zee op jullie wacht.'],
+      ['Boka ett bord för två eller se vilken tapasbar som lockar när ni går ut på kvällen. Även när sommaren är över är det fint att ta en eftermiddagspromenad genom de vita gränderna eller längs vattnet.', 'När det är svalare är det skönt att komma hem till ett ombonat boende. I urvalet nedan ser ni var det finns en egen terrass, en stor säng eller havsutsikt.']
     ),
   },
+  frigilianaStays: [
+    {
+      token: 'lounis' as const,
+      text: l(
+        'Start your anniversary with a long breakfast on your own terrace. Inside, the old walls frame a quiet retreat with a double rain shower.',
+        'Beginnt euren Hochzeitstag mit einem langen Frühstück auf eurer Terrasse. Hinter den historischen Mauern wartet eine Regendusche für zwei.',
+        'Empezad vuestro aniversario con un desayuno sin prisas en la terraza. Dentro, entre los muros históricos de la casa, tenéis una ducha de lluvia para dos.',
+        'Begin jullie trouwdag met een uitgebreid ontbijt op het terras. Achter de oude muren van het huis is er een dubbele regendouche voor jullie samen.',
+        'Börja bröllopsdagen med en lång frukost på terrassen. Innanför husets gamla murar finns en regndusch för två.'
+      )
+    },
+    {
+      token: 'maha' as const,
+      text: l(
+        'Cook your anniversary dinner together in the outdoor kitchen. The 64 m² roof terrace has the widest view in the house.',
+        'In der Außenküche auf der 64 m² großen Dachterrasse könnt ihr gemeinsam euer Festessen zubereiten. Von hier aus seht ihr am weitesten.',
+        'Celebrad vuestro aniversario preparando juntos la cena al aire libre. Desde la azotea de 64 m² se disfruta de las vistas más amplias de la casa.',
+        'Bereid samen een feestelijk diner in de buitenkeuken. Vanaf het dakterras van 64 m² kijken jullie verder dan vanaf elk ander terras van het huis.',
+        'Laga en festmiddag tillsammans i uteköket. Från takterrassen på 64 m² har ni husets vidaste utsikt.'
+      )
+    },
+    {
+      token: 'zaid' as const,
+      text: l(
+        'Take your morning coffee out to the hammock and gaze out towards the Mediterranean. Inside there’s a 180 × 200 cm bed and a double rain shower.',
+        'Trinkt euren Morgenkaffee in der Hängematte mit Blick bis zum Mittelmeer. Drinnen habt ihr ein 180 × 200 cm großes Bett und eine Regendusche für zwei.',
+        'Tomad el primer café de la mañana en la hamaca con vistas al Mediterráneo. Dentro tenéis una cama de 180 × 200 cm y una ducha de lluvia para dos.',
+        'Geniet samen van jullie eerste kop koffie in de hangmat met uitzicht op de Middellandse Zee. Binnen hebben jullie een bed van 180 × 200 cm en een dubbele regendouche.',
+        'Ta med morgonkaffet ut till hängmattan och blicka ut mot Medelhavet. Inne finns en säng på 180 × 200 cm och en regndusch för två.'
+      )
+    },
+    {
+      token: 'farah' as const,
+      text: l(
+        'For a short anniversary getaway, stay in this cosy little suite in the old town. After dinner in the village, stroll home through the lanes.',
+        'Die kleine Altstadt-Suite passt gut zu einem Kurzurlaub zu zweit. Nach dem Abendessen im Dorf schlendert ihr durch die Gassen nach Hause.',
+        'Para una escapada en pareja, esta pequeña suite en el casco antiguo queda a un paseo de los restaurantes del pueblo.',
+        'Een paar dagen samen weg? Na een etentje in het dorp wandelen jullie zo terug naar deze knusse suite in de oude dorpskern.',
+        'Fira med en middag i byn och promenera hem genom gränderna till er lilla svit i gamla stan. Ett mysigt val för en kort vistelse.'
+      )
+    }
+  ],
   stayOptions: honeymoonContent.stayOptions,
-  closing: {
-    title: l('Tell us how you would like to spend the days', 'Erzählt uns, wie ihr die Tage verbringen möchtet', 'Contadnos cómo queréis pasar esos días', 'Vertel ons hoe jullie de dagen willen doorbrengen', 'Berätta hur ni vill tillbringa dagarna'),
-    paragraphs: lp(
-      ['Send us your dates and your two or three must-haves. We know every stay and will help you narrow down the choice.'],
-      ['Schickt uns eure Reisedaten und zwei oder drei Dinge, auf die ihr nicht verzichten möchtet. Wir kennen jede Unterkunft und helfen euch, die Auswahl einzugrenzen.'],
-      ['Enviadnos las fechas y dos o tres cosas imprescindibles para vosotros. Conocemos cada alojamiento y os ayudaremos a reducir la selección.'],
-      ['Stuur ons jullie data en twee of drie dingen die echt belangrijk zijn. We kennen elk verblijf en helpen jullie de keuze kleiner te maken.'],
-      ['Skicka era datum och två eller tre saker ni inte vill vara utan. Vi känner varje boende och hjälper er att begränsa valet.']
-    ),
-    cta: l('Check availability', 'Verfügbarkeit prüfen', 'Consultar disponibilidad', 'Beschikbaarheid bekijken', 'Se tillgänglighet')
-  },
+  closing: honeymoonContent.closing,
   footerHighlights: {
     weddingAnniversary: l('Wedding anniversary in Andalusia', 'Hochzeitstag in Andalusien', 'Aniversario de boda en Andalucía', 'Huwelijksverjaardag in Andalusië', 'Bröllopsdag i Andalusien'),
     stays: l('Romantic Hideaways', 'Romantic Hideaways', 'Romantic Hideaways', 'Romantic Hideaways', 'Romantic Hideaways'),

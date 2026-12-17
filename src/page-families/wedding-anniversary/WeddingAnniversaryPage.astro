@@ -4,7 +4,8 @@ import InlineEmphasis from '../../components/text/InlineEmphasis.astro';
 import AmaraImage from '../../components/AmaraImage.astro';
 import ExploreCampaignHero from '../../components/experience/ExploreCampaignHero.astro';
 import EditorialClosingCta from '../../components/editorial/EditorialClosingCta.astro';
-import EditorialCallout from '../../components/content/EditorialCallout.astro';
+import RomanticStayOptions from '../../components/experience/RomanticStayOptions.astro';
+import { whatsappHref } from '../../content/amaraContact';
 import AmaraPageShell from '../../components/layout/AmaraPageShell.astro';
 import AmaraSection from '../../components/layout/AmaraSection.astro';
 import { weddingAnniversaryContent, weddingAnniversarySeo } from '../../content/weddingAnniversaryContent';
@@ -26,16 +27,6 @@ const choiceImage = requireRouteImage('stays.wedding-anniversary', 'choice', cur
 const copy = resolveLocale(weddingAnniversaryContent, currentLang);
 const seo = { ...weddingAnniversarySeo, ogImage: routeOgImage('stays.wedding-anniversary') };
 const requiredLink = createRequiredLinkResolver(currentLang, 'Wedding anniversary in Andalusia');
-
-const links = {
-  book: requiredLink('book'),
-  stays: requiredLink('romantic_hideaways')
-};
-
-const stayItems = copy.stayOptions.items.map((item) => ({
-  ...item,
-  href: requiredLink(item.linkToken)
-}));
 
 const footerHighlights: (LabeledLink & { decoration: 'heart' })[] = [
   { token: 'wedding_anniversary', label: copy.footerHighlights.weddingAnniversary, decoration: 'heart' },
@@ -69,11 +60,7 @@ const footerHighlights: (LabeledLink & { decoration: 'heart' })[] = [
       action={{ href: '#wedding-anniversary-stay', label: copy.hero.cta }}
     />
 
-    <AmaraSection
-      id="wedding-anniversary-stay"
-      dataComponent="wedding-anniversary-stay"
-      class="scroll-mt-36"
-    >
+    <AmaraSection dataComponent="wedding-anniversary-stay">
       <div class="mx-auto max-w-screen-2xl px-6 md:px-12">
         <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <figure class="lg:col-span-6">
@@ -99,31 +86,12 @@ const footerHighlights: (LabeledLink & { decoration: 'heart' })[] = [
           </div>
         </div>
 
-        <div class="mt-16 border-t border-outline-variant/10 pt-12">
-          <h2 class="am-text-title max-w-3xl text-on-surface">
-            {copy.stayOptions.title}
-          </h2>
-          <p class="am-text-body mt-6 max-w-3xl leading-relaxed text-on-surface-variant">
-            {copy.stayOptions.intro}
-          </p>
-          <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-            {stayItems.map((item) => (
-              <article class="flex flex-col border-t border-outline-variant/20 pt-6">
-                <p class="am-text-caption text-primary">{item.eyebrow}</p>
-                <h3 class="am-wedding-anniversary-stay-card__title am-text-subtitle mt-4 text-on-surface">{item.title}</h3>
-                <p class="am-text-body mt-4 flex-1 leading-relaxed text-on-surface-variant">
-                  {item.text}
-                </p>
-                <a class="am-inline-link mt-5 w-fit" href={item.href}>
-                  {item.linkLabel}<span aria-hidden="true"> →</span>
-                </a>
-              </article>
-            ))}
-          </div>
-          <EditorialCallout class="mt-10 max-w-4xl">
-            {copy.stayOptions.note}
-          </EditorialCallout>
-        </div>
+        <RomanticStayOptions
+          id="wedding-anniversary-stay"
+          options={copy.stayOptions}
+          stays={copy.frigilianaStays}
+          requiredLink={requiredLink}
+        />
       </div>
     </AmaraSection>
 
@@ -134,8 +102,8 @@ const footerHighlights: (LabeledLink & { decoration: 'heart' })[] = [
       paragraphs={copy.closing.paragraphs}
       lang={currentLang}
       links={[
-        { href: links.stays, label: copy.stayOptions.collectionCta, style: 'text' },
-        { href: links.book, label: copy.closing.cta, style: 'inline' }
+        { href: whatsappHref, label: copy.closing.whatsapp, style: 'text' },
+        { href: requiredLink('book'), label: copy.closing.cta, style: 'inline' }
       ]}
       spacing="page"
       role="next-action"
@@ -144,11 +112,3 @@ const footerHighlights: (LabeledLink & { decoration: 'heart' })[] = [
     />
   </AmaraPageShell>
 </BaseLayout>
-
-<style>
-  @media (min-width: 48rem) {
-    .am-wedding-anniversary-stay-card__title {
-      min-block-size: 3lh;
-    }
-  }
-</style>
