@@ -59,10 +59,8 @@ const variants = {
     steps: arrivalGuideSteps,
     busRoutes: arrivalGuideBusRoutes,
     languageToken: 'arrival_guide',
-    locationToken: 'location_frigiliana',
     journeyToken: 'getting_to_frigiliana',
     parkingToken: 'frigiliana_parking',
-    label: 'Frigiliana',
     family: 'frigiliana-arrival-guide',
     heroImage: '/images/amara-entrada/casa-amara-frigiliana-fuerra-ii.jpg',
     routeImage: '/images/arrival-map.jpg',
@@ -80,10 +78,8 @@ const variants = {
     steps: nerjaArrivalGuideSteps,
     busRoutes: nerjaArrivalGuideBusRoutes,
     languageToken: 'nerja_arrival_guide',
-    locationToken: 'location_nerja',
     journeyToken: 'getting_to_nerja',
     parkingToken: 'nerja_parking',
-    label: 'Nerja',
     family: 'nerja-arrival-guide',
     heroImage: '/images/amara-playa/apartment/chaparril-13.webp',
     routeImage: '/images/amara-playa/apartment/chaparril-24.webp',
@@ -101,10 +97,8 @@ const variants = {
     steps: tarifaArrivalGuideSteps,
     busRoutes: tarifaArrivalGuideBusRoutes,
     languageToken: 'tarifa_arrival_guide',
-    locationToken: 'location_tarifa',
     journeyToken: 'getting_to_tarifa',
     parkingToken: 'tarifa_parking',
-    label: 'Tarifa',
     family: 'tarifa-arrival-guide',
     heroImage: '/images/amara-tarifa/amara-tarifa-apartment23.webp',
     routeImage: '/images/amara-tarifa/amara-tarifa-apartment23.webp',
@@ -223,11 +217,7 @@ const photoCaptions = {
       branches={destinationContextNavigation.branchNavigation.items}
       branchSwitcherAriaLabel={destinationContextNavigation.branchNavigation.ariaLabel}
       breadcrumbAriaLabel={destinationContextNavigation.breadcrumbAriaLabel}
-      breadcrumbs={[
-        { label: 'AMARA', href: requiredLink('home') },
-        { label: variant.label, href: requiredLink(variant.locationToken) },
-        { label: c.header.breadcrumbTitle }
-      ]}
+      currentLabel={c.header.breadcrumbTitle}
       context="location"
       switcherAriaLabel={destinationContextNavigation.switcherAriaLabel}
     />

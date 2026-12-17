@@ -3,13 +3,8 @@
  * Shared two-sided context navigation for AMARA page families.
  *
  * The component owns the approved Explore composition so family wrappers only
- * provide localized breadcrumbs, links and active-state data.
+ * provide the current label, links and active-state data.
  */
-export interface ContextNavigationBreadcrumb {
-  label: string;
-  href?: string;
-}
-
 export interface ContextNavigationItem {
   id: string;
   href?: string;
@@ -25,6 +20,8 @@ export interface ContextNavigationGroup {
   label: string;
 }
 
+import { getOwnedRouteFromPathname } from '../../lib/routeOwnership';
+import { resolveBreadcrumbParents } from '../../lib/seo/resolve-structured-data';
 import { Heart } from '@lucide/astro';
 import ContextNavigationLabel from './ContextNavigationLabel.astro';
 import DestinationBranchSwitcher from './DestinationBranchSwitcher.astro';
@@ -45,7 +42,8 @@ interface Props {
   branchSwitcherAriaLabel?: string;
   branchGroups?: Record<string, ContextNavigationGroup[]>;
   breadcrumbAriaLabel: string;
-  breadcrumbs: ContextNavigationBreadcrumb[];
+  currentLabel: string;
+  parentLabel?: string;
   context: 'experience' | 'location';
   groups?: ContextNavigationGroup[];
   items?: ContextNavigationItem[];
@@ -61,7 +59,8 @@ const {
   branchSwitcherAriaLabel,
   branchGroups,
   breadcrumbAriaLabel,
-  breadcrumbs,
+  currentLabel,
+  parentLabel,
   context,
   groups = [],
   items = [],
@@ -69,6 +68,17 @@ const {
   switcherAriaLabel,
   wrapItems = false
 } = Astro.props;
+
+const match = getOwnedRouteFromPathname(Astro.url.pathname);
+const breadcrumbs: { label: string; href?: string }[] = [];
+if (match && match.route.key !== 'home') {
+  const parents = resolveBreadcrumbParents(match.route, match.lang);
+  // A topic may use a shorter menu label than its structured-data name.
+  if (parentLabel && match.route.parent) {
+    parents[parents.length - 1].label = parentLabel;
+  }
+  breadcrumbs.push(...parents, { label: currentLabel });
+}
 
 // The breadcrumb already identifies the current page. Removing it from the
 // sibling switcher keeps the navigation focused on the available next steps.
@@ -99,7 +109,7 @@ const hasSimpleItemNavigation =
   >
     <div
       class:list={[
-        'grid min-h-10 grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-3'
+        'grid min-h-10 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3'
       ]}
       data-am-context-layout={groups.length > 0 || branchGroups ? '' : undefined}
       data-am-context-layout-simple={hasSimpleItemNavigation ? '' : undefined}
@@ -117,7 +127,7 @@ const hasSimpleItemNavigation =
           <ol
             class:list={[
               'flex w-full max-w-full items-center am-text-nav-breadcrumb text-on-surface/70',
-              'min-w-0 flex-nowrap gap-1 overflow-hidden md:gap-2'
+              'min-w-0 flex-nowrap gap-x-1 overflow-hidden md:gap-x-2 lg:flex-wrap'
             ]}
           >
             {
@@ -143,8 +153,7 @@ const hasSimpleItemNavigation =
                     {index > 0 && (
                       <li
                         aria-hidden="true"
-                        class="text-outline-variant/60"
-                        data-am-context-mobile-hidden={index > 1 ? '' : undefined}
+                        class="shrink-0 text-outline-variant/60"
                       >
                         /
                       </li>
@@ -158,7 +167,6 @@ const hasSimpleItemNavigation =
                         isCurrent && 'text-on-surface'
                       ]}
                       data-am-context-breadcrumb-current={isCurrent ? '' : undefined}
-                      data-am-context-mobile-hidden={index > 1 ? '' : undefined}
                     >
                       {breadcrumb.href && !isCurrent ? (
                         <a
@@ -279,11 +287,6 @@ const hasSimpleItemNavigation =
     [data-am-context-navigation-shell] {
       min-height: 53px;
     }
-
-    [data-am-context-navigation] [data-am-context-mobile-hidden] {
-      display: none;
-    }
-
   }
 
   @media (max-width: 1023px) {
@@ -295,7 +298,6 @@ const hasSimpleItemNavigation =
   @media (min-width: 1280px) {
     [data-am-context-layout] {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 52rem);
       align-items: center;
       column-gap: 2rem;
     }
