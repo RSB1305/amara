@@ -1,3 +1,4 @@
+import { setBrandText } from '../lib/brandText';
 
 type ResultsCopy = Record<string, string>;
 type SearchInput = {
@@ -109,7 +110,7 @@ export function enhanceStaySearchResults() {
           card.hidden = card.dataset.amStayDestination !== previewDestination;
         });
       } else {
-        resultsHeading.textContent = copy.allStaysTitle;
+        setBrandText(resultsHeading, copy.allStaysTitle);
         cards.forEach((card) => {
           card.hidden = false;
         });

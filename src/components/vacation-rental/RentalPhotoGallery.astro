@@ -219,6 +219,8 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
 <script is:inline type="application/json" data-am-rental-gallery-data set:html={serializedGallery}></script>
 
 <script>
+  import { setBrandText } from '../../lib/brandText';
+
   interface LightboxImage {
     src: string;
     srcSet: string;
@@ -278,7 +280,7 @@ const serializedGallery = JSON.stringify({ images: lightboxImages, labels }).rep
       image.srcset = current.srcSet;
       image.src = current.src;
       image.alt = current.alt;
-      caption.textContent = current.caption;
+      setBrandText(caption, current.caption);
       counter.textContent = `${currentIndex + 1} / ${gallery.images.length}`;
       preloadNextImage();
     };

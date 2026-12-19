@@ -1,3 +1,4 @@
+import { setBrandText } from '../lib/brandText';
 import { trackFinderSearch } from './analyticsConsent';
 import {
   MAX_NIGHTS,
@@ -661,7 +662,7 @@ export function enhanceStaySearchFinders() {
       if (visibleLoading()) status.textContent = copy.loadingCalendar;
       else if (visibleError()) status.textContent = copy.calendarError;
       else if (calendarFeedback) {
-        status.textContent = calendarFeedback;
+        setBrandText(status, calendarFeedback);
         if (calendarFeedbackState) {
           status.dataset.amBookingCalendarStatusState = calendarFeedbackState;
         }

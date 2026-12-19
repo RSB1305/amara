@@ -440,11 +440,33 @@
     letter-spacing: 0.16em;
   }
 
+  /* The same upright face and spacing at headline, logo and reading sizes. */
+  .am-text-brand {
+    font-family: var(--font-headline);
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 0.018em;
+    text-transform: none;
+  }
+
+  :where(p, blockquote, .am-text-body) .am-text-brand {
+    font-size: 1.07em;
+  }
+
+  .am-text-brand--logo {
+    font-size: 1.4375rem;
+    line-height: 1;
+    padding-block-start: 0.1em;
+  }
+
   /* The small word below the AMARA wordmark is part of the brand lockup, not
    * an editorial label. Its deliberately wide tracking is controlled here. */
   .am-text-brand-strapline {
     font-family: var(--font-label);
-    font-size: 8px;
+    font-size: 0.575rem;
+    line-height: 1;
+    padding-inline-start: 0.5em;
+    margin-block-start: 0.025em;
     font-weight: 400;
     letter-spacing: 0.5em;
     text-transform: uppercase;
