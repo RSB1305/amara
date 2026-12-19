@@ -1,4 +1,5 @@
 ---
+import AmaraWordmark from '../components/text/AmaraWordmark.astro';
 import { CalendarCheck } from '@lucide/astro';
 import type { AmaraLanguage } from '../types/seo';
 import AmaraActionLink from '../components/actions/AmaraActionLink.astro';
@@ -28,13 +29,13 @@ const availabilityHref = resolveLink('stay_search_results', lang);
     <meta http-equiv="Cache-Control" content="no-store" />
     <title>{title}</title>
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body class="am-experience-app">
     <div class="am-experience-app__viewport">
       <header class="am-experience-app__header">
         <a href={homeHref} class="am-experience-app__brand" aria-label="AMARA Lodging">
-          <span class="font-headline italic text-xl text-on-surface tracking-tighter">AMARA</span>
-          <span class="am-text-brand-strapline -mt-1 block text-center text-muted">Lodging</span>
+          <AmaraWordmark />
         </a>
         <div class="am-experience-app__utilities">
           <AmaraActionLink

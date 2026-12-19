@@ -14,6 +14,7 @@
  * interaction in `navigation/globalNavigation.client.ts` and presentation rules
  * in `navigation/global-navigation.css`.
  */
+import AmaraWordmark from './text/AmaraWordmark.astro';
 import type { LinkToken } from '../lib/linkResolver';
 import type { AmaraLanguage } from '../types/seo';
 import GlobalNavigationBookingLinks from './navigation/GlobalNavigationBookingLinks.astro';
@@ -75,12 +76,7 @@ const cta = contextDestination && baseCta.href
   <div class="am-nav max-w-screen-2xl mx-auto">
     <div class="am-nav__brand">
       <a href={brandHref} class="group inline-flex flex-col items-center text-center">
-        <span class="font-headline italic text-xl text-on-surface tracking-tighter">
-          AMARA
-        </span>
-        <span class="am-text-brand-strapline -mt-1 block text-center text-muted">
-          Lodging
-        </span>
+        <AmaraWordmark />
       </a>
     </div>
 

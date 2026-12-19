@@ -25,13 +25,14 @@ const { lang, title, logoutLabel, logoutError, landingHref, skipLabel } = Astro.
     <meta http-equiv="Cache-Control" content="no-store" />
     <title>{title}</title>
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body class="am-experience-app">
     <a class="am-experience-app__skip am-btn am-btn--primary" href="#am-experience-main">{skipLabel}</a>
     <div class="am-experience-app__viewport">
       <header class="am-experience-app__header">
         <a href={landingHref} class="am-experience-app__brand" aria-label="AMARA">
-          <span>AMARA</span>
+          <span class="am-text-brand am-text-brand--logo">AMARA</span>
           <small>Experience</small>
         </a>
         <button class="am-experience-app__logout" type="button" data-am-experience-logout>{logoutLabel}</button>

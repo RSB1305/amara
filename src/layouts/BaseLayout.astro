@@ -28,10 +28,6 @@ import { getConversionFamilyAttributes, isAmaraConversionFamilyId } from '../com
  * serial round trip before any text reaches its final form. Preloading starts
  * the three faces that carry the visible page shell (headings, body copy and
  * navigation labels) in parallel with the stylesheet instead.
- *
- * The Newsreader italic wordmark is deliberately excluded: it is the largest
- * file of the set and covers the least text, so it stays a normal swap rather
- * than competing with the LCP image for early bandwidth.
  */
 const preloadedFonts = [headlineFontUrl, bodyFontUrl, labelFontUrl];
 
